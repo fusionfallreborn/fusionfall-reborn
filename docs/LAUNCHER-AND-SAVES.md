@@ -33,11 +33,11 @@ The Electron desktop launcher (`launcher/`) provides four full-stage views witho
 - **Custom override (CLI flag):** `"FusionFall Reborn.exe" --save-dir="D:\MySaves"` (and optional `--profile-dir="D:\MyProfile"` for an isolated Chromium IndexedDB cache)
 
 Inside `saves\`:
-- `save.db` (+ temporary `save.db-wal` / `save.db-shm` while playing) — your SQLite database containing all local accounts, heroes, items, dyes, Nanos, missions, Monster Cards, attendance, bank, and mail.
-- `backups\` — clean, single-file WAL-checkpointed `.db` snapshots created via **Backup Save** (and automatic `pre-restore` / `pre-reset` safety copies).
-- `launcher-settings.json` — your saved launcher preferences.
-- `server.log` — current session log (capped at `2 MiB` so it never wastes disk space).
-- `.runtime\` — auto-generated `config.ini` and SQL schema files used by `fusion.exe`.
+- `save.db` (+ temporary `save.db-wal` / `save.db-shm` while playing): your SQLite database containing all local accounts, heroes, items, dyes, Nanos, missions, Monster Cards, attendance, bank, and mail.
+- `backups\`: clean, single-file WAL-checkpointed `.db` snapshots created via **Backup Save** (and automatic `pre-restore` / `pre-reset` safety copies).
+- `launcher-settings.json`: your saved launcher preferences.
+- `server.log`: current session log (capped at `2 MiB` so it never wastes disk space).
+- `.runtime\`: auto-generated `config.ini` and SQL schema files used by `fusion.exe`.
 
 ### How to Move Your Save to Another Computer
 1. Close **FusionFall Reborn** (this flushes SQLite WAL frames cleanly into `save.db`), **or** click **Backup Save** while playing.
@@ -52,14 +52,14 @@ Passwords are salted and hashed with **bcrypt** inside SQLite (`Accounts.Passwor
 
 In **SETTINGS**, tick **Enable GM / Admin commands** and click **Save Changes** (the local server restarts automatically). Then press `Enter` in game chat to use standard OpenFusion commands such as:
 
-- `/level <1-36>` — set your character level
-- `/taros <amount>` — add or set Taros
-- `/fm <amount>` — add Fusion Matter
-- `/goto <x> <y> <z>` — teleport to coordinates
-- `/summon <npcId>` — spawn an NPC/mob nearby
-- `/item <type> <id>` — grant an item (check item tables in `game/client/fwyh8m/item-xdt.json`)
-- `/nano <1-42>` — unlock a Nano
-- `/help` — list available commands
+- `/level <1-36>`: set your character level
+- `/taros <amount>`: add or set Taros
+- `/fm <amount>`: add Fusion Matter
+- `/goto <x> <y> <z>`: teleport to coordinates
+- `/summon <npcId>`: spawn an NPC/mob nearby
+- `/item <type> <id>`: grant an item (check item tables in `game/client/fwyh8m/item-xdt.json`)
+- `/nano <1-42>`: unlock a Nano
+- `/help`: list available commands
 
 ---
 

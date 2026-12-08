@@ -1,6 +1,6 @@
 # Parity & Patch Summary
 
-This document summarizes everything included in — and intentionally excluded from — this clean September 2026 **FusionFall Reborn** WebGL2 open-source package. For the full mechanic-by-mechanic comparison against Unity Reborn, see [docs/UNITY-PARITY-MATRIX.md](docs/UNITY-PARITY-MATRIX.md).
+This document summarizes everything included in (and intentionally excluded from) this clean September 2026 **FusionFall Reborn** WebGL2 open-source package. For the full mechanic-by-mechanic comparison against Unity Reborn, see [docs/UNITY-PARITY-MATRIX.md](docs/UNITY-PARITY-MATRIX.md).
 
 ## Source Baselines
 
@@ -27,7 +27,7 @@ This document summarizes everything included in — and intentionally excluded f
 
 ### C++17 Game Server & Gateway
 - **Configurable `contentcap=36`** (levels 1–36 crate ladder and progression unlocked).
-- **Configurable `adminaccounts=`** (empty by default — zero hardcoded staff usernames).
+- **Configurable `adminaccounts=`** (empty by default, with zero hardcoded staff usernames).
 - **Character-select reorder** (`0x120000B0 -> 0x210000B0`) with atomic SQLite `BEGIN IMMEDIATE` swap and `Accounts.Selected` tracking.
 - **Costume Dye enter-view sync (`B121`):** `RebornFeatures::sendDyeLook` sends `P_FE2CL_PC_DYE_STATE` on `PC_NEW` and `PC_AROUND`.
 - **Repeatable Fusion & Drop Lairs (`B198`/`B200`):** Completed task-gated private instances with an exit and a boss/drop mob reopen cleanly.

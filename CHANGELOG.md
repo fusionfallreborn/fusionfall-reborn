@@ -2,7 +2,7 @@
 
 All notable changes to **FusionFall Reborn (Open-Source Singleplayer & Local Server)** are documented here.
 
-## [v1.0.0] — Initial Public Release
+## [v1.0.0] - Initial Public Release
 
 ### Added
 - **Standalone Windows x64 Electron Desktop Launcher (`launcher/`):**
@@ -23,7 +23,7 @@ All notable changes to **FusionFall Reborn (Open-Source Singleplayer & Local Ser
 ### Fixed (Pre-Release Verification)
 - Deduplicated 12 duplicate patch operations in `clean-patches.json`, resolving the duplicate GLSL `ffTexHQ()` body in `ToonMaterial` that rendered desktop GPU characters dark/black while only eyes compiled.
 - Added the missing `TOON OUTLINE` label and radio row to `GraphicsPanel._build()`, eliminating the world-entry `TypeError` that bounced players back to Character Select.
-- Removed orphan patch ops referencing undefined symbols (`voiceUi`, `ffMbTake`, `edgeName`, `ownedNano`) — restoring multi-threaded WASM LZMA Web Worker bundle decompression and Nano loading (including Buttercup Nano in the Tutorial).
+- Removed orphan patch ops referencing undefined symbols (`voiceUi`, `ffMbTake`, `edgeName`, `ownedNano`), restoring multi-threaded WASM LZMA Web Worker bundle decompression and Nano loading (including Buttercup Nano in the Tutorial).
 - Preserved the `bundles/` base path inside `je.Streamer`, aligned `maps/` and `overlays/` base URLs, and added empty `game/overlays/effectprops.json`.
 - Activated `game/runtime/offline.css` via `<body class="ff-offline">` so the full in-world HUD renders cleanly.
 

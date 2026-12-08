@@ -1,6 +1,6 @@
 # Licensing & Asset Separation
 
-## Server, Gateway, Scripts, Runtime Helpers & Tools — MIT License
+## Server, Gateway, Scripts, Runtime Helpers & Tools (MIT License)
 
 The C++ game server (`server/src/`, derived from [OpenFusion](https://github.com/OpenFusionProject/OpenFusion)), the Python WebSocket gateway and static web server (`gateway/`), build/launch scripts (`scripts/`), clean runtime helpers (`game/runtime/`), and verification/patch tools (`tools/`) are released under the **MIT License**:
 

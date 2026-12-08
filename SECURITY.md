@@ -1,4 +1,4 @@
-# Security Guide — FusionFall Reborn Singleplayer & Local Server
+# Security Guide: FusionFall Reborn Singleplayer & Local Server
 
 This repository is designed **localhost-first**: the desktop launcher and default scripts bind strictly to `127.0.0.1` so your private game world and SQLite save database never leave your computer.
 
@@ -32,7 +32,7 @@ This repository is designed **localhost-first**: the desktop launcher and defaul
 
 ## 4. Verifying Releases & Reporting Issues
 
-- Always compare downloaded release archives against `SHA256SUMS.txt` published alongside each GitHub Release — see [docs/SIGNING-AND-VERIFICATION.md](docs/SIGNING-AND-VERIFICATION.md).
+- Always compare downloaded release archives against `SHA256SUMS.txt` published alongside each GitHub Release. See [docs/SIGNING-AND-VERIFICATION.md](docs/SIGNING-AND-VERIFICATION.md).
 - Before submitting pull requests or publishing forks, run:
   ```bash
   python -B tools/verify-integrity.py

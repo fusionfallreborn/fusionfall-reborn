@@ -2,7 +2,7 @@
 
 This guide covers all three ways to run **FusionFall Reborn**:
 
-1. **Windows 1-Click Portable Release** (no tools required — recommended for players)
+1. **Windows 1-Click Portable Release** (no tools required, recommended for players)
 2. **Building & Running from Source on Windows** (Electron launcher or headless browser)
 3. **Building & Running the Local Server on Linux** (browser-based localhost play)
 
@@ -30,7 +30,7 @@ This guide covers all three ways to run **FusionFall Reborn**:
 ### Prerequisites
 - **Git**
 - **Python 3.10+** (for verification tools and optional headless gateway)
-- **Zig `0.13.0`** *(recommended — zero-setup cross-compiler)* **or** **MinGW-w64 (GCC / Clang)** for compiling `server/src/`
+- **Zig `0.13.0`** *(recommended, zero-setup cross-compiler)* **or** **MinGW-w64 (GCC / Clang)** for compiling `server/src/`
 - **Node.js 22+** (only needed for the Electron desktop launcher; Node 24 is bundled inside the packaged Electron binary)
 
 ### Steps
@@ -81,7 +81,7 @@ powershell -ExecutionPolicy Bypass -File .\launcher\package-win64.ps1 -Zip
 
 ### Prerequisites
 - `g++` (GCC 10+) or `clang++` with C++17 support, `make`
-- `python3` (3.10+, stdlib only — zero `pip` packages needed)
+- `python3` (3.10+, stdlib only, zero `pip` packages needed)
 - A WebGL2-capable browser (Firefox, Chromium, Chrome, Edge)
 
 ### Steps

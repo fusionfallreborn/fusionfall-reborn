@@ -1,7 +1,7 @@
-# FusionFall Reborn — Offline Singleplayer, Launcher & OpenFusion Server Fork
+# FusionFall Reborn: Offline Singleplayer, Launcher & OpenFusion Server Fork
 
 <p align="center">
-  <strong>Download and play FusionFall Reborn offline on your own computer — zero setup, no website required.</strong><br>
+  <strong>Download and play FusionFall Reborn offline on your own computer with zero setup and no website required.</strong><br>
   Includes the standalone Windows desktop launcher, bundled C++17 OpenFusion server fork, localhost WebGL2 game client, all 393 original UnityWeb game bundles, Levels 1–36, 229 Monster Cards, and a built-in Save Data Inspector.
 </p>
 
@@ -20,12 +20,12 @@
 
 ---
 
-## Quick Download — Play FusionFall in 3 Steps (Windows 10 / 11 x64)
+## Quick Download: Play FusionFall in 3 Steps (Windows 10 / 11 x64)
 
 Looking to **download FusionFall** or **download FusionFall Reborn** for instant offline singleplayer without configuring a database, web host, or account server?
 
 1. Open the **[Releases page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/latest)** and download **`FusionFall-Reborn-Singleplayer-v1.0.0-win64.zip`**.
-2. Extract the entire ZIP to a normal writable folder (for example `C:\Games\FusionFall-Reborn\` — avoid `Program Files` so portable saves stay next to the `.exe`).
+2. Extract the entire ZIP to a normal writable folder (for example `C:\Games\FusionFall-Reborn\`; avoid `Program Files` so portable saves stay next to the `.exe`).
 3. Double-click **`FusionFall Reborn.exe`**, wait ~2–3 seconds until all three green status lights turn on, and click **PLAY NOW**.
    - On the in-game login screen, click **CREATE A NEW ACCOUNT** and pick any username (4+ characters) and password (8+ characters). Your account is saved locally on your PC inside `saves\save.db` with bcrypt password hashing.
    - Prefer Chrome, Edge, or Firefox? Click **Play in Browser** (or press `Ctrl+Shift+B`) to play in your default desktop browser while the launcher runs your local server.
@@ -48,16 +48,16 @@ Looking to **download FusionFall** or **download FusionFall Reborn** for instant
 
 ## What Is Included (and What Is Not)
 
-This repository contains **only** the local game stack — **no public website files, no nginx/Apache configs, no external analytics, and no live-server credentials**:
+This repository contains **only** the local game stack (**no public website files, no nginx/Apache configs, no external analytics, and no live-server credentials**):
 
-- **Desktop Launcher (`launcher/`)** — Custom Electron shell inspired by the classic FusionFall launcher aesthetic (`Jefferies` & `ChaletBook` fonts, frameless dark-glass top bar, Computress sidebar, instant **Play in Window** or **Open in Browser**, live **Save Data Inspector** with WAL-safe backups, JSON export, and server log drawer).
-- **OpenFusion / OpenFusionFall Server Fork (`server/`)** — Clean, standalone C++17 game server derived from [OpenFusion](https://github.com/OpenFusionProject/OpenFusion) with **Reborn** table data, SQLite WAL storage, bcrypt authentication, security hardening, and crash/exploit fixes.
-- **Localhost WebGL2 Game Client & Files (`game/`)** — Clean September 2026 WebGL2 / Three.js client (`build 2026-09-01-px1`) with reproducible bug-fix patches (`tools/patches/clean-patches.json`), WASM LZMA bundle worker, modular runtime scripts (`game/runtime/`), and all **393 original UnityWeb `.unity3d` / `.resourceFile` bundles** (`527.41 MiB`).
-- **Loopback WebSocket Bridge (`gateway/`)** — Zero-dependency Python 3 alternative to Electron if you want to run the server headlessly on Windows or Linux and connect from any WebGL2 browser on `127.0.0.1`.
+- **Desktop Launcher (`launcher/`):** Custom Electron shell inspired by the classic FusionFall launcher aesthetic (`Jefferies` & `ChaletBook` fonts, frameless dark-glass top bar, Computress sidebar, instant **Play in Window** or **Open in Browser**, live **Save Data Inspector** with WAL-safe backups, JSON export, and server log drawer).
+- **OpenFusion / OpenFusionFall Server Fork (`server/`):** Clean, standalone C++17 game server derived from [OpenFusion](https://github.com/OpenFusionProject/OpenFusion) with **Reborn** table data, SQLite WAL storage, bcrypt authentication, security hardening, and crash/exploit fixes.
+- **Localhost WebGL2 Game Client & Files (`game/`):** Clean September 2026 WebGL2 / Three.js client (`build 2026-09-01-px1`) with reproducible bug-fix patches (`tools/patches/clean-patches.json`), WASM LZMA bundle worker, modular runtime scripts (`game/runtime/`), and all **393 original UnityWeb `.unity3d` / `.resourceFile` bundles** (`527.41 MiB`).
+- **Loopback WebSocket Bridge (`gateway/`):** Zero-dependency Python 3 alternative to Electron if you want to run the server headlessly on Windows or Linux and connect from any WebGL2 browser on `127.0.0.1`.
 
 ### Key Gameplay Features
 
-- **Pure Classic FusionFall Reborn (Base Experience):** Levels **1–36** fully unlocked (`contentcap=36`), covering the Future and the Past, all 296 warps, 10 S.C.A.M.P.E.R. stops, 35 Monkey Skyway stops, 32 Infected Zone races, 138 instances, 840 crates, 348 eggs, 42 Nanos, and 2,636 mission task rows — with **no** unfaithful overhaul mods mixed in.
+- **Pure Classic FusionFall Reborn (Base Experience):** Levels **1–36** fully unlocked (`contentcap=36`), covering the Future and the Past, all 296 warps, 10 S.C.A.M.P.E.R. stops, 35 Monkey Skyway stops, 32 Infected Zone races, 138 instances, 840 crates, 348 eggs, 42 Nanos, and 2,636 mission task rows, with **no** unfaithful overhaul mods mixed in.
 - **229 Synced Monster Cards (IDs 1–250):** 1:1 parity between `server/tdata/xdt.json` and client tables (`9` bosses at 25 kills, `77` Mob Leaders at 50 kills, `143` normal mobs at 250 kills), plus live card search and lazy DOM rendering.
 - **Base-Game Bug Fixes & Parity Backports:**
   - Fixed HQ desktop GPU toon shader (`ToonMaterial` GLSL `ffTexHQ`), `TOON OUTLINE` toggle in **Options → Graphics**, Nano model loading, and full in-world HUD styling.
@@ -168,15 +168,15 @@ python -B tools/rebuild-client-bundle.py --verify
 
 ## Documentation Index
 
-- **[Installation & Build Guide](docs/INSTALL-AND-BUILD.md)** — Windows & Linux setup, compiling `fusion`, packaging Electron.
-- **[Launcher, Saves & Controls Guide](docs/LAUNCHER-AND-SAVES.md)** — Where `save.db` lives, WAL backups, JSON exports, keyboard shortcuts & singleplayer GM commands.
-- **[Signing & Verification Guide](docs/SIGNING-AND-VERIFICATION.md)** — How to verify `SHA256SUMS.txt`, SmartScreen details & Authenticode signing for maintainers.
-- **[Troubleshooting & FAQ](docs/TROUBLESHOOTING.md)** — Solutions for first-load timing, graphics settings, ports & save recovery.
-- **[Architecture Overview](docs/ARCHITECTURE.md)** — How the launcher, loopback gateway, C++ server, and WebGL2 client fit together.
-- **[Protocol Changes](docs/PROTOCOL-CHANGES.md)** — Clean packet additions on top of OpenFusion (`char-select` reorder, costume dye sync, etc.).
-- **[Parity Matrix](docs/UNITY-PARITY-MATRIX.md)** & **[Patch Notes](PARITY-AND-PATCHES.md)** — Unity Reborn comparison and every applied bug-fix group.
-- **[Security Guide](SECURITY.md)** — Threat model, loopback isolation, hardening & password hashing.
-- **[Changelog](CHANGELOG.md)** — Release history (`v1.0.0`).
+- **[Installation & Build Guide](docs/INSTALL-AND-BUILD.md):** Windows & Linux setup, compiling `fusion`, packaging Electron.
+- **[Launcher, Saves & Controls Guide](docs/LAUNCHER-AND-SAVES.md):** Where `save.db` lives, WAL backups, JSON exports, keyboard shortcuts & singleplayer GM commands.
+- **[Signing & Verification Guide](docs/SIGNING-AND-VERIFICATION.md):** How to verify `SHA256SUMS.txt`, SmartScreen details & Authenticode signing for maintainers.
+- **[Troubleshooting & FAQ](docs/TROUBLESHOOTING.md):** Solutions for first-load timing, graphics settings, ports & save recovery.
+- **[Architecture Overview](docs/ARCHITECTURE.md):** How the launcher, loopback gateway, C++ server, and WebGL2 client fit together.
+- **[Protocol Changes](docs/PROTOCOL-CHANGES.md):** Clean packet additions on top of OpenFusion (`char-select` reorder, costume dye sync, etc.).
+- **[Parity Matrix](docs/UNITY-PARITY-MATRIX.md)** & **[Patch Notes](PARITY-AND-PATCHES.md):** Unity Reborn comparison and every applied bug-fix group.
+- **[Security Guide](SECURITY.md):** Threat model, loopback isolation, hardening & password hashing.
+- **[Changelog](CHANGELOG.md):** Release history (`v1.0.0`).
 
 ---
 
@@ -187,15 +187,15 @@ python -B tools/rebuild-client-bundle.py --verify
 - **Where is my progress saved?**  
   Inside `saves\save.db` next to `FusionFall Reborn.exe`. You can click **SAVE DATA** inside the launcher at any time (or press `Ctrl+Shift+S`) to view the exact file path, inspect every hero/item/Nano/mission/Monster Card, or create a one-click backup.
 - **Can I enable GM / admin commands for singleplayer exploration?**  
-  Yes — open **SETTINGS** in the launcher, check **Enable GM / Admin commands**, and click **Save Changes**. That enables `/level`, `/taros`, `/summon`, `/goto`, and related OpenFusion commands on your private loopback server.
+  Yes. Open **SETTINGS** in the launcher, check **Enable GM / Admin commands**, and click **Save Changes**. That enables `/level`, `/taros`, `/summon`, `/goto`, and related OpenFusion commands on your private loopback server.
 - **Why does the very first Tutorial load take longer than subsequent loads?**  
   The first time you enter the Tutorial, the browser decompresses the `26 MB` original LZMA `Tutorial.resourceFile` archive inside a Web Worker and caches the result locally in IndexedDB. Every load after that is fast.
 - **Is this derived from OpenFusion / OpenFusionFall?**  
-  Yes — the C++17 `server/` fork is derived from the MIT-licensed [OpenFusion](https://github.com/OpenFusionProject/OpenFusion) server emulator, configured with Reborn table data and isolated fixes for the September 2026 WebGL2 client.
+  Yes. The C++17 `server/` fork is derived from the MIT-licensed [OpenFusion](https://github.com/OpenFusionProject/OpenFusion) server emulator, configured with Reborn table data and isolated fixes for the September 2026 WebGL2 client.
 
 ---
 
 ## Licensing & Attribution
 
-- **Open-Source Code (MIT):** The C++17 OpenFusion server fork (`server/src/`), Electron launcher & Node gateway (`launcher/`), Python loopback gateway (`gateway/`), build/launch scripts (`scripts/`), runtime helper modules (`game/runtime/`), and verification tools (`tools/`) are licensed under the **MIT License** — see [LICENSE.md](LICENSE.md).
+- **Open-Source Code (MIT):** The C++17 OpenFusion server fork (`server/src/`), Electron launcher & Node gateway (`launcher/`), Python loopback gateway (`gateway/`), build/launch scripts (`scripts/`), runtime helper modules (`game/runtime/`), and verification tools (`tools/`) are licensed under the **MIT License**. See [LICENSE.md](LICENSE.md).
 - **Original Game Assets:** Original *Cartoon Network Universe: FusionFall* art, 3D models, textures, audio, fonts, and table data belong to their respective copyright holders (Cartoon Network / Warner Bros. Discovery, Grigon Entertainment, and original FusionFall Reborn contributors) and are **not** covered by the MIT License. Provided strictly for non-commercial archival, preservation, and private local singleplayer play.

@@ -24,6 +24,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <set>
 #include <stdexcept>
 #include <unordered_map>
 #include <vector>
@@ -918,6 +919,160 @@ static void setFirstUseFlag(CNSocket* sock, CNPacketData* data) {
         plr->iFirstUseFlag[1] |= (1ULL << (flag->iFlagCode - 65));
 }
 
+static const std::set<int>& futureNanoMissions() {
+    static const std::set<int> missions = [] {
+        std::set<int> found;
+        for (const auto& entry : Missions::Tasks) {
+            const int nano = (*entry.second)["m_iSTNanoID"];
+            if (nano >= 1 && nano <= 4)
+                found.insert((int)(*entry.second)["m_iHMissionID"]);
+        }
+        return found;
+    }();
+    return missions;
+}
+
+static void skipFuturePlayer(CNSocket* sock, CNPacketData* data) {
+    Player* plr = getPlayer(sock);
+    if (plr == nullptr)
+        return;
+
+    auto sendReply = [&](int32_t code, int32_t level, int32_t mask) {
+        Reborn::SkipFutureResult resp = {code, level, mask};
+        sock->sendPacket(&resp, Reborn::P_FE2CL_REP_SKIP_FUTURE, sizeof(resp));
+    };
+
+    if (!settings::ALLOWSKIPFUTURE) {
+        sendReply(2, plr->level, 0);
+        return;
+    }
+
+    int32_t flags = 0;
+    if (data->size >= sizeof(Reborn::SkipFutureRequest)) {
+        auto req = (const Reborn::SkipFutureRequest*)data->buf;
+        flags = req->iFlags;
+    }
+
+    constexpr int FUTURE_TARGET_LEVEL = 4;
+    constexpr int FUTURE_NANO_MAX = 4; // Buttercup, Numbuh Two, Eddy, Eduardo
+    constexpr time_t SKIP_COOLDOWN_MS = 5000;
+
+    if (plr->PCStyle2.iPayzoneFlag != 0 || (plr->mentor >= 1 && plr->mentor <= 4)
+        || plr->level > FUTURE_TARGET_LEVEL) {
+        sendReply(1, plr->level, 0);
+        return;
+    }
+
+    const time_t now = getTime();
+    const bool ridingBus = plr->busRideExpiresAt != 0 && now < plr->busRideExpiresAt;
+    if (!plr->initialLoadDone || plr->instanceID != INSTANCE_OVERWORLD
+        || plr->inCombat || plr->HP <= 0 || plr->isTrading || plr->onMonkey || ridingBus) {
+        sendReply(3, plr->level, 0);
+        return;
+    }
+
+    static std::unordered_map<int32_t, time_t> skipReadyAt;
+    auto readyIt = skipReadyAt.find(plr->iID);
+    if (readyIt != skipReadyAt.end() && now < readyIt->second) {
+        sendReply(4, plr->level, 0);
+        return;
+    }
+
+    int32_t nanoMask = 0;
+    for (int nano = 1; nano <= FUTURE_NANO_MAX; ++nano) {
+        if (plr->Nanos[nano].iID != nano)
+            nanoMask |= (1 << (nano - 1));
+    }
+
+    const int fromLevel = plr->level;
+    const auto& nanoMissionIds = futureNanoMissions();
+
+    Player candidate = *plr;
+    candidate.PCStyle2.iTutorialFlag = 1;
+    for (int nano = 1; nano <= FUTURE_NANO_MAX; ++nano) {
+        if ((nanoMask & (1 << (nano - 1))) != 0
+            && !Nanos::prepareNanoReward(&candidate, static_cast<int16_t>(nano), false)) {
+            sendReply(-1, plr->level, 0);
+            return;
+        }
+    }
+    candidate.level = std::max(candidate.level, FUTURE_TARGET_LEVEL);
+    Items::setItemStats(&candidate);
+    candidate.HP = candidate.maxHP;
+
+    // Mark starter tutorial missions (1, 2) and Future Nano missions (Nanos 1-4) completed.
+    candidate.aQuestFlag[0] |= 3LL;
+    for (int mission : nanoMissionIds) {
+        if (mission >= 1 && mission <= 1024)
+            candidate.aQuestFlag[(mission - 1) / 64] |= static_cast<int64_t>(1ULL << ((mission - 1) % 64));
+    }
+
+    std::vector<int> tasksToQuit;
+    for (int i = 0; i < ACTIVE_MISSION_COUNT; ++i) {
+        const int taskId = candidate.tasks[i];
+        if (!taskId)
+            continue;
+        auto it = Missions::Tasks.find(taskId);
+        if (it == Missions::Tasks.end())
+            continue;
+        const int missionId = (int)(*it->second)["m_iHMissionID"];
+        if (missionId == 1 || missionId == 2 || nanoMissionIds.count(missionId) != 0) {
+            tasksToQuit.push_back(taskId);
+            candidate.tasks[i] = 0;
+            candidate.missionGiverNpcIds[i] = 0;
+            candidate.missionEscortNpcIds[i] = 0;
+            std::fill(std::begin(candidate.RemainingNPCCount[i]), std::end(candidate.RemainingNPCCount[i]), 0);
+            if (candidate.CurrentMissionID == missionId)
+                candidate.CurrentMissionID = 0;
+        }
+    }
+
+    if (!Database::updatePlayers({&candidate})) {
+        sendReply(-1, plr->level, 0);
+        return;
+    }
+
+    skipReadyAt[plr->iID] = now + SKIP_COOLDOWN_MS;
+    plr->PCStyle2.iTutorialFlag = 1;
+    plr->level = candidate.level;
+    for (int nano = 1; nano <= FUTURE_NANO_MAX; ++nano)
+        plr->Nanos[nano] = candidate.Nanos[nano];
+    std::copy(std::begin(candidate.aQuestFlag), std::end(candidate.aQuestFlag), std::begin(plr->aQuestFlag));
+    Items::setItemStats(plr);
+    plr->HP = plr->maxHP;
+
+    for (int taskId : tasksToQuit)
+        Missions::quitTask(sock, taskId, true);
+
+    sendReply(0, plr->level, nanoMask);
+
+    for (int nano = 1; nano <= FUTURE_NANO_MAX; ++nano) {
+        if ((nanoMask & (1 << (nano - 1))) != 0)
+            Nanos::notifyNanoReward(sock, static_cast<int16_t>(nano), 0);
+    }
+    if (nanoMask == 0 && plr->level != fromLevel) {
+        INITSTRUCT(sP_FE2CL_REP_PC_CHANGE_LEVEL, lvlPkt);
+        lvlPkt.iPC_ID = plr->iID;
+        lvlPkt.iPC_Level = plr->level;
+        sock->sendPacket(lvlPkt, P_FE2CL_REP_PC_CHANGE_LEVEL);
+        PlayerManager::sendToViewable(sock, lvlPkt, P_FE2CL_REP_PC_CHANGE_LEVEL);
+    }
+
+    Missions::updateFusionMatter(sock);
+
+    const char* prefix = (flags & 1) ? "Tutorial and Future skipped!" : "Future zone skipped!";
+    if (nanoMask != 0) {
+        Chat::sendServerMessage(sock, std::string("[GUIDE] Computress: ") + prefix
+            + " Pick a power for each new Nano, then press the Time Machine button (or ~) to visit the Time Lab and choose your guide for the Past.");
+    } else {
+        Chat::sendServerMessage(sock, "[GUIDE] Computress: Press the Time Machine button next to your minimap (or ~) to enter the Time Lab and choose your guide for the Past.");
+    }
+
+    std::cout << "[REBORN][SKIP] " << PlayerManager::getPlayerName(plr)
+              << " skipped Future: level " << fromLevel << " -> " << plr->level
+              << ", nanoMask=" << nanoMask << std::endl;
+}
+
 #pragma region Helper methods
 void PlayerManager::exitPlayerVehicle(CNSocket* sock, CNPacketData* data) {
     Player* plr = getPlayer(sock);
@@ -1052,6 +1207,7 @@ void PlayerManager::init() {
     REGISTER_SHARD_PACKET(P_CL2FE_REQ_PC_VEHICLE_OFF, exitPlayerVehicle);
     REGISTER_SHARD_PACKET(P_CL2FE_REQ_PC_CHANGE_MENTOR, changePlayerGuide);
     REGISTER_SHARD_PACKET(P_CL2FE_REQ_PC_FIRST_USE_FLAG_SET, setFirstUseFlag);
+    REGISTER_SHARD_PACKET(Reborn::P_CL2FE_REQ_SKIP_FUTURE, skipFuturePlayer);
 
     REGISTER_SHARD_TIMER(CNShared::pruneLoginMetadata, CNSHARED_PERIOD);
 }

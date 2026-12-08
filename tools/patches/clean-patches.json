@@ -3,8 +3,8 @@
   "base_build": "2026-09-01-px1",
   "base_sha256": "2124d26b4411ca00958eadefde00d9a211d8bf289392e79b6744a90a5ac02372",
   "output_filename": "reborn-client.js",
-  "output_sha256": "4a18fabf1536f8ececdebba1b474b917d131f0e1a19d2aa68207b6f60792effb",
-  "header": "import {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\n",
+  "output_sha256": "c63f53d81bad8f41ab150bd93ff037b28be10720e4248fcc69a03e69ededf36d",
+  "header": "import {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
   "groups": [
     {
       "name": "01-core-gameplay",
@@ -253,6 +253,10 @@
     {
       "name": "63-fix-overlay-map-urls",
       "count": 2
+    },
+    {
+      "name": "65-tutorial-and-future-skip",
+      "count": 4
     }
   ],
   "ops": [
@@ -4125,7 +4129,31 @@
       "old": "i.indexOf(\"://\")>0||i.charAt(0)===\"/\"?i:Vt.base()+i",
       "new": "i.indexOf(\"://\")>0||i.charAt(0)===\"/\"?i:(i.indexOf(\"overlays/\")===0?pi.assetBase:Vt.base())+i",
       "count": 1
+    },
+    {
+      "group": "65-tutorial-and-future-skip",
+      "count": 1,
+      "old": "function Ia(){let i=!1;",
+      "new": "function Ia(){if(window.__ffSkipDialogOpen)return!0;let i=!1;"
+    },
+    {
+      "group": "65-tutorial-and-future-skip",
+      "count": 1,
+      "old": "return t===\"Escape\"?this.isMainGame()?(n&&this.box.system(U1e,()=>this.exitTutorial(),null),!0):this.modeChangeLocked():",
+      "new": "return t===\"Backquote\"?(!this.isSysPopUp()&&openTutorialSkipPrompt(this),!0):t===\"Escape\"?this.isMainGame()?(n&&openTutorialSkipPrompt(this),!0):this.modeChangeLocked():"
+    },
+    {
+      "group": "65-tutorial-and-future-skip",
+      "count": 1,
+      "old": "await fn.show(\"world\",{character:e,spawn:s.spawn,session:s.session})}catch(n){console.error(n),Re.end(),await fn.show(\"charselect\");return}Re.end()}",
+      "new": "await fn.show(\"world\",{character:e,spawn:s.spawn,session:s.session})}catch(n){console.error(n),Re.end(),await fn.show(\"charselect\");return}Re.end(),triggerPendingFutureSkip(window.FFClient&&window.FFClient.world)}"
+    },
+    {
+      "group": "65-tutorial-and-future-skip",
+      "count": 1,
+      "old": "window.FFClient={Screens:fn,CONFIG:pi,Toon:ne,Eyes:Bi.Eyes,HitFeel:Rzt,Recoil:Yh,JumpAnim:ah,MeleeAnim:Yo,Textures:F,backend:eo,setBackend:sI,engine:fet,Input:Qt,npcRow:pn,loadNpcXdt:Ql,trailInfo:HOe};",
+      "new": "window.FFClient={Screens:fn,CONFIG:pi,Toon:ne,Eyes:Bi.Eyes,HitFeel:Rzt,Recoil:Yh,JumpAnim:ah,MeleeAnim:Yo,Textures:F,backend:eo,setBackend:sI,engine:fet,Input:Qt,npcRow:pn,loadNpcXdt:Ql,trailInfo:HOe};installSkipTutorial({FFClient:window.FFClient,Audio:X,Codec:zt,Loading:Re,State:Aa,Screens:fn,Textures:F,Input:Qt,openGuide,sliceBox:rt});"
     }
   ],
-  "total_ops": 645
+  "total_ops": 649
 }

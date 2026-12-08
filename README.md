@@ -24,7 +24,7 @@
 
 Looking to **download FusionFall** or **download FusionFall Reborn** for instant offline singleplayer without configuring a database, web host, or account server?
 
-1. Open the **[Releases page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/latest)** and download **`FusionFall-Reborn-Singleplayer-v1.0.0-win64.zip`**.
+1. Open the **[Releases page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/latest)** and download **`FusionFall-Reborn-Singleplayer-v1.0.1-win64.zip`**.
 2. Extract the entire ZIP to a normal writable folder (for example `C:\Games\FusionFall-Reborn\`; avoid `Program Files` so portable saves stay next to the `.exe`).
 3. Double-click **`FusionFall Reborn.exe`**, wait ~2–3 seconds until all three green status lights turn on, and click **PLAY NOW**.
    - On the in-game login screen, click **CREATE A NEW ACCOUNT** and pick any username (4+ characters) and password (8+ characters). Your account is saved locally on your PC inside `saves\save.db` with bcrypt password hashing.
@@ -44,6 +44,10 @@ Looking to **download FusionFall** or **download FusionFall Reborn** for instant
 | :---: | :---: |
 | ![Local Save Data Inspector](docs/screenshots/launcher-save-inspector.jpg) | ![Launcher Settings Panel](docs/screenshots/launcher-settings.jpg) |
 
+| Classic `~` Skip Tutorial Dialog | Future Overworld `~` Skip Future Dialog |
+| :---: | :---: |
+| ![Skip Tutorial Dialog](docs/screenshots/skip-tutorial-dialog.jpg) | ![Skip Future Zone Dialog](docs/screenshots/skip-future-dialog.jpg) |
+
 ---
 
 ## What Is Included (and What Is Not)
@@ -60,6 +64,7 @@ This repository contains **only** the local game stack (**no public website file
 - **Pure Classic FusionFall Reborn (Base Experience):** Levels **1–36** fully unlocked (`contentcap=36`), covering the Future and the Past, all 296 warps, 10 S.C.A.M.P.E.R. stops, 35 Monkey Skyway stops, 32 Infected Zone races, 138 instances, 840 crates, 348 eggs, 42 Nanos, and 2,636 mission task rows, with **no** unfaithful overhaul mods mixed in.
 - **229 Synced Monster Cards (IDs 1–250):** 1:1 parity between `server/tdata/xdt.json` and client tables (`9` bosses at 25 kills, `77` Mob Leaders at 50 kills, `143` normal mobs at 250 kills), plus live card search and lazy DOM rendering.
 - **Base-Game Bug Fixes & Parity Backports:**
+  - **Classic `~` Skip Tutorial & Skip Future UI:** Press **`~`** (tilde/backquote) inside Dexter's Ship, the 3D Tutorial, or the Future overworld for an authentic FusionFall `systemDialogBox` popup to **Skip Tutorial** (start in Future Sector V at Level 1 with Buttercup) or **Skip to Past / Skip Future** (jump to Level 4 with Buttercup, Numbuh Two, Eddy, and Eduardo + one-click warp to the Time Lab to pick your guide). Configurable via `allowskipfuture=true` in `server.ini`.
   - Fixed HQ desktop GPU toon shader (`ToonMaterial` GLSL `ffTexHQ`), `TOON OUTLINE` toggle in **Options → Graphics**, Nano model loading, and full in-world HUD styling.
   - Multi-threaded Web Worker WASM LZMA bundle decompression (cached automatically in IndexedDB after first load).
   - Repeatable Fusion & drop lairs, permanent vehicles, character-select slot reordering, Costume Dye enter-view sync + UI fixes, Nano Book layout polish, stock hair motion, Croc Pot preserving enchantments, 1-second weapon-swap cooldown, Heal Potion level gates (`20/25/30`), 4.5 s corpse linger, and mobile/tablet touch-control support.
@@ -176,7 +181,7 @@ python -B tools/rebuild-client-bundle.py --verify
 - **[Protocol Changes](docs/PROTOCOL-CHANGES.md):** Clean packet additions on top of OpenFusion (`char-select` reorder, costume dye sync, etc.).
 - **[Parity Matrix](docs/UNITY-PARITY-MATRIX.md)** & **[Patch Notes](PARITY-AND-PATCHES.md):** Unity Reborn comparison and every applied bug-fix group.
 - **[Security Guide](SECURITY.md):** Threat model, loopback isolation, hardening & password hashing.
-- **[Changelog](CHANGELOG.md):** Release history (`v1.0.0`).
+- **[Changelog](CHANGELOG.md):** Release history (`v1.0.1`).
 
 ---
 

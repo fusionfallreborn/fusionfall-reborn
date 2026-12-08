@@ -116,6 +116,7 @@ std::string settings::ENABLEDPATCHES = "reborn";
 int settings::ACCLEVEL = 99;
 int settings::CONTENTCAP = 36;
 bool settings::DISABLEFIRSTUSEFLAG = true;
+bool settings::ALLOWSKIPFUTURE = true;
 
 // monitor settings
 bool settings::MONITORENABLED = false;
@@ -220,6 +221,7 @@ void settings::init() {
     CONTENTCAP = std::clamp(static_cast<int>(reader.GetInteger("shard", "contentcap", CONTENTCAP)), 1, 36);
     EVENTMODE = reader.GetInteger("shard", "eventmode", EVENTMODE);
     DISABLEFIRSTUSEFLAG = reader.GetBoolean("shard", "disablefirstuseflag", DISABLEFIRSTUSEFLAG);
+    ALLOWSKIPFUTURE = reader.GetBoolean("shard", "allowskipfuture", ALLOWSKIPFUTURE);
     ANTICHEAT = reader.GetBoolean("shard", "anticheat", ANTICHEAT);
     IZRACESCORECAPPED = reader.GetBoolean("shard", "izracescorecapped", IZRACESCORECAPPED);
     REMOVEEXPIREDITEMSFROMBANK = reader.GetBoolean("shard", "removeexpireditemsfrombank", REMOVEEXPIREDITEMSFROMBANK);

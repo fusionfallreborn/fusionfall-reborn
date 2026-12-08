@@ -315,13 +315,15 @@ static bool repeatableLair(const WarpLocation& warp) {
     return false;
 }
 
-static bool canUseWarp(const Player* plr, const WarpLocation& warp) {
+static bool canUseWarp(const Player* plr, const WarpLocation& warp, bool anywhere = false) {
     if (plr == nullptr || !DemoTravel::destination(plr, warp.x, warp.y, warp.instanceID)
         || plr->level < warp.limitLevel)
         return false;
     if (!hasWarpTask(plr, warp.limitTaskID)
         && !(completedWarpMission(plr, warp.limitTaskID) && repeatableLair(warp)))
         return false;
+    if (anywhere)
+        return true;
 
     // Warp packets identify a data-table route, not an entity. Resolve a real
     // matching NPC in the player's exact instance and require 3D proximity.
@@ -363,7 +365,18 @@ static void handleWarp(CNSocket* sock, int32_t warpId) {
         response.iErrorCode = 1;
         sock->sendPacket(response, P_FE2CL_REP_PC_WARP_USE_NPC_FAIL);
     };
-    if (warpEntry == Warps.end() || !canUseWarp(plr, warpEntry->second)
+    // Allow level 4+ Future overworld players to summon the Time Lab (warp 28) remotely
+    // via either the minimap Time Machine button (WARP_USE_NPC 28) or TIME_TO_GO_WARP.
+    const bool remoteTimeLab = warpId == 28
+        && plr != nullptr
+        && plr->PCStyle2.iPayzoneFlag == 0
+        && plr->instanceID == INSTANCE_OVERWORLD
+        && plr->level >= 4
+        && !plr->inCombat
+        && plr->HP > 0
+        && !plr->isTrading
+        && !plr->onMonkey;
+    if (warpEntry == Warps.end() || !canUseWarp(plr, warpEntry->second, remoteTimeLab)
         || (warpId == 76 && plr->PCStyle2.iPayzoneFlag == 0)) {
         fail(); return;
     }
@@ -449,7 +462,7 @@ static void npcWarpHandler(CNSocket* sock, CNPacketData* data) {
 }
 
 static void npcWarpTimeMachine(CNSocket* sock, CNPacketData* data) {
-    // this is just a warp request
+    // Allow level 4+ Future overworld players to summon the Time Lab (warp 28) remotely.
     handleWarp(sock, 28);
 }
 

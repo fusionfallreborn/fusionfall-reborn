@@ -2,6 +2,21 @@
 
 All notable changes to **FusionFall Reborn (Open-Source Singleplayer & Local Server)** are documented here.
 
+## [v1.0.1] - Classic `~` Skip Tutorial & Skip Future UI
+
+### Added
+- **Classic FusionFall `~` (`Backquote`) Skip Tutorial & Skip Future Dialog (`game/runtime/skip-tutorial.js`):**
+  - Renders with the bundled native `FFRGui/Main/systemDialogBox.png` 9-slice frame, warning icon badge (`messicon_warning.png`), glossy 9-slice FusionFall buttons (`ff-button-normal.png`, `CancelNormal.png`), `Jefferies`/`ChaletBook` fonts, and authentic UI sound effects.
+  - Press **`~`** (or click the subtle top-right `Press ~ to skip tutorial` hint) inside **Dexter's Ship intro** or the **3D Tutorial** to choose **`CANCEL`**, **`SKIP TUTORIAL`** (Future Sector V at Lv 1 with Lightning Gun & Buttercup), or **`SKIP TO PAST`** (jumps to Lv 4 with all 4 Future Nanos and unlocks the Time Lab).
+  - Press **`~`** anytime in the **Future overworld** (`payzoneFlag=0`, `level<=4`, before picking a Past guide) to skip straight to **Level 4** with **Buttercup, Numbuh Two, Eddy, and Eduardo** (free first power pick), complete the Future Nano missions (`1`, `2`, `504`, `512`, `516`), and get a one-click **`GO TO TIME LAB`** prompt once your new Nanos are tuned.
+  - Completely inert while typing in chat or once your character reaches the Past.
+- **Clean Server `P_CL2FE_REQ_SKIP_FUTURE` / `P_FE2CL_REP_SKIP_FUTURE` (`0x130002B1` / `0x310002B1`):**
+  - Atomic `Database::updatePlayers` transaction with combat/lair/trade/rate-limit guards and configurable `[shard] allowskipfuture=true` toggle in `server.ini`.
+- **Reproducible Patch Group `65-tutorial-and-future-skip` (`649` total ops):** Updated `tools/patches/clean-patches.json` and rebuilt `game/play/reborn-client.js` cleanly.
+
+### Fixed
+- **Remote Minimap Time Machine Warp (`warp 28`):** Allowed level 4+ Future overworld players to summon Dexter's Time Lab from anywhere via `P_CL2FE_REQ_PC_TIME_TO_GO_WARP` (while keeping standard NPC warps strictly proximity-checked).
+
 ## [v1.0.0] - Initial Public Release
 
 ### Added

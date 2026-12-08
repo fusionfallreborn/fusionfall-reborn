@@ -48,6 +48,16 @@ Passwords are salted and hashed with **bcrypt** inside SQLite (`Accounts.Passwor
 
 ---
 
+## Classic `~` Skip Tutorial & Skip Future Dialog
+
+Press **`~`** (tilde / backquote) in early-game areas to open the native FusionFall `systemDialogBox` prompt:
+
+- **In Dexter's Ship intro or the 3D Tutorial:** Choose **SKIP TUTORIAL** (spawns in Future Sector V at Level 1 with Lightning Gun & Buttercup) or **SKIP TO PAST** (spawns at Level 4 with Buttercup, Numbuh Two, Eddy, and Eduardo ready for free first power picks, Future Nano missions completed, and the Time Machine unlocked). You can also click the subtle top-right `Press ~ to skip tutorial` hint.
+- **In the Future overworld (`Level 1-4`, before choosing a Past guide):** Press **`~`** to open **SKIP FUTURE ZONE** (Level 4 + Nanos 1-4). Once all 4 Future Nanos have a power selected, pressing **`~`** (or accepting the prompt) opens **GO TO TIME LAB** to warp directly into Dexter's Time Lab (`map 14`) and choose Edd, Dexter, Mojo Jojo, or Ben.
+- **Safety:** Never opens while typing in chat, and does nothing once your character enters the Past. Self-hosted servers can disable Future skipping with `allowskipfuture=false` under `[shard]` in `server.ini`.
+
+---
+
 ## Singleplayer GM / Admin Slash Commands
 
 In **SETTINGS**, tick **Enable GM / Admin commands** and click **Save Changes** (the local server restarts automatically). Then press `Enter` in game chat to use standard OpenFusion commands such as:

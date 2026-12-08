@@ -62,6 +62,7 @@ namespace settings {
     extern int MONITORMAXCONNECTIONS;
     extern std::string MONITORALLOWEDIPS;
     extern bool DISABLEFIRSTUSEFLAG;
+    extern bool ALLOWSKIPFUTURE;
     extern bool IZRACESCORECAPPED;
     extern bool DROPFIXESENABLED;
     extern bool LESSTAROFMINGROUPDISABLED;

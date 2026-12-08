@@ -30,6 +30,8 @@ All standard September 2026 Reborn packets remain intact, including:
 |---|---|---|---|
 | `P_CL2LS_REQ_CHAR_SLOT_MOVE` | `0x120000B0` | Client -> Login | Request moving a character to slot `1..4` (swap or move to empty slot). Packed 12 bytes: `{int64 iPC_UID; int32 iToSlot}`. |
 | `P_LS2CL_REP_CHAR_SLOT_MOVE` | `0x210000B0` | Login -> Client | Atomic slot-move result. Packed 28 bytes: `{int32 iErrorCode, iFromSlot, iToSlot; int64 iPC_UID, iOtherPC_UID}`. |
+| `P_CL2FE_REQ_SKIP_FUTURE` | `0x130002B1` | Client -> Shard | Request skipping the Future zone (`~` prompt in Tutorial or Future when `allowskipfuture=true`). Packed 4 bytes: `{int32 iFlags}`. |
+| `P_FE2CL_REP_SKIP_FUTURE` | `0x310002B1` | Shard -> Client | Atomic Skip-Future result. Packed 12 bytes: `{int32 iResult, iLevel, iNanoMask}`. `iResult=0` succeeds and is followed by `P_FE2CL_REP_PC_NANO_CREATE_SUCC` for each newly granted Nano `1..4`. |
 | `P_FE2CL_PC_DYE_STATE` | `822083917` | Shard -> Client | Now also sent via `RebornFeatures::sendDyeLook` when players enter view (`PC_NEW` and `PC_AROUND`), not only on login/change. |
 | `P_FE2CL_REP_NANO_BOOK_SUBSET` | stock | Shard -> Client | Under `-DREBORN=1`, sent on `LOADING_COMPLETE` for persisted Nanos beyond inline index `41` (`42..NANO_COUNT-1`). |
 | `P_FE2CL_REP_REQUEST_MAKE_BUDDY_SUCC` | `0x7fffffff` (removed) | Shard -> Client | Placeholder unregistered ID dropped from `Buddies.cpp`; only `P_FE2CL_REP_REQUEST_MAKE_BUDDY_SUCC_TO_ACCEPTER` is sent. |

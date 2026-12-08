@@ -856,6 +856,22 @@ static_assert(sizeof(CharacterSlotMoveRequest) == 12, "Character slot-move reque
 static_assert(sizeof(CharacterSlotMoveResult) == 28, "Character slot-move result size mismatch");
 static_assert(offsetof(CharacterSlotMoveResult, iPC_UID) == 12, "Character slot-move UID offset mismatch");
 
+// Clean open-source Tutorial/Future skip packet (Level 4 + Nanos 1-4 + Future Nano missions done).
+constexpr uint32_t P_CL2FE_REQ_SKIP_FUTURE = 0x130002B1; // 318767793
+constexpr uint32_t P_FE2CL_REP_SKIP_FUTURE = 0x310002B1; // 822084273
+#pragma pack(push, 4)
+struct SkipFutureRequest {
+    int32_t iFlags;
+};
+struct SkipFutureResult {
+    int32_t iResult;   // 0=ok, 1=already past Future, 2=disabled, 3=busy/unsafe, 4=rate-limited, -1=db error
+    int32_t iLevel;
+    int32_t iNanoMask; // bit (nanoId - 1) set for each newly granted Nano 1..4
+};
+#pragma pack(pop)
+static_assert(sizeof(SkipFutureRequest) == 4, "Skip-Future request size mismatch");
+static_assert(sizeof(SkipFutureResult) == 12, "Skip-Future result size mismatch");
+
 static_assert(sizeof(PCStyle) == 92, "Reborn PCStyle wire size mismatch");
 static_assert(sizeof(ItemBase) == 12, "Reborn ItemBase wire size mismatch");
 static_assert(sizeof(ItemMoveSuccess) == 40, "Reborn item-move response size mismatch");

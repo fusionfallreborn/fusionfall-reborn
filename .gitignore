@@ -1,0 +1,46 @@
+# Runtime & database state (never commit player databases or live configs)
+*.db
+*.db-wal
+*.db-shm
+*.db.old.*
+*.sqlite
+*.log
+server/config.ini
+config/server.ini
+config/gateway.json
+.env
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Compiled server binaries & object directories
+server/bin/
+server/build/
+server/build-obj-*/
+server/src/version.h
+server/version.h
+*.o
+*.obj
+*.exe
+*.out
+*.pdb
+*.dSYM/
+
+# Python & Node scratch caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+electron/node_modules/
+electron/package-lock.json
+saves/
+dist/
+.tmp/
+.DS_Store
+Thumbs.db
+
+launcher/node_modules/
+release/
+*.zip
+SHA256SUMS*.txt

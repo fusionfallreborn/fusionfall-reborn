@@ -1,0 +1,272 @@
+/* Authored offline HUD fallback, not recovered world CSS. Native G()/Stage
+   coordinates and loaded image slices remain authoritative. */
+/* Native touch pad: inverse HUD scale keeps real 48px finger targets on phones. */
+html.ff-mobile #game canvas,body.ff-offline .hud-touch :is(.inv-grid-view,.ff-sv-clip,.ic-view-clip,.inv-slot){touch-action:none}
+body.ff-offline .hud-touch{-webkit-touch-callout:none}
+body.ff-offline .hud>.tp{position:absolute;left:0;top:0;width:100vw;height:100dvh;overflow:hidden;transform:scale(var(--ff-ui-unscale,1));transform-origin:0 0;z-index:24;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font:700 11px/1.1 system-ui,sans-serif;color:#dffaff}
+body.ff-offline .tp :is(.tp-stick,.tp-btn){pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+body.ff-offline .tp-stick{position:absolute;left:max(28px,env(safe-area-inset-left));bottom:max(42px,env(safe-area-inset-bottom));width:144px;height:144px;border:1px solid #66d9e09c;border-radius:50%;background:radial-gradient(circle,#16677865,#031a26b3);box-shadow:inset 0 0 0 9px #061d2875,0 0 14px #03151b80}
+body.ff-offline .tp-ring{position:absolute;inset:26px;border:1px dashed #72e4e27d;border-radius:50%;pointer-events:none}
+body.ff-offline .tp-knob{position:absolute;left:48px;top:48px;width:48px;height:48px;border:1px solid #b6ffed;border-radius:50%;background:linear-gradient(#91ebe8ba,#1681a0cc 45%,#073447e0);box-shadow:0 2px 9px #00141b;pointer-events:none}
+body.ff-offline .tp-live{border-color:#b8fff1;background-color:#12606d70}
+body.ff-offline .tp-buttons{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(42px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,64px);gap:10px}
+body.ff-offline .tp-btn{display:flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:8px;border:1px solid #71d5e1aa;border-radius:8px;background:repeating-linear-gradient(0deg,#00131a18 0 1px,transparent 1px 3px),linear-gradient(#226887d9,#072635e6);box-shadow:inset 0 1px #dcfbff55,0 3px 10px #00101885;text-shadow:0 1px #00151e;letter-spacing:.04em}
+body.ff-offline .tp .tp-on{background:linear-gradient(#7cecc7,#137480);color:#fff;box-shadow:0 0 12px #41f0cf60}
+body.ff-offline .tp-atk{grid-column:1;grid-row:2;min-height:64px;border-color:#83f3d4;background:linear-gradient(#18897ce6,#06483eeb)}
+body.ff-offline .tp-jump{grid-column:2;grid-row:2;min-height:64px}
+body.ff-offline .tp>.tp-menu{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(60px,calc(env(safe-area-inset-top) + 52px));min-width:64px;min-height:44px;padding:6px}
+body.ff-offline .tp-skill{grid-column:1;grid-row:1;visibility:hidden}
+body.ff-offline .tp-nano:not(.tp-panel) .tp-skill{visibility:visible}
+body.ff-offline .tp-flight .tp-buttons{display:none}
+body.ff-offline .tp-off{opacity:.55}
+body.ff-offline .tp-talk{border-color:#c6f799;background:linear-gradient(#507532,#173d32)}
+body.ff-offline .tp>.tp-wpn{position:absolute;right:max(182px,calc(env(safe-area-inset-right) + 158px));bottom:46px}
+body.ff-offline .tp>.tp-veh{position:absolute;right:max(182px,calc(env(safe-area-inset-right) + 158px));bottom:104px}
+body.ff-offline .tp>.tp-saber{position:absolute;right:max(182px,calc(env(safe-area-inset-right) + 158px));bottom:156px;font:inherit;color:inherit}
+body.ff-offline .tp>.tp-saber[hidden]{display:none}
+body.ff-offline .ff-saber-hint{position:fixed;left:50%;bottom:110px;translate:-50% 0;z-index:24;padding:6px 10px;border:1px solid #66d9e080;border-radius:6px;background:#062633d9;color:#dffaff;font:600 12px/1.3 system-ui,sans-serif;pointer-events:none}
+html.ff-mobile .ff-saber-hint{display:none}
+@media(pointer:coarse){.ff-saber-hint{display:none}}
+body.ff-offline .tp-tools{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(112px,calc(env(safe-area-inset-top) + 104px));display:grid;grid-template-columns:repeat(2,88px);gap:6px;padding:8px;border:1px solid #71d5e1aa;border-radius:10px;background:#031923ed;box-shadow:0 5px 18px #0009;visibility:hidden;pointer-events:none}
+body.ff-offline .tp-drawer .tp-tools,body.ff-offline .tp-panel .tp-tools{visibility:visible;pointer-events:auto}
+body.ff-offline .tp-tools .tp-btn{font-size:10px;min-width:88px;min-height:44px;padding:6px}
+body.ff-offline .tp-tools .tp-back{grid-column:1/-1}
+body.ff-offline .tp-hint{display:none}
+body.ff-offline .tp:not(.tp-panel) .tp-back{display:none}
+body.ff-offline .tp [aria-disabled="true"]{opacity:.45}
+body.ff-offline .hud.hud-entering>.tp,body.ff-offline .hud.hud-hidden>.tp:not(.tp-panel){visibility:hidden;pointer-events:none}
+body.ff-offline .hud.hud-entering>.tp *,body.ff-offline .hud.hud-hidden>.tp:not(.tp-panel) *{pointer-events:none}
+body.ff-offline .tp-panel>:is(.tp-stick,.tp-buttons,.tp-menu,.tp-hint){visibility:hidden;pointer-events:none}
+body.ff-offline .tp-panel .tp-tools{left:50%;top:auto;bottom:max(12px,env(safe-area-inset-bottom));display:flex;padding:0;border:0;background:none;box-shadow:none;transform:translateX(-50%)}
+body.ff-offline .tp-panel .tp-tools>.tp-btn:not(.tp-back){display:none}
+/* Reserve separate lower HUD lanes; preserve each native widget's own scale. */
+body.ff-offline .hud-touch:not(.hud-menu)>.chat{bottom:calc(204px * var(--ff-ui-unscale,1))}
+body.ff-offline .hud-touch:not(.hud-chat-open)>.chat{visibility:hidden;pointer-events:none}
+body.ff-offline .hud-touch>.nw{bottom:calc(174px * var(--ff-ui-unscale,1))!important;width:229px!important;height:78px!important;pointer-events:none!important}
+body.ff-offline .hud-touch>.nw .nw-group{height:66px!important}
+body.ff-offline .hud-touch>.nw .nw-group>:not(.nw-summon){display:none!important}
+body.ff-offline .hud-touch>.nw .nw-summon{top:0!important;width:66px!important;height:66px!important;pointer-events:auto!important;border:1px solid #64dce4!important;border-radius:10px!important;background-color:#052c3aaa!important;background-position:center!important;background-size:56px 56px!important;background-repeat:no-repeat!important;color:#dffaff;font:800 12px system-ui;text-align:left;vertical-align:top;padding:4px!important}
+body.ff-offline .hud-touch>.nw-batt{display:block!important;right:auto!important;bottom:calc(66px * var(--ff-ui-unscale,1))!important;transform:scale(var(--ff-ui-unscale,1))!important;transform-origin:center bottom!important}
+body.ff-offline .hud-touch.hud-items>.nw-batt{bottom:calc(120px * var(--ff-ui-unscale,1))!important}
+body.ff-offline .hud-touch>.qs{left:50%!important;top:auto!important;bottom:calc(max(8px,env(safe-area-inset-bottom)) * var(--ff-ui-unscale,1))!important;width:426px!important;height:48px!important;display:grid;grid-template-columns:repeat(8,48px);gap:6px;transform:translateX(-50%) scale(var(--ff-ui-unscale,1))!important;transform-origin:bottom center!important;translate:none;visibility:hidden;pointer-events:none}
+body.ff-offline .hud-touch>.qs .qs-bar{display:none}
+body.ff-offline .hud-touch>.qs .qs-cell{position:relative!important;inset:auto!important;width:34px!important;height:34px!important;transform:scale(1.411765);transform-origin:top left;pointer-events:auto}
+body.ff-offline .hud-touch.hud-items>.qs{visibility:visible;pointer-events:auto}
+body.ff-offline .hud-touch.hud-items>.qs .qs-cell{pointer-events:auto}
+body.ff-offline .hud-touch.hud-items>.tp>:is(.tp-stick,.tp-buttons,.tp-camera){visibility:hidden;pointer-events:none}
+body.ff-offline .hud-touch .fu-group{translate:0 calc(-120px * var(--ff-ui-unscale,1))}
+body.ff-offline .hud-touch .fu-bubble-text{color:#083243}
+body.ff-offline .hud-touch .fu>.ff-button{translate:calc(-160px * var(--ff-ui-unscale,1)) calc(-190px * var(--ff-ui-unscale,1))}
+body.ff-offline .hud-touch .stn-keys{bottom:calc(204px * var(--ff-ui-unscale,1));left:calc(50% - 90px);display:flex;gap:30px;z-index:25}
+body.ff-offline .stn-key{padding:18px;border:1px solid #6dd4df;background:#103848;touch-action:none}
+@media(max-height:500px){body.ff-offline .tp-stick{bottom:28px;left:max(18px,env(safe-area-inset-left));width:132px;height:132px}body.ff-offline .tp-knob{left:42px;top:42px}body.ff-offline .tp-buttons{bottom:28px;right:max(16px,env(safe-area-inset-right));gap:8px}body.ff-offline .tp-hint{display:none}body.ff-offline .tp-tools{gap:4px}body.ff-offline .tp>.tp-wpn{right:max(166px,calc(env(safe-area-inset-right) + 150px));bottom:28px}body.ff-offline .tp>.tp-veh{right:max(166px,calc(env(safe-area-inset-right) + 150px));bottom:86px}body.ff-offline .tp>.tp-saber{right:max(166px,calc(env(safe-area-inset-right) + 150px));bottom:144px}}
+@media(max-height:500px){body.ff-offline .hud-touch:not(.hud-menu)>.chat,body.ff-offline .hud-touch>.nw{bottom:calc(174px * var(--ff-ui-unscale,1))!important}}
+@media(max-height:500px){body.ff-offline .hud-touch .fu-group{translate:none;top:calc(78px * var(--ff-ui-unscale,1))!important}body.ff-offline .hud-touch .fu-bubble{top:0!important}body.ff-offline .hud-touch .fu-compu{top:100px!important;width:auto!important;height:clamp(80px,calc((100dvh - 296px) * var(--ff-ui-unscale,1)),180px)!important}body.ff-offline .hud-touch .fu-group>.ff-button{top:calc(52px * var(--ff-ui-unscale,1))!important;left:calc(84px * var(--ff-ui-unscale,1))!important;min-width:calc(44px * var(--ff-ui-unscale,1));min-height:calc(44px * var(--ff-ui-unscale,1))}}
+@media(max-width:650px){body.ff-offline .tp-panel .tp-tools{left:50%}body.ff-offline .tp-stick{width:116px;height:116px}body.ff-offline .tp-knob{left:34px;top:34px}}
+body.ff-offline .tp>.tp-items{display:flex}
+body.ff-offline .qs-cell>:is(.qs-frame,.qs-icon,.qs-badge,.qs-cool){position:absolute;inset:0;background-repeat:no-repeat;pointer-events:none}
+body.ff-offline .qs-cell>.qs-icon{background-position:center;background-size:contain}
+body.ff-offline .qs-cell>.qs-cool{top:auto;background-size:100% 34px;background-position:bottom}
+body.ff-offline .hud-touch .qs-cell>.ff-label:nth-last-child(-n+2){display:none}
+body.ff-offline .hud-touch>.mm .mm-zoom{display:none!important}
+/* Portrait uses distinct bottom lanes while native controls remain authoritative. */
+@media(orientation:portrait){body.ff-offline .tp-stick{left:max(16px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));width:128px;height:128px}body.ff-offline .tp-knob{left:40px;top:40px}body.ff-offline .tp-buttons{right:max(16px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom))}body.ff-offline .hud-touch>.qs{width:210px!important;height:102px!important;grid-template-columns:repeat(4,48px);grid-template-rows:repeat(2,48px)}body.ff-offline .hud-touch:not(.hud-menu)>.chat{bottom:calc(340px * var(--ff-ui-unscale,1));transform:scale(var(--ff-ui-unscale,1)) scale(.46);transform-origin:bottom left}body.ff-offline .hud-touch.hud-items:not(.hud-menu)>.chat{visibility:hidden;pointer-events:none}body.ff-offline .hud-touch>.nw{bottom:calc(184px * var(--ff-ui-unscale,1))!important;transform:scale(var(--ff-ui-unscale,1)) scale(.68)!important;transform-origin:bottom right!important}body.ff-offline .hud-touch.hud-items>.nw{visibility:hidden}body.ff-offline .hud-touch>.ci{left:calc(max(8px,env(safe-area-inset-left)) * var(--ff-ui-unscale,1))!important;top:calc(max(8px,env(safe-area-inset-top)) * var(--ff-ui-unscale,1))!important;transform:scale(var(--ff-ui-unscale,1)) scale(.55)!important;transform-origin:top left!important}body.ff-offline .hud-touch>:is(.mm,.fmb){right:calc(max(8px,env(safe-area-inset-right)) * var(--ff-ui-unscale,1))!important;top:calc(env(safe-area-inset-top) * var(--ff-ui-unscale,1))!important;transform:scale(var(--ff-ui-unscale,1)) scale(.55)!important;transform-origin:top right!important}}
+/* TutorialOverlay supplies coordinates, opacity and visibility; retain them. */
+body.ff-offline .tut-hidden{visibility:hidden!important;pointer-events:none!important}
+body.ff-offline .hud>.tut{position:fixed;inset:0;z-index:26;pointer-events:none;overflow:hidden}
+body.ff-offline .tut :is(.tut-pics,.tut-strings,.tut-pan,.tut-fade){position:absolute;inset:0;pointer-events:none}
+body.ff-offline .tut :is(.tut-pic,.tut-pan-img,.tut-sub,.tut-string,.tut-vo,.tut-skip,.tut-bar){position:absolute;left:0;top:0}
+body.ff-offline .tut .tut-fade{background:#000}
+body.ff-offline .tut .tut-bar{width:100%;background:#000}
+body.ff-offline .tut .tut-bar-bot{top:auto;bottom:0}
+body.ff-offline .tut .tut-sub{white-space:pre-line;font-size:28px;font-weight:bold;text-shadow:1px 2px 2px #000}
+body.ff-offline .tut .tut-sub-shadow{color:#000}
+body.ff-offline .tut .tut-string{width:100%;text-align:center;white-space:pre-line;text-shadow:1px 2px 2px #000}
+body.ff-offline .tut .tut-vo{text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px}
+body.ff-offline .tut .tut-vo-name{font-weight:bold}
+body.ff-offline .tut .tut-skip{top:10px;width:100%;text-align:center;font-size:12px;text-shadow:1px 1px #000}
+body.ff-offline #ui>.hud{position:fixed;inset:0;pointer-events:none;color:#e9f8ff;isolation:isolate}
+body.ff-offline .hud *{box-sizing:border-box}
+body.ff-offline .hud>*,
+body.ff-offline .hud :is(.ff-stage,.ff-group,.ff-label,.ff-sliced,.ff-button,.ff-button-art,.ff-button-label,.ff-checkbox,.ff-checkbox-box,.ff-checkbox-label,.ff-slider,.ff-slider-track,.ff-slider-thumb,.ff-input,.ff-msg-icon,.ff-msg-lines,.ff-sv,.ff-sv-clip,.ff-sv-content,.ff-sv-bar,.ff-sv-thumb,.ff-sv-thumb-art),
+body.ff-offline .hud [style*="left:"][style*="top:"]{position:absolute}
+body.ff-offline .hud>*{pointer-events:auto}
+body.ff-offline .hud.hud-hidden>:is(.ci,.mm,.nm,.grp,.qs,.chat,.trk,.fmb,.nw,.ni,.mi,.ret-layer,.tp-layer,.bb,.act,.mpn){visibility:hidden;pointer-events:none}
+body.ff-offline .hud>.nfr{inset:0;z-index:25;pointer-events:auto}
+body.ff-offline .hud .nfr :is(.nfr-bar,.nfr-banner){position:absolute;left:0;width:100%;pointer-events:none}
+body.ff-offline .hud .nfr-bar{top:0;background:#000 center/100% 100% no-repeat}
+body.ff-offline .hud .nfr-banner{top:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;text-align:center}
+body.ff-offline .hud .nfr-big{white-space:pre-wrap}
+body.ff-offline .hud> :is(.rw,.act,.grp){inset:0;pointer-events:none}
+body.ff-offline .hud :is(.ff-stage,.ff-group){pointer-events:none}
+body.ff-offline .hud>.ci{left:8px;top:8px}
+body.ff-offline .hud> :is(.mm,.nm){right:8px}
+body.ff-offline .hud>.nm{pointer-events:none}
+body.ff-offline .hud .nm-menu{pointer-events:auto}
+body.ff-offline .hud>.fmb{right:8px;top:0;pointer-events:none}
+body.ff-offline .hud>.nw-batt{left:50%;bottom:8px;width:76px;height:85px;translate:-50% 0;transform-origin:center bottom!important;pointer-events:none}
+body.ff-offline .hud .nw-counter-art{position:absolute;right:0!important}
+body.ff-offline .hud .nw-counter-text{position:absolute;right:-12px!important}
+/* Native tracker content starts at y=202: anchor its root below the top-right minimap. */
+body.ff-offline .hud>.trk{right:8px;top:0;width:190px;height:100%;pointer-events:none}
+body.ff-offline .hud>.chat{left:8px;bottom:8px}
+body.ff-offline .hud :is(.mm-frame,.mm-map,.mm-zoom,.mm-tap,.ci-art,.ci-portrait,.grp-win,.grp-art,.nw-group,.nw-art,.nw-plate,.nw-nano,.rw-count,.rw-count-plate,.rw-side,.rw-stack,.rw-crate,.rw-art){position:absolute}
+body.ff-offline .hud :is(.ff-sliced,.ff-button-art){border-style:solid;border-color:transparent;border-image-repeat:stretch;background-repeat:no-repeat}
+body.ff-offline .hud :is(.ff-button-art,.ff-sv-thumb-art){inset:0}
+body.ff-offline .hud :is(.ff-label,.ff-button-label,.ff-checkbox-label){display:flex;white-space:nowrap;pointer-events:none}
+body.ff-offline .hud .ff-label-metrics{display:block}
+body.ff-offline .hud :is(.ff-button,.ff-checkbox,.ff-slider,.ff-input,.chat,.mm-zoom,.mm-tap,.st-check,button,input,textarea,select,a,[role="button"]){pointer-events:auto}
+body.ff-offline .hud :is(.ff-button,.ff-checkbox,.mm-zoom,.chat-tab,.st-check,[role="button"]){cursor:pointer;user-select:none}
+body.ff-offline .hud :is(.ff-button,.mm-zoom,[role="button"]):hover{filter:brightness(1.12)}
+body.ff-offline .hud .mm-zoom{padding:0;border:1px solid #36becd;border-radius:50%;background-color:#062633;background-position:center;background-repeat:no-repeat;background-size:18px 18px;touch-action:manipulation}
+body.ff-offline .hud .mm-zoom:disabled{opacity:.4;cursor:default;filter:none}
+body.ff-offline .hud :is(button,input,textarea,select,a,[role="button"]):focus-visible{outline:2px solid #b8ff68;outline-offset:2px}
+body.ff-offline .hud :is(.ff-input,.chat-input){border:0;background:transparent;color:inherit;outline-offset:1px}
+body.ff-offline .hud :is(.ff-msg-panel,.nmsg-dlg){z-index:30;pointer-events:auto;background:#081c29ef;box-shadow:0 4px 24px #0008}
+body.ff-offline .hud :is(.ff-msg-shade,.nmsg-dlg-shade){inset:0;width:100%;height:100%;z-index:29;pointer-events:auto}
+body.ff-offline .hud :is(.ff-sv,.inv-scroll,.ic-view-clip){pointer-events:auto}
+body.ff-offline .hud :is(.ff-sv-clip,.ic-view-clip){overflow:hidden}
+body.ff-offline .hud :is(.ff-sv-track,.ff-sv-arrow,.inv-scroll-thumb,.inv-scroll-thumb-art){position:absolute}
+body.ff-offline .hud .ff-sv-arrow{left:0;width:100%;cursor:pointer}
+body.ff-offline .hud .ff-sv-up{top:0}
+body.ff-offline .hud .ff-sv-down{bottom:0}
+body.ff-offline .hud :is(.ff-sv-thumb,.inv-scroll-thumb){cursor:grab;touch-action:none}
+body.ff-offline .hud .ic-view-content{position:relative}
+body.ff-offline .hud .ff-sv-content{min-width:100%}
+body.ff-offline .hud :is(.chat-open,.chat-closed){position:absolute;left:0;bottom:0}
+body.ff-offline .hud :is(.chat-tab,.chat-tab-art,.chat-tab-label,.chat-recent){position:absolute}
+body.ff-offline .hud :is(.chat-tab-art,.chat-tab-label){inset:0}
+body.ff-offline .hud .chat-tab-label{display:flex;align-items:center;justify-content:center;pointer-events:none}
+body.ff-offline .hud :is(.chat-list,.chat-recent){overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin}
+body.ff-offline .hud .chat-grip{cursor:ne-resize}
+body.ff-offline .hud .mc-measure{visibility:hidden;pointer-events:none;left:-10000px;top:-10000px}
+body.ff-offline .hud .inv-root{position:fixed;inset:0;z-index:20;background:#061923e8}
+body.ff-offline .hud :is(.inv-popup,.inv-tryon){z-index:3}
+body.ff-offline .hud :is(.inv-backdrops,.inv-backdrop){position:absolute;inset:0;background-size:cover;background-position:center;pointer-events:none}
+body.ff-offline .hud .inv-slot{background:var(--slot-n) var(--slot-n-pos,center)/var(--slot-n-size,contain) no-repeat;pointer-events:auto;cursor:pointer}
+body.ff-offline .hud .inv-slot:hover{background-image:var(--slot-h,var(--slot-n));background-position:var(--slot-h-pos,center);background-size:var(--slot-h-size,contain)}
+body.ff-offline .hud :is(.inv-slot-icon,.inv-slot-overlay){position:absolute;inset:0;background-position:center;background-size:contain;background-repeat:no-repeat;pointer-events:none}
+body.ff-offline .hud .inv-badge{position:absolute;background-size:contain;background-repeat:no-repeat;pointer-events:none}
+body.ff-offline .hud :is(.inv-clip,.inv-grid-view,.inv-reveal,.vnd-view){overflow:hidden}
+body.ff-offline .hud :is(.inv-grid,.vnd-rows){position:relative}
+body.ff-offline .hud .inv-card-back>.inv-group{visibility:hidden}
+body.ff-offline .hud .inv-shadow{pointer-events:none}
+body.ff-offline .hud .inv-item-image{background-position:center;background-size:contain;background-repeat:no-repeat}
+body.ff-offline .hud .bb-slot{background-size:100% 100%;background-repeat:no-repeat}
+body.ff-offline .hud :is(.bb-icon,.bb-drain){position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat;pointer-events:none}
+body.ff-offline .hud .bb-drain{top:auto;filter:grayscale(1);overflow:hidden}
+body.ff-offline .hud .inv-equip-fixed{z-index:3;pointer-events:none}
+body.ff-offline .hud .inv-hide-check{pointer-events:auto;cursor:pointer}
+body.ff-offline .hud>.rez{z-index:40;inset:0}
+
+body.ff-offline .chat-item-link{padding:0;border:0;background:none;color:#9eebff;font:inherit;line-height:inherit;cursor:pointer;text-align:left;text-decoration:underline;pointer-events:auto}
+body.ff-offline .chat-item-link:is(:hover,:focus-visible){color:#e5faff;outline:1px solid currentColor;outline-offset:1px}
+body.ff-offline .cb-row-text{white-space:pre}
+
+/* Enchant uses the same centered coordinate group as the inventory bag. */
+body.ff-offline .hud .enc-wnd{position:absolute;left:0;top:0}
+body.ff-offline .hud .enc-shade{position:absolute;left:0;top:0;width:585px;height:653px;z-index:4;pointer-events:auto}
+body.ff-offline .hud .enc-wait{position:absolute;left:73px;top:106px;width:439px;height:440px;z-index:5;background-size:100% 100%}
+body.ff-offline .hud .enc-succ{position:absolute;left:117px;top:46px;width:350px;height:560px;z-index:5;background-size:100% 100%}
+body.ff-offline .hud .enc-disabled .ff-button{pointer-events:none}
+
+.ff-guide-dialog{position:fixed;inset:0;margin:auto;max-height:calc(100vh - 32px);overflow:auto;width:min(620px,calc(100vw - 32px));padding:28px;border:1px solid #50c5e0;border-radius:12px;background:linear-gradient(#103649,#061820);color:#d6f6ff;font:16px/1.5 Arial,sans-serif;box-shadow:0 10px 70px #000b}.ff-guide-dialog::backdrop{background:#001018c9}.ff-guide-dialog h2{margin:0;color:#7ee8ff;font-size:24px}.ff-guide-dialog p{margin:12px 0}.ff-guide-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ff-guide-dialog button{padding:14px;border:1px solid #3c809b;border-radius:6px;background:#103a50;color:#e4faff;cursor:pointer;text-align:left}.ff-guide-dialog button:hover{background:#185571}.ff-guide-dialog button:focus-visible{outline:2px solid #b7ef66;outline-offset:3px}.ff-guide-dialog button:disabled{opacity:.55;cursor:wait}.ff-guide-choices strong,.ff-guide-choices span{display:block}.ff-guide-choices strong{font-size:18px}.ff-guide-choices span{font-size:14px;color:#b4d0db}.ff-guide-dialog .ff-guide-back{padding:8px 20px}@media(max-width:480px){.ff-guide-choices{grid-template-columns:1fr}.ff-guide-dialog{padding:18px}}
+
+/* One touch target per native Nano slot, above its decorative layers. */
+body.ff-offline .hud .nw-summon{position:absolute;z-index:2;border:0;padding:0;background:transparent;touch-action:manipulation;cursor:pointer}
+body.ff-offline .hud .nw-summon:focus-visible{outline:2px solid #73f5eb;outline-offset:2px;border-radius:12px}
+
+/* Voice identity stays legible when native 32px mic art is missing or overlaps. */
+body.ff-offline>.voice-panel{box-sizing:border-box;position:fixed;left:max(8px,env(safe-area-inset-left));top:clamp(112px,22vh,180px);z-index:30;display:grid;grid-template-rows:auto minmax(0,1fr);width:min(250px,calc(100vw - 16px));max-height:min(42vh,310px);padding:7px;border:2px solid #73e9ff;border-radius:8px;background:#03151ff2;box-shadow:0 3px 16px #000c;color:#fff;font:700 12px/1.2 system-ui,sans-serif;pointer-events:auto;touch-action:manipulation}
+body.ff-offline .voice-panel>header{display:flex;align-items:baseline}
+body.ff-offline .voice-panel-title{display:inline-block;margin-right:7px;color:#7fffe1;font-size:13px;letter-spacing:.12em}
+body.ff-offline .voice-panel-summary{min-width:0;color:#fff;font-weight:600;overflow-wrap:anywhere;white-space:normal}
+body.ff-offline .voice-panel-list{display:grid;gap:4px;margin-top:6px;overflow:auto}
+body.ff-offline .voice-panel-row{position:relative!important;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 7px;align-items:center;padding:5px 6px;border-left:4px solid #758995;border-radius:4px;background:#102a35}
+body.ff-offline .voice-panel-row[data-voice-state="audible"]{border-color:#59ff97;background:#10432d}
+body.ff-offline .voice-panel-row[data-voice-state="muted"]{border-color:#ff6979;background:#481922}
+body.ff-offline .voice-panel-name{overflow-wrap:anywhere;white-space:normal;font-size:14px}
+body.ff-offline .voice-panel-state{grid-column:1;color:#c5d6dc;font-size:10px;font-weight:700;text-transform:uppercase}
+body.ff-offline .voice-panel-row[data-voice-state="audible"] .voice-panel-state{color:#9dffbd}
+body.ff-offline .voice-panel-row[data-voice-state="muted"] .voice-panel-state{color:#ffbdc5}
+body.ff-offline .voice-panel-row button{grid-column:2;grid-row:1/3;min-width:68px;min-height:34px;padding:5px 7px;border:1px solid #b4eefe;border-radius:4px;background:#123d50;color:#fff;font:700 12px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+body.ff-offline .voice-panel-row[data-voice-state="muted"] button{border-color:#ff9da8;background:#702331}
+body.ff-offline .mic-bub.voice-badge{position:absolute!important;z-index:2;box-sizing:border-box!important;width:220px!important;height:38px!important;display:flex!important;align-items:center;gap:7px;padding:4px 8px!important;border:3px solid #d8ffe5!important;border-radius:7px!important;background:#063b22f5!important;box-shadow:0 2px 0 #00140a,0 0 13px #55ff88!important;color:#fff!important;font:900 13px/1 system-ui,sans-serif!important;letter-spacing:.02em;transform:translateX(calc(-50% + 16px)) translateY(calc(var(--voice-stack,0) * -42px));pointer-events:none;white-space:nowrap}
+body.ff-offline .mic-bub[hidden]{display:none!important}
+body.ff-offline .mic-bub.voice-badge[data-voice-state="muted"]{border-color:#ffd1d6!important;background:#701827f5!important;box-shadow:0 2px 0 #210006,0 0 13px #ff5369!important}
+body.ff-offline .mic-bub.voice-badge>.mic-frame{display:none!important;background:none!important}
+body.ff-offline .voice-badge-icon{font-size:20px;line-height:1}
+body.ff-offline .voice-badge-name{max-width:190px;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 2px #000}
+body.ff-offline .voice-badge-state{padding-left:6px;border-left:1px solid #fff8;font-size:9px;letter-spacing:.1em}
+body.ff-offline .mic-bub.voice-badge:after{content:"";position:absolute;left:50%;top:100%;width:2px;height:calc(7px + var(--voice-stack,0) * 42px);background:#fff;box-shadow:0 0 3px #000}
+@media(max-height:500px){body.ff-offline>.voice-panel{left:240px;top:48px;width:clamp(160px,calc(100vw - 408px),230px);max-height:min(180px,calc(100dvh - 200px))}body.ff-offline .mic-bub.voice-badge{width:190px!important}.voice-badge-name{max-width:135px}}
+@media(pointer:coarse){body.ff-offline .voice-panel-row button{min-height:44px}}
+
+body.ff-offline .voice-panel-toggle{display:none}
+@media(pointer:coarse){body.ff-offline>.voice-panel{padding:3px 6px}body.ff-offline .voice-panel-title{display:none}body.ff-offline .voice-panel-toggle{display:block;flex:none;min-height:44px;padding:0 5px;border:0;background:transparent;color:#7fffe1;font:800 12px system-ui;cursor:pointer}body.ff-offline .voice-panel>header{align-items:center;gap:5px}body.ff-offline .voice-panel:not([data-expanded="true"]){grid-template-rows:auto;width:160px;max-height:none}body.ff-offline .voice-panel:not([data-expanded="true"]) .voice-panel-list{display:none}body.ff-offline .voice-panel:not([data-expanded="true"]) .voice-panel-summary{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:10px}}
+body.ff-offline>.voice-panel[hidden]{display:none}
+
+body.ff-offline .gl-lost button{min-width:120px;min-height:48px;margin-top:12px;cursor:pointer}
+@media(orientation:portrait){body.ff-offline .hud-touch>.trk{top:calc(env(safe-area-inset-top) * var(--ff-ui-unscale,1))!important;transform:scale(var(--ff-ui-unscale,1)) scale(.75)!important;transform-origin:right top!important}}
+
+/* World interaction labels must not intercept map/menu input. */
+.tp-line, .tp-line * { pointer-events: none; }
+.wm-tip { width: 300px !important; max-width: calc(100vw - 24px); height: auto !important; background: #fff36a; color: #000; }
+.wm-tipline { position: relative; top: auto !important; width: auto !important; height: auto !important; border-top: 1px solid #cbbd30; }
+.wm-tip .wm-plate { display: none; }
+.wm-tip .ff-label { position: relative !important; left: auto !important; top: auto !important; width: auto !important; height: auto !important; min-height: 16px; padding: 3px 5px; white-space: normal !important; }
+.ff-nano-outline-0 { --ff-nano-edge: #3e9dff; }
+.ff-nano-outline-1 { --ff-nano-edge: #ff4545; }
+.ff-nano-outline-2 { --ff-nano-edge: #ffdc38; }
+.ff-nano-silhouette { filter: brightness(0); }
+.ff-nano-silhouette.ff-nano-outline {
+  filter: brightness(0) drop-shadow(1px 0 var(--ff-nano-edge)) drop-shadow(-1px 0 var(--ff-nano-edge)) drop-shadow(0 1px var(--ff-nano-edge)) drop-shadow(0 -1px var(--ff-nano-edge));
+}
+/* Phone portrait: the login/register form is the landscape art scaled into a 390 px wide screen (about
+   0.38x), which leaves 8-13 px tall fields and buttons. Zoom the panel about its form (the art around it is
+   cropped) so the form fills the width, and give each control an invisible touch area of at least 44 px. The
+   scale is width-independent because the UI scale itself is width/1020. Landscape and desktop are unchanged. */
+@media (orientation:portrait){
+  /* The login art is drawn centred by the game canvas; keep its logo and heroes visible, centre the enlarged form
+     horizontally and lay it over the art's lower half (UI-local px scale with the screen width). */
+  html.ff-mobile .ff-login-panel,html.ff-mobile .ff-register-panel{transform:translate(-129px,473px) scale(2.7);transform-origin:763px 300px}
+  html.ff-mobile .ff-stage:has(>.ff-login-panel),html.ff-mobile .screen:has(>.ff-stage>.ff-login-panel){overflow:visible}
+  html.ff-mobile :is(.ff-login-panel,.ff-register-panel) .ff-input{height:44px!important;margin-top:-12px}
+  html.ff-mobile :is(.ff-login-panel,.ff-register-panel) .ff-button::after{content:"";position:absolute;inset:-6px -2px}
+  html.ff-mobile .ff-login-panel .ff-button:not(:has(.ff-button-label:not(:empty)))::after{inset:-11px -140px -11px -11px}
+}
+/* Phone portrait, character select: the avatar stage and the selection panel sit side by side at 0.38x, so the
+   buttons are 9-26 px tall. Stack them instead (avatar on top, panel below, both enlarged) and pad the
+   remaining small controls to >= 44 px touch areas. Group positions are UI-local px (1 CSS px x
+   --ff-ui-unscale). Landscape and desktop are unchanged. */
+@media (orientation:portrait){
+  html.ff-mobile{--cs-a:1.1;--cs-s:2;--cs-top:max(36px,env(safe-area-inset-top))}
+  html.ff-mobile .screen>:is(.ff-cs-avatar,.ff-cs-sel){transform-origin:0 0}
+  html.ff-mobile .screen>.ff-cs-avatar{left:calc((100vw - 229px*var(--cs-a))/2*var(--ff-ui-unscale))!important;
+    top:calc(var(--cs-top)*var(--ff-ui-unscale))!important;transform:scale(var(--cs-a))}
+  /* The background picture carries the selection frame and zone preview; keep it aligned with the moved list
+     (landscape offset -990,-432 UI px from the list, scaled like the list). */
+  html.ff-mobile .ff-cs-bg>.ff-cs-bgbg{left:calc((100vw - 183px*var(--cs-s))/2*var(--ff-ui-unscale) - 990px*var(--cs-s))!important;
+    top:calc((var(--cs-top) + 229px*var(--cs-a) + 6px)*var(--ff-ui-unscale) - 432px*var(--cs-s))!important;transform:scale(var(--cs-s));transform-origin:0 0}
+  html.ff-mobile .screen>.ff-cs-sel{left:calc((100vw - 183px*var(--cs-s))/2*var(--ff-ui-unscale))!important;
+    top:calc((var(--cs-top) + 229px*var(--cs-a) + 6px)*var(--ff-ui-unscale))!important;transform:scale(var(--cs-s))}
+  html.ff-mobile .ff-cs-sel .ff-cs-layer>.ff-button:is(:nth-child(28),:nth-child(29),:nth-child(30),:nth-child(31))::after{content:"";position:absolute}
+  html.ff-mobile .ff-cs-sel .ff-cs-layer>.ff-button:is(:nth-child(28),:nth-child(29))::after{inset:-16px -3px -17px -3px}
+  html.ff-mobile .ff-cs-sel .ff-cs-layer>.ff-button:nth-child(30)::after{inset:-1px 0}
+  html.ff-mobile .ff-cs-sel .ff-cs-layer>.ff-button:nth-child(31)::after{inset:-2px -12px -30px -12px}
+  html.ff-mobile .ff-cs-avatar .ff-button::after{content:"";position:absolute;inset:0 -10px}
+  html.ff-mobile .ff-cs-screen>.ff-button::after{content:"";position:absolute;inset:-92px -40px -8px -80px}
+  html.ff-mobile .screen>:is(.ff-cs-delwin,.ff-msg-panel){transform:scale(2);transform-origin:center}
+  html.ff-mobile .screen>:is(.ff-cs-delwin,.ff-msg-panel) .ff-button::after{content:"";position:absolute;inset:-14px -4px}
+  html.ff-mobile .screen>.ff-cs-delwin input{height:58px!important;margin-top:-14px}
+}
+@media (orientation:portrait) and (max-width:380px){html.ff-mobile{--cs-s:1.9}}
+@media (orientation:portrait) and (max-height:760px){html.ff-mobile{--cs-a:1;--cs-s:1.7}}
+/* Phone portrait: the 420 px loading box overflowed a 390 px screen and clipped its label ("...ets 1/4"). */
+@media (orientation:portrait){html.ff-mobile #loading{width:calc(100vw - 24px)!important;max-width:420px;left:50%!important;margin-left:0!important;transform:translateX(-50%)!important}}
+
+/* O19-24 follow-up (touch): the party strip (z 112, above the HUD) covered the MENU drawer and the quick items, so it hides while either is open; the Nano summon buttons covered MY STUFF/JOURNAL of the main menu, so they hide while it is open. */
+body.ff-offline .hud-touch.hud-menu>.nw{visibility:hidden!important}
+/* Touch: server refusal reasons (chat "System:" lines) shown briefly while chat is hidden. */
+body.ff-offline .tp>.tp-notice{position:absolute;left:50%;top:max(56px,calc(env(safe-area-inset-top) + 48px));translate:-50% 0;z-index:3;box-sizing:border-box;max-width:min(520px,calc(100vw - 32px));padding:6px 12px;border:1px solid #66d9e080;border-radius:6px;background:#062633eb;color:#fff1bf;font:600 13px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none}
+body.ff-offline .tp>.tp-notice[hidden]{display:none}

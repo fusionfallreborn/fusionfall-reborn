@@ -1,0 +1,33 @@
+name: Verify Integrity & Hygiene
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify bundle hashes, JSON tables, Monster Cards & syntax
+        run: python3 -B tools/verify-integrity.py
+
+      - name: Run repository hygiene & secret scan
+        run: python3 -B tools/security-scan.py
+
+      - name: Verify reproducible client patch manifest
+        run: python3 -B tools/rebuild-client-bundle.py --verify

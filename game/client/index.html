@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>FusionFall Reborn</title>
+<link rel="icon" href="favicon.ico">
+<style>
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0b0e14;
+  touch-action: none; overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none; }
+.hidden { display: none !important; }
+
+/* The loading artwork backs the login screen and every loading bar, at full
+   strength and whole: "contain", so its 1.9:1 shape is never cropped or pulled
+   to the window's. It lives here rather than in a screen stylesheet because the
+   url() has to resolve against the document, and because the login screen wants
+   it before any sheet loads. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url("loading_ffr.jpg") center / contain no-repeat;
+}
+#loading-bg {
+  position: fixed; inset: 0; z-index: 29; pointer-events: none;
+  background: #0b0e14 url("loading_ffr.jpg") center / contain no-repeat;
+}
+#loading-bg.loading-done { animation: loading-veil-out 560ms ease-out forwards; }
+@keyframes loading-veil-out { to { opacity: 0; } }
+</style>
+<script type="module" src="ntg47r.js"></script>
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="ui"></div>
+
+  <div id="loading-bg" class="hidden"></div>
+
+  <div id="loading" class="hidden">
+    <div class="loading-head">
+      <div class="loading-label" id="loading-label">Loading...</div>
+      <div class="loading-pct" id="loading-pct">0%</div>
+    </div>
+    <div class="loading-track">
+      <div class="loading-fill" id="loading-fill">
+        <div class="loading-stripes"></div>
+        <div class="loading-sweep"></div>
+      </div>
+      <div class="loading-edge" id="loading-edge"></div>
+    </div>
+  </div>
+
+  <div id="stream" class="hidden">
+    <div class="stream-label" id="stream-label">Loading world</div>
+    <div class="stream-track">
+      <div class="stream-fill" id="stream-fill"></div>
+      <div class="stream-sweep"></div>
+    </div>
+  </div>
+
+  <div id="debug" class="hidden"></div>
+
+  <script type="module" src="zqv4mt8.js"></script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FusionFall Reborn — Singleplayer</title>
+  <link rel="stylesheet" href="shell.css">
+</head>
+<body data-page="home">
+  <!-- DexLabs Time Chamber backdrop matching the desktop launcher -->
+  <div class="ff-backdrop" aria-hidden="true"></div>
+
+  <!-- Frameless FusionFall top navigation bar -->
+  <header id="topbar" class="ff-topbar">
+    <button id="brand-home" class="ff-brand" type="button" title="Return to Launcher Home">
+      <span class="ff-wordmark">FUSIONFALL</span>
+      <span class="ff-submark">REBORN</span>
+    </button>
+
+    <nav class="ff-nav" aria-label="Launcher navigation">
+      <button class="ff-tab is-active" type="button" data-page="home">HOME</button>
+      <button class="ff-tab" type="button" data-page="play" id="tab-play">PLAY</button>
+      <button class="ff-tab" type="button" data-page="saves">SAVE DATA</button>
+      <button class="ff-tab" type="button" data-page="settings">SETTINGS</button>
+    </nav>
+
+    <div class="ff-topbar-end">
+      <!-- Live status / hero profile pill (matches desktop launcher's right orb pill) -->
+      <div id="status-pill" class="ff-profile-pill is-starting" title="Local singleplayer server status">
+        <span id="status-orb" class="ff-orb">!</span>
+        <div class="ff-profile-copy">
+          <div id="status-text" class="ff-profile-main">Starting server…</div>
+          <div class="ff-profile-sub">
+            <button id="btn-browser" class="ff-micro-chip" type="button" disabled title="Open in Chrome, Edge, or Firefox (Ctrl+Shift+B)">Browser</button>
+            <span id="status-meta" class="ff-profile-dim">Offline · Lv 1–36</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact utility & window buttons -->
+      <div class="ff-win-controls">
+        <button id="btn-hidebar" class="ff-ico-btn ff-only-play" type="button" title="Hide top bar (Ctrl+Shift+H)" aria-label="Hide top bar">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4-4 4 4"/></svg>
+        </button>
+        <button id="btn-fullscreen" class="ff-ico-btn" type="button" title="Fullscreen (F11)" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+        </button>
+        <span class="ff-win-sep" aria-hidden="true"></span>
+        <button id="win-min" class="ff-win-btn" type="button" title="Minimize" aria-label="Minimize">
+          <svg viewBox="0 0 12 12" width="11" height="11"><rect x="1.5" y="5.5" width="9" height="1.4" rx="0.7" fill="currentColor"/></svg>
+        </button>
+        <button id="win-max" class="ff-win-btn" type="button" title="Maximize" aria-label="Maximize">
+          <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="8" height="8" rx="1"/></svg>
+        </button>
+        <button id="win-close" class="ff-win-btn is-close" type="button" title="Close" aria-label="Close">
+          <svg viewBox="0 0 12 12" width="11" height="11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Minimal corner tab when top bar is collapsed in-game -->
+  <button id="reveal-bar" class="ff-reveal-bar hidden" type="button" title="Show launcher bar (Ctrl+Shift+H)">
+    <span class="ff-reveal-dot"></span>
+    <span>MENU</span>
+  </button>
+
+  <!-- Main Stage -->
+  <main class="ff-stage">
+    <!-- Embedded live WebGL2 game view (kept mounted while switching tabs so your session stays connected) -->
+    <section id="view-play" class="ff-play-layer" aria-label="Game viewport">
+      <iframe id="game-frame" class="ff-game-frame" title="FusionFall Reborn" allow="fullscreen; pointer-lock; autoplay"></iframe>
+      <div id="play-wait" class="ff-play-wait">
+        <div class="ff-panel ff-wait-card">
+          <h2 id="play-wait-title" class="ff-heading">STARTING LOCAL WORLD</h2>
+          <p id="play-wait-detail" class="ff-dim-line">Preparing bundled server and save database…</p>
+          <div class="ff-progress-track"><div class="ff-progress-fill is-indeterminate"></div></div>
+          <div class="ff-wait-actions">
+            <button id="play-wait-retry" class="ff-pill-btn is-blue hidden" type="button">Restart Server</button>
+            <button id="play-wait-home" class="ff-pill-btn is-ghost" type="button">Back to Home</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOME PAGE (Classic FusionFall launcher 2-column layout) -->
+    <section id="view-home" class="ff-page is-active" aria-label="Launcher Home">
+      <div class="ff-home-grid">
+        <!-- Left Sidebar: Computress + PLAY NOW + angled bevel nav buttons + Your Save card -->
+        <aside class="ff-sidebar">
+          <div class="ff-side-shell">
+            <div class="ff-side-cap">
+              <button id="side-play-btn" class="ff-side-play" type="button" aria-label="Play Now" title="Launch FusionFall Reborn"></button>
+            </div>
+            <div class="ff-side-menu">
+              <button class="ff-side-item" type="button" id="side-nav-play">
+                <span>PLAY IN WINDOW</span><i class="ff-plus">+</i>
+              </button>
+              <button class="ff-side-item" type="button" id="side-nav-browser">
+                <span>OPEN IN BROWSER</span><i class="ff-plus">+</i>
+              </button>
+              <button class="ff-side-item" type="button" id="side-nav-saves">
+                <span>SAVE DATA</span><i class="ff-plus">+</i>
+              </button>
+              <button class="ff-side-item" type="button" id="side-nav-settings">
+                <span>SETTINGS</span><i class="ff-plus">+</i>
+              </button>
+            </div>
+          </div>
+
+          <section class="ff-panel ff-mini-save" id="home-save-card" role="button" tabindex="0" title="Open Save Data Inspector">
+            <div class="ff-mini-head">
+              <span class="ff-kicker">YOUR SAVE</span>
+              <span id="home-save-badge" class="ff-badge-tag">PORTABLE</span>
+            </div>
+            <div class="ff-mini-stats">
+              <div class="ff-mini-tile">
+                <div id="hm-heroes" class="ff-mini-val">0</div>
+                <div class="ff-mini-lbl">Heroes</div>
+              </div>
+              <div class="ff-mini-tile">
+                <div id="hm-level" class="ff-mini-val">—</div>
+                <div class="ff-mini-lbl">Top Level</div>
+              </div>
+              <div class="ff-mini-tile">
+                <div id="hm-cards" class="ff-mini-val">0 / 229</div>
+                <div class="ff-mini-lbl">Cards</div>
+              </div>
+              <div class="ff-mini-tile">
+                <div id="hm-taros" class="ff-mini-val"><span class="ff-coin"></span>0</div>
+                <div class="ff-mini-lbl">Taros</div>
+              </div>
+            </div>
+            <div class="ff-mini-foot">
+              <span id="hm-hero-line">Ready for your first hero</span>
+              <span class="ff-link-arrow">Inspect ›</span>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Right Main Column: Classic Heroes vs Fusions Hero Banner + Play Panel -->
+        <div class="ff-main-col">
+          <div id="hero-banner" class="ff-banner" role="button" tabindex="0" title="Click to Play FusionFall Reborn">
+            <img src="assets/hero_banner.jpg" alt="FusionFall Heroes vs Fusions" draggable="false">
+            <div class="ff-banner-scrim"></div>
+            <div class="ff-banner-center">
+              <div class="ff-banner-title">FUSIONFALL</div>
+              <div class="ff-banner-sub">REBORN</div>
+              <div class="ff-banner-tag">LEVELS 1–36 · 229 MONSTER CARDS · OFFLINE EDITION</div>
+            </div>
+          </div>
+
+          <section class="ff-panel ff-play-panel">
+            <div class="ff-play-top">
+              <div id="play-cta-row" class="ff-play-cta-row">
+                <button id="home-play-btn" class="ff-play-now-img" type="button" aria-label="Play Now">
+                  <img class="img-rest" src="assets/playnow.png" alt="PLAY NOW" draggable="false">
+                  <img class="img-hover" src="assets/playnow_on.png" alt="" draggable="false">
+                </button>
+                <div class="ff-play-copy">
+                  <div id="home-play-line" class="ff-play-lead">Starting your private local server on this computer…</div>
+                  <div id="home-play-sub" class="ff-play-sub">Everything runs offline and saves automatically inside your portable folder.</div>
+                </div>
+              </div>
+
+              <div id="home-busy-row" class="ff-busy-row hidden">
+                <div class="ff-busy-head">
+                  <span id="home-busy-label" class="ff-label">GETTING READY</span>
+                  <span id="home-busy-state" class="ff-busy-pct">Starting…</span>
+                </div>
+                <div class="ff-progress-track">
+                  <div class="ff-progress-fill is-indeterminate"></div>
+                </div>
+              </div>
+
+              <div id="home-err-row" class="ff-err-row hidden">
+                <button id="home-retry-btn" class="ff-pill-btn is-red" type="button">Restart Server</button>
+                <span id="home-err-text" class="ff-err-text"></span>
+              </div>
+
+              <!-- 3-step radial indicator row (mirrors live desktop launcher) -->
+              <ol class="ff-steps" aria-label="Startup checklist">
+                <li id="step-db" class="ff-step is-busy"><i class="ff-dot"></i><span>Load local save</span></li>
+                <li id="step-srv" class="ff-step"><i class="ff-dot"></i><span>Start game server</span></li>
+                <li id="step-go" class="ff-step"><i class="ff-dot"></i><span>Ready to enter Sector V</span></li>
+              </ol>
+
+              <!-- Clean Save Location bar -->
+              <div class="ff-loc-block">
+                <div class="ff-kicker">SAVE LOCATION</div>
+                <div class="ff-loc-row">
+                  <div id="home-save-path" class="ff-well-path" title="Local SQLite save file">Detecting…</div>
+                  <button id="home-open-folder" class="ff-pill-btn is-blue is-sm" type="button">Open Folder</button>
+                  <button id="home-quick-backup" class="ff-pill-btn is-blue is-sm" type="button">Backup Save</button>
+                  <button id="home-open-browser" class="ff-pill-btn is-ghost is-sm" type="button" disabled>Play in Browser</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline status band -->
+            <div class="ff-status-band">
+              <div class="ff-status-left">
+                <i id="band-dot" class="ff-dot is-busy"></i>
+                <strong>Game</strong>
+                <span id="band-text">Booting local login and shard services…</span>
+              </div>
+              <div id="band-right" class="ff-status-right">Singleplayer · x64</div>
+            </div>
+
+            <!-- Collapsible Checks & Logs row (exact desktop launcher disclosure) -->
+            <div class="ff-logs-drawer">
+              <button id="home-logs-toggle" class="ff-logs-trigger" type="button" aria-expanded="false">
+                <span id="home-logs-caret" class="ff-caret">▸</span>
+                <span class="ff-label">CHECKS AND LOGS</span>
+                <span id="home-logs-summary" class="ff-logs-sum">· starting up</span>
+              </button>
+              <pre id="home-logs-pre" class="ff-inline-log hidden">Loading logs…</pre>
+            </div>
+          </section>
+
+          <div id="home-toast" class="ff-toast hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAVE DATA PAGE -->
+    <section id="view-saves" class="ff-page" aria-label="Save Data Inspector">
+      <div class="ff-page-wrap">
+        <div class="ff-panel ff-sheet">
+          <div class="ff-sheet-head">
+            <div>
+              <h1 class="ff-heading">SAVE DATA</h1>
+              <p class="ff-sheet-sub">Live read-only view of your local save file — safe to browse while playing.</p>
+            </div>
+            <div class="ff-sheet-actions">
+              <button id="save-backup" class="ff-pill-btn is-blue" type="button">Backup Save</button>
+              <button id="save-export" class="ff-pill-btn is-ghost" type="button">Export JSON</button>
+              <button id="save-refresh" class="ff-pill-btn is-ghost" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div id="save-toast" class="ff-toast hidden"></div>
+
+          <div class="ff-sheet-body">
+            <!-- Where it's stored -->
+            <div class="ff-storage-strip">
+              <div class="ff-storage-meta">
+                <div class="ff-kicker-row">
+                  <span class="ff-kicker">SAVE FILE LOCATION</span>
+                  <span id="save-mode-badge" class="ff-badge-tag">PORTABLE</span>
+                  <span id="save-wal-badge" class="ff-badge-tag is-live hidden">LIVE WAL</span>
+                </div>
+                <div class="ff-loc-row">
+                  <div id="save-db-path" class="ff-well-path">—</div>
+                  <button id="save-copy-path" class="ff-pill-btn is-ghost is-sm" type="button">Copy Path</button>
+                  <button id="save-reveal" class="ff-pill-btn is-blue is-sm" type="button">Show File</button>
+                  <button id="save-open-dir" class="ff-pill-btn is-blue is-sm" type="button">Open Folder</button>
+                </div>
+                <div id="save-meta-line" class="ff-dim-line">Checking disk…</div>
+              </div>
+
+              <div class="ff-facts-grid" id="save-summary-grid"></div>
+            </div>
+
+            <!-- Sub-navigation pills -->
+            <nav class="ff-subtabs" id="save-tabs">
+              <button class="ff-tab is-active" type="button" data-tab="characters">CHARACTERS</button>
+              <button class="ff-tab" type="button" data-tab="accounts">ACCOUNTS</button>
+              <button class="ff-tab" type="button" data-tab="tables">TABLES</button>
+              <button class="ff-tab" type="button" data-tab="backups">BACKUPS</button>
+            </nav>
+
+            <div id="tab-characters" class="ff-tab-pane"></div>
+            <div id="tab-accounts" class="ff-tab-pane hidden"></div>
+            <div id="tab-tables" class="ff-tab-pane hidden"></div>
+            <div id="tab-backups" class="ff-tab-pane hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS PAGE -->
+    <section id="view-settings" class="ff-page" aria-label="Launcher Settings">
+      <div class="ff-page-wrap">
+        <div class="ff-panel ff-sheet">
+          <div class="ff-sheet-head">
+            <div>
+              <h1 class="ff-heading">SETTINGS</h1>
+              <p class="ff-sheet-sub">Private singleplayer options — everything stays on this computer.</p>
+            </div>
+            <nav class="ff-subtabs ff-subtabs-inline" id="settings-tabs">
+              <button class="ff-tab is-active" type="button" data-stab="general">OPTIONS</button>
+              <button class="ff-tab" type="button" data-stab="logs">SERVER LOG</button>
+            </nav>
+          </div>
+
+          <div class="ff-sheet-body">
+            <div id="stab-general" class="ff-tab-pane">
+              <div class="ff-settings-grid">
+                <div class="ff-settings-col">
+                  <div class="ff-kicker" style="margin-bottom:10px">GAMEPLAY &amp; STARTUP</div>
+
+                  <label class="ff-check-row">
+                    <input type="checkbox" id="opt-admin">
+                    <span class="ff-check-box" aria-hidden="true"></span>
+                    <span class="ff-check-text">
+                      <strong>Enable GM / Admin commands</strong>
+                      <small>Allows chat commands like /level, /taros, /summon, and /goto in singleplayer.</small>
+                    </span>
+                  </label>
+
+                  <label class="ff-check-row">
+                    <input type="checkbox" id="opt-autoplay">
+                    <span class="ff-check-box" aria-hidden="true"></span>
+                    <span class="ff-check-text">
+                      <strong>Jump straight into the game on startup</strong>
+                      <small>Skips the Home launcher screen automatically once the local server is ready.</small>
+                    </span>
+                  </label>
+
+                  <label class="ff-check-row">
+                    <input type="checkbox" id="opt-lowres">
+                    <span class="ff-check-box" aria-hidden="true"></span>
+                    <span class="ff-check-text">
+                      <strong>Low-resource graphics mode</strong>
+                      <small>Uses lighter texture sampling to cut GPU load on older laptops and integrated graphics.</small>
+                    </span>
+                  </label>
+
+                  <label class="ff-check-row">
+                    <input type="checkbox" id="opt-extbrowser">
+                    <span class="ff-check-box" aria-hidden="true"></span>
+                    <span class="ff-check-text">
+                      <strong>Also open in my default web browser</strong>
+                      <small>Opens the local game URL in Chrome, Edge, or Firefox whenever you start this app.</small>
+                    </span>
+                  </label>
+
+                  <div class="ff-input-pair">
+                    <label class="ff-field">
+                      <span class="ff-field-lbl">Level cap (1–36)</span>
+                      <input type="number" id="opt-cap" class="ff-input" min="1" max="36" value="36">
+                    </label>
+                    <label class="ff-field">
+                      <span class="ff-field-lbl">Auto-save interval (seconds)</span>
+                      <input type="number" id="opt-autosave" class="ff-input" min="5" max="300" value="15">
+                    </label>
+                  </div>
+
+                  <label class="ff-field">
+                    <span class="ff-field-lbl">Welcome message</span>
+                    <input type="text" id="opt-motd" class="ff-input" maxlength="140" placeholder="Welcome to FusionFall Reborn!">
+                  </label>
+
+                  <div class="ff-form-actions">
+                    <button id="opt-save" class="ff-pill-btn is-blue" type="button">Save Changes</button>
+                    <button id="opt-restart" class="ff-pill-btn is-ghost" type="button">Restart Server</button>
+                    <span id="opt-msg" class="ff-inline-msg"></span>
+                  </div>
+                </div>
+
+                <div class="ff-settings-side">
+                  <div class="ff-kicker" style="margin-bottom:10px">LOCAL SERVER INFO</div>
+                  <div id="endpoint-info" class="ff-info-card"></div>
+
+                  <div class="ff-kicker" style="margin:18px 0 10px">SHORTCUTS</div>
+                  <div class="ff-info-card ff-shortcuts-card">
+                    <div class="ff-kv-line"><span>Save Data</span><kbd>Ctrl+Shift+S</kbd></div>
+                    <div class="ff-kv-line"><span>Open in Browser</span><kbd>Ctrl+Shift+B</kbd></div>
+                    <div class="ff-kv-line"><span>Hide / Show Top Bar</span><kbd>Ctrl+Shift+H</kbd></div>
+                    <div class="ff-kv-line"><span>Fullscreen</span><kbd>F11</kbd></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="stab-logs" class="ff-tab-pane hidden">
+              <div class="ff-log-bar">
+                <span class="ff-dim-line">Saved automatically to saves\server.log</span>
+                <div class="ff-log-btns">
+                  <button id="log-copy" class="ff-pill-btn is-ghost is-sm" type="button">Copy Log</button>
+                  <button id="log-refresh" class="ff-pill-btn is-blue is-sm" type="button">Refresh</button>
+                </div>
+              </div>
+              <pre id="log-output" class="ff-log-pre">Loading logs…</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>FusionFall Reborn</title>
+<link rel="icon" href="favicon.ico">
+<link rel="preload" as="image" href="loading_ffr.jpg">
+<style>
+html, body {
+  width: 100%; height: 100%; margin: 0; overflow: hidden; background: #0b0e14;
+  touch-action: none; overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.hidden { display: none !important; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url("loading_ffr.jpg") center / contain no-repeat;
+}
+#loading-bg {
+  position: fixed; inset: 0; z-index: 29; pointer-events: none;
+  background: #0b0e14 url("loading_ffr.jpg") center / contain no-repeat;
+}
+#loading-bg.loading-done { animation: loading-veil-out 560ms ease-out forwards; }
+@keyframes loading-veil-out { to { opacity: 0; } }
+</style>
+<style id="ff-boot-style">
+#ff-boot{--ff-mint:#63f2ce;position:fixed;inset:0;z-index:28;display:grid;place-items:center;overflow:auto;padding:24px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 40%,#104454,#061b26 55%,#020b12);color:#e4faff;font:14px/1.5 system-ui,sans-serif;text-align:center}
+#ff-boot:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 4px),linear-gradient(90deg,transparent 49.8%,#55bfc308 50%,transparent 50.2%);background-size:auto,80px 80px}
+#ff-boot section{position:relative;isolation:isolate;width:min(520px,100%);box-sizing:border-box;border:1px solid #5093a7;border-radius:16px 4px 16px 4px;background:linear-gradient(140deg,#102f40f2,#05141f 70%);box-shadow:0 0 0 4px #061720,0 0 0 5px #295563,0 18px 65px #0008;overflow:hidden}
+#ff-boot header{display:flex;justify-content:space-between;gap:16px;padding:10px 20px;border-bottom:1px solid #3a7288;background:linear-gradient(#dffaff,#8fd3e8 55%,#387b95);color:#083548;font-size:10px;font-weight:800;letter-spacing:.14em}
+#ff-boot header span:last-child:before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#11695c;box-shadow:0 0 0 2px #d7fff966}
+#ff-boot .ff-boot-content{padding:28px clamp(18px,5vw,38px) 24px}
+#ff-boot h1{margin:0 0 14px;font-size:26px;font-weight:800;letter-spacing:.06em;color:#e6ffff;text-shadow:0 2px 14px #28c8b055}
+#ff-boot #ff-boot-message{margin:0;color:#e4faff;font-size:16px;font-weight:600}
+#ff-boot p{margin:10px 0 0;color:#9fbfce;font-size:13px}
+#ff-boot .ff-boot-track{height:8px;margin:20px 0 14px;padding:2px;border:1px solid #31687a;border-radius:8px;overflow:hidden;background:#020b12;box-shadow:inset 0 1px 5px #0009}
+#ff-boot .ff-boot-track:after{content:"";display:block;height:100%;width:35%;border-radius:5px;background:linear-gradient(90deg,#1b8d9c,var(--ff-mint),#e4fff9);box-shadow:0 0 9px #63f2ce66;animation:ff-boot-scan 1.6s ease-in-out infinite alternate}
+#ff-boot footer{padding:9px 18px;border-top:1px solid #285263;color:#79aaba;font-size:9px;letter-spacing:.2em;background:#061722}
+#ff-boot a{color:var(--ff-mint);text-underline-offset:4px}
+@keyframes ff-boot-scan{from{transform:translateX(-100%)}to{transform:translateX(285%)}}
+@media(prefers-reduced-motion:reduce){#ff-boot .ff-boot-track:after{animation:none;width:100%}}
+</style>
+<script>
+window.__ffOfflineStyle = new Promise(function (resolve, reject) {
+  window.__ffOfflineResolve = resolve;
+  window.__ffOfflineReject = reject;
+});
+// Allow ?gateway=ws://... override for self-hosted testing
+(function () {
+  try {
+    var g = new URLSearchParams(location.search).get("gateway");
+    if (g && /^wss?:\/\//i.test(g)) window.FF_GATEWAY_URL = g.endsWith("/") ? g : g + "/";
+  } catch (e) {}
+})();
+</script>
+<script src="../runtime/server-config.js" onerror="void 0"></script>
+<link rel="stylesheet" href="../runtime/offline.css" onload="window.__ffOfflineResolve()" onerror="window.__ffOfflineResolve()">
+<script type="module" src="ntg47r.js"></script>
+</head>
+<body class="ff-offline">
+  <div id="ff-boot" role="status" aria-live="polite">
+    <section>
+      <header aria-hidden="true"><span>FUSIONFALL REBORN</span><span>WEBGL2</span></header>
+      <div class="ff-boot-content">
+        <h1>FUSIONFALL REBORN</h1>
+        <p id="ff-boot-message">Loading game client…</p>
+        <div class="ff-boot-track" aria-hidden="true"></div>
+        <p>Your first visit downloads the initial bundles into browser cache.</p>
+        <p><a href="" id="ff-boot-retry" hidden>Reload client</a></p>
+        <noscript>Enable JavaScript and WebGL2 to play FusionFall Reborn.</noscript>
+      </div>
+      <footer aria-hidden="true">LOCAL SINGLEPLAYER EDITION</footer>
+    </section>
+  </div>
+
+  <div id="game"></div>
+  <div id="ui"></div>
+  <div id="loading-bg" class="hidden"></div>
+
+  <div id="loading" class="hidden">
+    <div class="loading-head">
+      <div class="loading-label" id="loading-label">Loading...</div>
+      <div class="loading-pct" id="loading-pct">0%</div>
+    </div>
+    <div class="loading-track">
+      <div class="loading-fill" id="loading-fill">
+        <div class="loading-stripes"></div>
+        <div class="loading-sweep"></div>
+      </div>
+      <div class="loading-edge" id="loading-edge"></div>
+    </div>
+  </div>
+
+  <div id="stream" class="hidden">
+    <div class="stream-label" id="stream-label">Loading world</div>
+    <div class="stream-track">
+      <div class="stream-fill" id="stream-fill"></div>
+      <div class="stream-sweep"></div>
+    </div>
+  </div>
+
+  <div id="debug" class="hidden"></div>
+
+  <script>
+  (function () {
+    var boot = document.getElementById("ff-boot");
+    var msg = document.getElementById("ff-boot-message");
+    var retry = document.getElementById("ff-boot-retry");
+    var clear = function () { if (boot && boot.parentNode) boot.parentNode.removeChild(boot); };
+    var obs = new MutationObserver(function () {
+      var ui = document.getElementById("ui");
+      if (document.body.dataset.ready === "1" || (ui && ui.childElementCount > 0)) {
+        obs.disconnect();
+        clear();
+      }
+    });
+    obs.observe(document.body, { attributes: true, attributeFilter: ["data-ready"] });
+    var uiEl = document.getElementById("ui");
+    if (uiEl) obs.observe(uiEl, { childList: true });
+    window.addEventListener("error", function (ev) {
+      if (boot && boot.parentNode && msg) {
+        msg.textContent = "Client failed to initialize: " + (ev.message || "unknown error");
+        if (retry) retry.hidden = false;
+      }
+    });
+    setTimeout(function () {
+      if (boot && boot.parentNode && retry) retry.hidden = false;
+    }, 25000);
+  })();
+  </script>
+  <script type="module" src="reborn-client.js"></script>
+</body>
+</html>

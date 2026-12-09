@@ -377,6 +377,10 @@ def run_visual(game: LocalGame, output: Path, executable: str | None):
             })""")
             assert checks["december"]["fov"] == 50 and checks["december"]["runSpeed"] == 6.1
             assert checks["december"]["resourceFiles"] > 0 and checks["december"]["cardPack"], checks["december"]
+            # Album portraits and the batch of district textures finish independently.
+            page.wait_for_function("""() => [0,1,2].every(i =>
+                document.querySelectorAll('.mc-card .mc-dong')[i]?.style.backgroundImage.includes('blob:'))""",
+                                   timeout=120000)
             checks["december"]["backgrounds"] = page.evaluate("""async () => {
                 const { textures } = await import('/december/art-index.js');
                 const result = [];

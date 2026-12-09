@@ -1,5 +1,7 @@
 # December reconstruction preview 2
 
+The [December differences report](DECEMBER-DIFFERENCES.md) lists the measured changes in native bundles, items, Nanos, maps, NPCs and settings, alongside client-side evidence for additional mechanics.
+
 [Download the December prerelease](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.1.0-december.2). Extract the Windows x64 ZIP into its own folder, run **FusionFall Reborn.exe**, and choose **Play**. The launcher starts the game server and WebGL client on loopback. The [September stable release](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.0.1) is available separately.
 
 ## What was recovered

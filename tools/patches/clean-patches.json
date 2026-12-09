@@ -3,8 +3,8 @@
   "base_build": "2026-09-01-px1",
   "base_sha256": "2124d26b4411ca00958eadefde00d9a211d8bf289392e79b6744a90a5ac02372",
   "output_filename": "reborn-client.js",
-  "output_sha256": "97ca91faaa515a831a9fbfa169af1462d2b5b3d686565c8436feec377e1ec4b6",
-  "header": "import {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
+  "output_sha256": "6312d1aeed9780d980d6a6c51de320ebdbbebb1acf78c2fd3d1786d8fae7e2f4",
+  "header": "import {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
   "groups": [
     {
       "name": "01-core-gameplay",
@@ -265,6 +265,10 @@
     {
       "name": "67-december-reconstruction",
       "count": 7
+    },
+    {
+      "name": "68-december-native-store",
+      "count": 2
     }
   ],
   "ops": [
@@ -4353,7 +4357,19 @@
       "old": "this._applyGlow(l,m),this._applyReady(l);let _=this.previews.entry(l.index)",
       "new": "this._applyGlow(l,m),this._applyReady(l);if(showDecemberCard(l,F))continue;let _=this.previews.entry(l.index)",
       "count": 1
+    },
+    {
+      "group": "68-december-native-store",
+      "old": "return DO=i+\"(idb)\",VYt(i,s)",
+      "new": "return DO=i+\"(idb)\",readDecemberBundle(i,t).then(bytes=>bytes||VYt(i,s))",
+      "count": 1
+    },
+    {
+      "group": "68-december-native-store",
+      "old": "function gs(i,t,e){if(i===8)return\"\";let n,s;",
+      "new": "function gs(i,t,e){if(i===8)return\"\";let fused=gm(i)?iI(e):0,display=fused>0&&Qs(i,fused)?fused:t,path=\"december/items/\"+i+\"/\"+display+\".png\";if(decemberArt(path))return path;let n,s;",
+      "count": 1
     }
   ],
-  "total_ops": 681
+  "total_ops": 683
 }

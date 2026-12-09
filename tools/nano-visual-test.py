@@ -27,8 +27,9 @@ SERVER = ROOT / "server/bin" / ("fusion.exe" if sys.platform == "win32" else "fu
 
 
 class LocalGame:
-    def __init__(self, run: Path, output: Path):
+    def __init__(self, run: Path, output: Path, game_root: Path):
         self.run = run
+        self.game_root = game_root
         self.output = output
         self.services: dict[str, subprocess.Popen] = {}
         self.password = secrets.token_urlsafe(20)
@@ -106,6 +107,8 @@ class LocalGame:
                     632032,187177,-5500,130,2000,200000,100000,9999,9999,5,?,?,?)
                 """, (account, bytes(16), bytes([255]) * 16, bytes(128))).lastrowid
             db.execute("INSERT INTO Appearances(PlayerID) VALUES(?)", (player,))
+            db.executemany("INSERT INTO Inventory(PlayerID,Slot,ID,Type,Opt) VALUES(?,?,?,0,1)",
+                           [(player, 12, 108), (player, 13, 109)])
             # Exercise both the full-color unlocked art and the locked location layer.
             db.executemany("INSERT INTO RebornMonsterCards(PlayerID,CardID,Kills,Unlocked) VALUES(?,?,250,1)",
                            [(player, 1), (player, 3)])
@@ -127,7 +130,7 @@ class LocalGame:
                    "--login-port", str(self.login_port), "--shard-port", str(self.shard_port),
                    "--origin", self.origin], ROOT)
         self.start("web", [python, "-B", str(ROOT / "gateway/static-web-server.py"),
-                   "--bind", "127.0.0.1", "--port", str(self.web_port), "--root", str(ROOT / "game"),
+                   "--bind", "127.0.0.1", "--port", str(self.web_port), "--root", str(self.game_root),
                    "--gateway-url", f"ws://127.0.0.1:{self.gateway_port}/", "--quiet"], ROOT)
         self.wait_port(self.gateway_port, "gateway")
         self.wait_port(self.web_port, "web")
@@ -395,6 +398,17 @@ def run_visual(game: LocalGame, output: Path, executable: str | None):
                 return result;
             }""")
             page.screenshot(path=str(output / "07-december-card-album.png"))
+            page.locator(".inv-bag").get_by_role("button", name="EQUIPMENT", exact=True).click()
+            page.wait_for_function("""() => [108,109].every(id => [...document.querySelectorAll('.inv-bag *')].some(
+                el => el._ffIconPath === 'december/items/0/'+id+'.png' && el.style.backgroundImage.includes('blob:')))""")
+            checks["december"]["itemIcons"] = [108, 109]
+            page.screenshot(path=str(output / "08-december-equipment.png"))
+            checks["december"]["nativeEffects"] = page.evaluate("""async () => {
+                const {readDecemberBundle} = await import('/runtime/december-native.js');
+                const bytes = await readDecemberBundle('Effects.resourceFile');
+                return bytes && bytes.length;
+            }""")
+            assert checks["december"]["nativeEffects"] == 29915602, checks["december"]
             checks["checks"].append("Monster Card album displays a recovered portrait from the local December pack")
             page_errors = [message for message in messages if message.startswith("PAGE ERROR:")]
             assert not page_errors, page_errors
@@ -446,13 +460,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "test-results/nano")
     parser.add_argument("--browser", help="Optional installed Chromium executable")
+    parser.add_argument("--game-root", type=Path, default=ROOT / "game", help="Game directory from a packaged build")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     if not SERVER.is_file():
         parser.error(f"Build {SERVER.name} before running this test")
     with tempfile.TemporaryDirectory(prefix="ffr-nano-visual-") as directory:
-        game = LocalGame(Path(directory), output)
+        game = LocalGame(Path(directory), output, args.game_root.resolve())
         try:
             game.prepare()
             result = run_visual(game, output, args.browser)

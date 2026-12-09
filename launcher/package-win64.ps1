@@ -98,7 +98,7 @@ if (Test-Path $assetsSrc) {
 {
   "name": "fusionfall-reborn-singleplayer",
   "productName": "FusionFall Reborn",
-  "version": "1.1.0-december.1",
+  "version": "1.1.0-december.2",
   "main": "main.js",
   "private": true
 }

@@ -60,6 +60,11 @@ with ZipFile(args.library) as archive:
                 name = f"ffrgui/nanoicons/{state}/{icons[state]}"
                 texture(name, "Game/Reborn/overlays/" + nanos["_ui"], offset, length)
 
+    equipment = json.loads(archive.read("reference-client/overlays/smoy42h.json"))
+    for key, (start, length) in equipment["items"].items():
+        kind, number = map(int, key.split(":"))
+        texture(f"december/items/{kind}/{number}.png", "Game/Reborn/overlays/" + equipment["_ui"], start, length)
+
     packages = sorted({entry[0] for entry in textures.values()})
     for path in packages:
         if not path.startswith("Game/Reborn/") or ".." in PurePosixPath(path).parts:

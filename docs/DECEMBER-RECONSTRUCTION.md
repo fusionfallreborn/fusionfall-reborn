@@ -1,6 +1,6 @@
-# December reconstruction preview 1
+# December reconstruction preview 2
 
-[Download the December prerelease](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.1.0-december.1). Extract the Windows x64 ZIP into its own folder, run **FusionFall Reborn.exe**, and choose **Play**. The launcher starts the game server and WebGL client on loopback. The [September stable release](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.0.1) is available separately.
+[Download the December prerelease](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.1.0-december.2). Extract the Windows x64 ZIP into its own folder, run **FusionFall Reborn.exe**, and choose **Play**. The launcher starts the game server and WebGL client on loopback. The [September stable release](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.0.1) is available separately.
 
 ## What was recovered
 
@@ -22,19 +22,29 @@ Build 6 supplies the broadest collection of package bodies. Build 8 contributes 
 
 ## Files and localhost
 
+Preview 2 reconstructs the Unity serialized assets directly from the native FFG graph and FFP byte ranges before handing them to the game's asset parser. All 269 complete reconstructions passed SHA-256 verification. Of these, 265 match the corresponding September asset byte for byte. The Windows client uses the December character-selection, academy NPC and FFREffect bundles. The first two add nine and 29 named container entries respectively. The client keeps the higher-resolution September character textures and uses September bundles where dependencies are missing. The release library records all **94,724** external byte ranges across the 392 graphs. Repeated references can point at the same package.
+
 The [machine-readable catalogue](december/catalogue.json) records the native path, logical container names and availability of every package. Recovered entries include a SHA-256 and the builds where the bytes were verified. In the Windows ZIP the catalogue is served at `/december/catalogue.json`. Prefix each entry's `path` with `/december/` to read its bytes from the same localhost origin as the game. The playable client reads the named UI and portrait ranges directly from these files. The September Unity bundles supply the existing world and gameplay runtime.
 
 The separate **Resource Library** ZIP contains the native package tree, the catalogue, per-container missing IDs, client HTML and JavaScript, recovered WebAssembly engines, cursors and fonts, shaders, decoded media and tables, native overlay indices and per-file SHA-256 checksums. The archived December native engine has no verified standalone localhost boot. To reproduce the full Windows package from this branch, extract the Resource Library and pass its folder to `launcher/package-win64.ps1 -DecemberResources <folder>`.
 
 ## First playable feature
 
-Run `python scripts/build-december-art.py --verify <resource-library.zip>` to reproduce the index and compare all 861 native packages used by it with the source checkout. Omit `--verify` to write the files.
+Run `python scripts/build-december-art.py --verify <resource-library.zip>` to reproduce the index and compare all 862 artwork packages used by it with the source checkout. Omit `--verify` to write the files.
 
 The asset loader resolves 5,620 named December UI paths and 17 pairs of normal and locked Nano portraits. The Monster Card album uses the native custom portrait pack for 74 primary NPC types represented in the playable card table. December portraits have transparency. A separate district image supplies the scenery. The catalogue identifies ten named district backgrounds, including the default. They cover the existing district assignments for 43 of 229 cards. The remaining cards use the inherited backdrop lookup. The recovered December card table supplies NPC and reward data but omits the per-card district field, so historical district assignments still need independent evidence.
 
 ![Monster Card album on localhost](screenshots/december-card-album.jpg)
 
 The fork retains the playable Lee Kanker Nano, her three powers and station tuning. It also applies the shared December camera and movement values, including the 50-degree field of view and run speed 6.1. A disposable local save exercises Nano grant, summon, power use, retuning and card rendering.
+
+## Equipment and Frankie
+
+The recovered item overlay maps **985** type/ID pairs to PNG ranges in one native item pack. The inventory uses these ranges for all **954** mappings that have September item definitions. Type and item ID select the art, including appearance-fused equipment. The 31 remaining mappings have art but lack an item definition in the compared tables. All 5,958 items in the Build 8 item catalogue already have matching IDs in the curated server. The release's item overlay CSV lists each mapping and its image checksum.
+
+![Great Dragon Blade and Jade Dragon Blade in the equipment inventory](screenshots/december-equipment.jpg)
+
+Two Build 6 native-data captures identify **Frankie as Nano 42** and request mesh and texture `nano_frankie`. Her tunes are **NOT IN MY HOUSE!** (area snare, skill 17), **COMING THROUGH!** (rocket, skill 36), and **CLEAN SWEEP** (antidote, skill 14). A model-load record reports a group and explicitly records `fullModelExport: false`. Both complete Nano containers match September. Searching the 392 graphs finds ordinary Frankie NPC and Fusion Frankie assets. Across the eight builds and the separate Recovered Models ZIP, 134 distinct GLBs contain 5,810 mesh entries, zero skins, zero animations and no Frankie identifier. Unnamed geometry remains unattributed. The supplemental models archive preserves the geometry and the two native data records for further identification. Frankie is not enabled as a playable Nano in this preview.
 
 ## Remaining port work
 

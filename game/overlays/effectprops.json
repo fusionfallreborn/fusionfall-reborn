@@ -1,306 +1,12606 @@
 {
-  "14101": {
-    "name": "Lee Kanker kiss",
-    "base": 488,
-    "nif": false,
-    "script": {
-      "maxTimer": 0.6,
-      "longestLifeTime": 0.9
-    },
-    "layers": {
-      "0": {
-        "off": true
-      },
-      "1": {
-        "shift": {
-          "x": 0,
-          "y": -0.5,
-          "z": 0
-        },
-        "ctrl": {
-          "numberPerGeneration": 2,
-          "generationsPerSecond": 8,
-          "randomPosition": 0.06,
-          "randomAngle": 0.7,
-          "randomVelocity": 0.3,
-          "lifeTime": 0.9,
-          "initialSize": 0.5,
-          "total": 12,
-          "initVelocity": {
-            "x": 0.011,
-            "y": 0.3,
-            "z": 0.011
-          }
-        },
-        "emitter": {
-          "minEnergy": 0.9,
-          "maxEnergy": 0.9
-        },
-        "animator": {
-          "force": {
-            "x": 0,
-            "y": 0.2,
-            "z": 0
-          },
-          "colors": [
-            [
-              0,
-              0,
-              0,
-              1
-            ],
-            [
-              1,
-              0.3,
-              0.55,
-              1
-            ],
-            [
-              0.9,
-              0.15,
-              0.4,
-              1
-            ],
-            [
-              0.45,
-              0.05,
-              0.2,
-              1
-            ],
-            [
-              0,
-              0,
-              0,
-              1
-            ]
-          ]
-        }
-      }
-    },
-    "add": [
-      {
-        "from": 438,
-        "layer": 3,
-        "ctrl": {
-          "initialSize": 0.6
-        },
-        "animator": {
-          "colors": [
-            [
-              1,
-              0.25,
-              0.5,
-              1
-            ],
-            [
-              1,
-              0.45,
-              0.65,
-              1
-            ],
-            [
-              0.7,
-              0.25,
-              0.42,
-              1
-            ],
-            [
-              0.3,
-              0.08,
-              0.16,
-              1
-            ],
-            [
-              0,
-              0,
-              0,
-              1
-            ]
-          ]
-        }
-      },
-      {
-        "from": 55,
-        "layer": 1,
-        "ctrl": {
-          "randomPosition": 0.1,
-          "total": 8
-        }
-      }
-    ]
+ "10050": {
+  "base": 441,
+  "nif": false,
+  "name": "Blossom buff orb cloud",
+  "script": {
+   "maxTimer": -2,
+   "longestLifeTime": 3
   },
-  "14102": {
-    "name": "Lee Kanker smash",
-    "base": 489,
-    "scale": 0.4,
-    "nif": false,
-    "layers": {
-      "0": {
-        "shift": {
-          "x": 0,
-          "y": 0.02,
-          "z": 0.35
-        }
-      },
-      "1": {
-        "shift": {
-          "x": 0,
-          "y": 0.02,
-          "z": 0.35
-        }
-      },
-      "2": {
-        "shift": {
-          "x": 0,
-          "y": 0.02,
-          "z": 0.35
-        }
-      }
+  "layers": {
+   "0": {
+    "shift": {
+     "x": 0,
+     "y": 0.95,
+     "z": 0
     },
-    "add": [
-      {
-        "from": 365,
-        "layer": 1,
-        "shift": {
-          "x": 0,
-          "y": 0.1,
-          "z": 0
-        }
-      },
-      {
-        "from": 365,
-        "layer": 2,
-        "shift": {
-          "x": 0,
-          "y": 0.1,
-          "z": 0
-        }
-      },
-      {
-        "from": 365,
-        "layer": 3,
-        "shift": {
-          "x": 0,
-          "y": 0.1,
-          "z": 0
-        }
-      },
-      {
-        "from": 365,
-        "layer": 5,
-        "shift": {
-          "x": 0,
-          "y": 0.1,
-          "z": 0
-        }
-      }
-    ]
-  },
-  "14103": {
-    "name": "Lee Kanker greedy grab",
-    "base": 488,
-    "nif": false,
-    "script": {
-      "maxTimer": 0.4,
-      "longestLifeTime": 0.45
+    "ctrl": {
+     "genType": 5,
+     "plane": {
+      "x": 0.3,
+      "y": 0,
+      "z": 1.05
+     },
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 4.5,
+     "lifeTime": 1.8,
+     "initialSize": 0.07,
+     "total": 10,
+     "randomPosition": 0,
+     "randomAngle": 1,
+     "randomVelocity": 0,
+     "initVelocity": {
+      "x": 0,
+      "y": 0.18,
+      "z": 0
+     }
     },
-    "layers": {
-      "0": {
-        "shift": {
-          "x": 0,
-          "y": -0.2,
-          "z": 0
-        },
-        "ctrl": {
-          "genType": 1,
-          "numberPerGeneration": 3,
-          "generationsPerSecond": 10,
-          "randomPosition": 0.26,
-          "randomAngle": 0,
-          "randomVelocity": 0.35,
-          "lifeTime": 0.45,
-          "total": 12,
-          "initVelocity": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          }
-        },
-        "emitter": {
-          "minEnergy": 0.45,
-          "maxEnergy": 0.45,
-          "worldSpace": false
-        },
-        "animator": {
-          "sizeGrow": -0.9,
-          "force": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          }
-        }
-      },
-      "1": {
-        "shift": {
-          "x": 0,
-          "y": -0.5,
-          "z": 0
-        },
-        "ctrl": {
-          "genType": 1,
-          "numberPerGeneration": 2,
-          "generationsPerSecond": 10,
-          "randomPosition": 0.26,
-          "randomAngle": 0,
-          "randomVelocity": 0.35,
-          "lifeTime": 0.45,
-          "initialSize": 0.45,
-          "total": 8,
-          "initVelocity": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          }
-        },
-        "emitter": {
-          "minEnergy": 0.45,
-          "maxEnergy": 0.45,
-          "worldSpace": false
-        },
-        "animator": {
-          "sizeGrow": -0.9,
-          "force": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          }
-        }
-      }
+    "animator": {
+     "worldRotationAxis": {
+      "x": 0,
+      "y": -150,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       0.55,
+       0.4,
+       0
+      ],
+      [
+       1,
+       0.28,
+       0.18,
+       0.9
+      ],
+      [
+       0.95,
+       0.1,
+       0.1,
+       0.75
+      ],
+      [
+       0.6,
+       0.02,
+       0.05,
+       0.45
+      ],
+      [
+       0.3,
+       0,
+       0,
+       0
+      ]
+     ],
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "damping": 1
     }
-  },
-  "14104": {
-    "name": "Lee Kanker greedy grab, got it",
-    "base": 55,
-    "nif": false,
-    "layers": {
-      "0": {
-        "off": true
-      },
-      "1": {
-        "ctrl": {
-          "randomPosition": 0.06,
-          "total": 6
-        }
-      }
+   },
+   "1": {
+    "shift": {
+     "x": 0,
+     "y": 0.95,
+     "z": 0
     },
-    "add": [
-      {
-        "from": 365,
-        "layer": 1,
-        "ctrl": {
-          "initialSize": 0.5
-        }
-      }
-    ]
+    "ctrl": {
+     "genType": 5,
+     "plane": {
+      "x": 0.45,
+      "y": 0,
+      "z": 0.9
+     },
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 4.5,
+     "lifeTime": 2.3,
+     "initialSize": 0.12,
+     "total": 12,
+     "randomPosition": 0,
+     "randomAngle": 1,
+     "randomVelocity": 0,
+     "initVelocity": {
+      "x": 0,
+      "y": 0.12,
+      "z": 0
+     }
+    },
+    "animator": {
+     "worldRotationAxis": {
+      "x": 0,
+      "y": 110,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       0.4,
+       0.34,
+       0
+      ],
+      [
+       1,
+       0.3,
+       0.24,
+       1
+      ],
+      [
+       1,
+       0.12,
+       0.14,
+       1
+      ],
+      [
+       0.8,
+       0.04,
+       0.09,
+       0.8
+      ],
+      [
+       0.4,
+       0,
+       0,
+       0
+      ]
+     ],
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "damping": 1
+    }
+   }
   }
+ },
+ "14101": {
+  "name": "Lee Kanker kiss",
+  "base": 488,
+  "nif": false,
+  "script": {
+   "maxTimer": 0.6,
+   "longestLifeTime": 0.9
+  },
+  "layers": {
+   "0": {
+    "off": true
+   },
+   "1": {
+    "shift": {
+     "x": 0,
+     "y": -0.5,
+     "z": 0
+    },
+    "ctrl": {
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 8,
+     "randomPosition": 0.06,
+     "randomAngle": 0.7,
+     "randomVelocity": 0.3,
+     "lifeTime": 0.9,
+     "initialSize": 0.5,
+     "total": 12,
+     "initVelocity": {
+      "x": 0.011,
+      "y": 0.3,
+      "z": 0.011
+     }
+    },
+    "emitter": {
+     "minEnergy": 0.9,
+     "maxEnergy": 0.9
+    },
+    "animator": {
+     "force": {
+      "x": 0,
+      "y": 0.2,
+      "z": 0
+     },
+     "colors": [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0.3,
+       0.55,
+       1
+      ],
+      [
+       0.9,
+       0.15,
+       0.4,
+       1
+      ],
+      [
+       0.45,
+       0.05,
+       0.2,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "add": [
+   {
+    "from": 438,
+    "layer": 3,
+    "ctrl": {
+     "initialSize": 0.6
+    },
+    "animator": {
+     "colors": [
+      [
+       1,
+       0.25,
+       0.5,
+       1
+      ],
+      [
+       1,
+       0.45,
+       0.65,
+       1
+      ],
+      [
+       0.7,
+       0.25,
+       0.42,
+       1
+      ],
+      [
+       0.3,
+       0.08,
+       0.16,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "from": 55,
+    "layer": 1,
+    "ctrl": {
+     "randomPosition": 0.1,
+     "total": 8
+    }
+   }
+  ]
+ },
+ "14102": {
+  "name": "Lee Kanker smash",
+  "base": 489,
+  "scale": 0.4,
+  "nif": false,
+  "layers": {
+   "0": {
+    "shift": {
+     "x": 0,
+     "y": 0.02,
+     "z": 0.35
+    }
+   },
+   "1": {
+    "shift": {
+     "x": 0,
+     "y": 0.02,
+     "z": 0.35
+    }
+   },
+   "2": {
+    "shift": {
+     "x": 0,
+     "y": 0.02,
+     "z": 0.35
+    }
+   }
+  },
+  "add": [
+   {
+    "from": 365,
+    "layer": 1,
+    "shift": {
+     "x": 0,
+     "y": 0.1,
+     "z": 0
+    }
+   },
+   {
+    "from": 365,
+    "layer": 2,
+    "shift": {
+     "x": 0,
+     "y": 0.1,
+     "z": 0
+    }
+   },
+   {
+    "from": 365,
+    "layer": 3,
+    "shift": {
+     "x": 0,
+     "y": 0.1,
+     "z": 0
+    }
+   },
+   {
+    "from": 365,
+    "layer": 5,
+    "shift": {
+     "x": 0,
+     "y": 0.1,
+     "z": 0
+    }
+   }
+  ]
+ },
+ "14103": {
+  "name": "Lee Kanker greedy grab",
+  "base": 488,
+  "nif": false,
+  "script": {
+   "maxTimer": 0.4,
+   "longestLifeTime": 0.45
+  },
+  "layers": {
+   "0": {
+    "shift": {
+     "x": 0,
+     "y": -0.2,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 1,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 10,
+     "randomPosition": 0.26,
+     "randomAngle": 0,
+     "randomVelocity": 0.35,
+     "lifeTime": 0.45,
+     "total": 12,
+     "initVelocity": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    "emitter": {
+     "minEnergy": 0.45,
+     "maxEnergy": 0.45,
+     "worldSpace": false
+    },
+    "animator": {
+     "sizeGrow": -0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   },
+   "1": {
+    "shift": {
+     "x": 0,
+     "y": -0.5,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 1,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 10,
+     "randomPosition": 0.26,
+     "randomAngle": 0,
+     "randomVelocity": 0.35,
+     "lifeTime": 0.45,
+     "initialSize": 0.45,
+     "total": 8,
+     "initVelocity": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    "emitter": {
+     "minEnergy": 0.45,
+     "maxEnergy": 0.45,
+     "worldSpace": false
+    },
+    "animator": {
+     "sizeGrow": -0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   }
+  }
+ },
+ "14104": {
+  "name": "Lee Kanker greedy grab, got it",
+  "base": 55,
+  "nif": false,
+  "layers": {
+   "0": {
+    "off": true
+   },
+   "1": {
+    "ctrl": {
+     "randomPosition": 0.06,
+     "total": 6
+    }
+   }
+  },
+  "add": [
+   {
+    "from": 365,
+    "layer": 1,
+    "ctrl": {
+     "initialSize": 0.5
+    }
+   }
+  ]
+ },
+ "14201": {
+  "name": "Frankie vacuum pull",
+  "base": 468,
+  "nif": false,
+  "script": {
+   "maxTimer": 0.66,
+   "longestLifeTime": 0.6
+  },
+  "layers": {
+   "0": {
+    "shift": {
+     "x": 0,
+     "y": -0.12,
+     "z": 0.25
+    },
+    "ctrl": {
+     "genType": 1,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 14,
+     "randomPosition": 0.45,
+     "randomAngle": 0,
+     "randomVelocity": 0.35,
+     "lifeTime": 0.55,
+     "initialSize": 0.6,
+     "total": 10,
+     "initVelocity": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    "emitter": {
+     "minEnergy": 0.55,
+     "maxEnergy": 0.55,
+     "worldSpace": false
+    },
+    "animator": {
+     "sizeGrow": -0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "worldRotationAxis": {
+      "x": 0,
+      "y": 300,
+      "z": 0
+     }
+    }
+   }
+  },
+  "add": [
+   {
+    "from": 428,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 7,
+     "randomPosition": 0.01,
+     "randomAngle": 0,
+     "randomVelocity": 1,
+     "lifeTime": 0.5,
+     "initialSize": 10,
+     "total": 10,
+     "initVelocity": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    "emitter": {
+     "minEnergy": 0.5,
+     "maxEnergy": 0.5,
+     "worldSpace": false
+    },
+    "animator": {
+     "sizeGrow": -0.99995,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   },
+   {
+    "from": 55,
+    "layer": 1,
+    "ctrl": {
+     "genType": 1,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 12,
+     "randomPosition": 0.55,
+     "randomAngle": 0,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.55,
+     "initialSize": 1,
+     "total": 24,
+     "initVelocity": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    "emitter": {
+     "minEnergy": 0.55,
+     "maxEnergy": 0.55,
+     "worldSpace": false
+    },
+    "animator": {
+     "sizeGrow": -0.5,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "worldRotationAxis": {
+      "x": 0,
+      "y": 200,
+      "z": 0
+     }
+    }
+   }
+  ]
+ },
+ "14202": {
+  "name": "Frankie rocket",
+  "base": 48,
+  "scale": 0.8,
+  "script": {
+   "maxTimer": 0.66,
+   "longestLifeTime": 0.34
+  },
+  "layers": {
+   "0": {
+    "ctrl": {
+     "generationsPerSecond": 9,
+     "lifeTime": 0.34
+    }
+   },
+   "1": {
+    "ctrl": {
+     "generationsPerSecond": 9,
+     "lifeTime": 0.34
+    }
+   }
+  }
+ },
+ "14203": {
+  "name": "Frankie antidote",
+  "base": 470
+ },
+ "14204": {
+  "name": "Frankie vacuum puff",
+  "base": 468,
+  "nif": false,
+  "script": {
+   "maxTimer": 0.15,
+   "longestLifeTime": 0.6
+  },
+  "layers": {
+   "0": {
+    "shift": {
+     "x": 0,
+     "y": -0.12,
+     "z": 0.25
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 20,
+     "randomPosition": 0.03,
+     "randomAngle": 0.25,
+     "randomVelocity": 0.3,
+     "lifeTime": 0.6,
+     "initialSize": 0.5,
+     "total": 4,
+     "initVelocity": {
+      "x": 0.011,
+      "y": 0.45,
+      "z": 0.011
+     }
+    },
+    "emitter": {
+     "minEnergy": 0.6,
+     "maxEnergy": 0.6,
+     "worldSpace": true
+    },
+    "animator": {
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   }
+  }
+ },
+ "14301": {
+  "name": "Singularity Smashers hit",
+  "base": 757,
+  "layers": {
+   "0": {
+    "animator": {
+     "colors": [
+      [
+       0.62,
+       0.18,
+       1,
+       1
+      ],
+      [
+       0.465,
+       0.135,
+       0.75,
+       1
+      ],
+      [
+       0.31,
+       0.09,
+       0.5,
+       1
+      ],
+      [
+       0.155,
+       0.045,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "1": {
+    "animator": {
+     "colors": [
+      [
+       0.92,
+       0.62,
+       1,
+       1
+      ],
+      [
+       0.69,
+       0.465,
+       0.75,
+       1
+      ],
+      [
+       0.46,
+       0.31,
+       0.5,
+       1
+      ],
+      [
+       0.23,
+       0.155,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_singularity_shock.png"
+   },
+   "2": {
+    "animator": {
+     "colors": [
+      [
+       1,
+       0.82,
+       1,
+       1
+      ],
+      [
+       0.75,
+       0.615,
+       0.75,
+       1
+      ],
+      [
+       0.5,
+       0.41,
+       0.5,
+       1
+      ],
+      [
+       0.25,
+       0.205,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "14302": {
+  "name": "Singularity Smashers hit, battery",
+  "base": 773,
+  "layers": {
+   "0": {
+    "animator": {
+     "colors": [
+      [
+       0.62,
+       0.18,
+       1,
+       1
+      ],
+      [
+       0.465,
+       0.135,
+       0.75,
+       1
+      ],
+      [
+       0.31,
+       0.09,
+       0.5,
+       1
+      ],
+      [
+       0.155,
+       0.045,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_singularity_electrical.png"
+   },
+   "1": {
+    "animator": {
+     "colors": [
+      [
+       0.92,
+       0.62,
+       1,
+       1
+      ],
+      [
+       0.69,
+       0.465,
+       0.75,
+       1
+      ],
+      [
+       0.46,
+       0.31,
+       0.5,
+       1
+      ],
+      [
+       0.23,
+       0.155,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_singularity_hit.png"
+   },
+   "2": {
+    "animator": {
+     "colors": [
+      [
+       0.78,
+       0.36,
+       1,
+       1
+      ],
+      [
+       0.585,
+       0.27,
+       0.75,
+       1
+      ],
+      [
+       0.39,
+       0.18,
+       0.5,
+       1
+      ],
+      [
+       0.195,
+       0.09,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_singularity_electrical.png"
+   },
+   "3": {
+    "animator": {
+     "colors": [
+      [
+       0.92,
+       0.62,
+       1,
+       1
+      ],
+      [
+       0.69,
+       0.465,
+       0.75,
+       1
+      ],
+      [
+       0.46,
+       0.31,
+       0.5,
+       1
+      ],
+      [
+       0.23,
+       0.155,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_singularity_mojo.png"
+   },
+   "4": {
+    "animator": {
+     "colors": [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0.31,
+       0.09,
+       0.5,
+       1
+      ],
+      [
+       0.62,
+       0.18,
+       1,
+       1
+      ],
+      [
+       0.31,
+       0.09,
+       0.5,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_singularity_electrical.png"
+   },
+   "5": {
+    "animator": {
+     "colors": [
+      [
+       1,
+       0.82,
+       1,
+       1
+      ],
+      [
+       0.75,
+       0.615,
+       0.75,
+       1
+      ],
+      [
+       0.5,
+       0.41,
+       0.5,
+       1
+      ],
+      [
+       0.25,
+       0.205,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "14311": {
+  "name": "Chrono Carbine shot",
+  "base": 808,
+  "layers": {
+   "0": {
+    "texture": "fx_chronocarbine_trail.png"
+   }
+  }
+ },
+ "14312": {
+  "name": "Chrono Carbine muzzle",
+  "base": 809,
+  "layers": {
+   "0": {
+    "texture": "fx_chronocarbine_star.png"
+   },
+   "1": {
+    "texture": "fx_chronocarbine_glow.png"
+   }
+  }
+ },
+ "14313": {
+  "name": "Chrono Carbine hit",
+  "base": 4,
+  "layers": {
+   "0": {
+    "texture": "fx_chronocarbine_burst.png"
+   },
+   "1": {
+    "texture": "fx_chronocarbine_flare.png"
+   },
+   "2": {
+    "animator": {
+     "colors": [
+      [
+       0.12,
+       0.88,
+       1,
+       1
+      ],
+      [
+       0.09,
+       0.66,
+       0.75,
+       1
+      ],
+      [
+       0.06,
+       0.44,
+       0.5,
+       1
+      ],
+      [
+       0.03,
+       0.22,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "3": {
+    "animator": {
+     "colors": [
+      [
+       0.5,
+       0.95,
+       1,
+       1
+      ],
+      [
+       0.375,
+       0.712,
+       0.75,
+       1
+      ],
+      [
+       0.25,
+       0.475,
+       0.5,
+       1
+      ],
+      [
+       0.125,
+       0.237,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_chronocarbine_ring.png"
+   },
+   "4": {
+    "animator": {
+     "colors": [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0.25,
+       0.475,
+       0.5,
+       1
+      ],
+      [
+       0.125,
+       0.237,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_chronocarbine_halo.png"
+   }
+  }
+ },
+ "14314": {
+  "name": "Chrono Carbine shot, battery",
+  "base": 789,
+  "layers": {
+   "0": {
+    "texture": "fx_chronocarbine_trail_up.png"
+   },
+   "1": {
+    "texture": "fx_chronocarbine_sparks.png"
+   }
+  }
+ },
+ "14315": {
+  "name": "Chrono Carbine muzzle, battery",
+  "base": 817,
+  "layers": {
+   "0": {
+    "animator": {
+     "colors": [
+      [
+       0.5,
+       0.95,
+       1,
+       1
+      ],
+      [
+       0.375,
+       0.712,
+       0.75,
+       1
+      ],
+      [
+       0.25,
+       0.475,
+       0.5,
+       1
+      ],
+      [
+       0.125,
+       0.237,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_chronocarbine_swirl.png"
+   },
+   "1": {
+    "texture": "fx_chronocarbine_star.png"
+   }
+  }
+ },
+ "14316": {
+  "name": "Chrono Carbine hit, battery",
+  "base": 774,
+  "layers": {
+   "0": {
+    "texture": "fx_chronocarbine_burst.png"
+   },
+   "1": {
+    "texture": "fx_chronocarbine_flare.png"
+   },
+   "2": {
+    "animator": {
+     "colors": [
+      [
+       0.12,
+       0.88,
+       1,
+       1
+      ],
+      [
+       0.09,
+       0.66,
+       0.75,
+       1
+      ],
+      [
+       0.06,
+       0.44,
+       0.5,
+       1
+      ],
+      [
+       0.03,
+       0.22,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "3": {
+    "animator": {
+     "colors": [
+      [
+       0.5,
+       0.95,
+       1,
+       1
+      ],
+      [
+       0.375,
+       0.712,
+       0.75,
+       1
+      ],
+      [
+       0.25,
+       0.475,
+       0.5,
+       1
+      ],
+      [
+       0.125,
+       0.237,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_chronocarbine_ring.png"
+   },
+   "4": {
+    "animator": {
+     "colors": [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0.25,
+       0.475,
+       0.5,
+       1
+      ],
+      [
+       0.125,
+       0.237,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_chronocarbine_halo.png"
+   },
+   "5": {
+    "animator": {
+     "colors": [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0.25,
+       0.475,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.95,
+       1,
+       1
+      ],
+      [
+       0.25,
+       0.475,
+       0.5,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_chronocarbine_energy.png"
+   }
+  }
+ },
+ "14321": {
+  "name": "C.O.M.E.B.A.C.K. hit",
+  "base": 757,
+  "layers": {
+   "0": {
+    "ctrl": {
+     "lifeTime": 0.32
+    },
+    "animator": {
+     "colors": [
+      [
+       1,
+       0.56,
+       0.14,
+       1
+      ],
+      [
+       0.75,
+       0.42,
+       0.105,
+       1
+      ],
+      [
+       0.5,
+       0.28,
+       0.07,
+       1
+      ],
+      [
+       0.25,
+       0.14,
+       0.035,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_comeback_wave.png"
+   }
+  },
+  "add": [
+   {
+    "from": 757,
+    "layer": 0,
+    "ctrl": {
+     "lifeTime": 0.34,
+     "initialSize": 1
+    },
+    "animator": {
+     "colors": [
+      [
+       0.042,
+       0.147,
+       0.35,
+       1
+      ],
+      [
+       0.12,
+       0.42,
+       1,
+       1
+      ],
+      [
+       0.072,
+       0.252,
+       0.6,
+       1
+      ],
+      [
+       0.024,
+       0.084,
+       0.2,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_comeback_wave.png"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 8,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.15,
+     "randomAngle": 1,
+     "randomVelocity": 1,
+     "lifeTime": 0.6,
+     "initialSize": 0.07,
+     "total": 1,
+     "initVelocity": {
+      "x": 0,
+      "y": 3,
+      "z": 0
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.97,
+     "force": {
+      "x": 0,
+      "y": -14,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.92,
+       0.66,
+       0.38,
+       1
+      ],
+      [
+       0.92,
+       0.66,
+       0.38,
+       1
+      ],
+      [
+       0.92,
+       0.66,
+       0.38,
+       0.95
+      ],
+      [
+       0.782,
+       0.561,
+       0.323,
+       0.75
+      ],
+      [
+       0.782,
+       0.561,
+       0.323,
+       0
+      ]
+     ]
+    },
+    "blend": "alpha"
+   }
+  ]
+ },
+ "14322": {
+  "name": "C.O.M.E.B.A.C.K. hit, battery",
+  "base": 757,
+  "layers": {
+   "0": {
+    "ctrl": {
+     "lifeTime": 0.36,
+     "initialSize": 1.3
+    },
+    "animator": {
+     "colors": [
+      [
+       1,
+       0.56,
+       0.14,
+       1
+      ],
+      [
+       0.75,
+       0.42,
+       0.105,
+       1
+      ],
+      [
+       0.5,
+       0.28,
+       0.07,
+       1
+      ],
+      [
+       0.25,
+       0.14,
+       0.035,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_comeback_wave.png"
+   }
+  },
+  "add": [
+   {
+    "from": 757,
+    "layer": 0,
+    "ctrl": {
+     "lifeTime": 0.38,
+     "initialSize": 1.25
+    },
+    "animator": {
+     "colors": [
+      [
+       0.042,
+       0.147,
+       0.35,
+       1
+      ],
+      [
+       0.12,
+       0.42,
+       1,
+       1
+      ],
+      [
+       0.072,
+       0.252,
+       0.6,
+       1
+      ],
+      [
+       0.024,
+       0.084,
+       0.2,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_comeback_wave.png"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 11,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.15,
+     "randomAngle": 1,
+     "randomVelocity": 1,
+     "lifeTime": 0.6,
+     "initialSize": 0.08,
+     "total": 1,
+     "initVelocity": {
+      "x": 0,
+      "y": 3.6,
+      "z": 0
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.97,
+     "force": {
+      "x": 0,
+      "y": -14,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.92,
+       0.66,
+       0.38,
+       1
+      ],
+      [
+       0.92,
+       0.66,
+       0.38,
+       1
+      ],
+      [
+       0.92,
+       0.66,
+       0.38,
+       0.95
+      ],
+      [
+       0.782,
+       0.561,
+       0.323,
+       0.75
+      ],
+      [
+       0.782,
+       0.561,
+       0.323,
+       0
+      ]
+     ]
+    },
+    "blend": "alpha"
+   },
+   {
+    "from": 773,
+    "layer": 5
+   }
+  ]
+ },
+ "14323": {
+  "name": "C.O.M.E.B.A.C.K. hit (burst)",
+  "base": 757,
+  "layers": {
+   "0": {
+    "off": true
+   },
+   "1": {
+    "off": true
+   },
+   "2": {
+    "off": true
+   }
+  },
+  "add": [
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 16,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.12,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.92,
+       0.66,
+       0.38,
+       1
+      ],
+      [
+       0.92,
+       0.66,
+       0.38,
+       1
+      ],
+      [
+       0.92,
+       0.66,
+       0.38,
+       1
+      ],
+      [
+       0.92,
+       0.66,
+       0.38,
+       0.8
+      ],
+      [
+       0.92,
+       0.66,
+       0.38,
+       0
+      ]
+     ]
+    },
+    "blend": "alpha"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 12,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.45,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       0.82,
+       0.36,
+       1
+      ],
+      [
+       1,
+       0.82,
+       0.36,
+       1
+      ],
+      [
+       0.9,
+       0.738,
+       0.324,
+       0.9
+      ],
+      [
+       0.6,
+       0.492,
+       0.216,
+       0.6
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.28,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.516,
+       0.456,
+       0.36,
+       0.6
+      ],
+      [
+       0.43,
+       0.38,
+       0.3,
+       0.5
+      ],
+      [
+       0.275,
+       0.243,
+       0.192,
+       0.32
+      ],
+      [
+       0.103,
+       0.091,
+       0.072,
+       0.12
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_dust.png",
+    "blend": "premul"
+   }
+  ]
+ },
+ "14324": {
+  "name": "C.O.M.E.B.A.C.K. hit, battery (burst)",
+  "base": 757,
+  "layers": {
+   "0": {
+    "off": true
+   },
+   "1": {
+    "off": true
+   },
+   "2": {
+    "off": true
+   }
+  },
+  "add": [
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 24,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.13,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.92,
+       0.66,
+       0.38,
+       1
+      ],
+      [
+       0.92,
+       0.66,
+       0.38,
+       1
+      ],
+      [
+       0.92,
+       0.66,
+       0.38,
+       1
+      ],
+      [
+       0.92,
+       0.66,
+       0.38,
+       0.8
+      ],
+      [
+       0.92,
+       0.66,
+       0.38,
+       0
+      ]
+     ]
+    },
+    "blend": "alpha"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 18,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.5,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.774,
+      "y": 5.774,
+      "z": 5.774
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       0.82,
+       0.36,
+       1
+      ],
+      [
+       1,
+       0.82,
+       0.36,
+       1
+      ],
+      [
+       0.9,
+       0.738,
+       0.324,
+       0.9
+      ],
+      [
+       0.6,
+       0.492,
+       0.216,
+       0.6
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.34,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.516,
+       0.456,
+       0.36,
+       0.6
+      ],
+      [
+       0.43,
+       0.38,
+       0.3,
+       0.5
+      ],
+      [
+       0.275,
+       0.243,
+       0.192,
+       0.32
+      ],
+      [
+       0.103,
+       0.091,
+       0.072,
+       0.12
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_dust.png",
+    "blend": "premul"
+   },
+   {
+    "from": 773,
+    "layer": 5
+   }
+  ]
+ },
+ "14325": {
+  "name": "C.O.M.E.B.A.C.K. hit (its own chips)",
+  "base": 757,
+  "layers": {
+   "0": {
+    "off": true
+   },
+   "1": {
+    "off": true
+   },
+   "2": {
+    "off": true
+   }
+  },
+  "add": [
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_pine.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_teak.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_stripe.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_redcan.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_bluecan.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 12,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.45,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       0.82,
+       0.36,
+       1
+      ],
+      [
+       1,
+       0.82,
+       0.36,
+       1
+      ],
+      [
+       0.9,
+       0.738,
+       0.324,
+       0.9
+      ],
+      [
+       0.6,
+       0.492,
+       0.216,
+       0.6
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.28,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.516,
+       0.456,
+       0.36,
+       0.6
+      ],
+      [
+       0.43,
+       0.38,
+       0.3,
+       0.5
+      ],
+      [
+       0.275,
+       0.243,
+       0.192,
+       0.32
+      ],
+      [
+       0.103,
+       0.091,
+       0.072,
+       0.12
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_dust.png",
+    "blend": "premul"
+   }
+  ]
+ },
+ "14326": {
+  "name": "C.O.M.E.B.A.C.K. hit, battery (its own chips)",
+  "base": 757,
+  "layers": {
+   "0": {
+    "off": true
+   },
+   "1": {
+    "off": true
+   },
+   "2": {
+    "off": true
+   }
+  },
+  "add": [
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_pine.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_teak.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_stripe.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_redcan.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_bluecan.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 18,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.5,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.774,
+      "y": 5.774,
+      "z": 5.774
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       0.82,
+       0.36,
+       1
+      ],
+      [
+       1,
+       0.82,
+       0.36,
+       1
+      ],
+      [
+       0.9,
+       0.738,
+       0.324,
+       0.9
+      ],
+      [
+       0.6,
+       0.492,
+       0.216,
+       0.6
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.34,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.516,
+       0.456,
+       0.36,
+       0.6
+      ],
+      [
+       0.43,
+       0.38,
+       0.3,
+       0.5
+      ],
+      [
+       0.275,
+       0.243,
+       0.192,
+       0.32
+      ],
+      [
+       0.103,
+       0.091,
+       0.072,
+       0.12
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_dust.png",
+    "blend": "premul"
+   },
+   {
+    "from": 773,
+    "layer": 5
+   }
+  ]
+ },
+ "14327": {
+  "name": "C.O.M.E.B.A.C.K. hit (wave + its own chips)",
+  "base": 757,
+  "layers": {
+   "0": {
+    "ctrl": {
+     "lifeTime": 0.32
+    },
+    "animator": {
+     "colors": [
+      [
+       1,
+       0.56,
+       0.14,
+       1
+      ],
+      [
+       0.75,
+       0.42,
+       0.105,
+       1
+      ],
+      [
+       0.5,
+       0.28,
+       0.07,
+       1
+      ],
+      [
+       0.25,
+       0.14,
+       0.035,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_comeback_wave.png"
+   }
+  },
+  "add": [
+   {
+    "from": 757,
+    "layer": 0,
+    "ctrl": {
+     "lifeTime": 0.34,
+     "initialSize": 1
+    },
+    "animator": {
+     "colors": [
+      [
+       0.042,
+       0.147,
+       0.35,
+       1
+      ],
+      [
+       0.12,
+       0.42,
+       1,
+       1
+      ],
+      [
+       0.072,
+       0.252,
+       0.6,
+       1
+      ],
+      [
+       0.024,
+       0.084,
+       0.2,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_comeback_wave.png"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_pine.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_teak.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_stripe.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_redcan.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_bluecan.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 12,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.45,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       0.82,
+       0.36,
+       1
+      ],
+      [
+       1,
+       0.82,
+       0.36,
+       1
+      ],
+      [
+       0.9,
+       0.738,
+       0.324,
+       0.9
+      ],
+      [
+       0.6,
+       0.492,
+       0.216,
+       0.6
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.28,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.516,
+       0.456,
+       0.36,
+       0.6
+      ],
+      [
+       0.43,
+       0.38,
+       0.3,
+       0.5
+      ],
+      [
+       0.275,
+       0.243,
+       0.192,
+       0.32
+      ],
+      [
+       0.103,
+       0.091,
+       0.072,
+       0.12
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_dust.png",
+    "blend": "premul"
+   }
+  ]
+ },
+ "14328": {
+  "name": "C.O.M.E.B.A.C.K. hit, battery (wave + its own chips)",
+  "base": 757,
+  "layers": {
+   "0": {
+    "ctrl": {
+     "lifeTime": 0.36,
+     "initialSize": 1.3
+    },
+    "animator": {
+     "colors": [
+      [
+       1,
+       0.56,
+       0.14,
+       1
+      ],
+      [
+       0.75,
+       0.42,
+       0.105,
+       1
+      ],
+      [
+       0.5,
+       0.28,
+       0.07,
+       1
+      ],
+      [
+       0.25,
+       0.14,
+       0.035,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_comeback_wave.png"
+   }
+  },
+  "add": [
+   {
+    "from": 757,
+    "layer": 0,
+    "ctrl": {
+     "lifeTime": 0.38,
+     "initialSize": 1.25
+    },
+    "animator": {
+     "colors": [
+      [
+       0.042,
+       0.147,
+       0.35,
+       1
+      ],
+      [
+       0.12,
+       0.42,
+       1,
+       1
+      ],
+      [
+       0.072,
+       0.252,
+       0.6,
+       1
+      ],
+      [
+       0.024,
+       0.084,
+       0.2,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_comeback_wave.png"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_pine.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_teak.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_stripe.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_redcan.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_bluecan.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 18,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.5,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.774,
+      "y": 5.774,
+      "z": 5.774
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       0.82,
+       0.36,
+       1
+      ],
+      [
+       1,
+       0.82,
+       0.36,
+       1
+      ],
+      [
+       0.9,
+       0.738,
+       0.324,
+       0.9
+      ],
+      [
+       0.6,
+       0.492,
+       0.216,
+       0.6
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.34,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.516,
+       0.456,
+       0.36,
+       0.6
+      ],
+      [
+       0.43,
+       0.38,
+       0.3,
+       0.5
+      ],
+      [
+       0.275,
+       0.243,
+       0.192,
+       0.32
+      ],
+      [
+       0.103,
+       0.091,
+       0.072,
+       0.12
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_dust.png",
+    "blend": "premul"
+   },
+   {
+    "from": 773,
+    "layer": 5
+   }
+  ]
+ },
+ "14331": {
+  "name": "Cactus Cutter hit (wave + its own chips)",
+  "base": 757,
+  "layers": {
+   "0": {
+    "ctrl": {
+     "lifeTime": 0.32
+    },
+    "animator": {
+     "colors": [
+      [
+       0.3,
+       1,
+       0.22,
+       1
+      ],
+      [
+       0.225,
+       0.75,
+       0.165,
+       1
+      ],
+      [
+       0.15,
+       0.5,
+       0.11,
+       1
+      ],
+      [
+       0.075,
+       0.25,
+       0.055,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_wave.png"
+   }
+  },
+  "add": [
+   {
+    "from": 757,
+    "layer": 0,
+    "ctrl": {
+     "lifeTime": 0.34,
+     "initialSize": 1
+    },
+    "animator": {
+     "colors": [
+      [
+       0.35,
+       0.14,
+       0.035,
+       1
+      ],
+      [
+       1,
+       0.4,
+       0.1,
+       1
+      ],
+      [
+       0.6,
+       0.24,
+       0.06,
+       1
+      ],
+      [
+       0.2,
+       0.08,
+       0.02,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_wave.png"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_panel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_rib.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_spike.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 12,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.45,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       0.9,
+       0.5,
+       1
+      ],
+      [
+       1,
+       0.9,
+       0.5,
+       1
+      ],
+      [
+       0.9,
+       0.81,
+       0.45,
+       0.9
+      ],
+      [
+       0.6,
+       0.54,
+       0.3,
+       0.6
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.28,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.396,
+       0.516,
+       0.3,
+       0.6
+      ],
+      [
+       0.33,
+       0.43,
+       0.25,
+       0.5
+      ],
+      [
+       0.211,
+       0.275,
+       0.16,
+       0.32
+      ],
+      [
+       0.079,
+       0.103,
+       0.06,
+       0.12
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_dust.png",
+    "blend": "premul"
+   }
+  ]
+ },
+ "14332": {
+  "name": "Cactus Cutter hit, battery (wave + its own chips)",
+  "base": 757,
+  "layers": {
+   "0": {
+    "ctrl": {
+     "lifeTime": 0.36,
+     "initialSize": 1.3
+    },
+    "animator": {
+     "colors": [
+      [
+       0.3,
+       1,
+       0.22,
+       1
+      ],
+      [
+       0.225,
+       0.75,
+       0.165,
+       1
+      ],
+      [
+       0.15,
+       0.5,
+       0.11,
+       1
+      ],
+      [
+       0.075,
+       0.25,
+       0.055,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_wave.png"
+   }
+  },
+  "add": [
+   {
+    "from": 757,
+    "layer": 0,
+    "ctrl": {
+     "lifeTime": 0.38,
+     "initialSize": 1.25
+    },
+    "animator": {
+     "colors": [
+      [
+       0.35,
+       0.14,
+       0.035,
+       1
+      ],
+      [
+       1,
+       0.4,
+       0.1,
+       1
+      ],
+      [
+       0.6,
+       0.24,
+       0.06,
+       1
+      ],
+      [
+       0.2,
+       0.08,
+       0.02,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_wave.png"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_panel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_rib.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_spike.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_fin.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 18,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.5,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.774,
+      "y": 5.774,
+      "z": 5.774
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       0.9,
+       0.5,
+       1
+      ],
+      [
+       1,
+       0.9,
+       0.5,
+       1
+      ],
+      [
+       0.9,
+       0.81,
+       0.45,
+       0.9
+      ],
+      [
+       0.6,
+       0.54,
+       0.3,
+       0.6
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.34,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.396,
+       0.516,
+       0.3,
+       0.6
+      ],
+      [
+       0.33,
+       0.43,
+       0.25,
+       0.5
+      ],
+      [
+       0.211,
+       0.275,
+       0.16,
+       0.32
+      ],
+      [
+       0.079,
+       0.103,
+       0.06,
+       0.12
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_dust.png",
+    "blend": "premul"
+   },
+   {
+    "from": 773,
+    "layer": 5
+   }
+  ]
+ },
+ "14333": {
+  "name": "Subsonic Slicer hit (wave + its own chips)",
+  "base": 757,
+  "layers": {
+   "0": {
+    "ctrl": {
+     "lifeTime": 0.32
+    },
+    "animator": {
+     "colors": [
+      [
+       0.62,
+       0.38,
+       1,
+       1
+      ],
+      [
+       0.465,
+       0.285,
+       0.75,
+       1
+      ],
+      [
+       0.31,
+       0.19,
+       0.5,
+       1
+      ],
+      [
+       0.155,
+       0.095,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_wave.png"
+   }
+  },
+  "add": [
+   {
+    "from": 757,
+    "layer": 0,
+    "ctrl": {
+     "lifeTime": 0.34,
+     "initialSize": 1
+    },
+    "animator": {
+     "colors": [
+      [
+       0.35,
+       0.287,
+       0.056,
+       1
+      ],
+      [
+       1,
+       0.82,
+       0.16,
+       1
+      ],
+      [
+       0.6,
+       0.492,
+       0.096,
+       1
+      ],
+      [
+       0.2,
+       0.164,
+       0.032,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_wave.png"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_bit.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_panel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_collar.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 12,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.45,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       0.92,
+       1,
+       1
+      ],
+      [
+       1,
+       0.92,
+       1,
+       1
+      ],
+      [
+       0.9,
+       0.828,
+       0.9,
+       0.9
+      ],
+      [
+       0.6,
+       0.552,
+       0.6,
+       0.6
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.28,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.48,
+       0.408,
+       0.576,
+       0.6
+      ],
+      [
+       0.4,
+       0.34,
+       0.48,
+       0.5
+      ],
+      [
+       0.256,
+       0.218,
+       0.307,
+       0.32
+      ],
+      [
+       0.096,
+       0.082,
+       0.115,
+       0.12
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_dust.png",
+    "blend": "premul"
+   }
+  ]
+ },
+ "14334": {
+  "name": "Subsonic Slicer hit, battery (wave + its own chips)",
+  "base": 757,
+  "layers": {
+   "0": {
+    "ctrl": {
+     "lifeTime": 0.36,
+     "initialSize": 1.3
+    },
+    "animator": {
+     "colors": [
+      [
+       0.62,
+       0.38,
+       1,
+       1
+      ],
+      [
+       0.465,
+       0.285,
+       0.75,
+       1
+      ],
+      [
+       0.31,
+       0.19,
+       0.5,
+       1
+      ],
+      [
+       0.155,
+       0.095,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_wave.png"
+   }
+  },
+  "add": [
+   {
+    "from": 757,
+    "layer": 0,
+    "ctrl": {
+     "lifeTime": 0.38,
+     "initialSize": 1.25
+    },
+    "animator": {
+     "colors": [
+      [
+       0.35,
+       0.287,
+       0.056,
+       1
+      ],
+      [
+       1,
+       0.82,
+       0.16,
+       1
+      ],
+      [
+       0.6,
+       0.492,
+       0.096,
+       1
+      ],
+      [
+       0.2,
+       0.164,
+       0.032,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_wave.png"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_bit.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_panel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_collar.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_gem.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 18,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.5,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.774,
+      "y": 5.774,
+      "z": 5.774
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       0.92,
+       1,
+       1
+      ],
+      [
+       1,
+       0.92,
+       1,
+       1
+      ],
+      [
+       0.9,
+       0.828,
+       0.9,
+       0.9
+      ],
+      [
+       0.6,
+       0.552,
+       0.6,
+       0.6
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.34,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.48,
+       0.408,
+       0.576,
+       0.6
+      ],
+      [
+       0.4,
+       0.34,
+       0.48,
+       0.5
+      ],
+      [
+       0.256,
+       0.218,
+       0.307,
+       0.32
+      ],
+      [
+       0.096,
+       0.082,
+       0.115,
+       0.12
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_dust.png",
+    "blend": "premul"
+   },
+   {
+    "from": 773,
+    "layer": 5
+   }
+  ]
+ },
+ "14335": {
+  "name": "C.O.M.E.B.A.C.K. hit, battery (melee powerup + its own chips)",
+  "base": 773,
+  "add": [
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_pine.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_teak.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_stripe.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_redcan.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_bluecan.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 18,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.5,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.774,
+      "y": 5.774,
+      "z": 5.774
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       0.82,
+       0.36,
+       1
+      ],
+      [
+       1,
+       0.82,
+       0.36,
+       1
+      ],
+      [
+       0.9,
+       0.738,
+       0.324,
+       0.9
+      ],
+      [
+       0.6,
+       0.492,
+       0.216,
+       0.6
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.34,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.516,
+       0.456,
+       0.36,
+       0.6
+      ],
+      [
+       0.43,
+       0.38,
+       0.3,
+       0.5
+      ],
+      [
+       0.275,
+       0.243,
+       0.192,
+       0.32
+      ],
+      [
+       0.103,
+       0.091,
+       0.072,
+       0.12
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_dust.png",
+    "blend": "premul"
+   }
+  ]
+ },
+ "14336": {
+  "name": "Cactus Cutter hit, battery (melee powerup + its own chips)",
+  "base": 773,
+  "add": [
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_panel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_rib.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_spike.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_fin.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 18,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.5,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.774,
+      "y": 5.774,
+      "z": 5.774
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       0.9,
+       0.5,
+       1
+      ],
+      [
+       1,
+       0.9,
+       0.5,
+       1
+      ],
+      [
+       0.9,
+       0.81,
+       0.45,
+       0.9
+      ],
+      [
+       0.6,
+       0.54,
+       0.3,
+       0.6
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.34,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.396,
+       0.516,
+       0.3,
+       0.6
+      ],
+      [
+       0.33,
+       0.43,
+       0.25,
+       0.5
+      ],
+      [
+       0.211,
+       0.275,
+       0.16,
+       0.32
+      ],
+      [
+       0.079,
+       0.103,
+       0.06,
+       0.12
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_dust.png",
+    "blend": "premul"
+   }
+  ]
+ },
+ "14337": {
+  "name": "Subsonic Slicer hit, battery (melee powerup + its own chips)",
+  "base": 773,
+  "add": [
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_bit.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_panel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_collar.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_gem.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 18,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.5,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.774,
+      "y": 5.774,
+      "z": 5.774
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       0.92,
+       1,
+       1
+      ],
+      [
+       1,
+       0.92,
+       1,
+       1
+      ],
+      [
+       0.9,
+       0.828,
+       0.9,
+       0.9
+      ],
+      [
+       0.6,
+       0.552,
+       0.6,
+       0.6
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.34,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.48,
+       0.408,
+       0.576,
+       0.6
+      ],
+      [
+       0.4,
+       0.34,
+       0.48,
+       0.5
+      ],
+      [
+       0.256,
+       0.218,
+       0.307,
+       0.32
+      ],
+      [
+       0.096,
+       0.082,
+       0.115,
+       0.12
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_dust.png",
+    "blend": "premul"
+   }
+  ]
+ },
+ "14338": {
+  "name": "C.O.M.E.B.A.C.K. hit (its own chips, soft glints in its colours)",
+  "base": 757,
+  "layers": {
+   "0": {
+    "off": true
+   },
+   "1": {
+    "off": true
+   },
+   "2": {
+    "off": true
+   }
+  },
+  "add": [
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_pine.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_teak.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_stripe.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_redcan.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_bluecan.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.45,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.55,
+       0.375,
+       0.136,
+       0.55
+      ],
+      [
+       0.55,
+       0.375,
+       0.136,
+       0.55
+      ],
+      [
+       0.495,
+       0.337,
+       0.123,
+       0.495
+      ],
+      [
+       0.33,
+       0.225,
+       0.082,
+       0.33
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.45,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.173,
+       0.342,
+       0.55,
+       0.55
+      ],
+      [
+       0.173,
+       0.342,
+       0.55,
+       0.55
+      ],
+      [
+       0.155,
+       0.308,
+       0.495,
+       0.495
+      ],
+      [
+       0.104,
+       0.205,
+       0.33,
+       0.33
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.28,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.297,
+       0.223,
+       0.14,
+       0.33
+      ],
+      [
+       0.248,
+       0.186,
+       0.116,
+       0.275
+      ],
+      [
+       0.158,
+       0.119,
+       0.074,
+       0.176
+      ],
+      [
+       0.059,
+       0.045,
+       0.028,
+       0.066
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_dust.png",
+    "blend": "premul"
+   }
+  ]
+ },
+ "14339": {
+  "name": "C.O.M.E.B.A.C.K. hit, battery (its own chips, soft glints in its",
+  "base": 757,
+  "layers": {
+   "0": {
+    "off": true
+   },
+   "1": {
+    "off": true
+   },
+   "2": {
+    "off": true
+   }
+  },
+  "add": [
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_pine.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_teak.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_stripe.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_redcan.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_bluecan.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 9,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.5,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.774,
+      "y": 5.774,
+      "z": 5.774
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.55,
+       0.375,
+       0.136,
+       0.55
+      ],
+      [
+       0.55,
+       0.375,
+       0.136,
+       0.55
+      ],
+      [
+       0.495,
+       0.337,
+       0.123,
+       0.495
+      ],
+      [
+       0.33,
+       0.225,
+       0.082,
+       0.33
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 9,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.5,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.774,
+      "y": 5.774,
+      "z": 5.774
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.173,
+       0.342,
+       0.55,
+       0.55
+      ],
+      [
+       0.173,
+       0.342,
+       0.55,
+       0.55
+      ],
+      [
+       0.155,
+       0.308,
+       0.495,
+       0.495
+      ],
+      [
+       0.104,
+       0.205,
+       0.33,
+       0.33
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.34,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.297,
+       0.223,
+       0.14,
+       0.33
+      ],
+      [
+       0.248,
+       0.186,
+       0.116,
+       0.275
+      ],
+      [
+       0.158,
+       0.119,
+       0.074,
+       0.176
+      ],
+      [
+       0.059,
+       0.045,
+       0.028,
+       0.066
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_comeback_dust.png",
+    "blend": "premul"
+   },
+   {
+    "from": 773,
+    "layer": 5,
+    "animator": {
+     "colors": [
+      [
+       0.55,
+       0.375,
+       0.136,
+       1
+      ],
+      [
+       0.413,
+       0.281,
+       0.102,
+       1
+      ],
+      [
+       0.275,
+       0.187,
+       0.068,
+       1
+      ],
+      [
+       0.138,
+       0.094,
+       0.034,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_comeback_flash.png"
+   }
+  ]
+ },
+ "14340": {
+  "name": "Cactus Cutter hit (wave + its own chips, soft in its colours)",
+  "base": 757,
+  "layers": {
+   "0": {
+    "ctrl": {
+     "lifeTime": 0.32
+    },
+    "animator": {
+     "colors": [
+      [
+       0.3,
+       1,
+       0.22,
+       1
+      ],
+      [
+       0.225,
+       0.75,
+       0.165,
+       1
+      ],
+      [
+       0.15,
+       0.5,
+       0.11,
+       1
+      ],
+      [
+       0.075,
+       0.25,
+       0.055,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_wave.png"
+   },
+   "1": {
+    "animator": {
+     "colors": [
+      [
+       0.04,
+       0.55,
+       0.05,
+       1
+      ],
+      [
+       0.03,
+       0.413,
+       0.037,
+       1
+      ],
+      [
+       0.02,
+       0.275,
+       0.025,
+       1
+      ],
+      [
+       0.01,
+       0.138,
+       0.012,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_shock.png"
+   },
+   "2": {
+    "animator": {
+     "colors": [
+      [
+       0.04,
+       0.55,
+       0.05,
+       1
+      ],
+      [
+       0.03,
+       0.413,
+       0.037,
+       1
+      ],
+      [
+       0.02,
+       0.275,
+       0.025,
+       1
+      ],
+      [
+       0.01,
+       0.138,
+       0.012,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_hit06.png"
+   }
+  },
+  "add": [
+   {
+    "from": 757,
+    "layer": 0,
+    "ctrl": {
+     "lifeTime": 0.34,
+     "initialSize": 1
+    },
+    "animator": {
+     "colors": [
+      [
+       0.35,
+       0.14,
+       0.035,
+       1
+      ],
+      [
+       1,
+       0.4,
+       0.1,
+       1
+      ],
+      [
+       0.6,
+       0.24,
+       0.06,
+       1
+      ],
+      [
+       0.2,
+       0.08,
+       0.02,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_wave.png"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_panel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_rib.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_spike.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.45,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.04,
+       0.55,
+       0.05,
+       0.55
+      ],
+      [
+       0.04,
+       0.55,
+       0.05,
+       0.55
+      ],
+      [
+       0.036,
+       0.495,
+       0.045,
+       0.495
+      ],
+      [
+       0.024,
+       0.33,
+       0.03,
+       0.33
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.45,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.55,
+       0.106,
+       0.051,
+       0.55
+      ],
+      [
+       0.55,
+       0.106,
+       0.051,
+       0.55
+      ],
+      [
+       0.495,
+       0.095,
+       0.046,
+       0.495
+      ],
+      [
+       0.33,
+       0.063,
+       0.03,
+       0.33
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.28,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.226,
+       0.297,
+       0.201,
+       0.33
+      ],
+      [
+       0.189,
+       0.248,
+       0.167,
+       0.275
+      ],
+      [
+       0.121,
+       0.158,
+       0.107,
+       0.176
+      ],
+      [
+       0.045,
+       0.059,
+       0.04,
+       0.066
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_dust.png",
+    "blend": "premul"
+   }
+  ]
+ },
+ "14341": {
+  "name": "Cactus Cutter hit, battery (wave + its own chips, soft in its co",
+  "base": 757,
+  "layers": {
+   "0": {
+    "ctrl": {
+     "lifeTime": 0.36,
+     "initialSize": 1.3
+    },
+    "animator": {
+     "colors": [
+      [
+       0.3,
+       1,
+       0.22,
+       1
+      ],
+      [
+       0.225,
+       0.75,
+       0.165,
+       1
+      ],
+      [
+       0.15,
+       0.5,
+       0.11,
+       1
+      ],
+      [
+       0.075,
+       0.25,
+       0.055,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_wave.png"
+   },
+   "1": {
+    "animator": {
+     "colors": [
+      [
+       0.04,
+       0.55,
+       0.05,
+       1
+      ],
+      [
+       0.03,
+       0.413,
+       0.037,
+       1
+      ],
+      [
+       0.02,
+       0.275,
+       0.025,
+       1
+      ],
+      [
+       0.01,
+       0.138,
+       0.012,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_shock.png"
+   },
+   "2": {
+    "animator": {
+     "colors": [
+      [
+       0.04,
+       0.55,
+       0.05,
+       1
+      ],
+      [
+       0.03,
+       0.413,
+       0.037,
+       1
+      ],
+      [
+       0.02,
+       0.275,
+       0.025,
+       1
+      ],
+      [
+       0.01,
+       0.138,
+       0.012,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_hit06.png"
+   }
+  },
+  "add": [
+   {
+    "from": 757,
+    "layer": 0,
+    "ctrl": {
+     "lifeTime": 0.38,
+     "initialSize": 1.25
+    },
+    "animator": {
+     "colors": [
+      [
+       0.35,
+       0.14,
+       0.035,
+       1
+      ],
+      [
+       1,
+       0.4,
+       0.1,
+       1
+      ],
+      [
+       0.6,
+       0.24,
+       0.06,
+       1
+      ],
+      [
+       0.2,
+       0.08,
+       0.02,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_wave.png"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_panel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_rib.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_spike.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_chip_fin.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 9,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.5,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.774,
+      "y": 5.774,
+      "z": 5.774
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.04,
+       0.55,
+       0.05,
+       0.55
+      ],
+      [
+       0.04,
+       0.55,
+       0.05,
+       0.55
+      ],
+      [
+       0.036,
+       0.495,
+       0.045,
+       0.495
+      ],
+      [
+       0.024,
+       0.33,
+       0.03,
+       0.33
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 9,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.5,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.774,
+      "y": 5.774,
+      "z": 5.774
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.55,
+       0.106,
+       0.051,
+       0.55
+      ],
+      [
+       0.55,
+       0.106,
+       0.051,
+       0.55
+      ],
+      [
+       0.495,
+       0.095,
+       0.046,
+       0.495
+      ],
+      [
+       0.33,
+       0.063,
+       0.03,
+       0.33
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.34,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.226,
+       0.297,
+       0.201,
+       0.33
+      ],
+      [
+       0.189,
+       0.248,
+       0.167,
+       0.275
+      ],
+      [
+       0.121,
+       0.158,
+       0.107,
+       0.176
+      ],
+      [
+       0.045,
+       0.059,
+       0.04,
+       0.066
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_dust.png",
+    "blend": "premul"
+   },
+   {
+    "from": 773,
+    "layer": 5,
+    "animator": {
+     "colors": [
+      [
+       0.04,
+       0.55,
+       0.05,
+       1
+      ],
+      [
+       0.03,
+       0.413,
+       0.037,
+       1
+      ],
+      [
+       0.02,
+       0.275,
+       0.025,
+       1
+      ],
+      [
+       0.01,
+       0.138,
+       0.012,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_cactuscutter_flash.png"
+   }
+  ]
+ },
+ "14342": {
+  "name": "Subsonic Slicer hit (wave + its own chips, soft in its colours)",
+  "base": 757,
+  "layers": {
+   "0": {
+    "ctrl": {
+     "lifeTime": 0.32
+    },
+    "animator": {
+     "colors": [
+      [
+       0.62,
+       0.38,
+       1,
+       1
+      ],
+      [
+       0.465,
+       0.285,
+       0.75,
+       1
+      ],
+      [
+       0.31,
+       0.19,
+       0.5,
+       1
+      ],
+      [
+       0.155,
+       0.095,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_wave.png"
+   },
+   "1": {
+    "animator": {
+     "colors": [
+      [
+       0.427,
+       0.21,
+       0.55,
+       1
+      ],
+      [
+       0.321,
+       0.158,
+       0.413,
+       1
+      ],
+      [
+       0.214,
+       0.105,
+       0.275,
+       1
+      ],
+      [
+       0.107,
+       0.053,
+       0.138,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_shock.png"
+   },
+   "2": {
+    "animator": {
+     "colors": [
+      [
+       0.55,
+       0.324,
+       0.025,
+       1
+      ],
+      [
+       0.413,
+       0.243,
+       0.019,
+       1
+      ],
+      [
+       0.275,
+       0.162,
+       0.012,
+       1
+      ],
+      [
+       0.138,
+       0.081,
+       0.006,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_hit06.png"
+   }
+  },
+  "add": [
+   {
+    "from": 757,
+    "layer": 0,
+    "ctrl": {
+     "lifeTime": 0.34,
+     "initialSize": 1
+    },
+    "animator": {
+     "colors": [
+      [
+       0.35,
+       0.287,
+       0.056,
+       1
+      ],
+      [
+       1,
+       0.82,
+       0.16,
+       1
+      ],
+      [
+       0.6,
+       0.492,
+       0.096,
+       1
+      ],
+      [
+       0.2,
+       0.164,
+       0.032,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_wave.png"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_bit.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_panel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_collar.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.14,
+     "total": 1,
+     "initVelocity": {
+      "x": 4.619,
+      "y": 4.619,
+      "z": 4.619
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.45,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.427,
+       0.21,
+       0.55,
+       0.55
+      ],
+      [
+       0.427,
+       0.21,
+       0.55,
+       0.55
+      ],
+      [
+       0.385,
+       0.189,
+       0.495,
+       0.495
+      ],
+      [
+       0.256,
+       0.126,
+       0.33,
+       0.33
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.45,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.55,
+       0.324,
+       0.025,
+       0.55
+      ],
+      [
+       0.55,
+       0.324,
+       0.025,
+       0.55
+      ],
+      [
+       0.495,
+       0.292,
+       0.022,
+       0.495
+      ],
+      [
+       0.33,
+       0.194,
+       0.015,
+       0.33
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.28,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.297,
+       0.208,
+       0.246,
+       0.33
+      ],
+      [
+       0.248,
+       0.174,
+       0.205,
+       0.275
+      ],
+      [
+       0.158,
+       0.111,
+       0.131,
+       0.176
+      ],
+      [
+       0.059,
+       0.042,
+       0.049,
+       0.066
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_dust.png",
+    "blend": "premul"
+   }
+  ]
+ },
+ "14343": {
+  "name": "Subsonic Slicer hit, battery (wave + its own chips, soft in its ",
+  "base": 757,
+  "layers": {
+   "0": {
+    "ctrl": {
+     "lifeTime": 0.36,
+     "initialSize": 1.3
+    },
+    "animator": {
+     "colors": [
+      [
+       0.62,
+       0.38,
+       1,
+       1
+      ],
+      [
+       0.465,
+       0.285,
+       0.75,
+       1
+      ],
+      [
+       0.31,
+       0.19,
+       0.5,
+       1
+      ],
+      [
+       0.155,
+       0.095,
+       0.25,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_wave.png"
+   },
+   "1": {
+    "animator": {
+     "colors": [
+      [
+       0.427,
+       0.21,
+       0.55,
+       1
+      ],
+      [
+       0.321,
+       0.158,
+       0.413,
+       1
+      ],
+      [
+       0.214,
+       0.105,
+       0.275,
+       1
+      ],
+      [
+       0.107,
+       0.053,
+       0.138,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_shock.png"
+   },
+   "2": {
+    "animator": {
+     "colors": [
+      [
+       0.55,
+       0.324,
+       0.025,
+       1
+      ],
+      [
+       0.413,
+       0.243,
+       0.019,
+       1
+      ],
+      [
+       0.275,
+       0.162,
+       0.012,
+       1
+      ],
+      [
+       0.138,
+       0.081,
+       0.006,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_hit06.png"
+   }
+  },
+  "add": [
+   {
+    "from": 757,
+    "layer": 0,
+    "ctrl": {
+     "lifeTime": 0.38,
+     "initialSize": 1.25
+    },
+    "animator": {
+     "colors": [
+      [
+       0.35,
+       0.287,
+       0.056,
+       1
+      ],
+      [
+       1,
+       0.82,
+       0.16,
+       1
+      ],
+      [
+       0.6,
+       0.492,
+       0.096,
+       1
+      ],
+      [
+       0.2,
+       0.164,
+       0.032,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_wave.png"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 4,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_bit.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 3,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_panel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_collar.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 2,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_steel.png",
+    "blend": "premul"
+   },
+   {
+    "from": 769,
+    "layer": 0,
+    "shift": {
+     "x": 0,
+     "y": 20,
+     "z": 0
+    },
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 1,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.25,
+     "lifeTime": 0.5,
+     "initialSize": 0.15,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.196,
+      "y": 5.196,
+      "z": 5.196
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.93,
+     "force": {
+      "x": 0,
+      "y": -5,
+      "z": 0
+     },
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_chip_gem.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 9,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.5,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.774,
+      "y": 5.774,
+      "z": 5.774
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.427,
+       0.21,
+       0.55,
+       0.55
+      ],
+      [
+       0.427,
+       0.21,
+       0.55,
+       0.55
+      ],
+      [
+       0.385,
+       0.189,
+       0.495,
+       0.495
+      ],
+      [
+       0.256,
+       0.126,
+       0.33,
+       0.33
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 757,
+    "layer": 2,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 9,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.08,
+     "randomAngle": 1,
+     "randomVelocity": 0.2,
+     "lifeTime": 0.32,
+     "initialSize": 0.5,
+     "total": 1,
+     "initVelocity": {
+      "x": 5.774,
+      "y": 5.774,
+      "z": 5.774
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": -3,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.55,
+       0.324,
+       0.025,
+       0.55
+      ],
+      [
+       0.55,
+       0.324,
+       0.025,
+       0.55
+      ],
+      [
+       0.495,
+       0.292,
+       0.022,
+       0.495
+      ],
+      [
+       0.33,
+       0.194,
+       0.015,
+       0.33
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_spark.png",
+    "blend": "premul"
+   },
+   {
+    "from": 731,
+    "layer": 0,
+    "ctrl": {
+     "genType": 0,
+     "numberPerGeneration": 6,
+     "generationsPerSecond": 1,
+     "randomPosition": 0.12,
+     "randomAngle": 1,
+     "randomVelocity": 0.5,
+     "lifeTime": 0.45,
+     "initialSize": 0.34,
+     "total": 1,
+     "initVelocity": {
+      "x": 0.52,
+      "y": 0.52,
+      "z": 0.52
+     },
+     "plane": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    "animator": {
+     "sizeGrow": 0.8,
+     "damping": 0.9,
+     "force": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "colors": [
+      [
+       0.297,
+       0.208,
+       0.246,
+       0.33
+      ],
+      [
+       0.248,
+       0.174,
+       0.205,
+       0.275
+      ],
+      [
+       0.158,
+       0.111,
+       0.131,
+       0.176
+      ],
+      [
+       0.059,
+       0.042,
+       0.049,
+       0.066
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_dust.png",
+    "blend": "premul"
+   },
+   {
+    "from": 773,
+    "layer": 5,
+    "animator": {
+     "colors": [
+      [
+       0.427,
+       0.21,
+       0.55,
+       1
+      ],
+      [
+       0.321,
+       0.158,
+       0.413,
+       1
+      ],
+      [
+       0.214,
+       0.105,
+       0.275,
+       1
+      ],
+      [
+       0.107,
+       0.053,
+       0.138,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "texture": "fx_subsonicslicer_flash.png"
+   }
+  ]
+ },
+ "_savedAt": 1796644834
 }

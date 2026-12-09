@@ -3,8 +3,8 @@
   "base_build": "2026-09-01-px1",
   "base_sha256": "2124d26b4411ca00958eadefde00d9a211d8bf289392e79b6744a90a5ac02372",
   "output_filename": "reborn-client.js",
-  "output_sha256": "6312d1aeed9780d980d6a6c51de320ebdbbebb1acf78c2fd3d1786d8fae7e2f4",
-  "header": "import {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
+  "output_sha256": "b640f0a91b6b406eb60b722789f84b92dac678a786204330096e12e5b563100a",
+  "header": "import {bindDecemberActivities,openDecemberView,tickDecemberTitle} from \"../runtime/december-activities.js\";\nimport {spin,catchShot,spinOnCritical,tickSpin,clearSpin} from \"../runtime/december-combat.js\";\nimport {snowCover,snowBlend,footprints,iceSurface,winterUniforms,iceAt,winterTick,winterProp} from \"../runtime/december-winter.js\";\nimport {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
   "groups": [
     {
       "name": "01-core-gameplay",
@@ -269,6 +269,18 @@
     {
       "name": "68-december-native-store",
       "count": 2
+    },
+    {
+      "name": "69-december-activities-combat-winter",
+      "count": 17
+    },
+    {
+      "name": "70-december-ui-parity",
+      "count": 9
+    },
+    {
+      "name": "71-december-medal-book-and-leaderboard",
+      "count": 6
     }
   ],
   "ops": [
@@ -4369,7 +4381,199 @@
       "old": "function gs(i,t,e){if(i===8)return\"\";let n,s;",
       "new": "function gs(i,t,e){if(i===8)return\"\";let fused=gm(i)?iI(e):0,display=fused>0&&Qs(i,fused)?fused:t,path=\"december/items/\"+i+\"/\"+display+\".png\";if(decemberArt(path))return path;let n,s;",
       "count": 1
+    },
+    {
+      "old": "r.on(822083703,",
+      "new": "bindDecemberActivities(r),r.on(822083703,",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "var fOt={enabled:!0,flash:",
+      "new": "var fOt={enabled:!0,spin,flash:",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "var TFt={enabled:!0,shot:{pistol:",
+      "new": "var TFt={enabled:!0,shot:{catch:catchShot,pistol:",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "r.knockTime=nn.knock.time[s],r.knockT=0},tick",
+      "new": "r.knockTime=nn.knock.time[s],r.knockT=0,spinOnCritical(i,t,nn.spin)},tick",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "if(!n||n!==e.model||!n.group){i.hitFeel=null;return}if(e.stop",
+      "new": "if(!n||n!==e.model||!n.group){clearSpin(e);i.hitFeel=null;return}tickSpin(e,t);if(e.stop",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "clear(i){let t=i.hitFeel;if(!t)return;i.hitFeel=null;",
+      "new": "clear(i){let t=i.hitFeel;if(!t)return;clearSpin(t);i.hitFeel=null;",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "wne(),Sne(),r?Tne():\"\",\"void main() {\"",
+      "new": "wne(),Sne(),r?Tne():\"\",snowCover,footprints,\"void main() {\",snowBlend",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "r?\"  vec3 em = ffFusion(c, a);\":\"  vec3 em = vec3(0.0);\",t?",
+      "new": "r?\"  vec3 em = ffFusion(c, a);\":\"  vec3 em = vec3(0.0);\",i===\"decal\"?\"  c=mix(c,cover.rgb,cover.a);\":\"  c=mix(c,cover.rgb*clamp(dot(a,vec4(1.0)),0.0,1.0),cover.a);\",t?",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "c = mix(c, texture2D(uBasemap, vUv).rgb, far);",
+      "new": "c = mix(c, mix(texture2D(uBasemap, vUv).rgb,cover.rgb,cover.a), far);",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "var Rt={uAlpha:{value:J[K]}",
+      "new": "var Rt={...winterUniforms(O),uAlpha:{value:J[K]}",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "HJt=[\"uniform sampler2D uBump;\"",
+      "new": "HJt=[\"uniform vec4 uIce; uniform sampler2D uSnowNoise; uniform vec3 uSnowColor;\",\"uniform sampler2D uBump;\"",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "\"  float fg = clamp(1.0 - exp(-fogDensity * fogDensity * vDepth * vDepth), 0.0, 1.0);\"",
+      "new": "iceSurface,\"  float fg = clamp(1.0 - exp(-fogDensity * fogDensity * vDepth * vDepth), 0.0, 1.0);\"",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "var d=new Xe({uniforms:{uBump:{value:u}",
+      "new": "var d=new Xe({uniforms:{...winterUniforms(O),uBump:{value:u}",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "return r===null?null:{y:r,water:o,jump:a,plat:l,bus:c,slide:u,ny:f}",
+      "new": "return r===null?null:{y:r,water:o&&!iceAt(i,t),jump:a,plat:l,bus:c,slide:u,ny:f}",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "var Gt=new _e(W,Q);Gt.userData.ffKind=\"prop\"",
+      "new": "var Gt=new _e(W,winterProp(Q,W,L.ranges,O));Gt.userData.ffKind=\"prop\"",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "\"  c = mix( c, vGround, rb );\"",
+      "new": "\"  c = mix( c, vGround, rb );\",\"  c=mix(c,vec3(0.84,0.90,0.96),smoothstep(0.28,0.85,vUv.y)*0.56);\"",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "this._prevPos.copy(this.player.position);let l=!this.airborne;",
+      "new": "winterTick(this,i,O);this._prevPos.copy(this.player.position);let l=!this.airborne;",
+      "count": 1,
+      "group": "69-december-activities-combat-winter"
+    },
+    {
+      "old": "function Ii(i){return i===4?",
+      "new": "function Ii(i){return i===5?{normal:M1+\"Rarity_legendary.png\",hover:M1+\"Rarity_legendary_h.png\",inset:1}:i===4?",
+      "count": 1,
+      "group": "70-december-ui-parity"
+    },
+    {
+      "old": "\"\tif ( ffFracAmt > 0.0 && ffFracBone >= 0.0 ) {\"",
+      "new": "\"#ifdef USE_SKINNING\",\"\tif ( ffFracAmt > 0.0 && ffFracBone >= 0.0 ) {\"",
+      "count": 1,
+      "group": "70-december-ui-parity"
+    },
+    {
+      "old": "\"\t}\",\"\t#include <skinning_vertex>\",rr.APPLY_VERT",
+      "new": "\"\t}\",\"#endif\",\"\t#include <skinning_vertex>\",rr.APPLY_VERT",
+      "count": 1,
+      "group": "70-december-ui-parity"
+    },
+    {
+      "old": "cameraInvertY:localStorage.getItem(\"ff.camera.invertY\")===\"true\",setCameraSensitivity",
+      "new": "cameraInvertY:localStorage.getItem(\"ff.camera.invertY\")===\"true\",mouseLock:localStorage.getItem(\"ff.camera.mouseLock\")===\"true\",setMouseLock(i){this.mouseLock=!!i;try{localStorage.setItem(\"ff.camera.mouseLock\",i?\"true\":\"false\")}catch{}},setCameraSensitivity",
+      "count": 1,
+      "group": "70-december-ui-parity"
+    },
+    {
+      "old": "this.setCameraSensitivity(5),this.setCameraInvertY(!1)},snapshotBindings",
+      "new": "this.setCameraSensitivity(5),this.setCameraInvertY(!1),this.setMouseLock(!1)},snapshotBindings",
+      "count": 1,
+      "group": "70-december-ui-parity"
+    },
+    {
+      "old": "invertY:this.cameraInvertY};for(let t in nh)",
+      "new": "invertY:this.cameraInvertY,mouseLock:this.mouseLock};for(let t in nh)",
+      "count": 1,
+      "group": "70-december-ui-parity"
+    },
+    {
+      "old": "this.setCameraInvertY(i.invertY)}},resetBindings",
+      "new": "this.setCameraInvertY(i.invertY),this.setMouseLock(!!i.mouseLock)}},resetBindings",
+      "count": 1,
+      "group": "70-december-ui-parity"
+    },
+    {
+      "old": "this.rows.push(this.invert),A(t,{x:655",
+      "new": "this.rows.push(this.invert),A(t,{x:30,y:121,w:200,h:32},\"MOUSE LOCK:\",Lr),this.lock=fh(t,{x:250,y:119,w:22,h:21},{x:310,y:119,w:22,h:21},Qt.mouseLock,mh.yes,mh.no,e=>{Qt.setMouseLock(e),this.screen.changed()}),this.rows.push(this.lock),A(t,{x:655",
+      "count": 1,
+      "group": "70-december-ui-parity"
+    },
+    {
+      "old": "this.invert.value=Qt.cameraInvertY,this.sensitivity.value=Qt.cameraSensitivity",
+      "new": "this.invert.value=Qt.cameraInvertY,this.lock.value=Qt.mouseLock,this.sensitivity.value=Qt.cameraSensitivity",
+      "count": 1,
+      "group": "70-december-ui-parity"
+    },
+    {
+      "old": "bindDecemberActivities(r),r.on(822083703",
+      "new": "bindDecemberActivities(r,(parent,rect,opts)=>new qd(parent,rect,opts),Ca),r.on(822083703",
+      "count": 1,
+      "group": "71-december-medal-book-and-leaderboard"
+    },
+    {
+      "old": "winterTick(this,i,O);this._prevPos",
+      "new": "winterTick(this,i,O);tickDecemberTitle(this);this._prevPos",
+      "count": 1,
+      "group": "71-december-medal-book-and-leaderboard"
+    },
+    {
+      "old": "this.dexlabs=document.createElement(\"div\"),this.dexlabs.className=\"inv-plate\"",
+      "new": "this.dexlabs=document.createElement(\"button\"),this.dexlabs.setAttribute(\"aria-label\",\"DexLabs Leaderboard\"),this.dexlabs.title=\"DexLabs Leaderboard\",this.dexlabs.onclick=()=>openDecemberView(\"Leaderboard\"),this.dexlabs.className=\"inv-plate dec-dexlabs\"",
+      "count": 1,
+      "group": "71-december-medal-book-and-leaderboard"
+    },
+    {
+      "old": "this.menu=C8t(this.stage.group(\"pi-menu\")),this.close=",
+      "new": "this.menu=C8t(this.stage.group(\"pi-menu\")),this.achievementBtn=dt(this.menu.group,{...out.CardsTab,x:out.CardsTab.x+out.CardsTab.w-5,w:202},\"ACHIEVEMENTS\",b8t,()=>openDecemberView(\"Achievements\",this.decemberInspectId)),this.close=",
+      "count": 1,
+      "group": "71-december-medal-book-and-leaderboard"
+    },
+    {
+      "old": "request(t){let e=this.world.session;!e",
+      "new": "request(t){this.decemberInspectId=t;let e=this.world.session;!e",
+      "count": 1,
+      "group": "71-december-medal-book-and-leaderboard"
+    },
+    {
+      "old": "dongNameFor(t){let e=t&&t.pos;",
+      "new": "dongNameFor(t){if(t?.m_iCardID===15&&(this.kills(15)>0||this.unlocked(15)))return \"Candy Cove\";let e=t&&t.pos;",
+      "count": 2,
+      "group": "71-december-medal-book-and-leaderboard"
     }
   ],
-  "total_ops": 683
+  "total_ops": 715
 }

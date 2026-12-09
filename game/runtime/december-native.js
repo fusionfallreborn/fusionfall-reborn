@@ -70,7 +70,7 @@ export async function assembleDecemberBundle(entry, read = localBytes) {
 
 export async function readDecemberBundle(name, onProgress) {
   const entry = bundles[name];
-  if (!entry?.sha256 || name === 'CharTexture.resourceFile') return null;
+  if (!entry?.sha256) return null;
   if (name !== 'TableData.resourceFile' && name !== 'Effects.resourceFile') {
     fullStore ??= fetch(new URL('catalogue.json', base), {method: 'HEAD'}).then(r => r.ok).catch(() => false);
     if (!await fullStore) return null;

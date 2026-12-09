@@ -1,0 +1,79 @@
+#dec-activities{position:absolute;display:flex;align-items:center;pointer-events:none}
+#dec-activities[hidden]{display:none}
+#dec-world-title{position:fixed;transform:translate(-50%,-100%);z-index:4;pointer-events:none;color:#a7ef4a;text-shadow:1px 1px 2px #101820;font:700 15px var(--font-body,sans-serif)}
+#dec-world-title[hidden]{display:none}
+.inv-bag .dec-dexlabs,.dec-dexlabs{pointer-events:auto;cursor:pointer;border:0;background-color:transparent}
+#dec-activities span:not(:empty){position:absolute;right:100%;white-space:nowrap;background:#102b39eb;color:#b9f9ff;padding:.2rem .45rem;border-radius:5px;font:600 12px var(--font-body,sans-serif)}
+#dec-activities button{pointer-events:auto;width:39px;height:36px;border:0;background:transparent url(../december/activities/activities_btn_03_n.webp) center/contain no-repeat;cursor:pointer}
+#dec-activities button:is(:hover,:focus-visible){background-image:url(../december/activities/activities_btn_03_h.webp)}
+#dec-panel{width:min(430px,88vw);max-height:76vh;overflow:auto;background:#0b2434;color:#e0fbff;border:2px solid #58c9e3;border-radius:10px;padding:16px;font:15px/1.4 system-ui;box-shadow:0 8px 45px #00131d}
+#dec-panel::backdrop{background:#00121b80}
+#dec-panel[open]{position:fixed;inset:0;margin:auto;height:fit-content}
+#dec-panel header,#dec-panel nav{display:flex;gap:8px;align-items:center}
+#dec-panel>header{justify-content:space-between}
+#dec-panel h2,#dec-panel h3{margin:0}
+#dec-panel nav{margin:12px 0 18px}
+#dec-panel button{border:1px solid #538095;background:#173c50;color:#ecfdff;padding:6px 10px;border-radius:5px;cursor:pointer;font:inherit}
+#dec-panel nav button[aria-pressed=true]{background:#167491;border-color:#88edff}
+#dec-panel button:disabled{opacity:.65;cursor:default}
+#dec-panel section>button{display:flex;width:100%;justify-content:space-between;margin:5px 0}
+#dec-panel section img{width:48px;height:48px}
+#dec-panel .dec-progress{margin:.8rem 0;display:grid;grid-template-columns:1fr auto;gap:.2rem .5rem}
+#dec-panel progress,#dec-panel .dec-progress small{grid-column:1/-1;width:100%;accent-color:#4ae5ed}
+#dec-panel{font-family:var(--font-body,sans-serif);border:10px solid transparent;border-image:var(--dec-frame) 10 fill stretch;padding:12px 16px;background-color:#102640}
+#dec-panel h2,#dec-panel h3,#dec-panel nav{font-family:var(--font-display,sans-serif);text-transform:uppercase}
+#dec-panel>header button{border:0;border-radius:0;width:32px;height:33px;background:var(--dec-close) center/contain no-repeat}
+#dec-panel>header button:is(:hover,:focus-visible){background-image:var(--dec-closeover)}
+#dec-panel nav{gap:1px;border-bottom:2px solid #53cee2}
+#dec-panel nav button{border:0;border-radius:0;background:var(--dec-tab) center/100% 100% no-repeat;flex:1;white-space:nowrap;padding:7px 8px 4px 3px;font-size:12px}
+#dec-panel nav button:is([aria-pressed=true],:focus-visible,:hover){background:var(--dec-selected) center/100% 100% no-repeat;color:#142e48}
+#dec-panel section>button{border:7px solid transparent;border-image:var(--dec-button) 7 fill stretch;padding:1px 8px}
+#dec-panel section>button:enabled:hover{border-image-source:var(--dec-hover)}
+#dec-panel section p img,#dec-panel section strong img{width:20px;height:20px;vertical-align:middle;margin-right:.4rem}
+#dec-panel button:active:enabled{transform:scale(.97)}
+#dec-panel[data-view=events]{width:min(555px,93vw)}
+#dec-panel:is([data-view=book],[data-view=titles],[data-view=ranking]){width:min(800px,94vw);padding:0 9px 10px;border-width:9px}
+#dec-panel:is([data-view=book],[data-view=titles],[data-view=ranking])>nav{display:none}
+#dec-panel:is([data-view=book],[data-view=titles],[data-view=ranking])>header{height:32px;padding:0 5px;background:linear-gradient(#084272,#082e55);border-bottom:1px solid #0587a5}
+#dec-panel:is([data-view=book],[data-view=titles],[data-view=ranking]) h2{font-size:16px}
+#dec-panel[data-view=book] section,#dec-panel[data-view=ranking] section{display:grid;gap:8px;background:linear-gradient(#082f4c,#061d40);border:2px solid #087d93;border-radius:7px;padding:8px}
+#dec-panel[data-view=book] section{grid-template-columns:20% 1fr;grid-template-rows:1fr auto;height:min(54vw,468px,62vh)}
+#dec-panel .dec-book-side,#dec-panel .dec-book-grid{min-height:0;border:1px solid #12617c;border-radius:8px;background:#061d36;padding:8px}
+#dec-panel .dec-book-side{display:flex;flex-direction:column;align-items:stretch;gap:7px;font-size:12px}
+#dec-panel .dec-book-side>div,#dec-panel .dec-book-grid h4{display:flex;justify-content:space-between}
+#dec-panel .dec-book-side>strong{text-align:center;color:#ffcb32;font:26px var(--font-display,sans-serif)}
+#dec-panel .dec-book-side h4,#dec-panel .dec-book-side small{text-align:center}
+#dec-panel .dec-book-side h5{margin:.5em 0 0}
+#dec-panel .dec-book-side button,#dec-panel .dec-title-head button,#dec-panel .dec-rank-results footer button{font:11px var(--font-display,sans-serif);border-color:#00adca;background:linear-gradient(#12517e,#00315d);padding:5px}
+#dec-panel .dec-filters{flex-wrap:wrap}
+#dec-panel .dec-filters button{font-size:9px;padding:4px 2px}
+#dec-panel .dec-filters button[aria-pressed=true]{background:#62efff;color:#002344}
+#dec-panel .dec-book-grid{overflow:auto;scrollbar-color:#00a8c7 #04223e;padding:8px}
+#dec-panel .dec-book-grid h4,#dec-panel .dec-book-side h4{margin:8px 0;border:1px solid #00c4d4;border-radius:6px;background:linear-gradient(#145c8d,#003459);color:white;padding:4px 7px;font:12px var(--font-display,sans-serif);text-transform:uppercase}
+#dec-panel .dec-medals{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+#dec-panel .dec-medals button{background:none;border:0;padding:0;aspect-ratio:1}
+#dec-panel .dec-medals img{width:100%;height:100%;object-fit:contain}
+#dec-panel .dec-medals .locked img{filter:grayscale(1) brightness(.32)}
+#dec-panel .dec-medal-detail{grid-column:1/-1;margin:0;font-size:12px}
+#dec-panel .dec-titles{max-height:52vh;overflow:auto}
+#dec-panel .dec-titles button{display:flex;justify-content:space-between;width:100%;margin:3px 0}
+#dec-panel[data-view=ranking] section{grid-template-columns:39% 1fr}
+#dec-panel[data-view=ranking] section nav{grid-column:1/-1;margin:0;max-width:490px}
+#dec-panel .dec-rank-avatar{min-width:0;display:flex;align-items:center;flex-direction:column;background:radial-gradient(ellipse at center,#134c74,#04142a 70%);overflow:hidden}
+#dec-panel .dec-rank-model{width:100%;height:min(39vh,345px);position:relative}
+#dec-panel .dec-rank-model canvas{position:absolute!important;width:100%!important;height:100%!important;object-fit:contain;inset:0}
+#dec-panel .dec-rank-avatar strong{font:14px var(--font-display,sans-serif)}
+#dec-panel .dec-rank-avatar button{margin:.6rem}
+#dec-panel .dec-rank-results{min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+#dec-panel .dec-rank-row{display:grid;grid-template-columns:7% 41% 21% 31%;width:100%;text-align:left;background:#07304d;border:1px solid #0e91a4;padding:3px 2px;margin-bottom:3px;color:#ecfcff;font:12px var(--font-display,sans-serif)}
+#dec-panel .dec-rank-row[aria-pressed=true]{border-color:#ffcc19;outline:1px solid #ffcc19}
+#dec-panel .dec-rank-row span{overflow:hidden;text-overflow:ellipsis}
+#dec-panel .dec-rank-results footer{display:flex;align-items:center;justify-content:center;gap:8px}
+#dec-panel .dec-rank-avatar{background:var(--dec-rankplatform) center/100% 100%,var(--dec-ranklight) center/100% 100%,var(--dec-rankbg) center/100% 100%;border:1px solid #188898;border-radius:6px}
+#dec-panel .dec-rank-results>div:first-child{flex:1}
+#dec-panel .dec-rank-banner{width:100%;aspect-ratio:6.75;background:var(--dec-rankbanner) center/100% 100% no-repeat;margin-top:7px}
+#dec-panel .dec-filters{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px}
+#dec-panel .dec-book-side h4{font:11px var(--font-body,sans-serif);white-space:nowrap}
+#dec-activities button.dec-trophy{background-image:var(--dec-trophy)}
+#dec-activities button.dec-trophy:is(:hover,:focus-visible){background-image:var(--dec-trophyhover)}
+@media(max-width:650px){#dec-panel[data-view=book] section{grid-template-columns:26% 1fr;height:61vh}#dec-panel .dec-filters{display:block}#dec-panel .dec-rank-row{font:11px var(--font-body,sans-serif)}}

@@ -19,6 +19,8 @@ namespace RebornFeatures {
     void onInitialLoad(CNSocket* sock);
     void sendStoreState(CNSocket* viewer, Player* player);
     void sendDyeLook(CNSocket* viewer, Player* player);
+    void onDecemberMission(CNSocket* sock);
+    void onDecemberPower(CNSocket* sock);
     void onMobKilled(CNSocket* sock, Mob* mob);
     bool isInventorySlotLocked(Player* player, int slot);
     bool canAttackPlayer(Player* attacker, Player* target);

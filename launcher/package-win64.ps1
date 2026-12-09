@@ -115,15 +115,14 @@ Write-Host "  [4/5] Copying WebGL2 client & all 393 original UnityWeb bundles...
 $webDst = Join-Path $OutDir "resources\game\game"
 Copy-TreeRobocopy (Join-Path $RepoRoot "game") $webDst
 if ($DecemberResources) {
-    $catalogue = Join-Path $DecemberResources "catalogue.json"
-    $expected = Get-FileHash -LiteralPath (Join-Path $RepoRoot "docs/december/catalogue.json")
-    if ((Get-FileHash -LiteralPath $catalogue).Hash -ne $expected.Hash) {
-        throw "The selected resource library belongs to a different catalogue."
-    }
+    $catalogue = Join-Path $RepoRoot "docs/december/catalogue.json"
     $decemberDst = Join-Path $webDst "december"
     foreach ($item in (Get-Content -LiteralPath $catalogue -Raw | ConvertFrom-Json)) {
         if (!$item.present) { continue }
         $src = Join-Path $DecemberResources $item.path
+        if (!(Test-Path -LiteralPath $src)) {
+            $src = Join-Path (Join-Path $RepoRoot "game/december") $item.path
+        }
         if ((Get-FileHash -LiteralPath $src).Hash -ne $item.sha256) {
             throw "Resource checksum mismatch for $($item.path)"
         }

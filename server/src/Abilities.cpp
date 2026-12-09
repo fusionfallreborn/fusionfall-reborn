@@ -1,4 +1,5 @@
 #include "Abilities.hpp"
+#include "RebornFeatures.hpp"
 
 #include "servers/CNShardServer.hpp"
 
@@ -391,6 +392,7 @@ void Abilities::useNanoSkill(CNSocket* sock, SkillData* skill, sNano& nano, std:
 
     attachSkillResults(results, (uint8_t*)(pkt + 1));
     sock->sendPacket(pkt, P_FE2CL_NANO_SKILL_USE_SUCC, resplen);
+    if (skill->drainType == SkillDrainType::ACTIVE) RebornFeatures::onDecemberPower(sock);
 
     if(skill->skillType == SkillType::RECALL_GROUP) {
         // The client answers a group-recall prompt with only the caster ID.

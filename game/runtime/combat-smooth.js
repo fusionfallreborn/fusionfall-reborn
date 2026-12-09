@@ -207,7 +207,7 @@ function patchNpcClass(proto) {
     const orig = proto.bulletHit;
     proto.bulletHit = function () {
       const r = orig.apply(this, arguments);
-      if (active()) softenHit(this);
+      if (active() && !this.hitFeel?.spin) softenHit(this);
       return r;
     };
   } else skip('Npc.bulletHit', 'source differs');

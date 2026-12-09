@@ -23,6 +23,8 @@
 #include <iostream>
 #include <limits>
 #include <ctime>
+#include <fstream>
+#include "settings.hpp"
 #include <cmath>
 
 namespace {
@@ -300,6 +302,122 @@ bool writeInts(const char* sql, std::initializer_list<int64_t> values) {
     ok = ok && sqlite3_step(stmt) == SQLITE_DONE;
     sqlite3_finalize(stmt);
     return ok;
+}
+
+// The original UI labels and art survive. These offline objectives and rewards are reconstructed.
+constexpr uint32_t DECEMBER_ACTION = 0x1300D301;
+constexpr uint32_t DECEMBER_STATE = 0x3100D301;
+constexpr int goals[][3] = {{4,0,0},{0,4,0},{0,0,1},{3,2,0},{2,0,1},{0,2,1},{2,2,1}};
+enum class Activity { none = -1, defeat, power, mission };
+
+struct DecemberProgress {
+    int hour = -1;
+    int total[3] = {};
+    int current[3] = {};
+    int completed = 0;
+    int title = 0;
+};
+
+std::vector<std::array<int,4>> medalRules;
+std::unordered_map<int,std::set<int>> earnedMedals;
+std::set<int> loadedMedals;
+
+// Each rule has an original sprite ID, book section, counter and offline target.
+bool updateMedals(Player* p,const DecemberProgress& progress) {
+    auto& earned=earnedMedals[p->iID];
+    if (!loadedMedals.count(p->iID)) {
+        sqlite3_stmt* s=nullptr;
+        if (sqlite3_prepare_v2(db,"SELECT MedalID FROM DecemberMedals WHERE PlayerID=?",-1,&s,nullptr)!=SQLITE_OK) return false;
+        sqlite3_bind_int(s,1,p->iID);
+        while(sqlite3_step(s)==SQLITE_ROW) earned.insert(sqlite3_column_int(s,0));
+        sqlite3_finalize(s);
+        loadedMedals.insert(p->iID);
+    }
+    int metrics[]={progress.total[0],progress.total[1],progress.total[2],progress.completed,p->level,0,0,static_cast<int>(collectionsByPlayer[p->iID].size())};
+    for(const auto& n:p->Nanos) if(n.iID>0) ++metrics[5];
+    for(int i=0;i<7;++i) if(p->Equip[i].iID>0) {
+        auto item=Items::getItemData(p->Equip[i].iID,p->Equip[i].iType);
+        if(item) metrics[6]+=item->level;
+    }
+    bool changed=false;
+    for(const auto& rule:medalRules) {
+        if(earned.count(rule[0]) || metrics[rule[2]]<rule[3]) continue;
+        if(writeInts("INSERT OR IGNORE INTO DecemberMedals(PlayerID,MedalID) VALUES(?,?)",{p->iID,rule[0]})) {
+            earned.insert(rule[0]);changed=true;
+        }
+    }
+    return changed;
+}
+
+bool meetsGoals(const DecemberProgress& s, const int* goal) {
+    return s.current[0] >= goal[0] && s.current[1] >= goal[1] && s.current[2] >= goal[2];
+}
+
+void decemberState(CNSocket* sock, Activity activity = Activity::none, int selection = -1) {
+    Player* player = PlayerManager::getPlayer(sock);
+    if (!player) return;
+    const auto now = std::time(nullptr);
+    const int hour = static_cast<int>(now / 3600);
+    const int index = hour % 7;
+    const int* goal = goals[index];
+    DecemberProgress s;
+    std::vector<int32_t> medalPacket;
+    {
+        std::lock_guard<std::mutex> lock(dbCrit);
+        sqlite3_stmt* query = nullptr;
+        if (sqlite3_prepare_v2(db, "SELECT Hour,Kills,Powers,Missions,HourKills,HourPowers,HourMissions,Completed,Title FROM DecemberActivities WHERE PlayerID=?", -1, &query, nullptr) != SQLITE_OK) return;
+        sqlite3_bind_int(query, 1, player->iID);
+        int result = sqlite3_step(query);
+        if (result == SQLITE_ROW) {
+            s.hour = sqlite3_column_int(query, 0);
+            for (int i = 0; i < 3; i++) {
+                s.total[i] = sqlite3_column_int(query, 1+i);
+                s.current[i] = sqlite3_column_int(query, 4+i);
+            }
+            s.completed = sqlite3_column_int(query, 7);
+            s.title = sqlite3_column_int(query, 8);
+        }
+        sqlite3_finalize(query);
+        if (result != SQLITE_ROW && result != SQLITE_DONE) return;
+        if (s.hour != hour) {
+            std::fill(std::begin(s.current), std::end(s.current), 0);
+            s.hour = hour;
+        }
+        bool changed = false;
+        if (activity != Activity::none) {
+            const bool previouslyComplete = meetsGoals(s, goal);
+            const int kind = static_cast<int>(activity);
+            if (s.total[kind] < INT32_MAX) ++s.total[kind];
+            if (s.current[kind] < goal[kind]) ++s.current[kind];
+            if (!previouslyComplete && meetsGoals(s, goal) && s.completed < INT32_MAX) ++s.completed;
+            changed = true;
+        }
+        bool newMedal=updateMedals(player,s);
+        const auto& medals=earnedMedals[player->iID];
+        if (newMedal || activity==Activity::none) {
+            for (const auto& rule:medalRules) {
+                medalPacket.insert(medalPacket.end(),rule.begin(),rule.end());
+                medalPacket.push_back(medals.count(rule[0])?1:0);
+            }
+        }
+        if ((selection==0 || medals.count(selection)) && selection != s.title) {
+            s.title = selection;
+            changed = true;
+        }
+        if (changed && !writeInts("INSERT OR REPLACE INTO DecemberActivities(PlayerID,Hour,Kills,Powers,Missions,HourKills,HourPowers,HourMissions,Completed,Title) VALUES(?,?,?,?,?,?,?,?,?,?)",
+            {player->iID,hour,s.total[0],s.total[1],s.total[2],s.current[0],s.current[1],s.current[2],s.completed,s.title})) return;
+    }
+    int32_t snapshot[] = {1,hour,static_cast<int>(now % 3600),index,goal[0],goal[1],goal[2],
+        s.current[0],s.current[1],s.current[2],s.total[0],s.total[1],s.total[2],s.completed,s.title,0};
+    sock->sendPacket(snapshot, DECEMBER_STATE, sizeof(snapshot));
+    if (!medalPacket.empty()) sock->sendPacket(medalPacket.data(),0x3100D302,medalPacket.size()*sizeof(int32_t));
+}
+
+void decemberAction(CNSocket* sock, CNPacketData* data) {
+    if (data->size != sizeof(int32_t)) return;
+    int32_t selection;
+    std::memcpy(&selection, data->buf, sizeof(selection));
+    if (selection >= -1 && selection <= 1083) decemberState(sock, Activity::none, selection);
 }
 
 void sendInventoryReward(CNSocket* sock, Player* player, int slot, int npcType = 0) {
@@ -684,35 +802,113 @@ void chestContent(CNSocket* sock, CNPacketData* data) {
     sock->sendPacket(&response, REP_CHEST_CONTENT, sizeof(response));
 }
 
-void rankingPage(CNSocket* sock, CNPacketData* data) {
-    if (data->size < sizeof(int32_t))
-        return;
-    Reborn::RankingPage response = {};
-    response.iCurPage = data->size >= sizeof(Reborn::RankingPageRequest)
-        ? reinterpret_cast<Reborn::RankingPageRequest*>(data->buf)->reqPageNum : 0;
-    response.iTotalPage = 1;
-    int index = 0;
-    for (auto& entry : PlayerManager::players) {
-        Player* player = entry.second;
-        if (player == nullptr || index >= 12)
-            continue;
-        Reborn::RankingSlot& slot = response.aRankingSlots[index++];
-        slot.iID = player->iID;
-        for (int i = 0; i < 9 && player->PCStyle.szFirstName[i] != 0; i++)
-            slot.szName[i] = player->PCStyle.szFirstName[i];
-        slot.iRankValue1 = player->level;
-        slot.iRankValue2 = player->fusionmatter;
+void loadState(int playerId);
+std::map<int, time_t> rankSession;
+
+void checkpointRankTime(Player* player) {
+    auto it = rankSession.find(player->iID);
+    if (it == rankSession.end()) return;
+    time_t now = std::time(nullptr);
+    int seconds = static_cast<int>(std::max<time_t>(0, now-it->second));
+    std::lock_guard<std::mutex> lock(dbCrit);
+    if (writeInts("INSERT INTO DecemberOnline(PlayerID,Seconds) VALUES(?,?) ON CONFLICT(PlayerID) DO UPDATE SET Seconds=Seconds+excluded.Seconds",
+        {player->iID,seconds})) it->second = now;
+}
+void checkpointOnline(CNServer*, time_t) {
+    for (const auto& entry : PlayerManager::players) checkpointRankTime(entry.second);
+}
+Player* rankingTarget(int id, Player& offline) {
+    Player* online=PlayerManager::getPlayerFromID(id);
+    if (online) return online;
+    {
+        std::lock_guard<std::mutex> lock(dbCrit);
+        sqlite3_stmt* s=nullptr;
+        if (sqlite3_prepare_v2(db,"SELECT 1 FROM Players WHERE PlayerID=?",-1,&s,nullptr)!=SQLITE_OK) return nullptr;
+        sqlite3_bind_int(s,1,id);
+        bool found=sqlite3_step(s)==SQLITE_ROW;
+        sqlite3_finalize(s);
+        if (!found) return nullptr;
     }
-    sock->sendPacket(&response, REP_RANKING_PAGE, sizeof(response));
+    Database::getPlayer(&offline,id);
+    return offline.iID==id ? &offline : nullptr;
+}
+void inspectDecemberMedals(CNSocket* sock, CNPacketData* data) {
+    if(data->size!=sizeof(int32_t) || !PlayerManager::getPlayer(sock)) return;
+    int32_t id;std::memcpy(&id,data->buf,sizeof(id));
+    Player offline{};Player* p=rankingTarget(id,offline);
+    if(!p) return;
+    loadState(id);
+    if(settingsByPlayer[id].blockInspect && p!=PlayerManager::getPlayer(sock)) return;
+    std::vector<int32_t> ids={id};
+    {
+        std::lock_guard<std::mutex> lock(dbCrit);
+        sqlite3_stmt* query=nullptr;
+        if(sqlite3_prepare_v2(db,"SELECT MedalID FROM DecemberMedals WHERE PlayerID=? ORDER BY MedalID LIMIT 247",-1,&query,nullptr)!=SQLITE_OK) return;
+        sqlite3_bind_int(query,1,id);
+        while(sqlite3_step(query)==SQLITE_ROW) ids.push_back(sqlite3_column_int(query,0));
+        sqlite3_finalize(query);
+    }
+    sock->sendPacket(ids.data(),0x3100D303,ids.size()*sizeof(int32_t));
+}
+void rankingPage(CNSocket* sock, CNPacketData* data) {
+    if (data->size!=sizeof(Reborn::RankingPageRequest) || !PlayerManager::getPlayer(sock)) return;
+    auto req=reinterpret_cast<Reborn::RankingPageRequest*>(data->buf);
+    if (req->reqCategory<0 || req->reqCategory>2) return;
+    struct Row {std::string name;int level,fm,gear,seconds;};
+    std::map<int,Row> rows;
+    {
+        std::lock_guard<std::mutex> lock(dbCrit);
+        sqlite3_stmt* s=nullptr;
+        const char* sql="SELECT p.PlayerID,p.FirstName||' '||p.LastName,p.Level,p.FusionMatter,coalesce(t.Seconds,0),i.ID,i.Type "
+            "FROM Players p LEFT JOIN DecemberOnline t ON t.PlayerID=p.PlayerID LEFT JOIN Inventory i ON i.PlayerID=p.PlayerID AND i.Slot>=0 AND i.Slot<7 WHERE p.FirstName<>''";
+        if(sqlite3_prepare_v2(db,sql,-1,&s,nullptr)!=SQLITE_OK) return;
+        while(sqlite3_step(s)==SQLITE_ROW) {
+            int id=sqlite3_column_int(s,0);
+            auto& r=rows[id];r.name=reinterpret_cast<const char*>(sqlite3_column_text(s,1));
+            r.level=sqlite3_column_int(s,2);r.fm=sqlite3_column_int(s,3);r.seconds=sqlite3_column_int(s,4);
+            if(sqlite3_column_type(s,5)!=SQLITE_NULL) {
+                auto item=Items::getItemData(sqlite3_column_int(s,5),sqlite3_column_int(s,6));
+                if(item) r.gear+=item->level;
+            }
+        }
+        sqlite3_finalize(s);
+    }
+    for (const auto& entry : PlayerManager::players) {
+        auto p=entry.second;auto it=rows.find(p->iID);if(it==rows.end()) continue;
+        auto& r=it->second;r.level=p->level;r.fm=p->fusionmatter;r.gear=0;
+        for(int i=0;i<7;++i) if(p->Equip[i].iID>0) {
+            auto item=Items::getItemData(p->Equip[i].iID,p->Equip[i].iType);
+            if(item) r.gear+=item->level;
+        }
+        auto start=rankSession.find(p->iID);
+        if(start!=rankSession.end()) r.seconds+=std::max<time_t>(0,std::time(nullptr)-start->second);
+    }
+    std::vector<int> ids;for(auto& r:rows) ids.push_back(r.first);
+    auto score=[&](const Row& r) {return req->reqCategory==0?r.level:req->reqCategory==1?r.gear:r.seconds;};
+    std::stable_sort(ids.begin(),ids.end(),[&](int a,int b) {
+        const Row& x=rows.at(a);const Row& y=rows.at(b);
+        return score(x)!=score(y)?score(x)>score(y):x.fm>y.fm;
+    });
+    Reborn::RankingPage response={};
+    response.iTotalPage=std::max(1,static_cast<int>((ids.size()+11)/12));
+    response.iCurPage=std::clamp(req->reqPageNum,0,response.iTotalPage-1);
+    size_t first=12u*response.iCurPage;
+    for(size_t i=first;i<std::min(first+12,ids.size());++i) {
+        auto& slot=response.aRankingSlots[i-first];auto& r=rows.at(ids[i]);
+        slot.iID=ids[i];U8toU16(r.name,slot.szName,sizeof(slot.szName));
+        slot.iRankValue1=score(r);slot.iRankValue2=req->reqCategory==0?r.fm:r.level;
+    }
+    sock->sendPacket(&response,REP_RANKING_PAGE,sizeof(response));
 }
 
 void rankingPlayer(CNSocket* sock, CNPacketData* data) {
     if (data->size != sizeof(Reborn::RankingPlayerRequest))
         return;
-    Player* target = PlayerManager::getPlayerFromID(
-        reinterpret_cast<Reborn::RankingPlayerRequest*>(data->buf)->iPlayerID);
-    if (target == nullptr)
-        return;
+    Player offline{};
+    Player* target = rankingTarget(reinterpret_cast<Reborn::RankingPlayerRequest*>(data->buf)->iPlayerID,offline);
+    if (target == nullptr) return;
+    loadState(target->iID);
+    if (settingsByPlayer[target->iID].blockInspect && target != PlayerManager::getPlayer(sock)) return;
     Reborn::RankingPlayer response = {};
     response.PCStyle = Reborn::toWire(target->PCStyle, target->rebornHairColor, target->rebornEyeColor,
         target->rebornHairColor2, target->rebornEyeColor2);
@@ -1001,7 +1197,8 @@ void inspectPlayer(CNSocket* sock, CNPacketData* data) {
     if (data->size != sizeof(Reborn::PlayerInspectRequest))
         return;
     int targetId = reinterpret_cast<Reborn::PlayerInspectRequest*>(data->buf)->reqCharacterID;
-    Player* target = PlayerManager::getPlayerFromID(targetId);
+    Player offline{};
+    Player* target = rankingTarget(targetId,offline);
     if (target == nullptr)
         return;
     loadState(targetId);
@@ -1531,6 +1728,9 @@ std::array<int, 4> RebornFeatures::statBonuses(Player* player) {
 void RebornFeatures::openDatabase() {
     std::lock_guard<std::mutex> lock(dbCrit);
     const char* sql =
+        "CREATE TABLE IF NOT EXISTS DecemberMedals(PlayerID INTEGER REFERENCES Players(PlayerID) ON DELETE CASCADE,MedalID INTEGER NOT NULL,PRIMARY KEY(PlayerID,MedalID));"
+        "CREATE TABLE IF NOT EXISTS DecemberOnline(PlayerID INTEGER PRIMARY KEY REFERENCES Players(PlayerID) ON DELETE CASCADE,Seconds INTEGER NOT NULL);"
+        "CREATE TABLE IF NOT EXISTS DecemberActivities(PlayerID INTEGER PRIMARY KEY REFERENCES Players(PlayerID) ON DELETE CASCADE,Hour INTEGER NOT NULL,Kills INTEGER NOT NULL,Powers INTEGER NOT NULL,Missions INTEGER NOT NULL,HourKills INTEGER NOT NULL,HourPowers INTEGER NOT NULL,HourMissions INTEGER NOT NULL,Completed INTEGER NOT NULL,Title INTEGER NOT NULL);"
         "CREATE TABLE IF NOT EXISTS RebornPlayerSettings("
         "PlayerID INTEGER PRIMARY KEY,DND INTEGER NOT NULL DEFAULT 0,"
         "BlockInspect INTEGER NOT NULL DEFAULT 0,HideFlags INTEGER NOT NULL DEFAULT 0,"
@@ -2330,6 +2530,10 @@ void RebornFeatures::sendDyeLook(CNSocket* viewer, Player* player) {
 }
 
 void RebornFeatures::init() {
+    std::ifstream medalFile(settings::TDATADIR+"/december-medals.json");
+    if (medalFile) medalRules=nlohmann::json::parse(medalFile).get<std::vector<std::array<int,4>>>();
+    CNShardServer::ShardPackets[0x1300D303] = inspectDecemberMedals;
+    CNShardServer::ShardPackets[DECEMBER_ACTION] = decemberAction;
     CNShardServer::ShardPackets[REQ_DASH] = dash;
     CNShardServer::ShardPackets[REQ_STUN_ESCAPE] = stunEscape;
     CNShardServer::ShardPackets[REQ_PLAYER_INSPECT] = inspectPlayer;
@@ -2359,6 +2563,7 @@ void RebornFeatures::init() {
     CNShardServer::ShardPackets[REQ_STALL_SET_TITLE] = stallSetTitle;
     CNShardServer::ShardPackets[REQ_PC_RECUSTOMIZE] = recustomize;
     CNShardServer::ShardPackets[REQ_STALL_PRICE_HINT] = stallPriceHint;
+    REGISTER_SHARD_TIMER(checkpointOnline, 60000);
     REGISTER_SHARD_TIMER(attendanceRollover, 30000);
 }
 
@@ -2366,6 +2571,7 @@ void RebornFeatures::onInitialLoad(CNSocket* sock) {
     Player* player = PlayerManager::getPlayer(sock);
     if (player == nullptr)
         return;
+    rankSession.emplace(player->iID,std::time(nullptr));
     sendStoreState(sock, player);
     loadState(player->iID);
     restoreLostNanoMission(sock, player);
@@ -2399,7 +2605,11 @@ void RebornFeatures::onInitialLoad(CNSocket* sock) {
     sock->sendPacket(&repeat, REP_REPEAT_QUEST_FLAG, sizeof(repeat));
 }
 
+void RebornFeatures::onDecemberPower(CNSocket* sock) { decemberState(sock, Activity::power); }
+void RebornFeatures::onDecemberMission(CNSocket* sock) { decemberState(sock, Activity::mission); }
+
 void RebornFeatures::onMobKilled(CNSocket* sock, Mob* mob) {
+    decemberState(sock, Activity::defeat);
     auto found = npcToCard.find(mob->type);
     if (found == npcToCard.end())
         return;
@@ -2786,6 +2996,10 @@ void RebornFeatures::notifyItemDyes(CNSocket* sock, Player* player) {
 }
 
 void RebornFeatures::onDisconnect(Player* player) {
+    checkpointRankTime(player);
+    rankSession.erase(player->iID);
+    loadedMedals.erase(player->iID);
+    earnedMedals.erase(player->iID);
     auto duel = activePvp.find(player->iID);
     if (duel != activePvp.end()) {
         Player* other = PlayerManager::getPlayerFromID(duel->second);

@@ -686,6 +686,7 @@ static bool endTask(CNSocket *sock, int32_t taskNum, int choice=0, int32_t origi
         return false;
     }
     *live = std::move(staged);
+    if (task["m_iSUOutgoingTask"] == 0) RebornFeatures::onDecemberMission(sock);
     for (auto& packet : rewards)
         sock->sendPacket(packet.data(), P_FE2CL_REP_REWARD_ITEM, packet.size());
     if (repeatFlag > 0)

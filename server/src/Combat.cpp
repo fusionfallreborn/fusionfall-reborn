@@ -99,7 +99,7 @@ int Player::takeDamage(EntityRef src, int amt) {
 int Player::heal(EntityRef src, int amt) {
     if (!isAlive() || amt <= 0)
         return 0;
-    int heal = amt;
+    int heal = (int)std::floor(amt * RebornFeatures::healthRegenMultiplier(this) + 0.5);
     if(HP + heal > getMaxHP()) heal = getMaxHP() - HP;
     HP += heal;
 
@@ -160,7 +160,11 @@ void Player::step(time_t currTime) {
                     drainRate = skill->batteryUse[boost * 3];
             }
 
-            nano.iStamina = std::max(0, nano.iStamina - 1 - drainRate / 5);
+            int savePct = RebornFeatures::nanoDurabilitySavePercent(this, activeNano);
+            int drainAmt = 1 + drainRate / 5;
+            if (savePct > 0 && Rand::rand(100) < savePct)
+                drainAmt = std::max(0, drainAmt - 1);
+            nano.iStamina = std::max(0, nano.iStamina - drainAmt);
             if (nano.iStamina <= 0)
                 Nanos::summonNano(sock, -1, true); // unsummon nano silently
 

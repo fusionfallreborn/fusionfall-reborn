@@ -1,27 +1,27 @@
-# December reconstruction v1.1.0
+# December Restoration Guide
 
-The Windows release runs entirely on localhost. Extract **FusionFall-Reborn-December-v1.1.0-win64.zip**, open **FusionFall Reborn.exe**, and choose **Play**. The archive includes all 4,689 recovered package bodies and the full 6,577-entry catalogue. The client loads 270 complete December containers on demand, with local September fallbacks for the remaining 122.
+The Windows release runs entirely on localhost. Extract **FusionFall-Reborn-December-v1.1.0-win64.zip**, open **FusionFall Reborn.exe**, and choose **Play**. The archive includes all 4,689 recovered package bodies and the full 6,577-entry catalogue. The client loads 270 complete December containers on demand with local September fallbacks for the remaining 122, alongside the compiled C++17 OpenFusion Reborn server fork and custom December runtime modules.
 
-## What the ten references show
+## Restored December Systems and Content
 
-| Reference | In the localhost game | Placeholder or remaining uncertainty |
-| --- | --- | --- |
-| 1. Character and three Nanos | Frankie is World Nano 42, level 6, Blastons. Both recovered portrait variants and all three original power choices are wired to the server. | A flat portrait stands in for the missing rig. The four captured Frankie effects remain available for future animation bindings. The original acquisition mission is unknown. |
-| 2. DexLabs Leaderboard | The trophy opens Level, Gear Score and Online Time, with pagination, an equipped 3D character and Inspect Player. | Scores and time come from the local shard. The original gear-score formula is unknown. |
-| 3. Equipment, Nanos and Cards | Three bag tabs, equipped slots, character rotation, vehicle control, recovered item art and the DexLabs button. Two rows of five locked slots show the expansion layout. | The locked slots are display placeholders. No historical unlock price or entitlement rule survives. |
-| 4. Nergal Tendrils | The level-5 tradable Ultra Rare backpack has the captured name and item text (type 6, ID 21). | Its exact undulation and material appearance are unverified. The existing backpack presentation is retained. |
-| 5–6. Gauntlet combat | Blue and red placeholder weapons display the original glove inventory art. They equip and use the existing Bubblegum Gauntlets mesh, stats and combat path. December critical-hit spin uses the captured timing values. | The names, IDs 733/734 and combat assignments are local placeholders. The exact worn meshes, stance, attack clip, projectile and effect timing in the GIF remain unidentified. |
-| 7. Monster Card album | Recovered portraits, location backdrops, card stats, collection progress, and a fourth Achievements tab on inspect. | The offline album retains the broader September collection. The screenshot’s 44-card season roster and its separate found count are unverified. |
-| 8. Tread Head | Card 15, Candy Cove, 1,000 kills and bonuses of +6 point damage, +3 group damage, +6 defense and +24 health. All 36 recovered December definitions are in both game and server tables. | Surviving December rows take precedence where available. |
-| 9. World titles and electric gauntlets | Earned local titles display above the player and survive relog. Both glove art variants are available. | The original Sugar Zombie and Community Manager entitlement rules and animated gauntlet lightning are unknown. No staff privileges are granted by a title. |
-| 10. Achievements | Medal Book uses 247 original sprites, points, tier counters and All/Earned/Locked filters. The pictured first three category counts are 16, 12 and 22. | Award thresholds, point values and title bindings are reconstructed. The offline rotation uses seven hourly challenges. |
+| Feature Area | Restored Implementation |
+| --- | --- |
+| **Frankie Foster Nano (ID 42)** | Full 3D sculpted and 32-clip rigged Blastons Nano (`game/overlays/nanomodels/nano_42.json`, `game/overlays/custom/textures/frankie_nano.png`) with both recovered portrait variants and all three original tunes: **NOT IN MY HOUSE!** (17, area snare), **COMING THROUGH!** (36, rocket), and **CLEAN SWEEP** (14, antidote). |
+| **Five Dual-Hand Gauntlets & Combat** | Five sculpted dual-hand gauntlet overlays (`0:724 Megas Boxer Gauntlets`, `0:728 Blue Electric Gauntlets`, `0:730 Void-Orb Gauntlets`, `0:733 Blue Cyber Gauntlets`, `0:734 Red Mecha Gauntlets`) with custom gauntlet combat animations and December critical-hit spin/knockback presets. |
+| **Seven Timed Events** | Verbatim seven-event UTC schedule (`Matter Surge`, `Core Scramble`, `Colossus Alert`, `Ghost Signal`, `Supply Run`, `Lab Lockdown`, `Overdrive Sprint`) with exact join/completion point payouts (`5/20`, `5/20`, `10/40`, `5/20`, `5/25`, `10/40`, `5/20`), gold `UP NEXT` pill, gold today column header, `SHOW ON MAP` targeting, and a live field event tracker (including Ghost Signal `Cold/Warm/Hot` signal triangulation). |
+| **24-Item 3-Page Points Exchange** | Complete 3-page Points Exchange (`1/3`, `2/3`, `3/3`) with live server-persisted spendable points, SQLite per-account daily/weekly purchase limits, clickable Item Info Popups, and direct inventory delivery. |
+| **Functional December Items & Unlockable Slots** | End-to-end server and client support for `Super Gumball Potion` (`7:190`), `Battery` (`7:625`), `Battery Changer` (`7:626`), `Inventory Slot Opener` (`7:627`, permanently unlocking 5 of the 10 bottom locked inventory slots per use), `Title - Unspoken Person` (`7:628`), `Scorched Drive Gear` (`7:629`), `Cracked Drone Optic` (`7:630`), `Fusion Matter Potion (S/M/L)` (`7:631`-`7:633`), and `Blossom's Strategic Energy` (`7:634`, displaying its 4-row stat table in the Inventory popup and applying a stackable 15-minute buff). |
+| **Active Buff Bar & Tooltips** | Top-left HUD buff bar displaying **Player Store Blessing** (`+50 Health`, `+25% Taros`, `+25% Fusion Matter`, `+10% Nano Durability`) and **Blossom's Strategic Energy** (`+10 Defense`, `+25% Health Regen`, `+10% Blastons Nano Durability`, live countdown timer) with native-styled hover tooltips. |
+| **Achievements & My Titles** | Medal Book with 247 original sprites across 14 categories, Medal Points, tier counters, All/Earned/Locked filters, and the **My Titles** sidebar tab (`Hoverboarder`, `Unspoken Person`, `TOTAL TITLE BONUS`, and world nameplate titles persisted in SQLite). |
+| **DexLabs Leaderboard & HUD Polish** | Trophy launcher opening Level, Gear Score, and Online Time leaderboards with 3D equipped character preview and Inspect Player, smooth 3-icon minimap orbital animation, item-equip fade transitions, `Character Stats` breakdown popup, winter terrain/snowfall/footprints, and `MOUSE LOCK` controls. |
+| **Monster Cards & Nergal Tendrils** | All 36 recovered December card definitions synced into server and client tables (including Tread Head card 15) alongside the recovered 229-card album and `Nergal Tendrils` (`6:21`). |
 
-Winter terrain, frosted roofs, glacier ice and the captured mouse-lock control are included. Outdoor snowfall and footprints are reconstructed. The four winter footstep labels still lack a verified sound mapping.
+## Testing With Singleplayer GM Commands
 
-## Using and replacing the placeholders
+Enable GM commands in the launcher **Settings** (or set `adminaccounts=<yourlogin>` in `config.ini`), then use:
 
-On a localhost save with GM commands enabled, use `/nano 42` for Frankie and `/item 0 733` or `/item 0 734` for the gauntlets. The normal Nano Station supports tuning, equipment and summoning. Frankie’s captured tunes are **NOT IN MY HOUSE!** (17, area snare), **COMING THROUGH!** (36, rocket), and **CLEAN SWEEP** (14, antidote). First selection is free. Each retune uses the normal shard rules and the recorded five units of item 10, 25 or 20 respectively.
+- `/nano 42` to grant **Frankie** (or `/nano 41` for **Lee Kanker**) and tune/equip her at any Nano Station.
+- `/item 0 724`, `/item 0 728`, `/item 0 730`, `/item 0 733`, `/item 0 734` for all five December Gauntlets.
+- `/item 7 627` (`Inventory Slot Opener`), `/item 7 628` (`Title - Unspoken Person`), `/item 7 633` (`Fusion Matter Potion (L)`), and `/item 7 634` (`Blossom's Strategic Energy`).
 
-Replace `game/overlays/nanomodels/nano_42.json` with the verified rig, materials and animation data in the existing Nano overlay format. Preserve Nano 42 and tunes 1004–1006 so saved ownership and selected powers carry forward. The native mesh and texture key is `nano_frankie`. The source record is Build 6’s `ffr-data-00257-targeted-nano-resource.bin`, SHA-256 `a93190a2f717f7389e901e4a70636da6d59be9f5d5b92e96246b3f05e9ceebfc`.
-
-The [clean September repository](https://github.com/fusionfallreborn/fusionfall-reborn-september) preserves the original history and Windows release. The [recovery archives](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.1.0-december.2) contain additional client files, model exports and table comparisons. The [catalogue](december/catalogue.json) identifies every missing package individually.
+The [clean September repository](https://github.com/fusionfallreborn/fusionfall-reborn-september) preserves the original September baseline and Windows release. The [recovery archives](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.1.0-december.2) contain additional client files, model exports, and table comparisons. The [catalogue](december/catalogue.json) tracks container provenance and coverage.

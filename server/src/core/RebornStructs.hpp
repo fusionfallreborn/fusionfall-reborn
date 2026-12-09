@@ -1164,4 +1164,29 @@ inline WarpUseNPCSuccess toWire(const sP_FE2CL_REP_PC_WARP_USE_NPC_SUCC& source)
     return target;
 }
 
+#pragma pack(push, 4)
+struct NPCDashReady {
+    int32_t iNPC_ID;
+    int32_t iFromX;
+    int32_t iFromY;
+    int32_t iFromZ;
+    int32_t iToX;
+    int32_t iToY;
+    int32_t iToZ;
+    int32_t iRadius;
+    int32_t iDelay;
+};
+static_assert(sizeof(NPCDashReady) == 36, "Browser NPC dash ready size mismatch");
+
+struct NPCDash {
+    int32_t iNPC_ID;
+    int32_t iToX;
+    int32_t iToY;
+    int32_t iToZ;
+    int32_t iDuration;
+    int32_t iPCCnt;
+};
+static_assert(sizeof(NPCDash) == 24, "Browser NPC dash size mismatch");
+#pragma pack(pop)
+
 }

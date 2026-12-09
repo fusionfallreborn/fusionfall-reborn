@@ -17,10 +17,116 @@
 
 #include <cmath>
 #include <limits.h>
+#include <unordered_map>
+#include <vector>
 
 using namespace MobAI;
 
 bool MobAI::simulateMobs = settings::SIMULATEMOBS;
+
+namespace {
+constexpr uint32_t P_FE2CL_NPC_DASH_READY = 822083935;
+constexpr uint32_t P_FE2CL_NPC_DASH = 822083936;
+
+struct MobDashCharge {
+    bool winding = false;
+    time_t fireAt = 0;
+    time_t nextAllowed = 0;
+    int fromX = 0, fromY = 0, fromZ = 0;
+    int toX = 0, toY = 0, toZ = 0;
+    int radius = 220;
+};
+
+std::unordered_map<int32_t, MobDashCharge> mobDashCharges;
+
+float pointToSegDist2D(float px, float py, float ax, float ay, float bx, float by) {
+    float dx = bx - ax, dy = by - ay;
+    float len2 = dx * dx + dy * dy;
+    float t = len2 > 1e-3f ? std::clamp(((px - ax) * dx + (py - ay) * dy) / len2, 0.0f, 1.0f) : 0.0f;
+    float cx = ax + t * dx, cy = ay + t * dy;
+    return std::hypot(px - cx, py - cy);
+}
+
+bool stepMobDashCharge(Mob* self, Player* plr, time_t currTime, int distance, int mobRange) {
+    auto& st = mobDashCharges[self->id];
+    if (st.winding) {
+        if (currTime < st.fireAt)
+            return true; // hold position while telegraphing rush lane
+        st.winding = false;
+        st.nextAllowed = currTime + 9500 + Rand::rand(4500);
+
+        // Execute charge rush and collect all nearby players caught in the dash corridor
+        std::vector<int32_t> hitIds;
+        for (const auto& entry : PlayerManager::players) {
+            Player* candidate = entry.second;
+            if (!candidate || !candidate->isAlive() || candidate->instanceID != self->instanceID)
+                continue;
+            if (candidate->iSpecialState & CN_SPECIAL_STATE_FLAG__INVULNERABLE)
+                continue;
+            float dist = pointToSegDist2D(
+                static_cast<float>(candidate->x), static_cast<float>(candidate->y),
+                static_cast<float>(st.fromX), static_cast<float>(st.fromY),
+                static_cast<float>(st.toX), static_cast<float>(st.toY));
+            if (dist <= static_cast<float>(st.radius + 35) && std::abs(candidate->z - st.toZ) < 350) {
+                hitIds.push_back(candidate->iID);
+            }
+        }
+
+        NPCManager::updateNPCPosition(self->id, st.toX, st.toY, st.toZ, self->instanceID, self->angle);
+        self->x = st.toX;
+        self->y = st.toY;
+        self->z = st.toZ;
+
+        std::vector<uint8_t> buf(sizeof(Reborn::NPCDash) + hitIds.size() * sizeof(int32_t), 0);
+        auto* hdr = reinterpret_cast<Reborn::NPCDash*>(buf.data());
+        hdr->iNPC_ID = self->id;
+        hdr->iToX = st.toX;
+        hdr->iToY = st.toY;
+        hdr->iToZ = st.toZ;
+        hdr->iDuration = 420;
+        hdr->iPCCnt = static_cast<int32_t>(hitIds.size());
+        if (!hitIds.empty())
+            std::memcpy(buf.data() + sizeof(Reborn::NPCDash), hitIds.data(), hitIds.size() * sizeof(int32_t));
+        NPCManager::sendToViewable(self, buf.data(), P_FE2CL_NPC_DASH, buf.size());
+        self->nextMovement = currTime + 550;
+        self->nextAttack = currTime + 650;
+        return true;
+    }
+
+    // Periodically telegraph a knockdown rush attack on melee/mid-range mobs & Fusion Spawns!
+    if (plr != nullptr && self->skillStyle == -1 && mobRange <= 720
+        && distance >= 160 && distance <= 1050 && currTime >= st.nextAllowed
+        && Rand::rand(14) == 0) {
+        float dx = static_cast<float>(plr->x - self->x);
+        float dy = static_cast<float>(plr->y - self->y);
+        float d = std::max(1.0f, std::hypot(dx, dy));
+        float rushDist = std::min(1100.0f, d + 240.0f);
+        st.winding = true;
+        st.fireAt = currTime + 950;
+        st.fromX = self->x;
+        st.fromY = self->y;
+        st.fromZ = self->z;
+        st.toX = self->x + static_cast<int>(dx / d * rushDist);
+        st.toY = self->y + static_cast<int>(dy / d * rushDist);
+        st.toZ = plr->z;
+        st.radius = 220;
+
+        Reborn::NPCDashReady ready = {};
+        ready.iNPC_ID = self->id;
+        ready.iFromX = st.fromX;
+        ready.iFromY = st.fromY;
+        ready.iFromZ = st.fromZ;
+        ready.iToX = st.toX;
+        ready.iToY = st.toY;
+        ready.iToZ = st.toZ;
+        ready.iRadius = st.radius;
+        ready.iDelay = 950;
+        NPCManager::sendToViewable(self, &ready, P_FE2CL_NPC_DASH_READY, sizeof(ready));
+        return true;
+    }
+    return false;
+}
+} // namespace
 
 void Mob::step(time_t currTime) {
     if (playersInView < 0)
@@ -558,11 +664,15 @@ void MobAI::combatStep(CombatNPC* npc, time_t currTime) {
     // skip attack if stunned or asleep
     if (self->hasBuff(ECSB_STUN) || self->hasBuff(ECSB_MEZ)) {
         self->skillStyle = -1; // in this case we also reset the any outlying abilities the mob might be winding up.
+        mobDashCharges.erase(self->id);
         return;
     }
 
     int distance = hypot(target->x - self->x, target->y - self->y);
     int mobRange = (int)self->data["m_iAtkRange"] + (int)self->data["m_iRadius"];
+
+    if (stepMobDashCharge(self, plr, currTime, distance, mobRange))
+        return;
 
     if (plr != nullptr && currTime >= self->nextAttack) {
         if (self->skillStyle != -1 || distance <= mobRange || Rand::rand(20) == 0) // while not in attack range, 1 / 20 chance.
@@ -791,6 +901,7 @@ void MobAI::onCombatStart(CombatNPC* npc, EntityRef src) {
 
 void MobAI::onRetreat(CombatNPC* npc, EntityRef src) {
     Mob* self = (Mob*)npc;
+    mobDashCharges.erase(self->id);
 
     self->target = nullptr;
     MobAI::clearDebuff(self);
@@ -800,6 +911,7 @@ void MobAI::onRetreat(CombatNPC* npc, EntityRef src) {
 
 void MobAI::onDeath(CombatNPC* npc, EntityRef src) {
     Mob* self = (Mob*)npc;
+    mobDashCharges.erase(self->id);
 
     self->target = nullptr;
     self->skillStyle = -1;

@@ -38,6 +38,9 @@ namespace RebornFeatures {
     double mobTaroMultiplier(Player* player);
     double raceFMMultiplier(Player* player);
     double raceCoinMultiplier(Player* player);
+    double healthRegenMultiplier(Player* player);
+    int nanoDurabilitySavePercent(Player* player, int nanoId);
+    int extraBagSlots(Player* player);
     bool commitVendorPurchase(CNSocket* sock, Player* staged, int itemType, int itemId, int quantity);
     bool commitItemMove(Player* staged, int fromType, int fromSlot, int toType, int toSlot, bool stacked);
     bool commitItemDeletion(Player* staged, int slot);

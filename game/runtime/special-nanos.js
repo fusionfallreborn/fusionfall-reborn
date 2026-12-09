@@ -1,6 +1,7 @@
 // Special Nanos share the ordinary server-owned bank, equipment and tuning
 // protocol. Their numeric IDs are not player levels or acquisition rules.
 const LEE_ID = 41;
+const FRANKIE_ID = 42;
 const SPECIAL_ICONS = new Set([42, 43]);
 const ICON_ROOT = '@overlays/custom/nano-expansion/icons/';
 
@@ -22,9 +23,9 @@ export function specialNanoIcon(type, index) {
   return '';
 }
 
-// Standard Nanos often use the same number for a skill and its tune. Lee's
-// tune IDs are 1001..1003 but the server reports shared skills 19, 51 and 3.
-// Resolve against this Nano's own choices, never a global skill-to-tune map.
+// Standard Nanos often use the same number for a skill and its tune. Special
+// Nanos use dedicated tune IDs (1001..1006) while the server reports shared
+// skill IDs. Resolve against this Nano's own choices, never a global map.
 export function resolveNanoTune(row, skillOrTune, tuneRow) {
   const value = skillOrTune | 0;
   const tunes = row?.tunes || [];
@@ -52,10 +53,11 @@ export function nanoBookTip(row) {
 }
 
 export function specialNanoSpec(spec) {
-  return (spec?.id | 0) === LEE_ID ? {...spec, allClips: true} : spec;
+  const id = spec?.id | 0;
+  return (id === LEE_ID || id === FRANKIE_ID) ? {...spec, allClips: true} : spec;
 }
 
-// Leave room on the right for the three power cards during Lee's reveal.
+// Leave room on the right for the three power cards during special Nano reveal.
 export function frameLeePreview(camera, position, yaw) {
   const angle = yaw + .32;
   const height = position.y + .28;
@@ -64,10 +66,7 @@ export function frameLeePreview(camera, position, yaw) {
   camera.translateX(Math.min(.32, camera.aspect * .22));
 }
 
-// The retained FFRShared Lee model has authored smash, kiss and spellcasting
-// clips, but no skill3 clip and no serialized animation events. These bindings
-// are a local integration of those clips with the recovered December effects;
-// the capture did not contain December's original event timings.
+// Lee Kanker (41) and Frankie Foster (42) authored power clips & December effects.
 const LEE_POWERS = [
   {slot: 1, clips: ['Skill_Smash_And_Crash', 'skill1'],
     effects: [{at: .44, id: 14102, bone: 'Hammer'}]},
@@ -78,17 +77,29 @@ const LEE_POWERS = [
               {at: .65, id: 14104, bone: 'Bip01 Head'}]},
 ];
 
+const FRANKIE_POWERS = [
+  {slot: 1, clips: ['skill1', 'spellcasting', 'flex'],
+    effects: [{at: .24, id: 14201, bone: 'Bip01 R Hand'},
+              {at: .68, id: 14204, bone: 'Bip01 R Hand'}]},
+  {slot: 2, clips: ['skill2', 'happy', 'win'],
+    effects: [{at: .32, id: 14202, bone: 'Bip01 Pelvis'}]},
+  {slot: 3, clips: ['skill3', 'spellcasting', 'cheer'],
+    effects: [{at: .35, id: 14203, bone: 'Bip01 L Hand'}]},
+];
+
 export function prepareSpecialNanoModel(model) {
-  if ((model?.nanoId | 0) !== LEE_ID || !model.animator?.clips) return false;
-  if (model._ffLeeAnimator === model.animator) return true;
+  const id = model?.nanoId | 0;
+  const powers = id === LEE_ID ? LEE_POWERS : id === FRANKIE_ID ? FRANKIE_POWERS : null;
+  if (!powers || !model.animator?.clips) return false;
+  if (model._ffSpecialAnimator === model.animator) return true;
   const clips = model.animator.clips;
   const byName = new Map(Object.keys(clips).map(name => [name.toLowerCase(), name]));
   const prepared = [];
-  for (const power of LEE_POWERS) {
+  for (const power of powers) {
     const name = power.clips.map(value => byName.get(value.toLowerCase())).find(Boolean);
     const source = name && clips[name];
     if (!source || !(source.length > 0)) {
-      console.warn('[nano] Lee power animation is unavailable:', power.slot);
+      console.warn('[nano] Special Nano power animation is unavailable:', id, power.slot);
       return false;
     }
     const events = (source.events || []).filter(event => event.fn !== 'end').map(event => ({...event}));
@@ -100,18 +111,20 @@ export function prepareSpecialNanoModel(model) {
     prepared.push({name: 'skill' + power.slot, clip: {...source, events}});
   }
   for (const entry of prepared) clips[entry.name] = entry.clip;
-  // Lee's celebration has no end event. The September animator waits for
-  // that event before returning to idle after the first-power reveal.
   const happy = clips.happy;
   if (happy?.length > 0 && !happy.events?.some(event => event.fn === 'end')) {
     clips.happy = {...happy, events: [...(happy.events || []), {time: happy.length * .93, fn: 'end', data: ''}]};
   }
+  model._ffSpecialAnimator = model.animator;
   model._ffLeeAnimator = model.animator;
   return true;
 }
 
 export function playSpecialNanoEffect(pool, model, id, node) {
-  if ((model?.nanoId | 0) !== LEE_ID || id < 14101 || id > 14104 || !model.group) return null;
+  const nanoId = model?.nanoId | 0;
+  const okLee = nanoId === LEE_ID && id >= 14101 && id <= 14104;
+  const okFrankie = nanoId === FRANKIE_ID && id >= 14201 && id <= 14204;
+  if ((!okLee && !okFrankie) || !model.group) return null;
   const point = model.group.position.clone();
   const follow = () => {
     if (!model.group) return null;
@@ -123,7 +136,7 @@ export function playSpecialNanoEffect(pool, model, id, node) {
   return at ? pool.spawn(id, at.x, at.y, at.z, {follow}) : null;
 }
 
-// The Reborn login packet carries IDs 0–41 inline. The shard sends the
+// The Reborn login packet carries IDs 0-41 inline. The shard sends the
 // remaining entries in two fixed-size Nano Book packets.
 export function applyNanoBookSubset(state, packet) {
   if (!state || packet.bookSize !== 58 || ![42, 52].includes(packet.elementOffset)) return;

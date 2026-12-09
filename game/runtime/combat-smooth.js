@@ -202,13 +202,11 @@ function patchNpcClass(proto) {
     const orig = proto.attack;
     proto.attack = function () { const r = orig.apply(this, arguments); if (active()) startLunge(this, api.now()); return r; };
   } else skip('Npc.attack', 'source differs');
-  // 2 hit feel: rC.begin set a hit-stop, a flash and a knock; take them back at once (the wound + squash stay)
+  // December combat: preserve full HitFeel (white/gold impact flash, hit-stop, directional knockback, spinOnCritical)!
   if (matches(proto.bulletHit, 'npcBulletHit')) {
     const orig = proto.bulletHit;
     proto.bulletHit = function () {
-      const r = orig.apply(this, arguments);
-      if (active() && !this.hitFeel?.spin) softenHit(this);
-      return r;
+      return orig.apply(this, arguments);
     };
   } else skip('Npc.bulletHit', 'source differs');
   // 7 death: lie, then sink + fade (instead of the shatter dissolve); kept in the field's fading list until done
@@ -522,13 +520,11 @@ function hookHitFeel(w) {
     };
   } else skip('CamKick.punch', 'source differs');
 }
-// 6: the bundle's Recoil spring (TFt, every avatar) off while the original combat is played; back on (if it was on)
-// for experimental; Recoil.fire returns at once when disabled and the running spring settles by itself
+// December combat keeps Recoil spring enabled for dynamic shot & punch kickback!
 function hookRecoil() {
   const R = (api.client || window.FFClient || {}).Recoil;
   if (!R || typeof R.setEnabled !== 'function' || typeof R.isEnabled !== 'function') return;
-  if (active()) { if (R.isEnabled()) { R.setEnabled(false); api.recoilOff = true; api.stats.recoilSkipped++; } }
-  else if (api.recoilOff) { R.setEnabled(true); api.recoilOff = false; }
+  if (!R.isEnabled()) R.setEnabled(true);
 }
 function hookBullets(w) {
   const b = w.bullets;

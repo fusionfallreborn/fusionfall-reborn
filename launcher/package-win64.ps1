@@ -10,6 +10,7 @@
 param(
     [string]$OutDir = "",
     [string]$ZigPath = "",
+    [string]$DecemberResources = "",
     [switch]$Zip
 )
 
@@ -97,7 +98,7 @@ if (Test-Path $assetsSrc) {
 {
   "name": "fusionfall-reborn-singleplayer",
   "productName": "FusionFall Reborn",
-  "version": "1.0.1",
+  "version": "1.1.0-december.1",
   "main": "main.js",
   "private": true
 }
@@ -113,6 +114,25 @@ Copy-TreeRobocopy (Join-Path $RepoRoot "server\sql") (Join-Path $srvDst "sql")
 Write-Host "  [4/5] Copying WebGL2 client & all 393 original UnityWeb bundles..."
 $webDst = Join-Path $OutDir "resources\game\game"
 Copy-TreeRobocopy (Join-Path $RepoRoot "game") $webDst
+if ($DecemberResources) {
+    $catalogue = Join-Path $DecemberResources "catalogue.json"
+    $expected = Get-FileHash -LiteralPath (Join-Path $RepoRoot "docs/december/catalogue.json")
+    if ((Get-FileHash -LiteralPath $catalogue).Hash -ne $expected.Hash) {
+        throw "The selected resource library belongs to a different catalogue."
+    }
+    $decemberDst = Join-Path $webDst "december"
+    foreach ($item in (Get-Content -LiteralPath $catalogue -Raw | ConvertFrom-Json)) {
+        if (!$item.present) { continue }
+        $src = Join-Path $DecemberResources $item.path
+        if ((Get-FileHash -LiteralPath $src).Hash -ne $item.sha256) {
+            throw "Resource checksum mismatch for $($item.path)"
+        }
+        $dst = Join-Path $decemberDst $item.path
+        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dst) | Out-Null
+        Copy-Item -LiteralPath $src -Destination $dst -Force
+    }
+    Copy-Item -LiteralPath $catalogue -Destination $decemberDst -Force
+}
 
 Write-Host "  [5/5] Creating saves\ directory and plain README.txt..."
 New-Item -ItemType Directory -Force -Path (Join-Path $OutDir "saves\backups") | Out-Null

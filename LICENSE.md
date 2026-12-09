@@ -2,7 +2,7 @@
 
 ## Server, Gateway, Scripts, Runtime Helpers & Tools (MIT License)
 
-The C++ game server (`server/src/`, derived from [OpenFusion](https://github.com/OpenFusionProject/OpenFusion)), the Python WebSocket gateway and static web server (`gateway/`), build/launch scripts (`scripts/`), clean runtime helpers (`game/runtime/`), and verification/patch tools (`tools/`) are released under the **MIT License**:
+The C++ game server (`server/src/`, derived from [OpenFusion](https://github.com/OpenFusionProject/OpenFusion)), the Python WebSocket gateway and static web server (`gateway/`), build/launch scripts (`scripts/`), clean runtime helpers (`game/runtime/`), verification/patch tools (`tools/`), and project-owned December client code and integration changes are released under the **MIT License**:
 
 ```
 MIT License
@@ -37,4 +37,4 @@ SOFTWARE.
 
 ## Original Game Client & Assets (`game/bundles/`, `game/engine/`, `game/client/`, `game/play/reborn-client.js`)
 
-Original FusionFall game art, 3D models, textures, audio, fonts, table data, and captured client code belong to their respective copyright holders (Cartoon Network / Warner Bros. Discovery, Grigon Entertainment, and original FusionFall Reborn contributors) and are **not** covered by the MIT License above. They are included here strictly for non-commercial archival, preservation, and self-hosted private-server use.
+Third-party FusionFall game art, 3D models, textures, audio, fonts, table data, and third-party client components belong to their respective copyright holders (Cartoon Network / Warner Bros. Discovery, Grigon Entertainment, and original FusionFall Reborn contributors) and are **not** covered by the MIT License above. They are included here strictly for non-commercial archival, preservation, and self-hosted private-server use.

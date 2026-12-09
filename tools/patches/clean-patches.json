@@ -3,8 +3,8 @@
   "base_build": "2026-09-01-px1",
   "base_sha256": "2124d26b4411ca00958eadefde00d9a211d8bf289392e79b6744a90a5ac02372",
   "output_filename": "reborn-client.js",
-  "output_sha256": "c06ddc4af2f46ce67119988e886a0e5da2437a01698a2cdcca667c2b0d5f8a9f",
-  "header": "import {nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
+  "output_sha256": "97ca91faaa515a831a9fbfa169af1462d2b5b3d686565c8436feec377e1ec4b6",
+  "header": "import {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
   "groups": [
     {
       "name": "01-core-gameplay",
@@ -261,6 +261,10 @@
     {
       "name": "66-special-nanos-lee",
       "count": 25
+    },
+    {
+      "name": "67-december-reconstruction",
+      "count": 7
     }
   ],
   "ops": [
@@ -4307,7 +4311,49 @@
       "old": "let t=this.world.camera,e=this.model.group.position,n=BRe*.6",
       "new": "if(this.iNano===41)return frameLeePreview(this.world.camera,this.model.group.position,this._camYaw);let t=this.world.camera,e=this.model.group.position,n=BRe*.6",
       "count": 1
+    },
+    {
+      "group": "67-december-reconstruction",
+      "old": "function Rae(i){let t=Aae(i),e=new Promise",
+      "new": "function Rae(i,t=Aae(i)){let e=new Promise",
+      "count": 1
+    },
+    {
+      "group": "67-december-reconstruction",
+      "old": "function fU(i,t){if(hg.has(i))",
+      "new": "function fU(i,t,baseline=false){if(hg.has(i))",
+      "count": 1
+    },
+    {
+      "group": "67-december-reconstruction",
+      "old": "if(String(i).charAt(0)===\"@\")return Rae(i);let{bundle:e}=pet(i);",
+      "new": "if(String(i).charAt(0)===\"@\")return Rae(i);let art=!baseline&&decemberArt(i);if(art){let request=readDecemberArt(art,pi.assetBase).then(url=>url?Rae(i,url):null).then(url=>{if(url)return url;WE.delete(i);return fU(i,t,true)});WE.set(i,request);return request}let{bundle:e}=pet(i);",
+      "count": 1
+    },
+    {
+      "group": "67-december-reconstruction",
+      "old": "function git(i){if(!i)return null;let t=pn(i.m_iNpcType)",
+      "new": "function git(i){if(!i)return null;let portrait=cardPortrait(i.m_iNpcType);if(portrait)return portrait;let t=pn(i.m_iNpcType)",
+      "count": 1
+    },
+    {
+      "group": "67-december-reconstruction",
+      "old": "camera:{fov:45,minDistance:4,maxDistance:12,startDistance:5,defaultDistance:7,height:1.4,pitchMinDeg:-30,pitchMaxDeg:70,pitchStartDeg:11.5,yawDegPerPx:.4,pitchDegPerPx:.2,zoomPerNotch:.6,zoomPerKeyFrame:.06,keyTurnDegPerSec:100}",
+      "new": "camera:{fov:50,minDistance:3.6,maxDistance:11,startDistance:5.5,defaultDistance:6.4,height:1.25,pitchMinDeg:-26,pitchMaxDeg:64,pitchStartDeg:13,yawDegPerPx:.34,pitchDegPerPx:.24,zoomPerNotch:.5,zoomPerKeyFrame:.05,keyTurnDegPerSec:88}",
+      "count": 1
+    },
+    {
+      "group": "67-december-reconstruction",
+      "old": "move:{runSpeed:6.5,backSpeedFactor:.5,jumpVelocity:5.89,gravity:10,jumpCooldown:.5,wallJumpCooldown:.3,stepOffset:.3}",
+      "new": "move:{runSpeed:6.1,backSpeedFactor:.56,jumpVelocity:5.55,gravity:10.9,jumpCooldown:.58,wallJumpCooldown:.42,stepOffset:.24}",
+      "count": 1
+    },
+    {
+      "group": "67-december-reconstruction",
+      "old": "this._applyGlow(l,m),this._applyReady(l);let _=this.previews.entry(l.index)",
+      "new": "this._applyGlow(l,m),this._applyReady(l);if(showDecemberCard(l,F))continue;let _=this.previews.entry(l.index)",
+      "count": 1
     }
   ],
-  "total_ops": 674
+  "total_ops": 681
 }

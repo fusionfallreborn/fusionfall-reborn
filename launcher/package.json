@@ -1,7 +1,7 @@
 {
   "name": "fusionfall-reborn-singleplayer",
-  "version": "1.0.1",
-  "description": "Self-contained offline/singleplayer Electron desktop launcher for FusionFall Reborn (September 2026 WebGL2 build).",
+  "version": "1.1.0-december.1",
+  "description": "Self-contained offline/singleplayer Electron desktop launcher for FusionFall Reborn (December reconstruction preview).",
   "main": "main.js",
   "private": true,
   "scripts": {

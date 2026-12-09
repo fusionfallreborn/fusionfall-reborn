@@ -106,6 +106,9 @@ class LocalGame:
                     632032,187177,-5500,130,2000,200000,100000,9999,9999,5,?,?,?)
                 """, (account, bytes(16), bytes([255]) * 16, bytes(128))).lastrowid
             db.execute("INSERT INTO Appearances(PlayerID) VALUES(?)", (player,))
+            # Exercise both the full-color unlocked art and the locked location layer.
+            db.executemany("INSERT INTO RebornMonsterCards(PlayerID,CardID,Kills,Unlocked) VALUES(?,?,250,1)",
+                           [(player, 1), (player, 3)])
             # Legitimate baseline progression ownership avoids unrelated login
             # reconciliation during this dedicated special-Nano test.
             for nano_id in range(1, 13):
@@ -150,6 +153,7 @@ def run_visual(game: LocalGame, output: Path, executable: str | None):
         try:
             context = browser.new_context(viewport={"width": 1440, "height": 1000})
             page = context.new_page()
+            page.add_init_script("performance.setResourceTimingBufferSize(12000)")
             page.set_default_timeout(30000)
             page.on("pageerror", lambda error: messages.append("PAGE ERROR: " + str(error)))
             page.on("console", lambda message: messages.append(message.type + ": " + message.text)
@@ -356,6 +360,42 @@ def run_visual(game: LocalGame, output: Path, executable: str | None):
             duplicate_after = page.evaluate("JSON.stringify(FFClient.world.character.nanos.bank[41])")
             assert duplicate_before == duplicate_after, (duplicate_before, duplicate_after)
             checks["checks"].append("Duplicate GM grant preserves existing tuning and stamina")
+            page.evaluate("FFClient.world.openInventory()")
+            page.locator(".inv-bag").get_by_role("button", name="CARDS", exact=True).click()
+            page.wait_for_function("""() => [...document.querySelectorAll('.mc-card .mc-mob')].some(el =>
+                el.closest('.mc-card').style.visibility !== 'hidden' && el.style.backgroundImage.includes('blob:'))""",
+                                   timeout=120000)
+            checks["december"] = page.evaluate("""() => ({
+                fov: FFClient.CONFIG.camera.fov, runSpeed: FFClient.CONFIG.move.runSpeed,
+                resourceFiles: performance.getEntriesByType('resource').map(e => new URL(e.name, location.href))
+                    .filter(u => u.origin === location.origin && u.pathname.includes('/december/Game/Reborn/Client/uiart/')).length,
+                cardPack: performance.getEntriesByType('resource').some(e =>
+                    e.name.includes('/december/Game/Reborn/overlays/custom/cardpack/a137eea2fb75b32bb488.dat'))
+            })""")
+            assert checks["december"]["fov"] == 50 and checks["december"]["runSpeed"] == 6.1
+            assert checks["december"]["resourceFiles"] > 0 and checks["december"]["cardPack"], checks["december"]
+            checks["december"]["backgrounds"] = page.evaluate("""async () => {
+                const { textures } = await import('/december/art-index.js');
+                const result = [];
+                for (const [index, district, unlocked] of [[0,'12_03',true],[1,'12_03',false],[2,'11_01',true]]) {
+                    const layer = document.querySelectorAll('.mc-card .mc-dong')[index];
+                    const path = 'ffrgui/monstercards/monstercardbg_' + district + '.png';
+                    const [file, offset, length] = textures[path];
+                    const pack = await (await fetch('/december/' + file)).arrayBuffer();
+                    const background = layer.style.backgroundImage.match(/url\\(["']?([^"')]+)/)?.[1];
+                    if (!background || !background.startsWith('blob:')) throw Error('Missing background for ' + path);
+                    const actual = new Uint8Array(await (await fetch(background)).arrayBuffer());
+                    const expected = new Uint8Array(pack, offset, length);
+                    if (actual.length !== length || !expected.every((b,i) => actual[i] === b))
+                        throw Error('Wrong background for ' + path);
+                    if (getComputedStyle(layer).filter.includes('grayscale') === unlocked)
+                        throw Error('Wrong lock treatment for ' + path);
+                    result.push({ card: index + 1, district, unlocked, bytes: length });
+                }
+                return result;
+            }""")
+            page.screenshot(path=str(output / "07-december-card-album.png"))
+            checks["checks"].append("Monster Card album displays a recovered portrait from the local December pack")
             page_errors = [message for message in messages if message.startswith("PAGE ERROR:")]
             assert not page_errors, page_errors
             checks["status"] = "passed"

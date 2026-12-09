@@ -1,3 +1,7 @@
+# December reconstruction preview 1
+
+The Windows package starts a local server and opens the playable September-derived client with December UI artwork, Monster Card portraits, and December camera and movement tuning. [Downloads and package coverage](docs/DECEMBER-RECONSTRUCTION.md).
+
 # FusionFall Reborn: Offline Singleplayer, Launcher & OpenFusion Server Fork
 
 <p align="center">
@@ -6,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/latest">
-    <img src="https://img.shields.io/github/v/release/fusionfallreborn/fusionfall-reborn?label=Download%20Latest&style=for-the-badge&color=4cc71e" alt="Download FusionFall Reborn Latest Release">
+  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.1.0-december.1">
+    <img src="https://img.shields.io/badge/Download-December%20preview-4cc71e?style=for-the-badge&color=4cc71e" alt="Download December preview">
   </a>
   <img src="https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20Linux%20Server-0f86cf?style=for-the-badge" alt="Platform Windows x64 and Linux">
   <img src="https://img.shields.io/badge/Levels-1%E2%80%9336%20Unlocked-3de9ff?style=for-the-badge" alt="Levels 1 to 36">
@@ -24,7 +28,7 @@
 
 Looking to **download FusionFall** or **download FusionFall Reborn** for instant offline singleplayer without configuring a database, web host, or account server?
 
-1. Open the **[Releases page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/latest)** and download **`FusionFall-Reborn-Singleplayer-v1.0.1-win64.zip`**.
+1. Open the **[Releases page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.1.0-december.1)** and download **`FusionFall-Reborn-December-preview1-win64.zip`**.
 2. Extract the entire ZIP to a normal writable folder (for example `C:\Games\FusionFall-Reborn\`; avoid `Program Files` so portable saves stay next to the `.exe`).
 3. Double-click **`FusionFall Reborn.exe`**, wait ~2–3 seconds until all three green status lights turn on, and click **PLAY NOW**.
    - On the in-game login screen, click **CREATE A NEW ACCOUNT** and pick any username (4+ characters) and password (8+ characters). Your account is saved locally on your PC inside `saves\save.db` with bcrypt password hashing.
@@ -203,5 +207,5 @@ python -B tools/rebuild-client-bundle.py --verify
 
 ## Licensing & Attribution
 
-- **Open-Source Code (MIT):** The C++17 OpenFusion server fork (`server/src/`), Electron launcher & Node gateway (`launcher/`), Python loopback gateway (`gateway/`), build/launch scripts (`scripts/`), runtime helper modules (`game/runtime/`), and verification tools (`tools/`) are licensed under the **MIT License**. See [LICENSE.md](LICENSE.md).
+- **Open-Source Code (MIT):** The C++17 OpenFusion server fork (`server/src/`), Electron launcher & Node gateway (`launcher/`), Python loopback gateway (`gateway/`), build/launch scripts (`scripts/`), runtime helper modules (`game/runtime/`), project-owned December client code, and verification tools (`tools/`) are licensed under the **MIT License**. See [LICENSE.md](LICENSE.md).
 - **Original Game Assets:** Original *Cartoon Network Universe: FusionFall* art, 3D models, textures, audio, fonts, and table data belong to their respective copyright holders (Cartoon Network / Warner Bros. Discovery, Grigon Entertainment, and original FusionFall Reborn contributors) and are **not** covered by the MIT License. Provided strictly for non-commercial archival, preservation, and private local singleplayer play.

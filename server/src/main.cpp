@@ -130,7 +130,9 @@ int main(int argc, char** argv) {
     TableData::init();
 
     if (nanoLoginAuditOnly) {
-        const bool passed = Missions::auditNanoLoginReconciliation();
+        const bool loginPassed = Missions::auditNanoLoginReconciliation();
+        const bool gameplayPassed = Nanos::auditNanoGameplay();
+        const bool passed = loginPassed && gameplayPassed;
 #ifdef _WIN32
         WSACleanup();
 #endif

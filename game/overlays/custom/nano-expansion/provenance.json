@@ -1,0 +1,519 @@
+{
+  "version": 1,
+  "scope": "Recovered December Nano icons and Lee Kanker effect parameters. No Nano model or texture is synthesized.",
+  "source_archive": "FFReborn-2026-12-09T07-56-13-573Z-76c3d44b(1).zip",
+  "sources": {
+    "icon_pack": {
+      "member": "FFReborn-2026-12-09T07-56-13-573Z-76c3d44b/quarantine/unverified/published/ffr-data-00185-native-resource-07cfb05cf410ef497445.dat",
+      "decoded_bytes": 171637,
+      "sha256": "5f02005fc7864007e8c258603d17c653371dc9f7fc2b54172d112dd6ae153f07",
+      "observed_source_path": "/Game/Reborn/overlays/custom/ui/07cfb05cf410ef497445.dat"
+    },
+    "nano_properties": {
+      "member": "FFReborn-2026-12-09T07-56-13-573Z-76c3d44b/quarantine/unverified/published/ffr-data-00120-native-resource-kpg6jx1.bin",
+      "sha256": "f854a03beed953d4678dda7a93df84f3eb40eb56ba9b12445454798e25ae2051"
+    },
+    "effects": {
+      "member": "FFReborn-2026-12-09T07-56-13-573Z-76c3d44b/quarantine/unverified/published/ffr-data-00119-native-resource-hjnhz2x.bin",
+      "sha256": "96e663eb42e0531dbeea8c814cb3538ce3d183a241be58c03cc8b90aa9f1eed4"
+    }
+  },
+  "icons": [
+    {
+      "nano_id": 1,
+      "kind": "normal",
+      "icon_number": 34,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_34.png",
+      "bytes": 6926,
+      "sha256": "e0fbe7b04030cad5ac17e11ad1b3824715b61d841837474c9f386346bd6691fa",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 0,
+      "source_bytes": 6926
+    },
+    {
+      "nano_id": 1,
+      "kind": "locked",
+      "icon_number": 34,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_34.png",
+      "bytes": 2748,
+      "sha256": "152b3efa75a058b6783954c3c59db1ae1d4735f2e77879e0444f866ea773b019",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 6926,
+      "source_bytes": 2748
+    },
+    {
+      "nano_id": 2,
+      "kind": "normal",
+      "icon_number": 28,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_28.png",
+      "bytes": 7396,
+      "sha256": "846c85127fed6b5c2cc1134a14722846bb4bd690d38b5ce57edcd0ff9ed6c0fd",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 9674,
+      "source_bytes": 7396
+    },
+    {
+      "nano_id": 2,
+      "kind": "locked",
+      "icon_number": 28,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_28.png",
+      "bytes": 2639,
+      "sha256": "f5be5d7f859384ae655c92ec8a0f949620016472f05c88cea8c41b15ab1ef431",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 17070,
+      "source_bytes": 2639
+    },
+    {
+      "nano_id": 3,
+      "kind": "normal",
+      "icon_number": 20,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_20.png",
+      "bytes": 6772,
+      "sha256": "5f88e654445844d8f76f79562afbae3805c4ef8e70c9c9618c357dbf67b3fef9",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 19709,
+      "source_bytes": 6772
+    },
+    {
+      "nano_id": 3,
+      "kind": "locked",
+      "icon_number": 20,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_20.png",
+      "bytes": 2377,
+      "sha256": "c0cdccc67057cfafdf8f62ca2ed092ca152260d95cfe226e934c30b7ebb57e99",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 26481,
+      "source_bytes": 2377
+    },
+    {
+      "nano_id": 4,
+      "kind": "normal",
+      "icon_number": 1,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_01.png",
+      "bytes": 9816,
+      "sha256": "7a9195a7d15875575bef96249691f6baec5e3cfa0e1f970ed40791626ce18055",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 28858,
+      "source_bytes": 9816
+    },
+    {
+      "nano_id": 4,
+      "kind": "locked",
+      "icon_number": 1,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_01.png",
+      "bytes": 3245,
+      "sha256": "66f55d555fe5355f3f6f14fc4e8dba0132bed6a0f9d68baf5a2157ef70b9b208",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 38674,
+      "source_bytes": 3245
+    },
+    {
+      "nano_id": 5,
+      "kind": "normal",
+      "icon_number": 7,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_07.png",
+      "bytes": 7053,
+      "sha256": "7ddfd45f9e452ed1f2ef14c132e0cda8bddbfc87da53d8a165335b8169d309ab",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 41919,
+      "source_bytes": 7053
+    },
+    {
+      "nano_id": 5,
+      "kind": "locked",
+      "icon_number": 7,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_07.png",
+      "bytes": 2706,
+      "sha256": "512d46a6ebe3a729da2939f24fe1d831b6fd1da2b0240a5817cc6246b1001a26",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 48972,
+      "source_bytes": 2706
+    },
+    {
+      "nano_id": 6,
+      "kind": "normal",
+      "icon_number": 33,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_33.png",
+      "bytes": 6846,
+      "sha256": "6f34d8610d88962e956e5899ad2654de6c037bed8fd3545bf1bece53b7724fb0",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 51678,
+      "source_bytes": 6846
+    },
+    {
+      "nano_id": 6,
+      "kind": "locked",
+      "icon_number": 33,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_33.png",
+      "bytes": 2895,
+      "sha256": "0272dbbcaaf5c956de2c3627c13321344083bfc38be5ff805c4fbc01d873ae77",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 58524,
+      "source_bytes": 2895
+    },
+    {
+      "nano_id": 7,
+      "kind": "normal",
+      "icon_number": 17,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_17.png",
+      "bytes": 7793,
+      "sha256": "4af32edbeba0b4bf79abf2e2b8231e0d0c2c8ed0a25e6cf9bcbd9729ce99ac18",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 61419,
+      "source_bytes": 7793
+    },
+    {
+      "nano_id": 7,
+      "kind": "locked",
+      "icon_number": 17,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_17.png",
+      "bytes": 2809,
+      "sha256": "c28333f3e1a3d2a6f12f12fdf2af85ba68122b95a1ca8b2888aa939909966b4d",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 69212,
+      "source_bytes": 2809
+    },
+    {
+      "nano_id": 8,
+      "kind": "normal",
+      "icon_number": 3,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_03.png",
+      "bytes": 6451,
+      "sha256": "fc4db66642a98053083bd57b8e42fa81546dc179ac575eef63413ffc1f3df710",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 72021,
+      "source_bytes": 6451
+    },
+    {
+      "nano_id": 8,
+      "kind": "locked",
+      "icon_number": 3,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_03.png",
+      "bytes": 2447,
+      "sha256": "7c3dcd7c4e44b92260224656efc8da448c31283baecd4caca548db421c2467c6",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 78472,
+      "source_bytes": 2447
+    },
+    {
+      "nano_id": 9,
+      "kind": "normal",
+      "icon_number": 19,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_19.png",
+      "bytes": 7455,
+      "sha256": "1632e17bd57f6f19cf4bb95226b43e4249b9ede4ce5aea9c40d6f9d78112b450",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 80919,
+      "source_bytes": 7455
+    },
+    {
+      "nano_id": 9,
+      "kind": "locked",
+      "icon_number": 19,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_19.png",
+      "bytes": 2603,
+      "sha256": "cea4a59e13373c3a9164b335c239ca77ff6a3e8868a725506bf4a19bf5b89d8a",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 88374,
+      "source_bytes": 2603
+    },
+    {
+      "nano_id": 10,
+      "kind": "normal",
+      "icon_number": 25,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_25.png",
+      "bytes": 10326,
+      "sha256": "adfd1b1a1a702be5d9c48337e2084034e7f711d97d33abe49b6b746bbe595904",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 90977,
+      "source_bytes": 10326
+    },
+    {
+      "nano_id": 10,
+      "kind": "locked",
+      "icon_number": 25,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_25.png",
+      "bytes": 3766,
+      "sha256": "0dd820049a61abd85b5867a37c69c120561acf549266b8475ea4e60dca206ec9",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 101303,
+      "source_bytes": 3766
+    },
+    {
+      "nano_id": 11,
+      "kind": "normal",
+      "icon_number": 6,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_06.png",
+      "bytes": 6705,
+      "sha256": "89735d767a5ce82bcb3a26c13279b880ee871a068f73f410d4cbdd6c2bccd7be",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 105069,
+      "source_bytes": 6705
+    },
+    {
+      "nano_id": 11,
+      "kind": "locked",
+      "icon_number": 6,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_06.png",
+      "bytes": 2519,
+      "sha256": "9f2ab9cf4d23c343e2076a0d0b58a38f6a84e170fbe5a1196cc7ea34661b3345",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 111774,
+      "source_bytes": 2519
+    },
+    {
+      "nano_id": 12,
+      "kind": "normal",
+      "icon_number": 31,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_31.png",
+      "bytes": 5783,
+      "sha256": "73f8b010d2ad5d49bf40f26b04fc3d197d4028e7f67b4e804044fa09a57fff9a",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 114293,
+      "source_bytes": 5783
+    },
+    {
+      "nano_id": 12,
+      "kind": "locked",
+      "icon_number": 31,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_31.png",
+      "bytes": 2248,
+      "sha256": "d43dbf1fae927232babed5984717e29b387165baf389a3188ff776df7f965a29",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 120076,
+      "source_bytes": 2248
+    },
+    {
+      "nano_id": 14,
+      "kind": "normal",
+      "icon_number": 14,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_14.png",
+      "bytes": 4964,
+      "sha256": "e3a0e4798548f315064ac9f36679003e773e36147dfd4927ada3921ecd5050a7",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 122324,
+      "source_bytes": 4964
+    },
+    {
+      "nano_id": 14,
+      "kind": "locked",
+      "icon_number": 14,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_14.png",
+      "bytes": 1718,
+      "sha256": "d4d403c78b4291f4a07a93ebcded27dff271ee1c3fa586d2e5f0f63cbc7d8455",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 127288,
+      "source_bytes": 1718
+    },
+    {
+      "nano_id": 15,
+      "kind": "normal",
+      "icon_number": 35,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_35.png",
+      "bytes": 8231,
+      "sha256": "c893f6e2367313918a4d6ad01c2ff0845f8ad1507c3a657b6b2ff563cd35efbb",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 129006,
+      "source_bytes": 8231
+    },
+    {
+      "nano_id": 15,
+      "kind": "locked",
+      "icon_number": 35,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_35.png",
+      "bytes": 2983,
+      "sha256": "e4078341fc1f82866712b54a313129e920f6b48e4ecf18650feaa313fc780037",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 137237,
+      "source_bytes": 2983
+    },
+    {
+      "nano_id": 40,
+      "kind": "normal",
+      "icon_number": 41,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_41.png",
+      "bytes": 7623,
+      "sha256": "88659339d34c92138ade5fd7a6a07b574550923d1549dbf4d95e71030096f007",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 140220,
+      "source_bytes": 7623
+    },
+    {
+      "nano_id": 40,
+      "kind": "locked",
+      "icon_number": 41,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_41.png",
+      "bytes": 2746,
+      "sha256": "0b6dd6acf29ddc3c993d0c4ea97fd45f78f15ded244f650c4415d2a143947fa6",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 147843,
+      "source_bytes": 2746
+    },
+    {
+      "nano_id": 41,
+      "kind": "normal",
+      "icon_number": 42,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_42.png",
+      "bytes": 7915,
+      "sha256": "aae1b28dd5c330436eec828d9503c1b76eaf51aef08abd3eae2b9ba8208c6b59",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 150589,
+      "source_bytes": 7915
+    },
+    {
+      "nano_id": 41,
+      "kind": "locked",
+      "icon_number": 42,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_42.png",
+      "bytes": 2795,
+      "sha256": "3a52355e2c3ac706025c17545264ae079a58eee753a6b86898d97004692de5ac",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 158504,
+      "source_bytes": 2795
+    },
+    {
+      "nano_id": 42,
+      "kind": "normal",
+      "icon_number": 43,
+      "file": "overlays/custom/nano-expansion/icons/nanoicon_43.png",
+      "bytes": 7464,
+      "sha256": "52fdbfd13ab7d2ae387dfcef38966376807376154f26ad0c3e402741a89e0dff",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 161299,
+      "source_bytes": 7464
+    },
+    {
+      "nano_id": 42,
+      "kind": "locked",
+      "icon_number": 43,
+      "file": "overlays/custom/nano-expansion/icons/nanoready_43.png",
+      "bytes": 2874,
+      "sha256": "09c2ea4454021c6c8f700bbe62e529923347628c6064d73fa4b07fc0f633711a",
+      "dimensions": [
+        67,
+        67
+      ],
+      "source_offset": 168763,
+      "source_bytes": 2874
+    }
+  ],
+  "effect_ids": [
+    "14101",
+    "14102",
+    "14103",
+    "14104"
+  ],
+  "effect_values_preserved": true,
+  "baseline_model": {
+    "bundle": "bundles/FFRShared.resourceFile",
+    "sha256": "1bb7119561cffaed215ea16278991e5b0d4c62775459989fcd1b80a43fb196a4",
+    "root_path_id": 463,
+    "body_texture_path_id": 44,
+    "hair_texture_path_id": 93,
+    "note": "Retain existing model and textures. Optional December nano_41.json and nano_leekanker.png replacement not recovered."
+  },
+  "limitations": [
+    "Nano42 icons are available, but its model, materials and animation document are not recovered; icon presence does not enable Nano42.",
+    "PNG byte slices are unchanged from the decoded capture. No artwork was generated or resampled.",
+    "Recovered effect parameters do not include a proven December mapping from shared skill IDs to Nano-specific effects."
+  ]
+}

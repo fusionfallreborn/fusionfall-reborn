@@ -7,6 +7,7 @@
 #include "Missions.hpp"
 #include "Abilities.hpp"
 #include "NPCManager.hpp"
+#include "RebornFeatures.hpp"
 #include "core/RebornStructs.hpp"
 #include "db/Database.hpp"
 
@@ -25,11 +26,33 @@ bool Nanos::prepareNanoReward(Player* plr, int16_t nanoID, bool spendfm) {
     if (plr == nullptr || nanoID <= 0 || nanoID >= NANO_COUNT || !NanoTable.count(nanoID))
         return false;
 
+    // A repeated grant is an acknowledgement, not a free retune/recharge or
+    // another progression/FM transaction. Do not disturb equipped Nanos.
+    if (plr->Nanos[nanoID].iID != 0)
+        return plr->Nanos[nanoID].iID == nanoID;
+
     const int startingLevel = plr->level;
-    int level = startingLevel;
 
 #if !defined(ACADEMY) || defined(REBORN)
-    level = nanoID < plr->level ? plr->level : nanoID;
+    const int progressionLevel = NanoTable.at(nanoID).progressionLevel;
+    if (progressionLevel < 0
+        || progressionLevel >= static_cast<int>(std::size(Missions::AvatarGrowth)))
+        return false;
+
+    int fusionMatterCost = 0;
+    if (spendfm && progressionLevel > 0) {
+        const int nanoMissionLevel = Missions::findNanoMissionLevel(nanoID);
+        const int costLevel = nanoMissionLevel > 0 ? nanoMissionLevel : progressionLevel - 1;
+        if (costLevel < 0 || costLevel >= static_cast<int>(std::size(Missions::AvatarGrowth)))
+            return false;
+        // A repaired character above this mission tier already paid its
+        // historical threshold. Special Nanos have no progression charge.
+        if (nanoMissionLevel <= 0 || startingLevel <= nanoMissionLevel) {
+            fusionMatterCost = Missions::AvatarGrowth[costLevel].at("m_iReqBlob_NanoCreate");
+            if (fusionMatterCost < 0)
+                return false;
+        }
+    }
 
     // Mark ownership before updateFusionMatter() looks for the next missing
     // progression Nano. Without this ordering, data-driven gap recovery can
@@ -37,34 +60,28 @@ bool Nanos::prepareNanoReward(Player* plr, int16_t nanoID, bool spendfm) {
     // completed mission recursively.
     plr->Nanos[nanoID].iID = nanoID;
 
-    /*
-     * Spend the necessary Fusion Matter.
-     * A repaired character may be above the Nano's original progression tier,
-     * so derive the cost from the XDT starter mission instead of current level.
-     */
-    plr->level = level;
-    Items::setItemStats(plr);
-
-    if (spendfm) {
-        const int nanoMissionLevel = Missions::findNanoMissionLevel(nanoID);
-        const int costLevel = nanoMissionLevel > 0 ? nanoMissionLevel : plr->level - 1;
-        // A character already above this mission's progression level paid the
-        // threshold before its Nano ownership became malformed. Repair the
-        // missing Nano without charging that historical threshold twice.
-        if (nanoMissionLevel <= 0 || startingLevel <= nanoMissionLevel) {
-            plr->subtractCapped(CappedValueType::FUSIONMATTER,
-                (int)Missions::AvatarGrowth[costLevel]["m_iReqBlob_NanoCreate"]);
-        } else {
-            std::cout << "[INFO][NANO_MISSION] Preserved Fusion Matter while repairing nano "
-                      << nanoID << " for level " << startingLevel << " player "
-                      << plr->iID << std::endl;
-        }
+    if (progressionLevel > 0 && progressionLevel > plr->level) {
+        plr->level = progressionLevel;
+        Items::setItemStats(plr);
     }
+    plr->subtractCapped(CappedValueType::FUSIONMATTER, fusionMatterCost);
 #endif
 
     plr->Nanos[nanoID] = {};
     plr->Nanos[nanoID].iID = nanoID;
     plr->Nanos[nanoID].iStamina = 150;
+    return true;
+}
+
+bool Nanos::commitNanoReward(Player* player, int16_t nanoID, bool spendfm) {
+    if (player == nullptr || nanoID <= 0 || nanoID >= NANO_COUNT || !NanoTable.count(nanoID))
+        return false;
+    if (player->Nanos[nanoID].iID != 0)
+        return player->Nanos[nanoID].iID == nanoID;
+    Player staged = *player;
+    if (!prepareNanoReward(&staged, nanoID, spendfm) || !Database::updatePlayer(&staged))
+        return false;
+    *player = std::move(staged);
     return true;
 }
 
@@ -78,11 +95,13 @@ void Nanos::notifyNanoReward(CNSocket* sock, int16_t nanoID, int16_t slot) {
     resp.iPC_Level = plr->level;
     resp.iPC_FusionMatter = plr->fusionmatter;
 
-    if (plr->activeNano > 0 && plr->activeNano == nanoID)
-        summonNano(sock, -1); // just unsummon the nano to prevent infinite buffs
-
     Reborn::NanoCreateSuccess wireResp = Reborn::toWire(resp);
     sock->sendPacket(&wireResp, P_FE2CL_REP_PC_NANO_CREATE_SUCC, sizeof(wireResp));
+
+    // Special Nano ownership does not change another player's displayed level.
+    auto definition = NanoTable.find(nanoID);
+    if (definition != NanoTable.end() && definition->second.progressionLevel == 0)
+        return;
 
     /*
      * iPC_Level in NANO_CREATE_SUCC sets the player's level.
@@ -102,14 +121,14 @@ void Nanos::notifyNanoReward(CNSocket* sock, int16_t nanoID, int16_t slot) {
 
 bool Nanos::addNano(CNSocket* sock, int16_t nanoID, int16_t slot, bool spendfm) {
     Player* player = PlayerManager::getPlayer(sock);
-    if (player == nullptr)
+    if (player == nullptr || nanoID <= 0 || nanoID >= NANO_COUNT || !NanoTable.count(nanoID))
         return false;
-    Player staged = *player;
-    if (!prepareNanoReward(&staged, nanoID, spendfm) || !Database::updatePlayer(&staged))
+    if (player->Nanos[nanoID].iID != 0)
+        return player->Nanos[nanoID].iID == nanoID;
+    if (!commitNanoReward(player, nanoID, spendfm))
         return false;
-    *player = std::move(staged);
     notifyNanoReward(sock, nanoID, slot);
-    if (spendfm)
+    if (spendfm && NanoTable.at(nanoID).progressionLevel > 0)
         Missions::updateFusionMatter(sock);
     return true;
 }
@@ -155,25 +174,14 @@ void Nanos::summonNano(CNSocket *sock, int slot, bool silent) {
     PlayerManager::sendToViewable(sock, pkt1, P_FE2CL_NANO_ACTIVE);
 }
 
-static void setNanoSkill(CNSocket* sock, sP_CL2FE_REQ_NANO_TUNE* skill) {
-    if (skill == nullptr || skill->iNanoID <= 0 || skill->iNanoID >= NANO_COUNT)
-        return;
+static bool prepareNanoTune(Player* plr, const sP_CL2FE_REQ_NANO_TUNE& request,
+    Reborn::NanoTuneSuccess& response) {
+    if (plr == nullptr || plr->isTrading || request.iNanoID <= 0 || request.iNanoID >= NANO_COUNT
+        || plr->Nanos[request.iNanoID].iID != request.iNanoID)
+        return false;
 
-    Player *plr = PlayerManager::getPlayer(sock);
-    auto fail = [&]() {
-        INITSTRUCT(sP_FE2CL_REP_NANO_TUNE_FAIL, response);
-        response.iPC_ID = plr->iID;
-        response.iErrorCode = 1;
-        sock->sendPacket(response, P_FE2CL_REP_NANO_TUNE_FAIL);
-    };
-
-    if (plr->Nanos[skill->iNanoID].iID != skill->iNanoID) {
-        fail();
-        return;
-    }
-
-    auto nanoData = NanoTable.find(skill->iNanoID);
-    auto tuning = NanoTunings.find(skill->iTuneID);
+    auto nanoData = NanoTable.find(request.iNanoID);
+    auto tuning = NanoTunings.find(request.iTuneID);
     auto ability = tuning == NanoTunings.end() ? Abilities::SkillTable.end()
         : Abilities::SkillTable.find(tuning->second.skillId);
     if (nanoData == NanoTable.end() || tuning == NanoTunings.end()
@@ -181,54 +189,45 @@ static void setNanoSkill(CNSocket* sock, sP_CL2FE_REQ_NANO_TUNE* skill) {
         || tuning->second.reqItemCount < 0
         || (tuning->second.reqItemCount > 0 && tuning->second.reqItems <= 0)
         || std::find(nanoData->second.tunes.begin(), nanoData->second.tunes.end(),
-            skill->iTuneID) == nanoData->second.tunes.end()
-        || plr->Nanos[skill->iNanoID].iSkillID == tuning->second.skillId) {
-        fail();
-        return;
-    }
+            request.iTuneID) == nanoData->second.tunes.end()
+        || plr->Nanos[request.iNanoID].iSkillID == tuning->second.skillId)
+        return false;
 
     // The client intentionally sends an all-zero material array for a Nano's
     // first, free power selection. Later retunes must pay the authoritative
     // XDT costs and provide enough unique, matching inventory stacks.
-    const bool initialTune = plr->Nanos[skill->iNanoID].iSkillID == 0;
+    const bool initialTune = plr->Nanos[request.iNanoID].iSkillID == 0;
     int fusionMatterCost = 0;
     std::vector<int> materialSlots;
     if (!initialTune) {
-        if (plr->level < 0 || static_cast<size_t>(plr->level) >= std::size(Missions::AvatarGrowth)) {
-            fail();
-            return;
-        }
+        if (plr->level < 0 || static_cast<size_t>(plr->level) >= std::size(Missions::AvatarGrowth))
+            return false;
         fusionMatterCost = Missions::AvatarGrowth[plr->level]["m_iReqBlob_NanoTune"];
-        if (fusionMatterCost < 0 || plr->fusionmatter < fusionMatterCost) {
-            fail();
-            return;
-        }
+        if (fusionMatterCost < 0 || plr->fusionmatter < fusionMatterCost)
+            return false;
 
         std::set<int> uniqueSlots;
         int64_t availableMaterials = 0;
-        for (int i = 0; i < 10; i++) {
-            const int slot = skill->aiNeedItemSlotNum[i];
+        for (int i = 0; tuning->second.reqItemCount > 0 && i < 10; i++) {
+            const int slot = request.aiNeedItemSlotNum[i];
             if (slot < 0 || slot >= AINVEN_COUNT || !uniqueSlots.insert(slot).second)
                 continue;
             const sItemBase& item = plr->Inven[slot];
-            if (item.iType == 7 && item.iID == tuning->second.reqItems && item.iOpt > 0) {
+            if (item.iType == 7 && item.iID == tuning->second.reqItems && item.iOpt > 0
+                && !Items::isExpired(item, getTimestamp())
+                && !RebornFeatures::isInventorySlotLocked(plr, slot)) {
                 materialSlots.push_back(slot);
                 availableMaterials += item.iOpt;
             }
         }
-        if (availableMaterials < tuning->second.reqItemCount) {
-            fail();
-            return;
-        }
+        if (availableMaterials < tuning->second.reqItemCount)
+            return false;
     }
 
-    if (plr->activeNano == skill->iNanoID)
-        summonNano(sock, -1); // prevent stale passive buffs
-
-    INITSTRUCT(sP_FE2CL_REP_NANO_TUNE_SUCC, resp);
-    std::fill(std::begin(resp.aiItemSlotNum), std::end(resp.aiItemSlotNum), -1);
-    resp.iNanoID = skill->iNanoID;
-    resp.iSkillID = tuning->second.skillId;
+    response = {};
+    std::fill(std::begin(response.aiItemSlotNum), std::end(response.aiItemSlotNum), -1);
+    response.iNanoID = request.iNanoID;
+    response.iSkillID = tuning->second.skillId;
 
     int remainingMaterials = initialTune ? 0 : tuning->second.reqItemCount;
     size_t responseItem = 0;
@@ -239,23 +238,52 @@ static void setNanoSkill(CNSocket* sock, sP_CL2FE_REQ_NANO_TUNE* skill) {
         remainingMaterials -= consumed;
         if (item.iOpt == 0)
             item = {};
-        resp.aiItemSlotNum[responseItem] = slot;
-        resp.aItem[responseItem] = item;
+        response.aiItemSlotNum[responseItem] = slot;
+        response.aItem[responseItem] = Reborn::toWire(item);
         responseItem++;
         if (remainingMaterials == 0)
             break;
     }
 
     plr->subtractCapped(CappedValueType::FUSIONMATTER, fusionMatterCost);
-    plr->Nanos[skill->iNanoID].iSkillID = tuning->second.skillId;
-    resp.iPC_FusionMatter = plr->fusionmatter;
+    plr->Nanos[request.iNanoID].iSkillID = tuning->second.skillId;
+    response.iPC_FusionMatter = plr->fusionmatter;
+    return true;
+}
 
-    Reborn::NanoTuneSuccess wireResp = Reborn::toWire(resp);
-    sock->sendPacket(&wireResp, P_FE2CL_REP_NANO_TUNE_SUCC, sizeof(wireResp));
+bool Nanos::tuneNano(Player* player, const sP_CL2FE_REQ_NANO_TUNE& request,
+    Reborn::NanoTuneSuccess& response) {
+    if (player == nullptr)
+        return false;
+    Player staged = *player;
+    if (!prepareNanoTune(&staged, request, response) || !Database::updatePlayer(&staged))
+        return false;
+    *player = std::move(staged);
+    return true;
+}
+
+static void setNanoSkill(CNSocket* sock, sP_CL2FE_REQ_NANO_TUNE* skill) {
+    Player* player = PlayerManager::getPlayer(sock);
+    if (player == nullptr || skill == nullptr)
+        return;
+    const bool wasActive = player->activeNano > 0 && player->activeNano == skill->iNanoID;
+    Reborn::NanoTuneSuccess response = {};
+    if (!Nanos::tuneNano(player, *skill, response)) {
+        INITSTRUCT(sP_FE2CL_REP_NANO_TUNE_FAIL, failure);
+        failure.iPC_ID = player->iID;
+        failure.iErrorCode = 1;
+        sock->sendPacket(failure, P_FE2CL_REP_NANO_TUNE_FAIL);
+        return;
+    }
+
+    // No live buff, active-Nano or client change is published on save failure.
+    if (wasActive)
+        summonNano(sock, -1);
+    sock->sendPacket(response, P_FE2CL_REP_NANO_TUNE_SUCC);
 
     DEBUGLOG(
-        std::cout << PlayerManager::getPlayerName(plr) << " set skill id "
-                  << tuning->second.skillId << " for nano: " << skill->iNanoID << std::endl;
+        std::cout << PlayerManager::getPlayerName(player) << " set skill id "
+                  << response.iSkillID << " for nano: " << skill->iNanoID << std::endl;
     )
 }
 
@@ -416,10 +444,18 @@ static void nanoSkillSetHandler(CNSocket* sock, CNPacketData* data) {
 }
 
 static void nanoSkillSetGMHandler(CNSocket* sock, CNPacketData* data) {
-    if (PlayerManager::getPlayer(sock)->accountLevel > CN_ACCOUNT_LEVEL__GM)
+    Player* player = PlayerManager::getPlayer(sock);
+    if (player == nullptr || player->accountLevel > CN_ACCOUNT_LEVEL__GM)
         return;
-    auto skillGM = (sP_CL2FE_REQ_NANO_TUNE*)data->buf;
-    setNanoSkill(sock, skillGM);
+    // This legacy GM message is only four bytes, unlike the 44-byte tune
+    // request. Preserve its existing numeric selection without reading a
+    // nonexistent material-slot tail on a retune.
+    auto skillGM = (sP_CL2FE_REQ_PC_GIVE_NANO_SKILL*)data->buf;
+    sP_CL2FE_REQ_NANO_TUNE request = {};
+    request.iNanoID = skillGM->iNanoID;
+    request.iTuneID = skillGM->iNanoSkillID;
+    std::fill(std::begin(request.aiNeedItemSlotNum), std::end(request.aiNeedItemSlotNum), -1);
+    setNanoSkill(sock, &request);
 }
 
 static void nanoRecallRegisterHandler(CNSocket* sock, CNPacketData* data) {

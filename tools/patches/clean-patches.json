@@ -3,12 +3,12 @@
   "base_build": "2026-09-01-px1",
   "base_sha256": "2124d26b4411ca00958eadefde00d9a211d8bf289392e79b6744a90a5ac02372",
   "output_filename": "reborn-client.js",
-  "output_sha256": "c63f53d81bad8f41ab150bd93ff037b28be10720e4248fcc69a03e69ededf36d",
-  "header": "import {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
+  "output_sha256": "c06ddc4af2f46ce67119988e886a0e5da2437a01698a2cdcca667c2b0d5f8a9f",
+  "header": "import {nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
   "groups": [
     {
       "name": "01-core-gameplay",
-      "count": 39
+      "count": 38
     },
     {
       "name": "02-nano-emotes",
@@ -24,7 +24,7 @@
     },
     {
       "name": "05-core-adaptations",
-      "count": 198
+      "count": 196
     },
     {
       "name": "06-ui-fixes",
@@ -191,12 +191,8 @@
       "count": 3
     },
     {
-      "name": "48-far-player-load",
-      "count": 1
-    },
-    {
       "name": "49-bugfix-b170",
-      "count": 16
+      "count": 14
     },
     {
       "name": "51-mystuff-swap-perf",
@@ -255,8 +251,16 @@
       "count": 2
     },
     {
+      "name": "64-fix-graphics-and-streamer",
+      "count": 6
+    },
+    {
       "name": "65-tutorial-and-future-skip",
       "count": 4
+    },
+    {
+      "name": "66-special-nanos-lee",
+      "count": 25
     }
   ],
   "ops": [
@@ -4153,7 +4157,157 @@
       "count": 1,
       "old": "window.FFClient={Screens:fn,CONFIG:pi,Toon:ne,Eyes:Bi.Eyes,HitFeel:Rzt,Recoil:Yh,JumpAnim:ah,MeleeAnim:Yo,Textures:F,backend:eo,setBackend:sI,engine:fet,Input:Qt,npcRow:pn,loadNpcXdt:Ql,trailInfo:HOe};",
       "new": "window.FFClient={Screens:fn,CONFIG:pi,Toon:ne,Eyes:Bi.Eyes,HitFeel:Rzt,Recoil:Yh,JumpAnim:ah,MeleeAnim:Yo,Textures:F,backend:eo,setBackend:sI,engine:fet,Input:Qt,npcRow:pn,loadNpcXdt:Ql,trailInfo:HOe};installSkipTutorial({FFClient:window.FFClient,Audio:X,Codec:zt,Loading:Re,State:Aa,Screens:fn,Textures:F,Input:Qt,openGuide,sliceBox:rt});"
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "as.prototype.load=function(i,t){var e=this;",
+      "new": "as.prototype.load=function(i,t){i=specialNanoSpec(i);var e=this;",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "s._applyDoc(e,v,r,i),v.root.updateMatrixWorld(!0);",
+      "new": "s._applyDoc(e,v,r,i),prepareSpecialNanoModel(s),v.root.updateMatrixWorld(!0);",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "n._applyDoc(e,f,!1,i),f.root.updateMatrixWorld(!0);",
+      "new": "n._applyDoc(e,f,!1,i),prepareSpecialNanoModel(n),f.root.updateMatrixWorld(!0);",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "function Li(i,t,e,n){if(n)return\"@\"+n;let s=fhe(i,t);",
+      "new": "function Li(i,t,e,n){if(n)return\"@\"+n;let custom=specialNanoIcon(i,t);if(custom)return custom;let s=fhe(i,t);",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "function Sd(i){if(!Cs)return[];let t=i===void 0?wc():i|0,e=[];for(let n of Object.keys(Cs.nanos).map(Number).filter(Number.isInteger).sort(FFNanoBook.order)){let s=Cs.nanos[String(n)];s&&n>0&&((s.group|0)<0||(s.group|0)===0&&t>=0&&(s.level|0)>t||e.push(n))}return e}",
+      "new": "function Sd(i,bank){if(!Cs)return[];let t=i===void 0?wc():i|0,e=[];for(let n of Object.keys(Cs.nanos).map(Number).filter(Number.isInteger).sort(FFNanoBook.order)){let s=Cs.nanos[String(n)];nanoVisible(s,n,t,bank)&&e.push(n)}return e}",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "names:[\"LEVEL NANOS\",\"WORLD NANOS\",\"EVENT NANOS\",\"COMING SOON\"],sec(o){return o.comingSoon?3:(o.group|0)===0?0:(o.group|0)===2?2:1}",
+      "new": "names:[\"LEVEL NANOS\",\"WORLD NANOS\",\"EVENT NANOS\",\"SPECIAL NANOS\",\"COMING SOON\"],sec(o){return o.comingSoon?4:(o.group|0)<0?3:(o.group|0)===0?0:(o.group|0)===2?2:1}",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "caption(o,own){return o.comingSoon?\"SOON\":own?\"\":\"LV. \"+(o.level|0)}",
+      "new": "caption(o,own){return nanoBookCaption(o,own)}",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "tip(o){let n=o.name||\"Nano\";if(o.comingSoon)return n+\" - Coming Soon\";let d=String(o.desc||\"\");return n+\" - \"+[\"Level\",\"World\",\"Event\"][FFNanoBook.sec(o)]+\" Nano, LV. \"+(o.level|0)+(/^Obtained|login/.test(d)?\"\\n\"+d:\"\")}",
+      "new": "tip(o){return nanoBookTip(o)}",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "cnt=[0,0,0,0],tot=[0,0,0,0];for(let id of ids)",
+      "new": "cnt=[0,0,0,0,0],tot=[0,0,0,0,0];for(let id of ids)",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "h.s===3?String(tot[3]):cnt[h.s]+\" / \"+tot[h.s]",
+      "new": "h.s===4?String(tot[4]):cnt[h.s]+\" / \"+tot[h.s]",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "FFNanoBook.layout(Sd(),wS,XI).h",
+      "new": "FFNanoBook.layout(Sd(void 0,this.screen.ch.nanos&&this.screen.ch.nanos.bank),wS,XI).h",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "_paintNanos(){let t=this.screen.ch.nanos&&this.screen.ch.nanos.bank||[],e=Sd();",
+      "new": "_paintNanos(){let t=this.screen.ch.nanos&&this.screen.ch.nanos.bank||[],e=Sd(void 0,t);",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "_nanoClicked(t){let e=Sd()[t]|0;",
+      "new": "_nanoClicked(t){let e=Sd(void 0,this.screen.ch.nanos&&this.screen.ch.nanos.bank)[t]|0;",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "for(let o of Sd()){let a=Je(o);",
+      "new": "for(let o of Sd(void 0,r&&r.bank)){let a=Je(o);",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "this.slots=t.aNanoSlots.map(s=>s|0));let e=Sd();",
+      "new": "this.slots=t.aNanoSlots.map(s=>s|0));let e=Sd(void 0,this.bank);",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "_clicked(t){let e=Sd()[t]|0;",
+      "new": "_clicked(t){let e=Sd(void 0,this.bank)[t]|0;",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "iconPaths(){let t=[];for(let e of Sd()){",
+      "new": "iconPaths(){let t=[];for(let e of Sd(void 0,this.bank)){",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "let o=t|0;if(o>108)for(let d=0;d<3;d++){let p=qE(r.tunes[d]);if(p&&p.skillId===o){o=r.tunes[d]|0;break}}let a=0;",
+      "new": "let o=resolveNanoTune(r,t|0,qE);let a=0;",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "f.itemRatio[p]=_/m.iTuneItemCnt,f.itemText[p]=_+\" / \"+m.iTuneItemCnt",
+      "new": "f.itemRatio[p]=m.iTuneItemCnt>0?_/m.iTuneItemCnt:1,f.itemText[p]=m.iTuneItemCnt>0?_+\" / \"+m.iTuneItemCnt:\"Not required\"",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "l.itemCaption.textContent=t.arrTuneInfo[r].strTuneItem,l.fm.set(e.fmRatio[r],e.fmText[r]),l.item.set(e.itemRatio[r],e.itemText[r])",
+      "new": "l.itemCaption.textContent=t.arrTuneInfo[r].iTuneItemCnt>0?t.arrTuneInfo[r].strTuneItem:\"MATERIAL\",l.fm.set(e.fmRatio[r],e.fmText[r]),l.item.set(t.arrTuneInfo[r].iTuneItemCnt>0?e.itemRatio[r]:0,e.itemText[r])",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "if(s&&s.nanoId===n){s.stamina=r?r.stamina:s.stamina;return}",
+      "new": "if(s&&s.nanoId===n){s.stamina=r?r.stamina:s.stamina;if(r&&(s.skill|0)!==(r.skill|0)){s.skill=r.skill|0;let row=Je(n);row&&yye(s.model,row,s.skill,!1)}return}",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "this.fx.push(o),Ss.load(hye,cye(t)).then(a=>{",
+      "new": "this.fx.push(o),Promise.resolve(t>=Ss.CUSTOM_BASE?gFt():null).then(()=>Ss.load(hye,cye(t))).then(a=>{",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "return this.live.push(o),Ss.load(o0e,l0e(t)).then(a=>{",
+      "new": "return this.live.push(o),Promise.resolve(t>=Ss.CUSTOM_BASE?gFt():null).then(()=>Ss.load(o0e,l0e(t))).then(a=>{",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "this.model.onSound=s=>this._clipSound(s);let n=Je(this.iNano);",
+      "new": "this.model.onSound=s=>this._clipSound(s),this.model.onEffect=(s,r,o)=>playSpecialNanoEffect(this.fx,this.model,s,o);let n=Je(this.iNano);",
+      "count": 1
+    },
+    {
+      "group": "66-special-nanos-lee",
+      "old": "let t=this.world.camera,e=this.model.group.position,n=BRe*.6",
+      "new": "if(this.iNano===41)return frameLeePreview(this.world.camera,this.model.group.position,this._camYaw);let t=this.world.camera,e=this.model.group.position,n=BRe*.6",
+      "count": 1
     }
   ],
-  "total_ops": 649
+  "total_ops": 674
 }

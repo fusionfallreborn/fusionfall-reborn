@@ -113,12 +113,38 @@ static SkillResult handleSkillLeech(SkillData* skill, int power, ICombatant* sou
     result.Damage.iDamage = dealt;
     result.Damage.iHP = target->getCurrentHP();
 
-    result.Heal.eCT = result.Damage.eCT;
-    result.Heal.iID = result.Damage.iID;
+    result.Heal.eCT = source->getCharType();
+    result.Heal.iID = source->getID();
     result.Heal.iHealHP = healed;
     result.Heal.iHP = source->getCurrentHP();
 
     return SkillResult(sizeof(sSkillResult_Leech), &result);
+}
+
+bool Abilities::auditNanoLeech() {
+    auto skill = SkillTable.find(51); // Lee Kanker's existing Deadly Kiss tuning.
+    if (skill == SkillTable.end() || skill->second.skillType != SkillType::BLOODSUCKING)
+        return false;
+    Player caster;
+    caster.iID = 2300041;
+    caster.HP = 500;
+    caster.maxHP = 1000;
+    CombatNPC target(0, 0, 0, 0, 0, 1, 2300042, 1000);
+    target.hp = 1000;
+    SkillResult encoded = handleSkillLeech(&skill->second, 0, &caster, &target);
+    if (encoded.size != sizeof(sSkillResult_Leech))
+        return false;
+    sSkillResult_Leech decoded = {};
+    std::memcpy(&decoded, encoded.payload, sizeof(decoded));
+    const bool passed = decoded.Heal.eCT == caster.getCharType()
+        && decoded.Heal.iID == caster.iID && decoded.Heal.iHealHP == 300
+        && decoded.Heal.iHP == 800 && caster.HP == 800
+        && decoded.Damage.eCT == target.getCharType() && decoded.Damage.iID == target.id
+        && decoded.Damage.iDamage == 600 && decoded.Damage.iHP == 400 && target.hp == 400;
+    std::cout << (passed ? "[PASS]" : "[FAIL]")
+        << "[REBORN][NANO_AUDIT] Deadly Kiss serialized heal recipient and damage target"
+        << std::endl;
+    return passed;
 }
 
 static SkillResult handleSkillBuff(SkillData* skill, int power, ICombatant* source, ICombatant* target) {

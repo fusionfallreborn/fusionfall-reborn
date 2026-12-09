@@ -61,8 +61,9 @@ This repository contains **only** the local game stack (**no public website file
 
 ### Key Gameplay Features
 
-- **Pure Classic FusionFall Reborn (Base Experience):** Levels **1–36** fully unlocked (`contentcap=36`), covering the Future and the Past, all 296 warps, 10 S.C.A.M.P.E.R. stops, 35 Monkey Skyway stops, 32 Infected Zone races, 138 instances, 840 crates, 348 eggs, 42 Nanos, and 2,636 mission task rows, with **no** unfaithful overhaul mods mixed in.
+- **Pure Classic FusionFall Reborn (Base Experience):** Levels **1–36** fully unlocked (`contentcap=36`), covering the Future and the Past, all 296 warps, 10 S.C.A.M.P.E.R. stops, 35 Monkey Skyway stops, 32 Infected Zone races, 138 instances, 840 crates, 348 eggs, 41 defined playable Nano IDs, and 2,636 mission task rows, with **no** unfaithful overhaul mods mixed in.
 - **229 Synced Monster Cards (IDs 1–250):** 1:1 parity between `server/tdata/xdt.json` and client tables (`9` bosses at 25 kills, `77` Mob Leaders at 50 kills, `143` normal mobs at 250 kills), plus live card search and lazy DOM rendering.
+- **December Nano Port: Lee Kanker:** Correct three-power selection, original animated model, recovered December portraits and effects, an owned **SPECIAL NANOS** book section, and transactional grants/retuning. Special Nano IDs preserve character level and Fusion Matter. Lee uses the existing GM grant; see [the feature guide](docs/DECEMBER-NANO-PORT.md) for access, provenance and validation.
 - **Base-Game Bug Fixes & Parity Backports:**
   - **Classic `~` Skip Tutorial & Skip Future UI:** Press **`~`** (tilde/backquote) inside Dexter's Ship, the 3D Tutorial, or the Future overworld for an authentic FusionFall `systemDialogBox` popup to **Skip Tutorial** (start in Future Sector V at Level 1 with Buttercup) or **Skip to Past / Skip Future** (jump to Level 4 with Buttercup, Numbuh Two, Eddy, and Eduardo + one-click warp to the Time Lab to pick your guide). Configurable via `allowskipfuture=true` in `server.ini`.
   - Fixed HQ desktop GPU toon shader (`ToonMaterial` GLSL `ffTexHQ`), `TOON OUTLINE` toggle in **Options → Graphics**, Nano model loading, and full in-world HUD styling.

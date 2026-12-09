@@ -1,0 +1,70 @@
+{
+  "1": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_34.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_34.png"
+  },
+  "2": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_28.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_28.png"
+  },
+  "3": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_20.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_20.png"
+  },
+  "4": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_01.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_01.png"
+  },
+  "5": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_07.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_07.png"
+  },
+  "6": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_33.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_33.png"
+  },
+  "7": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_17.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_17.png"
+  },
+  "8": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_03.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_03.png"
+  },
+  "9": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_19.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_19.png"
+  },
+  "10": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_25.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_25.png"
+  },
+  "11": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_06.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_06.png"
+  },
+  "12": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_31.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_31.png"
+  },
+  "14": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_14.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_14.png"
+  },
+  "15": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_35.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_35.png"
+  },
+  "40": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_41.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_41.png"
+  },
+  "41": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_42.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_42.png"
+  },
+  "42": {
+    "normal": "overlays/custom/nano-expansion/icons/nanoicon_43.png",
+    "locked": "overlays/custom/nano-expansion/icons/nanoready_43.png"
+  }
+}

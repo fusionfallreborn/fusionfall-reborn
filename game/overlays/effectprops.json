@@ -1,1 +1,306 @@
-{}
+{
+  "14101": {
+    "name": "Lee Kanker kiss",
+    "base": 488,
+    "nif": false,
+    "script": {
+      "maxTimer": 0.6,
+      "longestLifeTime": 0.9
+    },
+    "layers": {
+      "0": {
+        "off": true
+      },
+      "1": {
+        "shift": {
+          "x": 0,
+          "y": -0.5,
+          "z": 0
+        },
+        "ctrl": {
+          "numberPerGeneration": 2,
+          "generationsPerSecond": 8,
+          "randomPosition": 0.06,
+          "randomAngle": 0.7,
+          "randomVelocity": 0.3,
+          "lifeTime": 0.9,
+          "initialSize": 0.5,
+          "total": 12,
+          "initVelocity": {
+            "x": 0.011,
+            "y": 0.3,
+            "z": 0.011
+          }
+        },
+        "emitter": {
+          "minEnergy": 0.9,
+          "maxEnergy": 0.9
+        },
+        "animator": {
+          "force": {
+            "x": 0,
+            "y": 0.2,
+            "z": 0
+          },
+          "colors": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0.3,
+              0.55,
+              1
+            ],
+            [
+              0.9,
+              0.15,
+              0.4,
+              1
+            ],
+            [
+              0.45,
+              0.05,
+              0.2,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "add": [
+      {
+        "from": 438,
+        "layer": 3,
+        "ctrl": {
+          "initialSize": 0.6
+        },
+        "animator": {
+          "colors": [
+            [
+              1,
+              0.25,
+              0.5,
+              1
+            ],
+            [
+              1,
+              0.45,
+              0.65,
+              1
+            ],
+            [
+              0.7,
+              0.25,
+              0.42,
+              1
+            ],
+            [
+              0.3,
+              0.08,
+              0.16,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "from": 55,
+        "layer": 1,
+        "ctrl": {
+          "randomPosition": 0.1,
+          "total": 8
+        }
+      }
+    ]
+  },
+  "14102": {
+    "name": "Lee Kanker smash",
+    "base": 489,
+    "scale": 0.4,
+    "nif": false,
+    "layers": {
+      "0": {
+        "shift": {
+          "x": 0,
+          "y": 0.02,
+          "z": 0.35
+        }
+      },
+      "1": {
+        "shift": {
+          "x": 0,
+          "y": 0.02,
+          "z": 0.35
+        }
+      },
+      "2": {
+        "shift": {
+          "x": 0,
+          "y": 0.02,
+          "z": 0.35
+        }
+      }
+    },
+    "add": [
+      {
+        "from": 365,
+        "layer": 1,
+        "shift": {
+          "x": 0,
+          "y": 0.1,
+          "z": 0
+        }
+      },
+      {
+        "from": 365,
+        "layer": 2,
+        "shift": {
+          "x": 0,
+          "y": 0.1,
+          "z": 0
+        }
+      },
+      {
+        "from": 365,
+        "layer": 3,
+        "shift": {
+          "x": 0,
+          "y": 0.1,
+          "z": 0
+        }
+      },
+      {
+        "from": 365,
+        "layer": 5,
+        "shift": {
+          "x": 0,
+          "y": 0.1,
+          "z": 0
+        }
+      }
+    ]
+  },
+  "14103": {
+    "name": "Lee Kanker greedy grab",
+    "base": 488,
+    "nif": false,
+    "script": {
+      "maxTimer": 0.4,
+      "longestLifeTime": 0.45
+    },
+    "layers": {
+      "0": {
+        "shift": {
+          "x": 0,
+          "y": -0.2,
+          "z": 0
+        },
+        "ctrl": {
+          "genType": 1,
+          "numberPerGeneration": 3,
+          "generationsPerSecond": 10,
+          "randomPosition": 0.26,
+          "randomAngle": 0,
+          "randomVelocity": 0.35,
+          "lifeTime": 0.45,
+          "total": 12,
+          "initVelocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "emitter": {
+          "minEnergy": 0.45,
+          "maxEnergy": 0.45,
+          "worldSpace": false
+        },
+        "animator": {
+          "sizeGrow": -0.9,
+          "force": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "1": {
+        "shift": {
+          "x": 0,
+          "y": -0.5,
+          "z": 0
+        },
+        "ctrl": {
+          "genType": 1,
+          "numberPerGeneration": 2,
+          "generationsPerSecond": 10,
+          "randomPosition": 0.26,
+          "randomAngle": 0,
+          "randomVelocity": 0.35,
+          "lifeTime": 0.45,
+          "initialSize": 0.45,
+          "total": 8,
+          "initVelocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "emitter": {
+          "minEnergy": 0.45,
+          "maxEnergy": 0.45,
+          "worldSpace": false
+        },
+        "animator": {
+          "sizeGrow": -0.9,
+          "force": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      }
+    }
+  },
+  "14104": {
+    "name": "Lee Kanker greedy grab, got it",
+    "base": 55,
+    "nif": false,
+    "layers": {
+      "0": {
+        "off": true
+      },
+      "1": {
+        "ctrl": {
+          "randomPosition": 0.06,
+          "total": 6
+        }
+      }
+    },
+    "add": [
+      {
+        "from": 365,
+        "layer": 1,
+        "ctrl": {
+          "initialSize": 0.5
+        }
+      }
+    ]
+  }
+}

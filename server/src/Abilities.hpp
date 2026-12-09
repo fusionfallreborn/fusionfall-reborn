@@ -116,4 +116,5 @@ namespace Abilities {
     bool isTargetReachable(ICombatant*, ICombatant*);
     std::vector<ICombatant*> matchTargets(ICombatant*, SkillData*, int, int32_t*);
     int getCSTBFromST(SkillType skillType);
+    bool auditNanoLeech();
 }

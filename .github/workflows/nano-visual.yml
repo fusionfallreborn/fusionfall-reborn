@@ -1,0 +1,62 @@
+name: Nano gameplay and visual checks
+
+on:
+  push:
+    branches: [main, 'december/**']
+    paths:
+      - 'game/**'
+      - 'server/**'
+      - 'tools/**'
+      - '.github/workflows/nano-visual.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nano-visual-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  nano:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify client and repository
+        run: |
+          python3 -B tools/verify-integrity.py
+          python3 -B tools/security-scan.py
+          python3 -B tools/rebuild-client-bundle.py --verify
+          node --test tools/test-special-nanos.mjs
+      - name: Build the real game server
+        run: make -C server -j2 CC=gcc CXX=g++ PROTOCOL_VERSION=1013
+      - name: Run Nano transaction and progression checks
+        working-directory: server
+        run: ./bin/fusion --audit-nano-login
+      - name: Install browser test dependencies
+        run: |
+          python3 -m pip install playwright==1.62.0 bcrypt==4.3.0
+          python3 -m playwright install --with-deps chromium
+      - name: Check the real client against a disposable local server
+        run: python3 -B tools/nano-visual-test.py --output test-results/nano
+      - name: Upload screenshots and test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nano-visual-${{ github.sha }}
+          path: |
+            test-results/nano/*.png
+            test-results/nano/*.json
+            test-results/nano/*.log
+            test-results/nano/*.html
+          if-no-files-found: warn
+          retention-days: 14

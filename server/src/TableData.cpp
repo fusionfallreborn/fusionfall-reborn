@@ -17,6 +17,7 @@
 #include <fstream>
 #include <sstream>
 #include <cmath>
+#include <iterator>
 
 using namespace TableData;
 
@@ -271,11 +272,22 @@ static void loadXDT(json& xdtData) {
         json nanoInfo = xdtData["m_pNanoTable"]["m_pNanoData"];
         for (json::iterator _nano = nanoInfo.begin(); _nano != nanoInfo.end(); _nano++) {
             auto nano = _nano.value();
-            NanoData nanoData;
+            const int nanoID = nano.at("m_iNanoNumber");
+            if (nanoID < 0 || nanoID >= NANO_COUNT || Nanos::NanoTable.count(nanoID))
+                throw TableException("Invalid or duplicate Nano ID " + std::to_string(nanoID));
+
+            NanoData nanoData = {};
             nanoData.style = nano["m_iStyle"];
             for (size_t i = 0; i < nanoData.tunes.size(); i++)
                 nanoData.tunes[i] = nano["m_iTune"][i];
-            Nanos::NanoTable[Nanos::NanoTable.size()] = nanoData;
+            const int nanoGroup = nano.value("m_iNanoGroup", -1);
+            const int nanoLevel = nano.value("m_iNanoLevel", -1);
+            if (nanoID != 0 && nanoGroup == 0) {
+                if (nanoLevel <= 0 || nanoLevel >= static_cast<int>(std::size(Missions::AvatarGrowth)))
+                    throw TableException("Invalid progression level for Nano " + std::to_string(nanoID));
+                nanoData.progressionLevel = nanoLevel;
+            }
+            Nanos::NanoTable.emplace(nanoID, nanoData);
         }
 
         std::cout << "[INFO] Loaded " << Nanos::NanoTable.size() << " nanos" << std::endl;
@@ -290,7 +302,7 @@ static void loadXDT(json& xdtData) {
             Nanos::NanoTunings[nano["m_iTuneNumber"]] = nanoData;
         }
 
-        std::cout << "[INFO] Loaded " << Nanos::NanoTable.size() << " nano tunings" << std::endl;
+        std::cout << "[INFO] Loaded " << Nanos::NanoTunings.size() << " nano tunings" << std::endl;
 
         // load nano powers
         json skills = xdtData["m_pSkillTable"]["m_pSkillData"];

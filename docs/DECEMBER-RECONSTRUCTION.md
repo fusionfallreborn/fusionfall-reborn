@@ -28,6 +28,8 @@ The separate **Resource Library** ZIP contains the native package tree, the cata
 
 ## First playable feature
 
+Run `python scripts/build-december-art.py --verify <resource-library.zip>` to reproduce the index and compare all 861 native packages used by it with the source checkout. Omit `--verify` to write the files.
+
 The asset loader resolves 5,620 named December UI paths and 17 pairs of normal and locked Nano portraits. The Monster Card album uses the native custom portrait pack for 74 primary NPC types represented in the playable card table. December portraits have transparency. A separate district image supplies the scenery. The catalogue identifies ten named district backgrounds, including the default. They cover the existing district assignments for 43 of 229 cards. The remaining cards use the inherited backdrop lookup. The recovered December card table supplies NPC and reward data but omits the per-card district field, so historical district assignments still need independent evidence.
 
 ![Monster Card album on localhost](screenshots/december-card-album.jpg)

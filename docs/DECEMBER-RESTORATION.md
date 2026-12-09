@@ -1,6 +1,6 @@
-# December reconstruction v1.1.0
+# December reconstruction v1.1.1
 
-The Windows release runs entirely on localhost. Extract **FusionFall-Reborn-December-v1.1.0-win64.zip**, open **FusionFall Reborn.exe**, and choose **Play**. The archive includes all 4,689 recovered package bodies and the full 6,577-entry catalogue. The client loads 270 complete December containers on demand, with local September fallbacks for the remaining 122.
+The Windows release runs entirely on localhost. Extract **FusionFall-Reborn-December-v1.1.1-win64.zip**, open **FusionFall Reborn.exe**, and choose **Play**. The archive includes all 4,689 recovered package bodies and the full 6,577-entry catalogue. The client loads 270 complete December containers on demand, with local September fallbacks for the remaining 122.
 
 ## What the ten references show
 
@@ -24,4 +24,4 @@ On a localhost save with GM commands enabled, use `/nano 42` for Frankie and `/i
 
 Replace `game/overlays/nanomodels/nano_42.json` with the verified rig, materials and animation data in the existing Nano overlay format. Preserve Nano 42 and tunes 1004–1006 so saved ownership and selected powers carry forward. The native mesh and texture key is `nano_frankie`. The source record is Build 6’s `ffr-data-00257-targeted-nano-resource.bin`, SHA-256 `a93190a2f717f7389e901e4a70636da6d59be9f5d5b92e96246b3f05e9ceebfc`.
 
-The [clean September repository](https://github.com/fusionfallreborn/fusionfall-reborn-september) preserves the original history and Windows release. The [recovery archives](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.1.0-december.2) contain additional client files, model exports and table comparisons. The [catalogue](december/catalogue.json) identifies every missing package individually.
+The [clean September repository](https://github.com/fusionfallreborn/fusionfall-reborn-september) preserves the original history and Windows release. The [recovery archives](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.1.1-december.2) contain additional client files, model exports and table comparisons. The [catalogue](december/catalogue.json) identifies every missing package individually.

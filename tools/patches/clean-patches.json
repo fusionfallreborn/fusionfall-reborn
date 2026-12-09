@@ -3,8 +3,8 @@
   "base_build": "2026-09-01-px1",
   "base_sha256": "2124d26b4411ca00958eadefde00d9a211d8bf289392e79b6744a90a5ac02372",
   "output_filename": "reborn-client.js",
-  "output_sha256": "ce713451076f988d55a5afa3359d455e0e0e1ee35954066cacfac6c88d41cf60",
-  "header": "import {bindDecemberActivities,openDecemberView,tickDecemberTitle} from \"../runtime/december-activities.js\";\nimport {spin,catchShot,spinOnCritical,tickSpin,clearSpin} from \"../runtime/december-combat.js\";\nimport {snowCover,snowBlend,footprints,iceSurface,winterUniforms,iceAt,winterTick,winterProp} from \"../runtime/december-winter.js\";\nimport {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {applyNanoBookSubset,nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
+  "output_sha256": "a0828b95afba1396642e781bd59d626738ed8b6b5c1974ff7afb2c5f7c74823d",
+  "header": "import {bindDecemberActivities,openDecemberView,tickDecemberTitle} from \"../runtime/december-activities.js\";\nimport {spin,catchShot,spinOnCritical,tickSpin,clearSpin} from \"../runtime/december-combat.js\";\nimport {groundCover,groundSnowUniforms,pavedLayer,snowBlend,footprints,iceSurface,winterUniforms,iceAt,winterTick,winterProp} from \"../runtime/december-winter.js\";\nimport {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {applyNanoBookSubset,nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
   "groups": [
     {
       "name": "01-core-gameplay",
@@ -297,6 +297,10 @@
     {
       "name": "73-restore-extended-bank-after-login",
       "count": 2
+    },
+    {
+      "name": "74-december-ground-snow",
+      "count": 12
     }
   ],
   "ops": [
@@ -4637,7 +4641,79 @@
       "new": "She(e,E.PCLoadData2CL),pendingBook.forEach(pkt=>applyNanoBookSubset(J(),pkt)),pendingBook=null,yMt(e,v?gMt(v):null)",
       "count": 1,
       "group": "73-restore-extended-bank-after-login"
+    },
+    {
+      "old": "function rwt(i,t,e,n,s){var r=!!s;function o(u){return(r&&s[u]?\"ffTileF\":\"ffTile\")+\"(uSplat\"+u+\", vUv * \"+Cne[u]+\")\"}",
+      "new": "function rwt(i,t,e,n,s,pavement){var r=!!s;function o(u){let tile=(r&&s[u]?\"ffTileF\":\"ffTile\")+\"(uSplat\"+u+\", vUv * \"+Cne[u]+\")\";return \"snowOnTile(\"+tile+\",cover.rgb,\"+(pavement[u]?\"paving\":\"cover.a\")+\")\"}",
+      "count": 1,
+      "group": "74-december-ground-snow"
+    },
+    {
+      "old": "snowCover,footprints,\"void main() {\",snowBlend",
+      "new": "groundCover,footprints,\"void main() {\",snowBlend,\"float paving=smoothstep(0.3,1.0,cover.a)*uSnowPave;\"",
+      "count": 1,
+      "group": "74-december-ground-snow"
+    },
+    {
+      "old": "i===\"decal\"?\"  c=mix(c,cover.rgb,cover.a);\":\"  c=mix(c,cover.rgb*clamp(dot(a,vec4(1.0)),0.0,1.0),cover.a);\",",
+      "new": "",
+      "count": 1,
+      "group": "74-december-ground-snow"
+    },
+    {
+      "old": "var Rt={...winterUniforms(O),uAlpha:",
+      "new": "var Rt={...groundSnowUniforms(O),uAlpha:",
+      "count": 1,
+      "group": "74-december-ground-snow"
+    },
+    {
+      "old": "rwt(bi,!!gt,ut,!!mt,ht)",
+      "new": "rwt(bi,!!gt,ut,!!mt,ht,Array.from({length:4},(_,channel)=>S[lt+channel]&&pavedLayer(S[lt+channel],st[lt+channel])))",
+      "count": 1,
+      "group": "74-december-ground-snow"
+    },
+    {
+      "old": "var m=[0,0,0];function _(y,v,E)",
+      "new": "var natural=i.map((layer,id)=>!pavedLayer(layer,t[id])),m=[0,0,0];function _(y,v,E)",
+      "count": 1,
+      "group": "74-december-ground-snow"
+    },
+    {
+      "old": "w=T*s;u=0,f=0,d=0;var b,M;",
+      "new": "w=T*s;u=0,f=0,d=0;var coverage=0,b,M;",
+      "count": 1,
+      "group": "74-december-ground-snow"
+    },
+    {
+      "old": "(u+=m[0]*M,f+=m[1]*M,d+=m[2]*M)",
+      "new": "(u+=m[0]*M,f+=m[1]*M,d+=m[2]*M,coverage+=natural[b]?M:0)",
+      "count": 1,
+      "group": "74-december-ground-snow"
+    },
+    {
+      "old": "u+=(C-u)*D,f+=(P-f)*D,d+=(R-d)*D)",
+      "new": "u+=(C-u)*D,f+=(P-f)*D,d+=(R-d)*D,coverage*=1-D)",
+      "count": 1,
+      "group": "74-december-ground-snow"
+    },
+    {
+      "old": "c[q]=u,c[q+1]=f,c[q+2]=d,c[q+3]=255",
+      "new": "c[q]=u,c[q+1]=f,c[q+2]=d,c[q+3]=Math.round(255*Math.min(1,coverage))",
+      "count": 1,
+      "group": "74-december-ground-snow"
+    },
+    {
+      "old": "c = mix(c, mix(texture2D(uBasemap, vUv).rgb,cover.rgb,cover.a), far);",
+      "new": "vec4 bm=texture2D(uBasemap,vUv); c=mix(c,snowOnTile(bm.rgb,cover.rgb,mix(paving,cover.a,bm.a)),far);",
+      "count": 1,
+      "group": "74-december-ground-snow"
+    },
+    {
+      "old": "if(st&&$){var J=re($.entry.asset,$.obj),gt=J&&J.m_TextureSettings?J.m_TextureSettings.m_FilterMode:1;gt===0&&(st.magFilter=mo,st.minFilter=mo,st.generateMipmaps=!1,st.needsUpdate=!0)}",
+      "new": "if(st){st.magFilter=ai;st.minFilter=wr;st.generateMipmaps=!0;st.anisotropy=4;st.needsUpdate=!0}",
+      "count": 1,
+      "group": "74-december-ground-snow"
     }
   ],
-  "total_ops": 723
+  "total_ops": 735
 }

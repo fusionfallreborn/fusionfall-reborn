@@ -1,5 +1,17 @@
 import {snowCover, iceSurface, propCover} from '../december/winter-shaders.js';
-export {snowCover, iceSurface, propCover};
+export {iceSurface, propCover};
+
+// Keep the captured drift and slope calculations. Sample only the fine tint
+// at a smaller world scale so a noise texel does not span a quarter metre.
+export const groundCover = snowCover.replace('wp.xz * 0.06', 'wp.xz * 0.12') + `
+vec3 snowOnTile(vec3 tile, vec3 tint, float mask) {
+  float detail = dot(tile, vec3(0.2126, 0.7152, 0.0722));
+  return mix(tile, tint * mix(0.86, 1.04, clamp(detail, 0.0, 1.0)), mask);
+}`;
+
+export function pavedLayer(layer, texture) {
+  return layer.mode !== 0 || /pav(?:e|ing)|asphalt|concrete|sidewalk|brick|cobble|road|street|metal/i.test(texture?.name || '');
+}
 
 // The client saved the shaders but not their runtime noise texture. Generate one
 // repeatable field for the GPU and the matching bilinear foot collision sample.
@@ -65,6 +77,35 @@ float decemberFootprint(vec2 xz) {
   return depth;
 }`;
 export const snowBlend = 'vec4 cover = ffSnowCover(vWorldPos,normalize(vNrm).y); cover.rgb *= 1.0 - 0.27 * decemberFootprint(vWorldPos.xz);';
+
+let groundUniforms;
+export function groundSnowUniforms(T) {
+  if (!groundUniforms) {
+    const base = winterUniforms(T);
+    // Ice collision uses the level-zero texture. Terrain needs mip levels so
+    // distant pixels average the grain over their screen footprint.
+    const resolution = size * 4;
+    const snow = new Uint8Array(resolution * resolution * 4);
+    const height = (x,z) => 0.65*smoothNoise(x,z,8) + 0.25*smoothNoise(x,z,4) + 0.1*smoothNoise(x,z,1);
+    for (let row=0; row<resolution; row++) for (let col=0; col<resolution; col++) {
+      const x=col/4, z=row/4, at=4*(row*resolution+col);
+      snow[at]=Math.round(255*height(x,z));
+      snow[at+1]=field[index(col,row)+1];
+      snow[at+2]=Math.round(128+127*(height(x+1,z)-height(x-1,z)));
+      snow[at+3]=Math.round(128+127*(height(x,z+1)-height(x,z-1)));
+    }
+    const noise = new T.DataTexture(snow,resolution,resolution,T.RGBAFormat);
+    noise.wrapS=noise.wrapT=T.RepeatWrapping;
+    noise.magFilter=T.LinearFilter;
+    noise.generateMipmaps = true;
+    noise.minFilter = T.LinearMipmapLinearFilter;
+    noise.anisotropy = 4;
+    noise.needsUpdate = true;
+    groundUniforms = {...base, uSnowNoise:{value:noise}, uSnowPave:{value:0.80},
+      uSnowPlant:{value:[0.55, 0.3, 0.045]}};
+  }
+  return groundUniforms;
+}
 
 const propMaterials = new WeakMap();
 export function winterProp(material, geometry, ranges, T) {

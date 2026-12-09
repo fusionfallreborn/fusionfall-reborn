@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.1 - Ground snow
+
+Ground snow preserves terrain and paving detail. Filtered snow grain and terrain weight maps reduce blur and stair-stepped edges when moving or viewing the ground at an angle.
+
 ## v1.1.0 — December restoration
 
 Playable localhost December build, Medal Book, titles, DexLabs, hourly events, winter, monster cards and captured packages. Frankie and two gauntlets use documented placeholders. [Feature and asset coverage](docs/DECEMBER-RESTORATION.md).

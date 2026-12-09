@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.0 — December restoration
+
+Playable localhost December build, Medal Book, titles, DexLabs, hourly events, winter, monster cards and captured packages. Frankie and two gauntlets use documented placeholders. [Feature and asset coverage](docs/DECEMBER-RESTORATION.md).
+
+
 All notable changes to **FusionFall Reborn (Open-Source Singleplayer & Local Server)** are documented here.
 
 ## [v1.0.1] - Classic `~` Skip Tutorial & Skip Future UI

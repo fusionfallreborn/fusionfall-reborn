@@ -1,7 +1,7 @@
 // Special Nanos share the ordinary server-owned bank, equipment and tuning
 // protocol. Their numeric IDs are not player levels or acquisition rules.
 const LEE_ID = 41;
-const LEE_ICON = 42;
+const SPECIAL_ICONS = new Set([42, 43]);
 const ICON_ROOT = '@overlays/custom/nano-expansion/icons/';
 
 export function ownsNano(bank, id) {
@@ -16,9 +16,9 @@ export function nanoVisible(row, id, levelCap, bank) {
 }
 
 export function specialNanoIcon(type, index) {
-  if ((index | 0) !== LEE_ICON) return '';
-  if ((type | 0) === 1) return ICON_ROOT + 'nanoicon_42.png';
-  if ((type | 0) === 5) return ICON_ROOT + 'nanoready_42.png';
+  if (!SPECIAL_ICONS.has(index | 0)) return '';
+  if ((type | 0) === 1) return ICON_ROOT + 'nanoicon_' + index + '.png';
+  if ((type | 0) === 5) return ICON_ROOT + 'nanoready_' + index + '.png';
   return '';
 }
 
@@ -121,4 +121,16 @@ export function playSpecialNanoEffect(pool, model, id, node) {
   };
   const at = follow();
   return at ? pool.spawn(id, at.x, at.y, at.z, {follow}) : null;
+}
+
+// The Reborn login packet carries IDs 0–41 inline. The shard sends the
+// remaining entries in two fixed-size Nano Book packets.
+export function applyNanoBookSubset(state, packet) {
+  if (!state || packet.bookSize !== 58 || ![42, 52].includes(packet.elementOffset)) return;
+  for (const [index, row] of packet.element.entries()) {
+    const slot = packet.elementOffset + index;
+    if (slot >= packet.bookSize) break;
+    if (row.iID === 0 || row.iID === slot)
+      state.bank[slot] = {id:row.iID, skill:row.iSkillID, stamina:row.iStamina};
+  }
 }

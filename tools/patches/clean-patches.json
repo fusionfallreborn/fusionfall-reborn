@@ -3,8 +3,8 @@
   "base_build": "2026-09-01-px1",
   "base_sha256": "2124d26b4411ca00958eadefde00d9a211d8bf289392e79b6744a90a5ac02372",
   "output_filename": "reborn-client.js",
-  "output_sha256": "b640f0a91b6b406eb60b722789f84b92dac678a786204330096e12e5b563100a",
-  "header": "import {bindDecemberActivities,openDecemberView,tickDecemberTitle} from \"../runtime/december-activities.js\";\nimport {spin,catchShot,spinOnCritical,tickSpin,clearSpin} from \"../runtime/december-combat.js\";\nimport {snowCover,snowBlend,footprints,iceSurface,winterUniforms,iceAt,winterTick,winterProp} from \"../runtime/december-winter.js\";\nimport {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
+  "output_sha256": "724146e96bdae9082d970206eea4d63e1b8cc6e91c9f6b0cdeaeee17b673bd3b",
+  "header": "import {bindDecemberActivities,openDecemberView,tickDecemberTitle} from \"../runtime/december-activities.js\";\nimport {spin,catchShot,spinOnCritical,tickSpin,clearSpin} from \"../runtime/december-combat.js\";\nimport {snowCover,snowBlend,footprints,iceSurface,winterUniforms,iceAt,winterTick,winterProp} from \"../runtime/december-winter.js\";\nimport {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {applyNanoBookSubset,nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
   "groups": [
     {
       "name": "01-core-gameplay",
@@ -281,6 +281,18 @@
     {
       "name": "71-december-medal-book-and-leaderboard",
       "count": 6
+    },
+    {
+      "name": "70-december-frankie-overlay",
+      "count": 2
+    },
+    {
+      "name": "71-december-bag-expansion-preview",
+      "count": 2
+    },
+    {
+      "name": "72-december-extended-nano-bank",
+      "count": 2
     }
   ],
   "ops": [
@@ -4573,7 +4585,43 @@
       "new": "dongNameFor(t){if(t?.m_iCardID===15&&(this.kills(15)>0||this.unlocked(15)))return \"Candy Cove\";let e=t&&t.pos;",
       "count": 2,
       "group": "71-december-medal-book-and-leaderboard"
+    },
+    {
+      "old": "if(!t&&!P$[e])return Promise.resolve(null)",
+      "new": "if(!t&&!P$[e]&&i!==42)return Promise.resolve(null)",
+      "count": 1,
+      "group": "70-december-frankie-overlay"
+    },
+    {
+      "old": "this._modelReady&&Math.floor(Math.random()*2)===1&&this.model.happy()",
+      "new": "this._modelReady&&this.model.mode===1&&Math.floor(Math.random()*2)===1&&this.model.happy()",
+      "count": 1,
+      "group": "70-december-frankie-overlay"
+    },
+    {
+      "old": "this.slots.push(a)}this.nanoSlots=[]",
+      "new": "this.slots.push(a)}for(let slot=KI;slot<KI+10;slot++){let locked=new hn(this.content,{x:slot%wS*XI,y:Math.floor(slot/wS)*XI,w:xS,h:xS},xS);locked.el.title=\"Five-slot bag expansion (placeholder)\";locked.el.setAttribute(\"aria-disabled\",\"true\");locked.el.setAttribute(\"aria-label\",locked.el.title);locked.el.classList.add(\"dec-locked-slot\");locked.icon.style.backgroundImage='url(\"'+F.url(\"FFRGui/common/itemlock.png\")+'\")'}this.nanoSlots=[]",
+      "count": 1,
+      "group": "71-december-bag-expansion-preview"
+    },
+    {
+      "old": "this.tab===0?Math.ceil(KI/wS)*XI",
+      "new": "this.tab===0?Math.ceil((KI+10)/wS)*XI",
+      "count": 1,
+      "group": "71-december-bag-expansion-preview"
+    },
+    {
+      "old": "bank:t.aNanoBank.map(r=>({id:r.iID,skill:r.iSkillID,stamina:r.iStamina}))",
+      "new": "bank:Array.from({length:58},(_,n)=>{const r=t.aNanoBank[n];return r?{id:r.iID,skill:r.iSkillID,stamina:r.iStamina}:{id:0,skill:0,stamina:0}})",
+      "count": 1,
+      "group": "72-december-extended-nano-bank"
+    },
+    {
+      "old": "r.on(V.FE2CL_REP_NANO_ACTIVE_SUCC",
+      "new": "r.on(822083892,\"sP_FE2CL_REP_NANO_BOOK_SUBSET\",pkt=>{applyNanoBookSubset(J(),pkt);o.onNanoBank?.()}),r.on(V.FE2CL_REP_NANO_ACTIVE_SUCC",
+      "count": 1,
+      "group": "72-december-extended-nano-bank"
     }
   ],
-  "total_ops": 715
+  "total_ops": 721
 }

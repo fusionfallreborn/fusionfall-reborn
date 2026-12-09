@@ -1,0 +1,28 @@
+{
+  "placeholder": "Recovered inventory portrait on a flat stand-in. Replace with the verified rigged nano_frankie overlay.",
+  "model": {
+    "materials": [
+      {
+        "name": "Frankie portrait",
+        "texture": "frankie-placeholder.png",
+        "doubleSide": true
+      }
+    ],
+    "bones": [
+      {
+        "name": "Portrait",
+        "parent": -1
+      }
+    ],
+    "parts": [
+      {
+        "name": "Frankie portrait placeholder",
+        "node": "Portrait",
+        "mat": 0,
+        "positions": "cT2KvgrXozwAAAAAcT2KPgrXozwAAAAAcT2KPilcDz8AAAAAcT2KvilcDz8AAAAA",
+        "uv": "AAAAAAAAAAAAAIA/AAAAAAAAgD8AAIA/AAAAAAAAgD8=",
+        "indices": "AAAAAAEAAAACAAAAAAAAAAIAAAADAAAA"
+      }
+    ]
+  }
+}

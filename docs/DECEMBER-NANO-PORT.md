@@ -1,5 +1,7 @@
 # December port, feature 1: Lee Kanker and special Nanos
 
+For Frankie’s current implementation see [December restoration](DECEMBER-RESTORATION.md). This page documents the original Lee port.
+
 This change completes Lee Kanker's integration in the September-derived client
 and adds recovered December presentation assets. It keeps the existing
 JavaScript engine, local server, save format, and deterministic client rebuild.

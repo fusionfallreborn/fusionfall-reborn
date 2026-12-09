@@ -77,3 +77,5 @@
 #dec-activities button.dec-trophy{background-image:var(--dec-trophy)}
 #dec-activities button.dec-trophy:is(:hover,:focus-visible){background-image:var(--dec-trophyhover)}
 @media(max-width:650px){#dec-panel[data-view=book] section{grid-template-columns:26% 1fr;height:61vh}#dec-panel .dec-filters{display:block}#dec-panel .dec-rank-row{font:11px var(--font-body,sans-serif)}}
+
+.dec-locked-slot{opacity:.55}.dec-locked-slot .inv-slot-icon{background-size:42% 42%;background-repeat:no-repeat;background-position:center}

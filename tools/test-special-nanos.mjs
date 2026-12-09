@@ -146,3 +146,20 @@ test('preview effects follow the authored attachment and release a cleared model
   assert.equal(runtime.playSpecialNanoEffect(pool, model, 14101, node), null);
   assert.equal(runtime.playSpecialNanoEffect(pool, {nanoId: 1}, 14101, node), null);
 });
+
+test('December Frankie keeps three native tune and material bindings across the extended bank', () => {
+  const frankie = table.nanos['42'];
+  assert.deepEqual(frankie.mesh, ['nano_frankie','nano_frankie','']);
+  assert.deepEqual(frankie.tuneSkills, [17,36,14]);
+  assert.deepEqual(frankie.tunes.map(id => [tune(id).reqItem,tune(id).reqCount]), [[10,5],[25,5],[20,5]]);
+  assert.ok(runtime.specialNanoIcon(1,43).endsWith('nanoicon_43.png'));
+  assert.ok(runtime.specialNanoIcon(5,43).endsWith('nanoready_43.png'));
+  const state = {bank:Array(42).fill(null)};
+  const rows = Array.from({length:10}, () => ({iID:0,iSkillID:0,iStamina:0}));
+  rows[0] = {iID:42,iSkillID:17,iStamina:89};
+  runtime.applyNanoBookSubset(state,{bookSize:58,elementOffset:42,element:rows});
+  assert.deepEqual(state.bank[42],{id:42,skill:17,stamina:89});
+  runtime.applyNanoBookSubset(state,{bookSize:58,elementOffset:52,element:rows});
+  assert.equal(state.bank.length,58);
+  assert.equal(state.bank[52],undefined);
+});

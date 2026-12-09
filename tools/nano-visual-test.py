@@ -202,8 +202,17 @@ def run_visual(game: LocalGame, output: Path, executable: str | None):
             }""", timeout=180000)
             free_choices = page.evaluate("FFClient.world.nanoFree.ui.view.arrTuneInfo.map(t => t.iTuneNum)")
             assert free_choices == [1001, 1002, 1003], free_choices
-            page.evaluate("FFClient.world.nanoFree.model.happy()")
-            page.wait_for_function("FFClient.world.nanoFree.model.mode === 1", timeout=60000)
+            # Use the actual clip clock here. Software WebGL can take several
+            # wall-clock seconds to render a single winter frame on CI.
+            assert page.evaluate("""() => {
+                const model = FFClient.world.nanoFree.model;
+                model.happy();
+                if (model.mode !== 5) return false;
+                const frames = Math.ceil(model.animator.clips.happy.length * 60) + 2;
+                for (let frame = 0; frame < frames && model.mode === 5; frame++)
+                    model.update(1 / 60, 1);
+                return model.mode === 1;
+            }"""), "Lee's celebration did not return to idle"
             # Check the rendered idle pose against the letterbox and power list.
             page.wait_for_function("""() => {
                 const world = FFClient.world, T = FFClient.engine.THREE;

@@ -3,7 +3,7 @@
   "base_build": "2026-09-01-px1",
   "base_sha256": "2124d26b4411ca00958eadefde00d9a211d8bf289392e79b6744a90a5ac02372",
   "output_filename": "reborn-client.js",
-  "output_sha256": "724146e96bdae9082d970206eea4d63e1b8cc6e91c9f6b0cdeaeee17b673bd3b",
+  "output_sha256": "ce713451076f988d55a5afa3359d455e0e0e1ee35954066cacfac6c88d41cf60",
   "header": "import {bindDecemberActivities,openDecemberView,tickDecemberTitle} from \"../runtime/december-activities.js\";\nimport {spin,catchShot,spinOnCritical,tickSpin,clearSpin} from \"../runtime/december-combat.js\";\nimport {snowCover,snowBlend,footprints,iceSurface,winterUniforms,iceAt,winterTick,winterProp} from \"../runtime/december-winter.js\";\nimport {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {applyNanoBookSubset,nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
   "groups": [
     {
@@ -292,6 +292,10 @@
     },
     {
       "name": "72-december-extended-nano-bank",
+      "count": 2
+    },
+    {
+      "name": "73-restore-extended-bank-after-login",
       "count": 2
     }
   ],
@@ -4621,7 +4625,19 @@
       "new": "r.on(822083892,\"sP_FE2CL_REP_NANO_BOOK_SUBSET\",pkt=>{applyNanoBookSubset(J(),pkt);o.onNanoBank?.()}),r.on(V.FE2CL_REP_NANO_ACTIVE_SUCC",
       "count": 1,
       "group": "72-december-extended-nano-bank"
+    },
+    {
+      "old": "let J=h(()=>e.nanos||null,\"nanoState\");r.on(822083892,\"sP_FE2CL_REP_NANO_BOOK_SUBSET\",pkt=>{applyNanoBookSubset(J(),pkt);o.onNanoBank?.()})",
+      "new": "let J=h(()=>e.nanos||null,\"nanoState\"),pendingBook=new Map;r.on(822083892,\"sP_FE2CL_REP_NANO_BOOK_SUBSET\",pkt=>{if(pendingBook){if(pkt.elementOffset===42||pkt.elementOffset===52)pendingBook.set(pkt.elementOffset,pkt)}else{applyNanoBookSubset(J(),pkt);o.onNanoBank?.()}})",
+      "count": 1,
+      "group": "73-restore-extended-bank-after-login"
+    },
+    {
+      "old": "She(e,E.PCLoadData2CL),yMt(e,v?gMt(v):null)",
+      "new": "She(e,E.PCLoadData2CL),pendingBook.forEach(pkt=>applyNanoBookSubset(J(),pkt)),pendingBook=null,yMt(e,v?gMt(v):null)",
+      "count": 1,
+      "group": "73-restore-extended-bank-after-login"
     }
   ],
-  "total_ops": 721
+  "total_ops": 723
 }

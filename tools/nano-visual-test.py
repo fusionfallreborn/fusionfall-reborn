@@ -305,21 +305,22 @@ def run_visual(game: LocalGame, output: Path, executable: str | None):
                     (1, "smash", .52, [14102]),
                     (2, "kiss", .5, [14101]),
                     (3, "greedy", .72, [14103, 14104])):
-                clip = page.evaluate("""index => {
+                clip = page.evaluate("""([index, fraction]) => {
                     const model = FFClient.world.nanos.live.get('own').model;
                     const clip = model.animator.clips['skill' + index];
                     if (!clip?.length) throw new Error('Lee skill clip missing: ' + index);
                     model.skill(index);
+                    const frames = Math.ceil(clip.length * fraction * 60);
+                    for (let frame = 0; frame < frames; frame++) model.update(1 / 60, 1);
+                    const pose = model.animator.cur;
+                    if (pose.name !== 'skill' + index || pose.t < clip.length * fraction)
+                        throw new Error('Lee power did not reach the expected animation frame');
                     return {name: model.curName, length: clip.length,
                         events: clip.events.filter(e => e.fn === 'tag_p').map(e => e.data)};
-                }""", index)
+                }""", [index, fraction])
                 assert [int(event.split(":")[0]) for event in clip["events"]] == expected_effects, clip
-                # SwiftShader can run below 10fps; the game clamps animation
-                # delta time, so wait for the animation clock, not wall time.
-                page.wait_for_function("""([index, fraction]) => {
-                    const current = FFClient.world.nanos.live.get('own').model.animator.cur;
-                    return current?.name === 'skill' + index && current.t >= current.clip.length * fraction;
-                }""", arg=[index, fraction], timeout=60000)
+                page.wait_for_function("""() => FFClient.world.nanos.fx.some(entry =>
+                    entry.fx?.script?.name?.startsWith('Lee Kanker'))""", timeout=30000)
                 particle_state = page.evaluate("""() => FFClient.world.nanos.fx
                     .filter(entry => entry.fx?.script?.name?.startsWith('Lee Kanker'))
                     .map(entry => ({name: entry.fx.script.name,
@@ -328,7 +329,12 @@ def run_visual(game: LocalGame, output: Path, executable: str | None):
                 clip["liveEffects"] = particle_state
                 checks["animations"].append(clip)
                 page.screenshot(path=str(output / f"05-lee-{label}.png"))
-                page.wait_for_function("FFClient.world.nanos.live.get('own').model.mode === 1", timeout=60000)
+                assert page.evaluate("""length => {
+                    const model = FFClient.world.nanos.live.get('own').model;
+                    for (let f = 0; f <= Math.ceil(length * 60) && model.mode !== 1; f++)
+                        model.update(1 / 60, 1);
+                    return model.mode === 1;
+                }""", clip["length"]), "Lee power did not return to idle"
             checks["checks"].append("All three authored animation aliases play and produce recovered December effect instances")
 
             for tune, skill in ((1002, 51), (1003, 3)):

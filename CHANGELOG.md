@@ -1,10 +1,19 @@
 # Changelog
 
-## v1.1.1 - Ground snow
+## [v1.1.1] - Full December Restoration: Frankie Nano, Dual Gauntlets, Timed Events, Points Exchange & UI Parity
 
-Ground snow preserves terrain and paving detail. Filtered snow grain and terrain weight maps reduce blur and stair-stepped edges when moving or viewing the ground at an angle.
+### Added
+- **Sculpted & 32-Clip Rigged Frankie Foster Nano (ID 42):** Custom Blastons Nano model (`game/overlays/nanomodels/nano_42.json`, `game/overlays/custom/textures/frankie_nano.png`) replacing the flat placeholder, with smooth 4-digit cartoon hands, Foster's oval face and cel-shaded hair/hoodie/sneakers, bare midriff, both recovered portraits, and all three original powers (`NOT IN MY HOUSE!`, `COMING THROUGH!`, `CLEAN SWEEP`).
+- **Five Sculpted Dual-Hand December Gauntlets & Combat Mechanics:** Custom sculpted left/right overlays and textures for `0:724 Megas Boxer Gauntlets`, `0:728 Blue Electric Gauntlets`, `0:730 Void-Orb Gauntlets`, `0:733 Blue Cyber Gauntlets`, and `0:734 Red Mecha Gauntlets` with dual-fist combat animations, critical-hit spin, knockback, and heavy-hit recoil/effects.
+- **Exact Seven Timed Events & 3-Page Points Exchange:** All 7 UTC Timed Events (`Matter Surge`, `Core Scramble`, `Colossus Alert`, `Ghost Signal`, `Supply Run`, `Lab Lockdown`, `Overdrive Sprint`) with exact join/completion point payouts, gold `UP NEXT` pill, gold `TODAY` header, `SHOW ON MAP`, and live field event tracker (including Ghost Signal `Cold/Warm/Hot` triangulation), plus the full 24-item 3-page Points Exchange with SQLite-persisted points, per-account daily/weekly limits, and clickable Item Info Popups.
+- **Ten Functional December Consumables & Permanent Bag Slot Unlocks:** End-to-end server and client support for `Inventory Slot Opener` (`7:627`, permanently unlocking 5 of the 10 locked bottom inventory slots per use), `Blossom's Strategic Energy` (`7:634`, native 4-row stat table popup and stackable 15-minute buff), `Fusion Matter Potion S/M/L` (`7:631`-`7:633`), `Title - Unspoken Person` (`7:628`), `Super Gumball Potion` (`7:190`), `Battery` (`7:625`), `Battery Changer` (`7:626`), `Scorched Drive Gear` (`7:629`), and `Cracked Drone Optic` (`7:630`).
+- **Active Buff Bar, Achievements, My Titles & HUD Polish:** Top-left Active Buff Bar (`Player Store Blessing` and `Blossom's Strategic Energy` with hover tooltips and timers), 247-medal Achievements book across 14 categories, `My Titles` sidebar tab (`Hoverboarder`, `Unspoken Person`, `TOTAL TITLE BONUS`, overhead colored titles), DexLabs Leaderboard, 3-icon minimap orbital animation, item-equip fade transitions, and mouse lock.
 
-## v1.1.0 — December restoration
+### Improved
+- **Ground Snow Filtering:** Ground snow preserves terrain and paving detail with filtered snow grain and terrain weight maps that reduce blur and stair-stepped edges across distance.
+- **Recovered Package Catalogue:** Indexed all 4,689 recovered packages (`docs/december/recovered-packages.csv`) and 5,960 companion entries (`docs/december/recovered-client-files.csv`).
+
+## v1.1.0 - December restoration
 
 Playable localhost December build, Medal Book, titles, DexLabs, hourly events, winter, monster cards and captured packages. Frankie and two gauntlets use documented placeholders. [Feature and asset coverage](docs/DECEMBER-RESTORATION.md).
 

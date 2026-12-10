@@ -1,7 +1,7 @@
 ﻿<#
 .SYNOPSIS
     Assemble a completely self-contained Windows x64 singleplayer folder for FusionFall Reborn.
-    No Python, no Node.js, no website, and no installer required — double-click "FusionFall Reborn.exe".
+    No Python, no Node.js, no website, and no installer required: double-click "FusionFall Reborn.exe".
 .EXAMPLE
     .\launcher\package-win64.ps1
     .\launcher\package-win64.ps1 -OutDir "D:\Games\FusionFallReborn-Singleplayer"
@@ -29,7 +29,7 @@ if (-not (Test-Path $ElectronExe)) {
 
 $ServerExe = Join-Path $RepoRoot "server\bin\fusion.exe"
 if (-not (Test-Path $ServerExe)) {
-    Write-Host "server\bin\fusion.exe not found — building it first..." -ForegroundColor Cyan
+    Write-Host "server\bin\fusion.exe not found, building it first..." -ForegroundColor Cyan
     $buildScript = Join-Path $RepoRoot "scripts\build-server.ps1"
     if ($ZigPath) {
         & powershell -ExecutionPolicy Bypass -File $buildScript -Target windows -ZigPath $ZigPath
@@ -98,7 +98,7 @@ if (Test-Path $assetsSrc) {
 {
   "name": "fusionfall-reborn-singleplayer",
   "productName": "FusionFall Reborn",
-  "version": "1.1.0-december.2",
+  "version": "1.1.1",
   "main": "main.js",
   "private": true
 }
@@ -138,7 +138,7 @@ New-Item -ItemType Directory -Force -Path (Join-Path $OutDir "saves\backups") | 
 Copy-Item -Path (Join-Path $RepoRoot "LICENSE.md") -Destination (Join-Path $OutDir "LICENSE.txt") -Force
 
 @'
-FUSIONFALL REBORN — STANDALONE SINGLEPLAYER EDITION
+FUSIONFALL REBORN - STANDALONE SINGLEPLAYER EDITION
 ===================================================
 
 How to play (zero setup, no internet or website needed):
@@ -146,7 +146,7 @@ How to play (zero setup, no internet or website needed):
   2. Wait 2-3 seconds while your private local server boots on 127.0.0.1.
   3. On the login screen, click "CREATE A NEW ACCOUNT" and pick any username
      and password (stored locally with bcrypt inside saves\save.db).
-  4. Play directly inside the app window — or click "Open in Browser" in the
+  4. Play directly inside the app window, or click "Open in Browser" in the
      top bar (Ctrl+Shift+B) to play in Chrome, Edge, or Firefox.
 
 Where your save data is stored:
@@ -174,7 +174,7 @@ Admin / GM commands (optional):
 
 Moving or backing up your progress:
   - Close the app first (it automatically flushes SQLite WAL into saves\save.db),
-    then copy the entire "saves" folder — or click "+ Backup Save" inside the app.
+    then copy the entire "saves" folder or click "+ Backup Save" inside the app.
 '@ | Set-Content -Encoding UTF8 -Path (Join-Path $OutDir "README.txt")
 
 # Optional icon/version resource patch if rcedit is installed

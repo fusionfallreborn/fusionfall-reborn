@@ -1,6 +1,6 @@
 # December Restoration Guide
 
-The Windows release runs entirely on localhost. Extract **FusionFall-Reborn-December-v1.1.0-win64.zip**, open **FusionFall Reborn.exe**, and choose **Play**. The archive includes all 4,689 recovered package bodies and the full 6,577-entry catalogue. The client loads 270 complete December containers on demand with local September fallbacks for the remaining 122, alongside the compiled C++17 OpenFusion Reborn server fork and custom December runtime modules.
+The Windows release runs entirely on localhost. Extract **FusionFall-Reborn-December-v1.1.1-win64.zip**, open **FusionFall Reborn.exe**, and choose **Play**. The archive includes all 4,689 recovered package bodies and the full 6,577-entry catalogue. The client loads 270 complete December containers on demand with local September fallbacks for the remaining 122, alongside the compiled C++17 OpenFusion Reborn server fork and custom December runtime modules.
 
 ## Restored December Systems and Content
 

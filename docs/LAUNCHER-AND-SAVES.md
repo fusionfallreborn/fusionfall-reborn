@@ -67,7 +67,7 @@ In **SETTINGS**, tick **Enable GM / Admin commands** and click **Save Changes** 
 - `/fm <amount>`: add Fusion Matter
 - `/goto <x> <y> <z>`: teleport to coordinates
 - `/summon <npcId>`: spawn an NPC/mob nearby
-- `/item <type> <id>`: grant an item (check item tables in `game/client/fwyh8m/item-xdt.json`)
+- `/itemN <type> <id> <count>`: grant an item (for example `/itemN 0 730 1` or `/itemN 7 627 2`; see item tables in `game/client/fwyh8m/item-xdt.json`)
 - `/nano <1-42>`: unlock a Nano
 - `/help`: list available commands
 

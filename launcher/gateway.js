@@ -384,6 +384,11 @@ function startLocalWebAndGateway({ websiteRoot, loginPort, shardPort, bindHost =
     clientSock.on('close', () => cleanup());
   });
 
+  server.on('connection', (sock) => {
+    activeSockets.add(sock);
+    sock.once('close', () => activeSockets.delete(sock));
+  });
+
   return new Promise((resolve, reject) => {
     const onErr = (err) => {
       if (preferredPort !== 0 && err.code === 'EADDRINUSE') {
@@ -404,11 +409,29 @@ function startLocalWebAndGateway({ websiteRoot, loginPort, shardPort, bindHost =
         gatewayUrl: `ws://${bindHost}:${actualPort}/ws/`,
         getActiveSessions: () => activeSessions,
         close: () => new Promise((done) => {
+          let finished = false;
+          const finish = () => {
+            if (finished) return;
+            finished = true;
+            done();
+          };
+          const timer = setTimeout(finish, 1200);
+          timer.unref?.();
           for (const s of activeSockets) {
             try { s.destroy(); } catch (_) {}
           }
           activeSockets.clear();
-          server.close(() => done());
+          try { if (typeof server.closeIdleConnections === 'function') server.closeIdleConnections(); } catch (_) {}
+          try { if (typeof server.closeAllConnections === 'function') server.closeAllConnections(); } catch (_) {}
+          try {
+            server.close(() => {
+              clearTimeout(timer);
+              finish();
+            });
+          } catch (_) {
+            clearTimeout(timer);
+            finish();
+          }
         }),
       });
     });

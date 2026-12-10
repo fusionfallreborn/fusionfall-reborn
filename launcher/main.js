@@ -1,11 +1,12 @@
 'use strict';
 /**
- * Electron main process for FusionFall Reborn — Standalone Offline/Singleplayer Edition.
+ * Electron main process for FusionFall Reborn - Standalone Offline/Singleplayer Edition.
  * Automatically boots the bundled local C++ game server + pure-Node HTTP/WebSocket gateway
  * on loopback (127.0.0.1), saves everything locally, and exposes a safe Save Data Inspector.
  */
 const { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, shell } = require('electron');
 const { spawn } = require('child_process');
+const crypto = require('crypto');
 const fs = require('fs');
 const net = require('net');
 const path = require('path');
@@ -36,11 +37,17 @@ app.commandLine.appendSwitch('disable-sync');
 app.commandLine.appendSwitch('no-default-browser-check');
 app.commandLine.appendSwitch('js-flags', '--max-old-space-size=1536');
 
-// Optional isolated profile dir for clean multi-profile or automated testing
+// Optional isolated profile dir for clean multi-profile or automated testing.
+// Otherwise scope userData per installation folder so a running or older release
+// in another folder (such as September v1.0.1) never blocks this build from booting.
 const userDataArg = process.argv.find((a) => a.startsWith('--profile-dir='));
 if (userDataArg) {
   const dir = userDataArg.slice('--profile-dir='.length).trim();
   if (dir) app.setPath('userData', path.resolve(dir));
+} else {
+  const installKey = path.resolve(app.isPackaged ? path.dirname(process.execPath) : path.resolve(__dirname, '..'));
+  const installHash = crypto.createHash('sha1').update(installKey.toLowerCase()).digest('hex').slice(0, 12);
+  app.setPath('userData', path.join(app.getPath('appData'), 'fusionfall-reborn-december', `profile-${installHash}`));
 }
 
 let mainWindow = null;
@@ -77,8 +84,10 @@ function pushLog(source, line) {
 }
 
 function broadcastStatus() {
-  if (!mainWindow || mainWindow.isDestroyed()) return;
-  mainWindow.webContents.send('launcher:status', getLauncherState());
+  if (!mainWindow || mainWindow.isDestroyed() || mainWindow.webContents.isDestroyed()) return;
+  try {
+    mainWindow.webContents.send('launcher:status', getLauncherState());
+  } catch (_) {}
 }
 
 function getLauncherState() {
@@ -487,7 +496,7 @@ function createWindow() {
     minWidth: 980,
     minHeight: 620,
     frame: false,
-    title: 'FusionFall Reborn — Singleplayer',
+    title: 'FusionFall Reborn - December Edition',
     backgroundColor: '#020c1a',
     icon,
     show: true,
@@ -500,30 +509,23 @@ function createWindow() {
     },
   });
 
-  mainWindow.on('maximize', () => {
-    if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.webContents.send('launcher:windowState', { maximized: true, fullscreen: mainWindow.isFullScreen() });
-    }
+  mainWindow.on('closed', () => {
+    mainWindow = null;
   });
-  mainWindow.on('unmaximize', () => {
-    if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.webContents.send('launcher:windowState', { maximized: false, fullscreen: mainWindow.isFullScreen() });
+
+  const sendWinState = (state) => {
+    if (mainWindow && !mainWindow.isDestroyed() && !mainWindow.webContents.isDestroyed()) {
+      try { mainWindow.webContents.send('launcher:windowState', state); } catch (_) {}
     }
-  });
-  mainWindow.on('enter-full-screen', () => {
-    if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.webContents.send('launcher:windowState', { maximized: mainWindow.isMaximized(), fullscreen: true });
-    }
-  });
-  mainWindow.on('leave-full-screen', () => {
-    if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.webContents.send('launcher:windowState', { maximized: mainWindow.isMaximized(), fullscreen: false });
-    }
-  });
+  };
+  mainWindow.on('maximize', () => sendWinState({ maximized: true, fullscreen: mainWindow.isFullScreen() }));
+  mainWindow.on('unmaximize', () => sendWinState({ maximized: false, fullscreen: mainWindow.isFullScreen() }));
+  mainWindow.on('enter-full-screen', () => sendWinState({ maximized: mainWindow.isMaximized(), fullscreen: true }));
+  mainWindow.on('leave-full-screen', () => sendWinState({ maximized: mainWindow.isMaximized(), fullscreen: false }));
 
   // Keyboard shortcuts that work even when focus is inside the game iframe
   mainWindow.webContents.on('before-input-event', (event, input) => {
-    if (input.type !== 'keyDown') return;
+    if (input.type !== 'keyDown' || !mainWindow || mainWindow.isDestroyed()) return;
     if (input.key === 'F11') {
       event.preventDefault();
       mainWindow.setFullScreen(!mainWindow.isFullScreen());
@@ -675,18 +677,18 @@ function registerIpc() {
   });
 
   ipcMain.handle('app:toggleFullscreen', () => {
-    if (!mainWindow) return false;
+    if (!mainWindow || mainWindow.isDestroyed()) return false;
     const next = !mainWindow.isFullScreen();
     mainWindow.setFullScreen(next);
     return next;
   });
 
   ipcMain.handle('app:minimize', () => {
-    if (mainWindow) mainWindow.minimize();
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.minimize();
   });
 
   ipcMain.handle('app:toggleMaximize', () => {
-    if (!mainWindow) return false;
+    if (!mainWindow || mainWindow.isDestroyed()) return false;
     if (mainWindow.isFullScreen()) {
       mainWindow.setFullScreen(false);
       return mainWindow.isMaximized();
@@ -697,7 +699,7 @@ function registerIpc() {
   });
 
   ipcMain.handle('app:close', () => {
-    if (mainWindow) mainWindow.close();
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.close();
   });
 
   ipcMain.handle('app:copyText', (_ev, text) => {
@@ -751,15 +753,19 @@ function registerIpc() {
   ipcMain.handle('server:logs', () => logLines.slice());
 }
 
-// Single-instance lock so two copies don't try to write the same SQLite save.db at once
+// Single-instance lock scoped to this install folder so two copies don't write the same save.db at once
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
-  app.quit();
+  app.exit(0);
 } else {
   app.on('second-instance', () => {
-    if (mainWindow) {
+    if (shuttingDown) return;
+    if (mainWindow && !mainWindow.isDestroyed()) {
       if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.show();
       mainWindow.focus();
+    } else if (app.isReady() && runtimePaths) {
+      createWindow();
     }
   });
 
@@ -806,6 +812,11 @@ if (!gotLock) {
     if (shuttingDown) return;
     ev.preventDefault();
     shuttingDown = true;
+    const forceExitTimer = setTimeout(() => {
+      try { if (serverProc && serverProc.exitCode === null) serverProc.kill('SIGKILL'); } catch (_) {}
+      app.exit(0);
+    }, 4500);
+    forceExitTimer.unref?.();
     try {
       if (webGateway) {
         await webGateway.close();
@@ -813,6 +824,7 @@ if (!gotLock) {
       }
       await stopGameServer();
     } finally {
+      clearTimeout(forceExitTimer);
       if (logFileStream) {
         try { logFileStream.end(); } catch (_) {}
       }

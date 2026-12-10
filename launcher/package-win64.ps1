@@ -96,8 +96,8 @@ if (Test-Path $assetsSrc) {
 # Minimal runtime package.json (zero npm runtime dependencies!)
 @'
 {
-  "name": "fusionfall-reborn-singleplayer",
-  "productName": "FusionFall Reborn",
+  "name": "fusionfall-reborn-december",
+  "productName": "FusionFall Reborn December",
   "version": "1.1.1",
   "main": "main.js",
   "private": true

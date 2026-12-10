@@ -81,8 +81,11 @@ static const char kPostCompFragSrc[] =
     "uniform vec3 uFilter;\n"
     "uniform float uGlowGain;\n"
     "uniform vec4 uGrade;\n"
+    "uniform vec4 uGradeOpt;\n"
     "uniform vec4 uTintAmt;\n"
     "uniform vec4 uFlare;\n"
+    "uniform vec3 uFlareColor;\n"
+    "uniform vec4 uFlareTint;\n"
     "in vec2 vUv;\n"
     "out vec4 o;\n"
     "float ffDisc(vec2 uv, vec2 c, float r) {\n"
@@ -105,22 +108,20 @@ static const char kPostCompFragSrc[] =
     "}\n"
     "void main() {\n"
     "  vec3 col = texture(uSrc, vUv).rgb * uFilter + texture(uGlow, vUv).rgb * uGlowGain;\n"
-    "  col *= uGrade.x;\n"
-    "  float luma = dot(col, vec3(0.299, 0.587, 0.114));\n"
-    "  col = mix(vec3(luma), col, uGrade.y);\n"
-    "  col = (col - 0.5) * uGrade.z + 0.5;\n"
-    "  if (uTintAmt.w > 0.0001) {\n"
+    "  if (uGradeOpt.x > 0.5) {\n"
+    "    col *= uGrade.x;\n"
+    "    float luma = dot(col, vec3(0.299, 0.587, 0.114));\n"
+    "    col = mix(vec3(luma), col, uGrade.y);\n"
+    "    col = (col - 0.5) * uGrade.z + 0.5;\n"
     "    col = mix(col, col * uTintAmt.rgb, uTintAmt.w);\n"
-    "  }\n"
-    "  if (uGrade.w > 0.0001) {\n"
     "    float vigR = length(vUv - 0.5) * 1.41421356;\n"
-    "    col *= 1.0 - smoothstep(0.5, 1.0, vigR) * uGrade.w;\n"
+    "    col *= 1.0 - smoothstep(uGradeOpt.y, 1.0, vigR) * uGrade.w;\n"
     "  }\n"
-    "  if (uFlare.z > 0.001) {\n"
+    "  if (uFlare.z > 0.0001) {\n"
     "    vec2 asp = vec2(uFlare.w, 1.0);\n"
-    "    vec3 f = ffFlare((vUv - 0.5) * 2.0 * asp, uFlare.xy * asp, vec3(0.34, 1.0, 0.52)) * uFlare.z;\n"
-    "    float m = clamp(dot(f, vec3(0.299, 0.587, 0.114)) * 2.4, 0.0, 1.0);\n"
-    "    col = mix(col, col * vec3(0.52, 1.0, 0.68), m) + f;\n"
+    "    vec3 f = ffFlare((vUv - 0.5) * 2.0 * asp, uFlare.xy * asp, uFlareColor) * uFlare.z;\n"
+    "    float m = clamp(dot(f, vec3(0.299, 0.587, 0.114)) * uFlareTint.w, 0.0, 1.0);\n"
+    "    col = mix(col, col * uFlareTint.rgb, m) + f;\n"
     "  }\n"
     "  o = vec4(col, 1.0);\n"
     "}\n";
@@ -146,13 +147,16 @@ static int32_t g_blurUSrc      = -1;
 static int32_t g_blurUOff      = -1;
 static int32_t g_blurUGain     = -1;
 
-static int32_t g_compUSrc      = -1;
-static int32_t g_compUGlow     = -1;
-static int32_t g_compUFilter   = -1;
-static int32_t g_compUGlowGain = -1;
-static int32_t g_compUGrade    = -1;
-static int32_t g_compUTintAmt  = -1;
-static int32_t g_compUFlare    = -1;
+static int32_t g_compUSrc        = -1;
+static int32_t g_compUGlow       = -1;
+static int32_t g_compUFilter     = -1;
+static int32_t g_compUGlowGain   = -1;
+static int32_t g_compUGrade      = -1;
+static int32_t g_compUGradeOpt   = -1;
+static int32_t g_compUTintAmt    = -1;
+static int32_t g_compUFlare      = -1;
+static int32_t g_compUFlareColor = -1;
+static int32_t g_compUFlareTint  = -1;
 
 /* Render target dimensions */
 static int32_t g_fullW = 0;
@@ -160,7 +164,7 @@ static int32_t g_fullH = 0;
 static int32_t g_qW    = 0;
 static int32_t g_qH    = 0;
 
-/* Post-process parameters (defaults matching FFGlow) */
+/* Post-process parameters (exact defaults matching FFGlow) */
 static float   g_filterR        = 1.0f;
 static float   g_filterG        = 1.0f;
 static float   g_filterB        = 1.0f;
@@ -170,11 +174,15 @@ static float   g_tintG          = 0.078431375f;
 static float   g_tintB          = 0.078431375f;
 static float   g_plainAmt       = 0.0f;
 static int32_t g_blurIters      = 4;
+static float   g_blurGain       = 0.45f;
+static float   g_blurSpread     = 1.0f;
 
+static int32_t g_gradeOn        = 0;
 static float   g_gradeBri       = 1.0f;
 static float   g_gradeSat       = 1.0f;
 static float   g_gradeCon       = 1.0f;
 static float   g_gradeVig       = 0.0f;
+static float   g_gradeVigSoft   = 0.5f;
 static float   g_gradeTintR     = 1.0f;
 static float   g_gradeTintG     = 1.0f;
 static float   g_gradeTintB     = 1.0f;
@@ -184,6 +192,13 @@ static float   g_flareX         = 0.0f;
 static float   g_flareY         = 0.0f;
 static float   g_flareIntensity = 0.0f;
 static float   g_flareAspect    = 1.7777778f;
+static float   g_flareColR      = 0.34f;
+static float   g_flareColG      = 1.0f;
+static float   g_flareColB      = 0.52f;
+static float   g_flareTintR     = 0.52f;
+static float   g_flareTintG     = 1.0f;
+static float   g_flareTintB     = 0.68f;
+static float   g_flareTintAmt   = 2.4f;
 
 static int32_t compile_post_program(int32_t sharedVs, const char* fragSrc, uint32_t fragLen) {
     const int32_t fs = ffr_gl_create_shader(FFR_GL_FRAGMENT_SHADER);
@@ -238,7 +253,8 @@ static void reset_post_handles(void) {
     g_downUSrc = g_downUTexel = g_downUTint = g_downUPlain = -1;
     g_blurUSrc = g_blurUOff   = g_blurUGain = -1;
     g_compUSrc = g_compUGlow  = g_compUFilter = g_compUGlowGain = -1;
-    g_compUGrade = g_compUTintAmt = g_compUFlare = -1;
+    g_compUGrade = g_compUGradeOpt = g_compUTintAmt = -1;
+    g_compUFlare = g_compUFlareColor = g_compUFlareTint = -1;
 
     g_fullW = g_fullH = 0;
     g_qW = g_qH = 0;
@@ -298,13 +314,16 @@ FFR_EXPORT int32_t ffr_post_init(void) {
     g_blurUOff      = ffr_gl_uniform_loc(g_progBlur, "uOff", 4u);
     g_blurUGain     = ffr_gl_uniform_loc(g_progBlur, "uGain", 5u);
 
-    g_compUSrc      = ffr_gl_uniform_loc(g_progComp, "uSrc", 4u);
-    g_compUGlow     = ffr_gl_uniform_loc(g_progComp, "uGlow", 5u);
-    g_compUFilter   = ffr_gl_uniform_loc(g_progComp, "uFilter", 7u);
-    g_compUGlowGain = ffr_gl_uniform_loc(g_progComp, "uGlowGain", 9u);
-    g_compUGrade    = ffr_gl_uniform_loc(g_progComp, "uGrade", 6u);
-    g_compUTintAmt  = ffr_gl_uniform_loc(g_progComp, "uTintAmt", 8u);
-    g_compUFlare    = ffr_gl_uniform_loc(g_progComp, "uFlare", 6u);
+    g_compUSrc        = ffr_gl_uniform_loc(g_progComp, "uSrc", 4u);
+    g_compUGlow       = ffr_gl_uniform_loc(g_progComp, "uGlow", 5u);
+    g_compUFilter     = ffr_gl_uniform_loc(g_progComp, "uFilter", 7u);
+    g_compUGlowGain   = ffr_gl_uniform_loc(g_progComp, "uGlowGain", 9u);
+    g_compUGrade      = ffr_gl_uniform_loc(g_progComp, "uGrade", 6u);
+    g_compUGradeOpt   = ffr_gl_uniform_loc(g_progComp, "uGradeOpt", 9u);
+    g_compUTintAmt    = ffr_gl_uniform_loc(g_progComp, "uTintAmt", 8u);
+    g_compUFlare      = ffr_gl_uniform_loc(g_progComp, "uFlare", 6u);
+    g_compUFlareColor = ffr_gl_uniform_loc(g_progComp, "uFlareColor", 11u);
+    g_compUFlareTint  = ffr_gl_uniform_loc(g_progComp, "uFlareTint", 10u);
 
     g_postVao = ffr_gl_create_vao();
     g_fbA     = ffr_gl_create_framebuffer();
@@ -356,6 +375,11 @@ FFR_EXPORT void ffr_post_set_params(float filterR, float filterG, float filterB,
     else                     g_blurIters = blurIters;
 }
 
+FFR_EXPORT void ffr_post_set_blur(float blurGain, float blurSpread) {
+    g_blurGain   = (blurGain > 0.0f) ? blurGain : 0.25f;
+    g_blurSpread = (blurSpread >= 0.0f) ? blurSpread : 1.0f;
+}
+
 FFR_EXPORT void ffr_post_set_grade(float bri, float sat, float con, float vig,
                                    float tintR, float tintG, float tintB, float tintAmt) {
     g_gradeBri     = bri;
@@ -366,6 +390,12 @@ FFR_EXPORT void ffr_post_set_grade(float bri, float sat, float con, float vig,
     g_gradeTintG   = tintG;
     g_gradeTintB   = tintB;
     g_gradeTintAmt = tintAmt;
+    g_gradeOn      = (bri != 1.0f || sat != 1.0f || con != 1.0f || vig > 0.0001f || tintAmt > 0.0001f) ? 1 : 0;
+}
+
+FFR_EXPORT void ffr_post_set_grade_opts(int32_t enabled, float vigSoft) {
+    g_gradeOn      = enabled ? 1 : 0;
+    g_gradeVigSoft = ffr_minf(0.999f, ffr_maxf(0.0f, vigSoft));
 }
 
 FFR_EXPORT void ffr_post_set_flare(float sunNdcX, float sunNdcY, float intensity, float aspect) {
@@ -373,6 +403,17 @@ FFR_EXPORT void ffr_post_set_flare(float sunNdcX, float sunNdcY, float intensity
     g_flareY         = sunNdcY;
     g_flareIntensity = (intensity > 0.0f) ? intensity : 0.0f;
     g_flareAspect    = (aspect > 0.01f) ? aspect : 1.7777778f;
+}
+
+FFR_EXPORT void ffr_post_set_flare_colors(float colR, float colG, float colB,
+                                          float tintR, float tintG, float tintB, float tintAmt) {
+    g_flareColR    = colR;
+    g_flareColG    = colG;
+    g_flareColB    = colB;
+    g_flareTintR   = tintR;
+    g_flareTintG   = tintG;
+    g_flareTintB   = tintB;
+    g_flareTintAmt = tintAmt;
 }
 
 FFR_EXPORT int32_t ffr_post_render(int32_t srcTexHandle, int32_t dstFboHandle,
@@ -418,15 +459,16 @@ FFR_EXPORT int32_t ffr_post_render(int32_t srcTexHandle, int32_t dstFboHandle,
 
     if (g_blurIters > 0) {
         ffr_gl_use_program(g_progBlur);
+        ffr_gl_active_texture(FFR_GL_TEXTURE0);
         ffr_gl_u1i(g_blurUSrc, 0);
-        ffr_gl_u1f(g_blurUGain, 0.25f);
+        ffr_gl_u1f(g_blurUGain, g_blurGain);
         const float invQW = 1.0f / (float)g_qW;
         const float invQH = 1.0f / (float)g_qH;
 
         for (int32_t iter = 0; iter < g_blurIters; ++iter) {
             ffr_gl_bind_framebuffer(FFR_GL_FRAMEBUFFER, altFb);
             ffr_gl_bind_texture(FFR_GL_TEXTURE_2D, curTex);
-            const float d = 0.5f + (float)iter;
+            const float d = 0.5f + (float)iter * g_blurSpread;
             ffr_gl_u2f(g_blurUOff, d * invQW, d * invQH);
             ffr_gl_draw_arrays(FFR_GL_TRIANGLES, 0, 3);
             draws += 1;
@@ -453,8 +495,11 @@ FFR_EXPORT int32_t ffr_post_render(int32_t srcTexHandle, int32_t dstFboHandle,
     ffr_gl_u3f(g_compUFilter, g_filterR, g_filterG, g_filterB);
     ffr_gl_u1f(g_compUGlowGain, g_glowGain);
     ffr_gl_u4f(g_compUGrade, g_gradeBri, g_gradeSat, g_gradeCon, g_gradeVig);
+    ffr_gl_u4f(g_compUGradeOpt, g_gradeOn ? 1.0f : 0.0f, g_gradeVigSoft, 0.0f, 0.0f);
     ffr_gl_u4f(g_compUTintAmt, g_gradeTintR, g_gradeTintG, g_gradeTintB, g_gradeTintAmt);
     ffr_gl_u4f(g_compUFlare, g_flareX, g_flareY, g_flareIntensity, g_flareAspect);
+    ffr_gl_u3f(g_compUFlareColor, g_flareColR, g_flareColG, g_flareColB);
+    ffr_gl_u4f(g_compUFlareTint, g_flareTintR, g_flareTintG, g_flareTintB, g_flareTintAmt);
     ffr_gl_draw_arrays(FFR_GL_TRIANGLES, 0, 3);
     draws += 1;
 
@@ -463,6 +508,8 @@ FFR_EXPORT int32_t ffr_post_render(int32_t srcTexHandle, int32_t dstFboHandle,
     ffr_gl_active_texture(FFR_GL_TEXTURE0);
     ffr_gl_bind_texture(FFR_GL_TEXTURE_2D, 0);
     ffr_gl_bind_vao(0);
+    ffr_gl_use_program(0);
+    ffr_gl_depth_mask(1);
     return draws;
 }
 

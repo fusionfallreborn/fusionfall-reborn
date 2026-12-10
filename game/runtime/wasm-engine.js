@@ -1510,6 +1510,9 @@ export function renderPostWasm(renderer, srcThreeTex, dstW, dstH, opts = null) {
         opts.blurIters ?? 4
       );
     }
+    if (wasmExports.ffr_post_set_blur && (opts.blurGain !== undefined || opts.blurSpread !== undefined)) {
+      wasmExports.ffr_post_set_blur(opts.blurGain ?? 0.45, opts.blurSpread ?? 1.0);
+    }
     if (opts.grade) {
       const g = opts.grade;
       const gt = g.tint || [1, 1, 1];
@@ -1517,10 +1520,22 @@ export function renderPostWasm(renderer, srcThreeTex, dstW, dstH, opts = null) {
         g.bri ?? 1.0, g.sat ?? 1, g.con ?? 1, g.vig ?? 0,
         gt[0] ?? 1, gt[1] ?? 1, gt[2] ?? 1, g.tintAmt ?? 0
       );
+      if (wasmExports.ffr_post_set_grade_opts) {
+        const gOn = g.on !== undefined ? (g.on ? 1 : 0) : 1;
+        wasmExports.ffr_post_set_grade_opts(gOn, g.vigSoft ?? 0.5);
+      }
     }
     if (opts.flare) {
       const fl = opts.flare;
       wasmExports.ffr_post_set_flare(fl.x ?? 0, fl.y ?? 0, fl.intensity ?? 0, fl.aspect ?? (dstW / Math.max(1, dstH)));
+      if (wasmExports.ffr_post_set_flare_colors && (fl.color || fl.tint)) {
+        const fc = fl.color || [0.34, 1.0, 0.52];
+        const ft = fl.tint || [0.52, 1.0, 0.68, 2.4];
+        wasmExports.ffr_post_set_flare_colors(
+          fc[0] ?? 0.34, fc[1] ?? 1.0, fc[2] ?? 0.52,
+          ft[0] ?? 0.52, ft[1] ?? 1.0, ft[2] ?? 0.68, ft[3] ?? 2.4
+        );
+      }
     }
   }
   const draws = wasmExports.ffr_post_render(srcHandle, 0, dstW | 0, dstH | 0);

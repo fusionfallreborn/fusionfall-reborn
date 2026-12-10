@@ -203,7 +203,10 @@ export function winterUniforms(T) {
   if (wasmNoise64) field.set(wasmNoise64);
   const tex = new T.DataTexture(field, size, size, T.RGBAFormat);
   tex.wrapS = tex.wrapT = T.RepeatWrapping;
-  tex.magFilter = tex.minFilter = T.LinearFilter;
+  tex.magFilter = T.LinearFilter;
+  tex.generateMipmaps = true;
+  tex.minFilter = T.LinearMipmapLinearFilter;
+  tex.anisotropy = 4;
   tex.needsUpdate = true;
   if (!propSnowUniforms.ffSnowNoise.value) propSnowUniforms.ffSnowNoise.value = tex;
   uniforms = {
@@ -298,9 +301,18 @@ const propTopCover = [
   'float ffTopNoise = texture2D( ffSnowNoise, vFfWorld.xz * 0.035 ).r;',
   'float ffTopCov = smoothstep( ffSnowLow, ffSnowHigh, ffTopN.y + ( ffTopNoise - 0.5 ) * 0.14 ) * ffSnow;',
   'if ( ffTopCov > 0.0 ) {',
-  '  float ffTopGrain = texture2D( ffSnowNoise, vFfWorld.xz * 0.14 ).g;',
-  '  vec3 ffTopCol = ffSnowColor * mix( 0.88, 1.04, ffTopGrain );',
+  '  float ffTopGrain = texture2D( ffSnowNoise, vFfWorld.xz * 0.07 ).g;',
+  '  vec3 ffTopCol = ffSnowColor * mix( 0.94, 1.03, ffTopGrain );',
   '  albedo = mix( albedo, ffTopCol, ffTopCov * 0.88 );',
+  '}',
+].join('\n');
+
+const propFoliageCover = [
+  'vec3 ffTopN = inverseTransformDirection( N, viewMatrix );',
+  'float ffTopNoise = texture2D( ffSnowNoise, vFfWorld.xz * 0.035 ).r;',
+  'float ffTopCov = smoothstep( ffSnowLow, ffSnowHigh, ffTopN.y + ( ffTopNoise - 0.5 ) * 0.12 ) * ffSnow;',
+  'if ( ffTopCov > 0.0 ) {',
+  '  albedo = mix( albedo, ffSnowColor, ffTopCov * 0.82 );',
   '}',
 ].join('\n');
 
@@ -310,6 +322,7 @@ export function winterProp(material, geometry, ranges, T) {
       !material.fragmentShader.includes('vec3 V = normalize( vFfView );') ||
       !geometry?.attributes?.position) return material;
   const allowTopCover = !(material.transparent && !(material.alphaTest > 0)) && !material.userData?.ffLamp;
+  const isFoliageMat = material.alphaTest > 0;
   const flags = new Float32Array(geometry.attributes.position.count);
   let any = false;
   for (const r of ranges) {
@@ -324,7 +337,7 @@ export function winterProp(material, geometry, ranges, T) {
   geometry.setAttribute('decemberSurface', new T.BufferAttribute(flags, 1));
   if (propMaterials.has(material)) return propMaterials.get(material);
   if (!propSnowUniforms.ffSnowNoise.value) {
-    propSnowUniforms.ffSnowNoise.value = winterUniforms(T).uSnowNoise.value;
+    propSnowUniforms.ffSnowNoise.value = groundSnowUniforms(T).uSnowNoise.value;
   }
   const clone = material.clone();
   clone.uniforms = Object.assign({}, material.uniforms, propSnowUniforms);
@@ -335,9 +348,10 @@ export function winterProp(material, geometry, ranges, T) {
     'uniform float ffRoofSnow, ffPaveSnow, ffSnow, ffRoofLow, ffRoofHigh, ffSnowLow, ffSnowHigh;\n' +
     'uniform vec3 ffSnowColor;\n' +
     'uniform sampler2D ffSnowNoise;\n';
+  const topSnippet = isFoliageMat ? propFoliageCover : propTopCover;
   clone.fragmentShader = params + clone.fragmentShader.replace(
     'vec3 V = normalize( vFfView );',
-    'if ( vFfRoof > 0.0 ) {\n' + propCover + '\n} else if ( ffSnow > 0.0 && vFfRoof < -0.5 ) {\n' + propTopCover + '\n}\nvec3 V = normalize( vFfView );'
+    'if ( vFfRoof > 0.0 ) {\n' + propCover + '\n} else if ( ffSnow > 0.0 && vFfRoof < -0.5 ) {\n' + topSnippet + '\n}\nvec3 V = normalize( vFfView );'
   );
   propMaterials.set(material, clone);
   material.addEventListener('dispose', () => { clone.dispose(); propMaterials.delete(material); });

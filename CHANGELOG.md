@@ -1,5 +1,16 @@
 # Changelog
 
+## [v1.4.1] - Distance Sky, Tree & Bloom Post-FX Rendering Fix
+
+### Fixed
+- **Eliminated Distance Sky, Tree & Horizon Flicker, Blur, and Bloom Quantization Artifacts (`engine/src/ffr_renderer.cpp`, `engine/include/ffr_engine.h`, `game/runtime/wasm-engine.js`, `tools/patches/clean-patches.json`):**
+  - Fixed a severe 8-bit quarter-resolution bloom quantization bug in `v1.4.0` where `ffr_post_render` hardcoded `uGain = 0.25` in all four Kawase blur passes while the client compensated with a `21x` composite glow multiplier (`2 * (0.45 / 0.25)^4`), turning single 1-LSB rounding transitions across bright skyboxes, fogged mountains, and distant trees into large flickering blocky halos.
+  - Added C-ABI exports `ffr_post_set_blur(blurGain, blurSpread)`, `ffr_post_set_grade_opts(enabled, vigSoft)`, and `ffr_post_set_flare_colors(...)` so the C++20 WebGL2 / OpenGL 3.3 HAL matches Three.js `FFGlow` per-pass gain (`0.45`), spread (`0.5 + iter * blurSpread`), composite gain (`2.0`), vignette softness, and dynamic sun-flare tint/color with bit-exact pixel parity (`meanRGB = 0`, `maxDiff = 0` across `1600x950` MSAA 4 hardware-GPU A/B verification in Future Pokey Oaks North and Past Sector V) and cleanly restores `glUseProgram(0)` / `glDepthMask(true)`.
+- **Eliminated Grainy Distance Shimmer on Trees & Props (`game/runtime/december-winter.js`):**
+  - Enabled mipmap generation (`LinearMipmapLinearFilter` + `4x` anisotropic filtering) on `uSnowNoise`, pointed `propSnowUniforms.ffSnowNoise` at the higher-resolution mipmapped 256x256 snow field, softened `propTopCover` noise grain, and added grain-free `propFoliageCover` for `alphaTest` foliage and tree canopies.
+- **Restored Desktop `bSoftVegetation` Default (`tools/patches/clean-patches.json`, `game/play/reborn-client.js`):**
+  - Restored desktop graphics default `bSoftVegetation: true` to match the original desktop preset.
+
 ## [v1.4.0] - Deep C++20/WASM Engine Expansion (14 Units), Direct HAL Post-FX, Zero-GC Net Codec, December Retina Cursors, Clickable HUD & Medal MKFX
 
 ### Added

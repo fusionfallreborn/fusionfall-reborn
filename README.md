@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.4.0">
+  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.4.1">
     <img src="docs/screenshots/hero-banner-v2.jpg" alt="FusionFall Reborn offline WebGL2 and WebAssembly singleplayer banner showing studio 3D renders of Frankie Nano 42, Singularity Smashers, Blue Electric Gauntlets, and Plasma Core Gauntlets" width="100%">
   </a>
 </p>
@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.4.0">
-    <img src="https://img.shields.io/badge/Download-Windows%20v1.4.0%20(Latest)-4cc71e?style=for-the-badge" alt="Download Windows v1.4.0 Latest">
+  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.4.1">
+    <img src="https://img.shields.io/badge/Download-Windows%20v1.4.1%20(Latest)-4cc71e?style=for-the-badge" alt="Download Windows v1.4.1 Latest">
   </a>
   <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases">
     <img src="https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20Linux%20Server-0f86cf?style=for-the-badge" alt="Windows x64 and Linux Server">
@@ -47,7 +47,7 @@
 
 Looking to **download FusionFall**, **play FusionFall offline**, or run an **open-source OpenFusion / OpenFusionFall** server without configuring a database, web host, or account server? Everything runs locally on `127.0.0.1`.
 
-1. Open the **[v1.4.0 Release Page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.4.0)** and download **`FusionFall-Reborn-December-v1.4.0-win64.zip`**.
+1. Open the **[v1.4.1 Release Page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.4.1)** and download **`FusionFall-Reborn-December-v1.4.1-win64.zip`**.
 2. Extract the entire ZIP to a normal writable folder such as `C:\Games\FusionFall-Reborn\` (avoid `Program Files` so your saves stay portable next to the `.exe`).
 3. Double-click **`FusionFall Reborn.exe`**, wait 2-3 seconds for the three green status lights, and click **PLAY NOW**.
    - On the login screen, click **CREATE A NEW ACCOUNT** and pick any username (4+ characters) and password (8+ characters). Progress saves locally inside `saves\save.db` with bcrypt password hashing.

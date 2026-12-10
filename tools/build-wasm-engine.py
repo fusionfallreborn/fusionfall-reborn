@@ -128,8 +128,11 @@ EXPORTS = [
     "ffr_post_dispose",
     "ffr_post_resize",
     "ffr_post_set_params",
+    "ffr_post_set_blur",
     "ffr_post_set_grade",
+    "ffr_post_set_grade_opts",
     "ffr_post_set_flare",
+    "ffr_post_set_flare_colors",
     "ffr_post_render",
     "ffr_project_world_labels",
     # 11. SIMD128 animation, packed quats, prop batch, & SOA particles (ffr_anim_simd.cpp)

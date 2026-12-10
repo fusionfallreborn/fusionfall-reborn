@@ -3,7 +3,7 @@
   "base_build": "2026-09-01-px1",
   "base_sha256": "2124d26b4411ca00958eadefde00d9a211d8bf289392e79b6744a90a5ac02372",
   "output_filename": "reborn-client.js",
-  "output_sha256": "769f486bee8a70348b112178e26f4e2ec755e23e2e9419e34464e4215e086702",
+  "output_sha256": "e97c9b26788cf9289394e3723b7fdfe89c4e3c30713f5c101e165e2e63894a1b",
   "header": "import {attachWasmRenderer,beginWasmFrame,renderWasmGpuUi,accelerateSkeletonUpdate,raycastColliderInstanceWasm,sheetFramesWasm,decodeTexRgba8Wasm,decodeDxtRowsWasm,dilateAlphaWasm,alphaWeightedMipmapsWasm,unpackIntsWasm,unpackFloatsWasm,unpackNormalsWasm,unpackSkinWasm,destripWasm,smoothNormalsWasm,computeVertexNormalsWasm,buildShatterAttrsWasm,pushGpuFloatNum,pushGpuHitMark,renderPostWasm,unpackQuatsWasm,netEncryptWasm,netDecryptWasm,netRxResetWasm,netRxPushWasm,netRxNextWasm,quickSlotAllowedWasm} from \"../runtime/wasm-engine.js\";\nimport {attachDecemberCursors} from \"../runtime/december-cursor.js\";\nimport {attachDecemberHudPlus,detachDecemberHudPlus} from \"../runtime/december-hud-plus.js\";\nimport {fadeSwappedPart,applyDecemberWeaponParts,isDecemberGauntlet,mountStatsButton,syncLockedBagSlots,enhanceDecemberItemPopup,getUnlockedExtraBagSlots,isBagSlotUnlocked,syncSlotEnchantBadge,syncGauntletCuff} from \"../runtime/december-polish.js\";\nimport {bindDecemberActivities,openDecemberView,tickDecemberTitle,renderInlineInspectMedals,clearInlineInspectMedals} from \"../runtime/december-activities.js\";\nimport {spin,catchShot,spinOnCritical,tickSpin,clearSpin} from \"../runtime/december-combat.js\";\nimport {groundCover,groundSnowUniforms,pavedLayer,snowBlend,footprints,iceSurface,winterUniforms,iceAt,winterTick,winterProp,grassSnowPars,grassSnowVert,playSnowFootstep} from \"../runtime/december-winter.js\";\nimport {bindDecemberEggs,tickDecemberEggs,clearDecemberEggs} from \"../runtime/december-eggs.js\";\nimport {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {applyNanoBookSubset,nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
   "groups": {
     "01-core-gameplay": 38,
@@ -84,7 +84,8 @@
     "76-december-v120-parity": 26,
     "77-december-gauntlet-cuff": 5,
     "78-wasm-hybrid-engine": 25,
-    "79-december-full-parity": 13
+    "79-december-full-parity": 12,
+    "80-wasm-v140-deep-port": 11
   },
   "ops": [
     {
@@ -4973,12 +4974,6 @@
     {
       "group": "79-december-full-parity",
       "count": 1,
-      "old": "bAnisotropicFiltering:!0,bFade:!0,bSoftVegetation:!0,eShadowDetail:Xu.AllCharacters,iMsaa:4,fRenderScale:1}",
-      "new": "bAnisotropicFiltering:!0,bFade:!0,bSoftVegetation:!1,eShadowDetail:Xu.AllCharacters,iMsaa:4,fRenderScale:1}"
-    },
-    {
-      "group": "79-december-full-parity",
-      "count": 1,
       "old": "firstFreeBagSlot(){let t=this.character.inven||[];for(let e=0;e<t.length;e++)if(!t[e])return e;return-1}",
       "new": "firstFreeBagSlot(){let t=this.character.inven||[],_c=Math.min(t.length,50+getUnlockedExtraBagSlots());for(let e=0;e<_c;e++)if(!t[e])return e;return-1}"
     },
@@ -5035,7 +5030,7 @@
       "group": "80-wasm-v140-deep-port",
       "note": "Drive FFGlow bloom/Kawase/grading/lens-flare directly through C++20 WebGL2 HAL (ffr_post_render) with seamless fallback",
       "old": "this._ensureTargets(i),i.setRenderTarget(this._src),i.render(t,e);var r=cL();n.scene=n.scene*.85+(r-s)*.15;var o=i.autoClear;",
-      "new": "this._ensureTargets(i),i.setRenderTarget(this._src),i.render(t,e);var r=cL();n.scene=n.scene*.85+(r-s)*.15;if(!this._fxOn){i.setRenderTarget(null);var _fc=this.filterColor,_gt=this.glowTint,_gr=this.grade,_uf=this._compose.uniforms.uFlare.value,_gn=.25+Math.min(1,Math.max(0,(this.glowIntensity-1)/4)),_gg=2*Math.pow(_gn/.25,this.blurIterations);if(renderPostWasm(i,this._src.texture,this._src.width,this._src.height,{filter:[_fc.r,_fc.g,_fc.b],glowGain:_gg,tint:[_gt.r,_gt.g,_gt.b],plainAmt:this._down.uniforms.uPlain.value,blurIters:this.blurIterations,grade:_gr.on?{bri:_gr.bri,sat:_gr.sat,con:_gr.con,vig:_gr.vig,tint:[_gr.tint.r,_gr.tint.g,_gr.tint.b],tintAmt:_gr.tintAmt}:{bri:1,sat:1,con:1,vig:0,tint:[1,1,1],tintAmt:0},flare:{x:_uf.x,y:_uf.y,intensity:_uf.z,aspect:_uf.w}})>0){n.compose=n.compose*.85+(cL()-r)*.15;return}}var o=i.autoClear;",
+      "new": "this._ensureTargets(i),i.setRenderTarget(this._src),i.render(t,e);var r=cL();n.scene=n.scene*.85+(r-s)*.15;if(!this._fxOn){i.setRenderTarget(null);var _fc=this.filterColor,_gt=this.glowTint,_gr=this.grade,_cu=this._compose.uniforms,_uf=_cu.uFlare.value,_uc=_cu.uFlareColor.value,_ut=_cu.uFlareTint.value,_gn=.25+Math.min(1,Math.max(0,(this.glowIntensity-1)/4));if(renderPostWasm(i,this._src.texture,this._src.width,this._src.height,{filter:[_fc.r,_fc.g,_fc.b],glowGain:2,blurGain:_gn,blurSpread:this.blurSpread,tint:[_gt.r,_gt.g,_gt.b],plainAmt:this._down.uniforms.uPlain.value,blurIters:this.blurIterations,grade:{on:!!_gr.on,bri:_gr.bri,sat:_gr.sat,con:_gr.con,vig:_gr.vig,vigSoft:_gr.vigSoft,tint:[_gr.tint.r,_gr.tint.g,_gr.tint.b],tintAmt:_gr.tintAmt},flare:{x:_uf.x,y:_uf.y,intensity:_uf.z,aspect:_uf.w,color:[_uc.r,_uc.g,_uc.b],tint:[_ut.x,_ut.y,_ut.z,_ut.w]}})>0){n.compose=n.compose*.85+(cL()-r)*.15;return}}var o=i.autoClear;",
       "count": 1
     },
     {
@@ -5060,5 +5055,5 @@
       "count": 1
     }
   ],
-  "total_ops": 815
+  "total_ops": 825
 }

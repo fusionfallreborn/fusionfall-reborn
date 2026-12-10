@@ -310,9 +310,13 @@ FFR_EXPORT void      ffr_post_set_params(float filterR, float filterG, float fil
                                          float glowGain,
                                          float tintR, float tintG, float tintB,
                                          float plainAmt, int32_t blurIters);
+FFR_EXPORT void      ffr_post_set_blur(float blurGain, float blurSpread);
 FFR_EXPORT void      ffr_post_set_grade(float bri, float sat, float con, float vig,
                                         float tintR, float tintG, float tintB, float tintAmt);
+FFR_EXPORT void      ffr_post_set_grade_opts(int32_t enabled, float vigSoft);
 FFR_EXPORT void      ffr_post_set_flare(float sunNdcX, float sunNdcY, float intensity, float aspect);
+FFR_EXPORT void      ffr_post_set_flare_colors(float colR, float colG, float colB,
+                                               float tintR, float tintG, float tintB, float tintAmt);
 FFR_EXPORT int32_t   ffr_post_render(int32_t srcTexHandle, int32_t dstFboHandle,
                                      int32_t dstW, int32_t dstH);
 FFR_EXPORT uint32_t  ffr_project_world_labels(const float* viewProj16,

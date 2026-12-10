@@ -538,8 +538,14 @@ function showTooltip(m, anchorEl, playerName) {
   const th = tip.offsetHeight || 168;
   let left = r.right + 10;
   if (left + tw > window.innerWidth - 12) left = Math.max(12, r.left - tw - 10);
+  // Flip upward above the medal when hovering bottom-row badges (e.g. NIGHT OWL) so tooltips never clip
   let top = r.top - 8;
-  if (top + th > window.innerHeight - 12) top = Math.max(12, window.innerHeight - th - 12);
+  const panelEl = document.getElementById('dec-panel');
+  const limitBottom = panelEl?.open ? Math.min(window.innerHeight - 12, panelEl.getBoundingClientRect().bottom - 8) : (window.innerHeight - 12);
+  if (top + th > limitBottom) {
+    const flipped = r.bottom - th + 6;
+    top = flipped >= 12 ? flipped : Math.max(12, window.innerHeight - th - 12);
+  }
   tip.style.left = Math.round(left) + 'px';
   tip.style.top = Math.round(top) + 'px';
 }

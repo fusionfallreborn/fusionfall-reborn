@@ -1,6 +1,13 @@
+import { decemberArt, readDecemberArt } from './december-art.js';
 // Native mentor packets own the era change and saved progress.
 // ff-ui8-20261008: livelier descriptions (same text as the desktop guide window)
-const guides = [[1,'Edd','Join Edd\'s crew of scammers and treasure hunters chasing candy all over town.'],[2,'Dexter','Work with Dexter\'s lab agents and fellow players to find the missing heroes.'],[3,'Mojo Jojo','Rally Mojo Jojo\'s minions with other recruits and raise an army to smash Fuse!'],[4,'Ben','Patrol with Ben and the Plumbers to keep alien tech out of Fuse\'s grasp.']];
+const assetRoot = new URL('../', import.meta.url).href;
+const guides = [
+  [1, 'Edd', "Join Edd's crew of scammers and treasure hunters chasing candy all over town.", 'FFRGui/Main/edd confirm.png'],
+  [2, 'Dexter', "Work with Dexter's lab agents and fellow players to find the missing heroes.", 'FFRGui/Main/dexter confirm.png'],
+  [3, 'Mojo Jojo', "Rally Mojo Jojo's minions with other recruits and raise an army to smash Fuse!", 'FFRGui/Main/mojo confirm.png'],
+  [4, 'Ben', "Patrol with Ben and the Plumbers to keep alien tech out of Fuse's grasp.", 'FFRGui/Main/ben confirm.png'],
+];
 export async function openGuide(world, npc, codec) {
   const session=world.session, shard=session?.shard;
   if (!session?.alive || !npc || !shard) { world.chat?.addChatString(1,'Guide Changer is unavailable while disconnected. Reconnect and try again.'); return; }
@@ -24,9 +31,23 @@ export async function openGuide(world, npc, codec) {
   const cancel=document.createElement('button');cancel.textContent='Back';cancel.className='ff-guide-back';cancel.onclick=()=>dialog.close();
   let pending=false,timer;
   const settle=()=>{clearTimeout(timer);pending=false;grid.querySelectorAll('button').forEach(b=>b.disabled=false);cancel.disabled=false;};
-  for (const [id,name,description] of guides) {
-    const button=document.createElement('button'),label=document.createElement('strong'),caption=document.createElement('span');
-    label.textContent=name;caption.textContent=description;caption.style.cssText='margin-top:10px;padding:8px 10px;border-radius:4px;background:#1f6d8c;color:#eafbff';button.append(label,caption);
+  for (const [id, name, description, artPath] of guides) {
+    const button = document.createElement('button'), label = document.createElement('strong'), caption = document.createElement('span');
+    if (artPath) {
+      const art = decemberArt(artPath);
+      if (art) {
+        const img = document.createElement('img');
+        img.className = 'ff-guide-card-art';
+        img.alt = name;
+        img.decoding = 'async';
+        readDecemberArt(art, assetRoot).then(url => { if (url) img.src = url; });
+        button.append(img);
+      }
+    }
+    label.textContent = name;
+    caption.textContent = description;
+    caption.style.cssText = 'margin-top:8px;padding:8px 10px;border-radius:4px;background:#1f6d8c;color:#eafbff';
+    button.append(label, caption);
     button.onclick=()=>{
       if(pending)return;if(blocked){status.textContent=blocked;return;}pending=true;status.textContent='Saving your choice…';
       grid.querySelectorAll('button').forEach(b=>b.disabled=true);cancel.disabled=true;

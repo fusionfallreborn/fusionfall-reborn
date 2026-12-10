@@ -91,7 +91,7 @@ body.ff-offline .hud>*,
 body.ff-offline .hud :is(.ff-stage,.ff-group,.ff-label,.ff-sliced,.ff-button,.ff-button-art,.ff-button-label,.ff-checkbox,.ff-checkbox-box,.ff-checkbox-label,.ff-slider,.ff-slider-track,.ff-slider-thumb,.ff-input,.ff-msg-icon,.ff-msg-lines,.ff-sv,.ff-sv-clip,.ff-sv-content,.ff-sv-bar,.ff-sv-thumb,.ff-sv-thumb-art),
 body.ff-offline .hud [style*="left:"][style*="top:"]{position:absolute}
 body.ff-offline .hud>*{pointer-events:auto}
-body.ff-offline .hud.hud-hidden>:is(.ci,.mm,.nm,.grp,.qs,.chat,.trk,.fmb,.nw,.ni,.mi,.ret-layer,.tp-layer,.bb,.act,.mpn){visibility:hidden;pointer-events:none}
+body.ff-offline .hud.hud-hidden>:is(.ci,.mm,.nm,.grp,.qs,.chat,.trk,.fmb,.nw,.nw-batt,.ni,.mi,.ret-layer,.tp-layer,.bb,.act,.mpn){visibility:hidden;pointer-events:none}
 body.ff-offline .hud>.nfr{inset:0;z-index:25;pointer-events:auto}
 body.ff-offline .hud .nfr :is(.nfr-bar,.nfr-banner){position:absolute;left:0;width:100%;pointer-events:none}
 body.ff-offline .hud .nfr-bar{top:0;background:#000 center/100% 100% no-repeat}
@@ -104,7 +104,8 @@ body.ff-offline .hud> :is(.mm,.nm){right:8px}
 body.ff-offline .hud>.nm{pointer-events:none}
 body.ff-offline .hud .nm-menu{pointer-events:auto}
 body.ff-offline .hud>.fmb{right:8px;top:0;pointer-events:none}
-body.ff-offline .hud>.nw-batt{left:50%;bottom:8px;width:76px;height:85px;translate:-50% 0;transform-origin:center bottom!important;pointer-events:none}
+body.ff-offline .hud>.nw-batt{left:auto;right:246px;bottom:8px;width:76px;height:85px;translate:none;transform-origin:right bottom!important;pointer-events:none}
+body.ff-offline .hud-touch>.nw-batt{left:50%!important;right:auto!important;translate:-50% 0!important}
 body.ff-offline .hud .nw-counter-art{position:absolute;right:0!important}
 body.ff-offline .hud .nw-counter-text{position:absolute;right:-12px!important}
 /* Native tracker content starts at y=202: anchor its root below the top-right minimap. */
@@ -1202,6 +1203,385 @@ body.ffc-inspect {
 body.ffc-rotation {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 12 A8 8 0 1 1 8 19' fill='none' stroke='%2366f2ff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpolygon points='2,9 8,11 4,15' fill='%23b6ff6e'/%3E%3C/svg%3E") 12 12, ew-resize;
 }
+body.ff-offline .ffc-none,
 body.ffc-none {
   cursor: none !important;
+}
+
+/* 12. December New Player Health Bar (WASM func[8966/8973/8974/8977/8978]) */
+body.ff-offline .hud > .ci.dec-ci .ci-hp-gloss {
+  position: absolute;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 100%);
+  z-index: 1;
+}
+body.ff-offline .hud > .ci.dec-ci .ci-hp-shadow {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.28);
+  z-index: 1;
+}
+body.ff-offline .hud > .ci.dec-ci .ci-hp-edge {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(255, 250, 220, 0.85);
+  box-shadow: 0 0 3px rgba(255, 250, 220, 0.65);
+  z-index: 2;
+}
+body.ff-offline .hud > .ci.dec-ci .ci-hp-tick {
+  position: absolute;
+  width: 1px;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+body.ff-offline .hud > .ci.dec-ci .ci-hp-tick-major {
+  background: rgba(0, 0, 0, 0.5);
+}
+body.ff-offline .hud > .ci.dec-ci .ci-hp-text {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  pointer-events: none;
+  font-family: var(--font-display, 'Jefferies', var(--font-body, sans-serif));
+  font-size: 8.5px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  font-synthesis: none;
+  z-index: 3;
+  text-shadow:
+    -1px 0 0 rgba(0, 0, 0, 0.85),
+    1px 0 0 rgba(0, 0, 0, 0.85),
+    0 -1px 0 rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(0, 0, 0, 0.85),
+    1px 1px 0 rgba(0, 0, 0, 0.85);
+}
+body.ff-offline .hud > .ci.dec-ci .ci-hp-cur {
+  color: rgb(255, 255, 255);
+}
+body.ff-offline .hud > .ci.dec-ci .ci-hp-slash,
+body.ff-offline .hud > .ci.dec-ci .ci-hp-max {
+  color: rgb(190, 245, 255);
+}
+
+/* 13. December Target Portrait Loading Spinner (MobInfo portraitWait) */
+body.ff-offline .hud > .mi .mi-portrait-wait {
+  position: absolute;
+  left: 13px;
+  top: 6px;
+  width: 54px;
+  height: 54px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3;
+}
+body.ff-offline .hud > .mi .mi-portrait-wait-ring {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(72, 232, 255, 0.24);
+  border-top-color: #72f4ff;
+  box-shadow: 0 0 8px rgba(72, 232, 255, 0.55);
+  animation: decPortraitSpin 0.8s linear infinite;
+}
+@keyframes decPortraitSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* 14. December Asset Streaming Bar (#stream) + Loading Tips + Weak Connection Banner */
+#stream.dec-streambar {
+  transition: opacity 260ms ease-out;
+}
+#stream.dec-streambar .stream-label {
+  font-family: var(--font-body, 'ChaletBook', Arial, sans-serif);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9fb2cc;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+#stream.dec-streambar .stream-track {
+  width: 128px;
+  height: 6px;
+  border-radius: 3px;
+  background: #0a111c;
+  border: 1px solid #2c3d57;
+  box-shadow: 0 0 8px rgba(78, 140, 240, 0.25);
+  overflow: hidden;
+  position: relative;
+}
+#stream.dec-streambar .stream-fill {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2b56a8 0%, #4b7fdc 55%, #8cbcff 100%);
+}
+#stream.dec-streambar .stream-sweep {
+  position: absolute;
+  top: 0;
+  width: 46px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, rgba(226, 240, 255, 0.35), transparent);
+  animation: decStreamShimmer 1.35s linear infinite;
+}
+@keyframes decStreamShimmer {
+  from { transform: translateX(-46px); }
+  to { transform: translateX(132px); }
+}
+
+#loading .dec-load-phase {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  margin-right: 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(86, 232, 255, 0.65);
+  background: rgba(8, 42, 74, 0.88);
+  color: #8cf6ff;
+  font: 400 9.5px/1.2 var(--font-display, 'Jefferies', sans-serif);
+  letter-spacing: 0.07em;
+}
+#loading .dec-load-tip {
+  margin-top: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 198, 232, 0.35);
+  background: rgba(4, 20, 38, 0.78);
+  color: #cbeeff;
+  font: 400 11.5px/1.35 var(--font-body, 'Segoe UI', system-ui, sans-serif);
+  text-align: left;
+}
+#loading .dec-load-tip-tag {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #98fbff, #32d6ee);
+  color: #031e38;
+  font: 400 9.5px/1.3 var(--font-display, 'Jefferies', sans-serif);
+}
+#dec-weak-conn {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9900;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #ffd33a;
+  background: rgba(24, 18, 6, 0.94);
+  color: #fff2c2;
+  font: 500 12px/1.3 var(--font-body, 'Segoe UI', system-ui, sans-serif);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
+}
+#dec-weak-conn[hidden] { display: none; }
+#dec-weak-conn .dec-wc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffd33a;
+  box-shadow: 0 0 8px #ffd33a;
+  animation: decWcPulse 1s ease-in-out infinite;
+}
+@keyframes decWcPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+#dec-sw-webgl {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 9850;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(680px, calc(100vw - 24px));
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #48d4f2;
+  background: rgba(6, 28, 48, 0.95);
+  color: #dff7ff;
+  font: 400 11.5px/1.35 var(--font-body, 'Segoe UI', system-ui, sans-serif);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+}
+#dec-sw-webgl button {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid #5eeeff;
+  background: #0d4a74;
+  color: #ffffff;
+  font: 600 11px/1 var(--font-body, sans-serif);
+  cursor: pointer;
+}
+
+/* 15. December Costume Dye Native COLOR PARTS | EFFECT COLOURS Tab + HIDE WEAPON */
+.dec-dye-hidewpn {
+  position: absolute;
+  left: 185px;
+  top: 484px;
+  width: 86px;
+  height: 21px;
+  padding: 0 4px;
+  border-radius: 5px;
+  border: 1px solid #48e4fc;
+  background: linear-gradient(180deg, #16659e 0%, #09375e 100%);
+  color: #e8fcff;
+  font: 400 8px/1 var(--font-display, 'Jefferies', sans-serif);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  z-index: 6;
+}
+.dec-dye-hidewpn.active,
+.dec-dye-hidewpn:hover {
+  background: linear-gradient(180deg, #9cf8ff 0%, #34d6ee 100%);
+  color: #03203a;
+  border-color: #ffffff;
+}
+.dec-dye-tabs {
+  position: absolute;
+  left: 296px;
+  top: 41px;
+  width: 292px;
+  height: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  z-index: 6;
+}
+.dec-dye-tab {
+  border-radius: 5px 5px 0 0;
+  border: 1.5px solid #26b8dc;
+  border-bottom: 0;
+  background: linear-gradient(180deg, #0f4c7c 0%, #072d50 100%);
+  color: #bceeff;
+  font: 400 9px/1 var(--font-display, 'Jefferies', sans-serif);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.dec-dye-tab.active {
+  background: linear-gradient(180deg, #d8feff 0%, #68ecff 55%, #2dd4ec 100%);
+  border-color: #ffffff;
+  color: #03203a;
+}
+.dec-dye-effpane {
+  position: absolute;
+  left: 296px;
+  top: 78px;
+  width: 293px;
+  height: 474px;
+  padding: 12px;
+  border-radius: 7px;
+  border: 1.5px solid #3ce2f8;
+  background: linear-gradient(180deg, #082d54 0%, #041936 100%);
+  color: #e6fbff;
+  font: 400 12px/1.35 var(--font-body, 'Segoe UI', system-ui, sans-serif);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 8;
+  box-sizing: border-box;
+}
+.dec-dye-effpane[hidden] { display: none; }
+.dec-dye-eff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(56, 208, 240, 0.35);
+}
+.dec-dye-eff-chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.dec-dye-eff-reset {
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid #3ce2f8;
+  background: #0d4570;
+  color: #e8fcff;
+  font: 400 9px/1 var(--font-display, 'Jefferies', sans-serif);
+  cursor: pointer;
+}
+.dec-dye-eff-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.dec-dye-eff-sw {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 4px;
+  border-radius: 6px;
+  border: 1px solid #1e8eb0;
+  background: #072646;
+  color: #d6f4ff;
+  font-size: 11px;
+  cursor: pointer;
+}
+.dec-dye-eff-sw i {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+}
+.dec-dye-eff-sw.active,
+.dec-dye-eff-sw:hover {
+  border-color: #78f6ff;
+  background: #104978;
+}
+.dec-dye-eff-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 208, 240, 0.32);
+  background: rgba(3, 18, 36, 0.65);
+}
+.dec-dye-eff-color,
+.dec-dye-eff-int {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dec-dye-eff-hex {
+  color: #78f6ff;
+  font-size: 11.5px;
+}
+.dec-dye-eff-note {
+  margin: auto 0 0;
+  font-size: 11.5px;
+  color: #96cce4;
+}
+
+/* 16. Guide Confirmation Art Banner */
+.ff-guide-card-art {
+  display: block;
+  width: 100%;
+  height: 78px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 5px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(90, 224, 255, 0.45);
 }

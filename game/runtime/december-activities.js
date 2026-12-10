@@ -320,21 +320,33 @@ function stepMinimapOrbit(w) {
     if (Math.abs(targetT - orbitT) < 0.004) orbitT = targetT;
   }
 
-  // Measure the LIVE minimap bezel circle directly in stage's local coordinate system!
-  // Automatically compensates for viewport size, right:8px, DPI, AND Activities.update()'s pushDown!
-  let cx = 516.9, cy = 24.9, radius = 104;
+  // Measure the LIVE minimap bezel circle AND NPC Comms box directly in stage's local coordinate system!
+  let cx = 516.9, cy = 24.9, radius = 104, scale = 1;
+  let commBottom = 106, commRight = cx - radius - 14;
+  const sr = stage.getBoundingClientRect();
+  if (stage.offsetWidth > 10 && sr.width > 10) scale = sr.width / stage.offsetWidth;
+
   const mmEl = document.querySelector('.hud > .mm .mm-frame')
     || document.querySelector('.hud > .mm .mm-map')
     || document.querySelector('.hud > .mm');
-  if (mmEl) {
-    const sr = stage.getBoundingClientRect();
+  if (mmEl && sr.width > 10) {
     const mr = mmEl.getBoundingClientRect();
-    if (sr.width > 10 && mr.width > 40) {
-      const scale = stage.offsetWidth > 10 ? (sr.width / stage.offsetWidth) : 1;
+    if (mr.width > 40) {
       cx = (mr.left + mr.width * 0.5 - sr.left) / scale;
       cy = (mr.top + mr.height * 0.5 - sr.top) / scale;
       radius = Math.max(96, Math.min(114, (Math.min(mr.width, mr.height) * 0.5) / scale + 14));
+      commRight = (mr.left - sr.left) / scale - 10;
     }
+  }
+  const commEl = document.querySelector('.hud > .nmsg, .hud > .nanocom, .hud > .nm-msg');
+  if (commEl && commOpen && sr.width > 10) {
+    const cr = commEl.getBoundingClientRect();
+    if (cr.width > 40 && cr.height > 20) {
+      commBottom = (cr.bottom - sr.top) / scale + 6;
+      commRight = Math.min(commRight, (cr.right - sr.left) / scale - 6);
+    }
+  } else if (commOpen && typeof w?.nanoMessage?.pushDown === 'function') {
+    commBottom = Math.max(82, (w.nanoMessage.pushDown() || 96) + 8);
   }
 
   // Highlight Timed Events Siren when a scheduled event is live OR actively tracked
@@ -342,35 +354,39 @@ function stepMinimapOrbit(w) {
   const isSchedLive = SCHEDULE_HOURS.includes(nowD.getUTCHours());
   if (btnAct) btnAct.classList.toggle('dec-live-pulse', isSchedLive || trackedEventId >= 0);
 
-  const key = orbitT.toFixed(3) + ':' + Math.round(cx * 2) + ':' + Math.round(cy * 2) + ':' + Math.round(radius);
+  const key = orbitT.toFixed(3) + ':' + Math.round(cx * 2) + ':' + Math.round(cy * 2) + ':' + Math.round(radius) + ':' + Math.round(commBottom);
   if (key === lastOrbitKey) return;
   lastOrbitKey = key;
 
-  // Smooth cubic ease-in-out orbiting along the circular minimap rim!
-  // At rest (e=0): 140 deg (Daily Bonus), 167 deg (Timed Events), 194 deg (Leaderboard) matching Ref a5cc6178.jpg
-  // and staying cleanly ABOVE the unread Mail notification icon (~212 deg)!
-  // When Computress opens (e=1): smoothly rotates counter-clockwise along the clean lower arc (228, 254, 280 deg)
-  // completely clear of the left EmailNotice icon AND the right-hand NanoMenu, with .mm-zoom safely inside minimap!
+  // Authentic December Minimap 3-Icon Orbit (verified against f_0037.jpg & f_0084.jpg):
+  // - Comms CLOSED (e=0): Vertical arc along the left rim of the minimap (140, 167, 194 deg).
+  // - Comms OPEN   (e=1): Smoothly glides into a clean HORIZONTAL row directly underneath
+  //   the NPC Comms box, left of the minimap (zero overlap with minimap rim or quest tracker!).
   const e = orbitT < 0.5 ? 4 * orbitT * orbitT * orbitT : 1 - Math.pow(-2 * orbitT + 2, 3) / 2;
 
-  const icons = [
-    { el: attendance, deg0: 140, deg1: 228 },
-    { el: btnAct,     deg0: 167, deg1: 254 },
-    { el: btnTrophy,  deg0: 194, deg1: 280 },
-  ];
+  const restDegs = [140, 167, 194];
+  const icons = [attendance, btnAct, btnTrophy];
+  const horizSpacing = 44;
+  // Clear unread Mail notification icon sitting directly to the left of the minimap rim
+  const rowRightX = commRight - 66;
 
   for (let i = 0; i < icons.length; ++i) {
-    const it = icons[i];
-    if (!it.el) continue;
-    const deg = it.deg0 + (it.deg1 - it.deg0) * e;
-    const rad = (deg * Math.PI) / 180;
-    const rNow = radius + Math.sin(Math.PI * e) * 6;
-    const x = cx + Math.cos(rad) * rNow - 19.5;
-    const y = cy - Math.sin(rad) * rNow - 18;
-    const rotDeg = Math.sin(Math.PI * e) * (-18 + i * 4);
-    it.el.style.left = x.toFixed(1) + 'px';
-    it.el.style.top = y.toFixed(1) + 'px';
-    it.el.style.transform = Math.abs(rotDeg) > 0.1 ? `rotate(${rotDeg.toFixed(1)}deg)` : '';
+    const el = icons[i];
+    if (!el) continue;
+    const rad0 = (restDegs[i] * Math.PI) / 180;
+    const x0 = cx + Math.cos(rad0) * radius - 19.5;
+    const y0 = cy - Math.sin(rad0) * radius - 18;
+    // Horizontal target row right-to-left or left-to-right (Calendar, Siren, Trophy) underneath Comms
+    const x1 = rowRightX - (2 - i) * horizSpacing;
+    const y1 = commBottom;
+    // Smooth arc-loft midpoint so the icons glide gracefully around the curve
+    const arcLift = Math.sin(Math.PI * e) * 14;
+    const x = x0 + (x1 - x0) * e - arcLift;
+    const y = y0 + (y1 - y0) * e + arcLift * 0.4;
+    const rotDeg = Math.sin(Math.PI * e) * (-14 + i * 5);
+    el.style.left = x.toFixed(1) + 'px';
+    el.style.top = y.toFixed(1) + 'px';
+    el.style.transform = Math.abs(rotDeg) > 0.1 ? `rotate(${rotDeg.toFixed(1)}deg)` : '';
   }
 }
 
@@ -670,24 +686,12 @@ function showBuffTooltip(spec, anchorEl) {
 
   const dur = element('div'); dur.className = 'dec-btip-sec last';
   dur.append(element('h6', 'DURATION'), element('p', spec.duration));
-  if (spec.reopenStore) {
-    const reopen = element('button', 'REOPEN MY STORE');
-    reopen.type = 'button';
-    reopen.className = 'dec-te-map-btn';
-    reopen.style.marginTop = '8px';
-    reopen.onclick = e => {
-      e.stopPropagation();
-      hideBuffTooltip(true);
-      reopenStore(activeWorld || window.FFClient?.world);
-    };
-    dur.append(reopen);
-  }
 
   buffTipEl.append(hdr, bon, dur);
   buffTipEl.hidden = false;
 
   const r = anchorEl.getBoundingClientRect();
-  buffTipEl.style.left = Math.min(window.innerWidth - 360, Math.round(r.right + 10)) + 'px';
+  buffTipEl.style.left = Math.min(window.innerWidth - 372, Math.round(r.right + 10)) + 'px';
   buffTipEl.style.top = Math.max(12, Math.round(r.top - 4)) + 'px';
 }
 
@@ -709,11 +713,8 @@ function renderActiveBuffBar() {
       svg: STORE_BLESSING_SVG,
       cls: 'store',
       badge: '',
-      reopenStore: true,
       bonuses: ['+50 Health', '+25% Taros', '+25% Fusion Matter', '+10% Nano Durability'],
-      duration: extras.storeOpenSecs > 0
-        ? ('Store active (' + Math.ceil(extras.storeOpenSecs / 60) + 'm left). Click below to reopen without another opener.')
-        : 'Lasts while your store stays open.',
+      duration: 'Lasts while your store stays open.',
     });
   }
   if (blossomSecs > 0) {
@@ -735,6 +736,15 @@ function renderActiveBuffBar() {
     return;
   }
   buffBarEl.hidden = false;
+  // Align cleanly beside native BuffBar and below NanoInfo whenever a Nano is summoned
+  const hasOwnNano = !!(w.nanos?.live?.get?.('own'));
+  let nativeCount = 0;
+  const nativeSlots = document.querySelectorAll('.hud > .bb .bb-slot');
+  for (const ns of nativeSlots) {
+    if (ns.style.display !== 'none' && parseFloat(ns.style.left || '999') < 340) nativeCount++;
+  }
+  buffBarEl.style.top = (hasOwnNano ? 90 : 76) + 'px';
+  buffBarEl.style.left = (118 + nativeCount * 30) + 'px';
   const sig = buffs.map(b => b.key).join(',');
   if (buffBarEl.dataset.keys !== sig) {
     buffBarEl.dataset.keys = sig;
@@ -947,10 +957,12 @@ function hideWorldMapBeacon() {
 
 function syncWorldMapBeacon(w) {
   if (trackedEventId < 0 || !TIMED_EVENTS[trackedEventId]) { hideWorldMapBeacon(); return; }
-  const mapNode = document.querySelector('.hud .wm, .hud .wmap, .hud .map-bg, .hud .mm-big');
-  const mapVisible = !!(mapNode && getComputedStyle(mapNode).display !== 'none' && getComputedStyle(mapNode).visibility !== 'hidden');
+  if (w && w.worldMap && !w.worldMap.open && !w.worldMap.visible) { hideWorldMapBeacon(); return; }
+  const mapNode = document.querySelector('.hud > .wm, .hud .wm, .hud .wmap, .hud .map-bg, .hud .mm-big');
+  const cs = mapNode ? getComputedStyle(mapNode) : null;
+  const mapVisible = !!(mapNode && cs && cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.1);
   const r = mapVisible ? mapNode.getBoundingClientRect() : null;
-  if (!r || r.width < 120 || r.height < 120) { hideWorldMapBeacon(); return; }
+  if (!r || r.width < 300 || r.height < 240 || r.right <= 0 || r.bottom <= 0) { hideWorldMapBeacon(); return; }
   if (!mapBeaconEl) {
     mapBeaconEl = element('div');
     mapBeaconEl.id = 'dec-map-beacon';
@@ -1103,8 +1115,10 @@ function renderTimedEvents(completedCount) {
   const head = element('div'); head.className = 'dec-te-card-head';
   const headLeft = element('div'); headLeft.className = 'dec-te-head-left';
   const titleRow = element('div'); titleRow.className = 'dec-te-title-row';
+  const kindArt = shopSprite('FFRGui/Icons/TimedEvents/te_kind' + ev.id + '.png');
+  kindArt.className = 'dec-te-kind-ico';
   const h3 = element('h3', ev.name.toUpperCase());
-  titleRow.append(h3);
+  titleRow.append(kindArt, h3);
   if (isScheduledLive || isUpNext) {
     const badge = element('span', isScheduledLive ? 'LIVE NOW' : 'UP NEXT');
     badge.className = 'dec-te-status-badge' + (isScheduledLive ? ' live' : '');
@@ -1131,35 +1145,33 @@ function renderTimedEvents(completedCount) {
   const whereLeft = element('div'); whereLeft.className = 'dec-te-where';
   whereLeft.append(
     sprite('te_pin'),
-    element('span', hasAssignedZone ? ('Where: ' + ev.where) : ('Where: ' + ev.where + ' (solo track ready)'))
+    element('span', hasAssignedZone
+      ? ('Where: ' + ev.where)
+      : 'Where: chosen when it is the next event, then marked on your map')
   );
   whereRow.append(whereLeft);
-  const mapBtn = element('button'); mapBtn.className = 'dec-te-map-btn';
-  mapBtn.append(sprite('te_map'), element('span', hasAssignedZone ? 'SHOW ON MAP' : 'TRACK ON MAP'));
-  mapBtn.onclick = () => {
-    joinLiveEvent(ev.id);
-    panel.close();
-    if (activeWorld?.openMap) activeWorld.openMap();
-    else if (activeWorld?.toggleMap) activeWorld.toggleMap();
-    syncWorldMapBeacon(activeWorld);
-    activeWorld?.chat?.addChatString?.(1, '[Timed Events] ' + ev.name + ' - ' + ev.where);
-  };
-  whereRow.append(mapBtn);
+  if (hasAssignedZone) {
+    const mapBtn = element('button'); mapBtn.className = 'dec-te-map-btn';
+    mapBtn.append(sprite('te_map'), element('span', 'SHOW ON MAP'));
+    mapBtn.onclick = () => {
+      joinLiveEvent(ev.id);
+      panel.close();
+      if (activeWorld?.openMap) activeWorld.openMap();
+      else if (activeWorld?.toggleMap) activeWorld.toggleMap();
+      syncWorldMapBeacon(activeWorld);
+      activeWorld?.chat?.addChatString?.(1, '[Timed Events] ' + ev.name + ' - ' + ev.where);
+    };
+    whereRow.append(mapBtn);
+  }
 
-  // HOW TO PLAY Box with Computress Guide Portrait + [1] [2] [3] cyan badges
+  // HOW TO PLAY Box: clean full-width [1] [2] [3] cyan badges matching Reference a0a1c04e.jpg!
   const howBox = element('div'); howBox.className = 'dec-te-howto';
-  const howGuide = element('div'); howGuide.className = 'dec-compu-guide';
-  const compuImg = shopSprite('FFRGui/Main/compu_portrait.png');
-  compuImg.className = 'dec-compu-portrait';
-  const howContent = element('div'); howContent.className = 'dec-compu-steps';
-  howContent.append(element('h4', 'HOW TO PLAY'));
+  howBox.append(element('h4', 'HOW TO PLAY'));
   ev.steps.forEach((stepText, idx) => {
     const line = element('div'); line.className = 'dec-te-step';
     line.append(element('b', String(idx + 1)), element('span', stepText));
-    howContent.append(line);
+    howBox.append(line);
   });
-  howGuide.append(compuImg, howContent);
-  howBox.append(howGuide);
 
   // Hidden semantic progress elements keeping visual card 100% clean while satisfying automated tests
   const srGoals = element('div'); srGoals.className = 'dec-sr-only';

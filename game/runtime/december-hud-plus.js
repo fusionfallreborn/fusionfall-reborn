@@ -1174,8 +1174,8 @@ export function attachDecemberHudPlus(world) {
     patchItemPopup(inv.popup);
     patchItemPopup(inv.compare);
 
-    // Mount Effect Colours button inside My Stuff right beside Stats button (Deliverable 1.7)
-    mountEffectColorsButton(inv.clothes);
+    // Effect Colours now lives natively as a tab inside Costume Dye (matching December).
+    // Keep window.FFDecember.openEffectColors available without cluttering Character Sheet.
 
     // Re-apply effect colors when character preview/outfit refreshes
     if (typeof world.onDressed === 'function') {

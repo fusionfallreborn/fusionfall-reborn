@@ -3,8 +3,8 @@
   "base_build": "2026-09-01-px1",
   "base_sha256": "2124d26b4411ca00958eadefde00d9a211d8bf289392e79b6744a90a5ac02372",
   "output_filename": "reborn-client.js",
-  "output_sha256": "e97c9b26788cf9289394e3723b7fdfe89c4e3c30713f5c101e165e2e63894a1b",
-  "header": "import {attachWasmRenderer,beginWasmFrame,renderWasmGpuUi,accelerateSkeletonUpdate,raycastColliderInstanceWasm,sheetFramesWasm,decodeTexRgba8Wasm,decodeDxtRowsWasm,dilateAlphaWasm,alphaWeightedMipmapsWasm,unpackIntsWasm,unpackFloatsWasm,unpackNormalsWasm,unpackSkinWasm,destripWasm,smoothNormalsWasm,computeVertexNormalsWasm,buildShatterAttrsWasm,pushGpuFloatNum,pushGpuHitMark,renderPostWasm,unpackQuatsWasm,netEncryptWasm,netDecryptWasm,netRxResetWasm,netRxPushWasm,netRxNextWasm,quickSlotAllowedWasm} from \"../runtime/wasm-engine.js\";\nimport {attachDecemberCursors} from \"../runtime/december-cursor.js\";\nimport {attachDecemberHudPlus,detachDecemberHudPlus} from \"../runtime/december-hud-plus.js\";\nimport {fadeSwappedPart,applyDecemberWeaponParts,isDecemberGauntlet,mountStatsButton,syncLockedBagSlots,enhanceDecemberItemPopup,getUnlockedExtraBagSlots,isBagSlotUnlocked,syncSlotEnchantBadge,syncGauntletCuff} from \"../runtime/december-polish.js\";\nimport {bindDecemberActivities,openDecemberView,tickDecemberTitle,renderInlineInspectMedals,clearInlineInspectMedals} from \"../runtime/december-activities.js\";\nimport {spin,catchShot,spinOnCritical,tickSpin,clearSpin} from \"../runtime/december-combat.js\";\nimport {groundCover,groundSnowUniforms,pavedLayer,snowBlend,footprints,iceSurface,winterUniforms,iceAt,winterTick,winterProp,grassSnowPars,grassSnowVert,playSnowFootstep} from \"../runtime/december-winter.js\";\nimport {bindDecemberEggs,tickDecemberEggs,clearDecemberEggs} from \"../runtime/december-eggs.js\";\nimport {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {applyNanoBookSubset,nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
+  "output_sha256": "e5465e7d8cadb1f24b1a4a05f478ab303b0d42c52f6326afce3bf14d25a974b4",
+  "header": "import {attachWasmRenderer,beginWasmFrame,renderWasmGpuUi,accelerateSkeletonUpdate,raycastColliderInstanceWasm,sheetFramesWasm,decodeTexRgba8Wasm,decodeDxtRowsWasm,dilateAlphaWasm,alphaWeightedMipmapsWasm,unpackIntsWasm,unpackFloatsWasm,unpackNormalsWasm,unpackSkinWasm,destripWasm,smoothNormalsWasm,computeVertexNormalsWasm,buildShatterAttrsWasm,pushGpuFloatNum,pushGpuHitMark,renderPostWasm,unpackQuatsWasm,netEncryptWasm,netDecryptWasm,netRxResetWasm,netRxPushWasm,netRxNextWasm,quickSlotAllowedWasm} from \"../runtime/wasm-engine.js\";\nimport {attachDecemberCursors} from \"../runtime/december-cursor.js\";\nimport {attachDecemberHudPlus,detachDecemberHudPlus} from \"../runtime/december-hud-plus.js\";\nimport {fadeSwappedPart,applyDecemberWeaponParts,isDecemberGauntlet,mountStatsButton,syncLockedBagSlots,enhanceDecemberItemPopup,getUnlockedExtraBagSlots,isBagSlotUnlocked,syncSlotEnchantBadge,syncGauntletCuff} from \"../runtime/december-polish.js\";\nimport {bindDecemberActivities,openDecemberView,tickDecemberTitle,renderInlineInspectMedals,clearInlineInspectMedals} from \"../runtime/december-activities.js\";\nimport {spin,catchShot,spinOnCritical,tickSpin,clearSpin} from \"../runtime/december-combat.js\";\nimport {groundCover,groundSnowUniforms,pavedLayer,snowBlend,footprints,iceSurface,winterUniforms,iceAt,winterTick,winterProp,grassSnowPars,grassSnowVert,playSnowFootstep} from \"../runtime/december-winter.js\";\nimport {bindDecemberEggs,tickDecemberEggs,clearDecemberEggs} from \"../runtime/december-eggs.js\";\nimport {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {applyNanoBookSubset,nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks,hasTypedItemLink} from \"../runtime/item-links.js\";\nimport {initDecemberPlayerInfo,syncDecemberPlayerInfo,syncMobPortraitSpinner,mountDyeEffectColoursTab} from \"../runtime/december-hud-ui.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
   "groups": {
     "01-core-gameplay": 38,
     "02-nano-emotes": 5,
@@ -667,7 +667,7 @@
     {
       "group": "05-core-adaptations",
       "old": "this.map=new Fq(r),this.list=new Oq(r,o=>this.selectTrans(o),o=>this._goNow(o)),this.portrait=null",
-      "new": "this.map=new Fq(r),this.list=new Oq(r,o=>this.selectTrans(o),o=>this._goNow(o)),this.turbo=false,this.turboButton=document.createElement(\"button\"),this.turboButton.type=\"button\",this.turboButton.textContent=\"Turbo travel: 2\u00d7 speed, 3\u00d7 fare\",this.turboButton.setAttribute(\"aria-pressed\",\"false\"),Object.assign(this.turboButton.style,{position:\"absolute\",left:\"400px\",top:\"8px\",height:\"36px\",padding:\"0 12px\",zIndex:5,color:\"white\",background:\"#07334c\",border:\"1px solid #42d9ee\",borderRadius:\"6px\"}),this.turboButton.addEventListener(\"click\",()=>{if(this.bSend||this.bWarp)return;this.turbo=!this.turbo;this.turboButton.setAttribute(\"aria-pressed\",String(this.turbo));this.turboButton.style.background=this.turbo?\"#17667a\":\"#07334c\";this._buildList();this.list.setSelected(this.selected)}),r.append(this.turboButton),this.portrait=null",
+      "new": "this.map=new Fq(r),this.list=new Oq(r,o=>this.selectTrans(o),o=>this._goNow(o)),this.turbo=false,this.turboButton=document.createElement(\"button\"),this.turboButton.type=\"button\",this.turboButton.textContent=\"Turbo travel: 2× speed, 3× fare\",this.turboButton.setAttribute(\"aria-pressed\",\"false\"),Object.assign(this.turboButton.style,{position:\"absolute\",left:\"400px\",top:\"8px\",height:\"36px\",padding:\"0 12px\",zIndex:5,color:\"white\",background:\"#07334c\",border:\"1px solid #42d9ee\",borderRadius:\"6px\"}),this.turboButton.addEventListener(\"click\",()=>{if(this.bSend||this.bWarp)return;this.turbo=!this.turbo;this.turboButton.setAttribute(\"aria-pressed\",String(this.turbo));this.turboButton.style.background=this.turbo?\"#17667a\":\"#07334c\";this._buildList();this.list.setSelected(this.selected)}),r.append(this.turboButton),this.portrait=null",
       "count": 1
     },
     {
@@ -4969,7 +4969,7 @@
       "group": "79-december-full-parity",
       "count": 1,
       "old": "function Mwe(i){return i===4?{normal:PC+\"Rarity_rare.png\",hover:PC+\"Rarity_rare_h.png\",inset:1}:{normal:rDt,hover:oDt,inset:1}}",
-      "new": "function Mwe(i){return i>=4?{normal:PC+\"Rarity_rare.png\",hover:PC+\"Rarity_rare_h.png\",inset:1}:{normal:rDt,hover:oDt,inset:1}}"
+      "new": "function Mwe(i){return i===5?{normal:PC+\"Rarity_legendary.png\",hover:PC+\"Rarity_legendary_h.png\",inset:1}:i===4?{normal:PC+\"Rarity_rare.png\",hover:PC+\"Rarity_rare_h.png\",inset:1}:{normal:rDt,hover:oDt,inset:1}}"
     },
     {
       "group": "79-december-full-parity",
@@ -5053,6 +5053,126 @@
       "old": "ffOpacity:{value:1},ffFadeOut:{value:0},ffCuffOn:{value:0},",
       "new": "ffOpacity:{value:1},ffFadeOut:{value:0},ffFusHue:{value:new Et(1,1,1)},ffFusHueAmt:{value:0},ffCuffOn:{value:0},",
       "count": 1
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "var mx={x:7,y:0,w:50,h:60},Bxe={x:0,y:-20,z:0}",
+      "new": "var mx={x:7,y:9,w:50,h:60},Bxe={x:0,y:-20,z:0}"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "var Tkt={w:255,h:72},Vxe={x:0,y:6,w:255,h:66},Wxe={x:60,y:1,w:190,h:20},Yxe={x:90,y:24,w:60,h:20},eF={x:58,y:23,w:186,h:4},qxe={x:1,y:49,w:69,h:23},Xxe={x:3,y:10,w:19,h:14}",
+      "new": "var Tkt={w:255,h:81},Vxe={x:0,y:6,w:255,h:75},Wxe={x:60,y:1,w:190,h:20},Yxe={x:90,y:33,w:60,h:20},eF={x:58,y:23.4706,w:186,h:12.8824},qxe={x:1,y:58,w:69,h:23},Xxe={x:3,y:19,w:19,h:14}"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "let s=document.createElement(\"img\");s.className=\"ci-art\",s.alt=\"\",s.draggable=!1,G(s,Vxe),n.appendChild(s)",
+      "new": "let s=document.createElement(\"img\");s.className=\"ci-art\",s.alt=\"\",s.draggable=!1,G(s,Vxe),n.appendChild(s),this.bgImg=s"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "this._dressed=a=>this.portrait.setRecipe(a),e.onDressed(this._dressed)}",
+      "new": "initDecemberPlayerInfo(this,Skt,F),this._dressed=a=>this.portrait.setRecipe(a),e.onDressed(this._dressed)}"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "let n=e.character||{},s=Math.min(t||0,.1),r=n.hp|0,o=jl(n.level|0,n.look&&n.look.equip);",
+      "new": "let n=e.character||{},s=Math.min(t||0,.1),r=n.hp|0,_ex=window.FFDecember&&window.FFDecember.getExtraHealth?window.FFDecember.getExtraHealth()|0:0,o=Math.max(n.maxHP|0,jl(n.level|0,n.look&&n.look.equip)+_ex);this._curHP=r,this._maxHP=o;"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "_drawBar(){let t=eF.w;this.barEl.style.width=t*Math.max(0,this.fillHpValue)+\"px\";let e=this.displayHpValue-this.hpValue;e>5e-4?(this.ghostEl.style.left=eF.x+t*this.hpValue+\"px\",this.ghostEl.style.width=t*e+\"px\"):this.ghostEl.style.width=\"0px\"}",
+      "new": "_drawBar(){let t=eF.w;this.barEl.style.width=t*Math.max(0,this.fillHpValue)+\"px\";let e=this.displayHpValue-this.hpValue;e>5e-4?(this.ghostEl.style.left=eF.x+t*this.hpValue+\"px\",this.ghostEl.style.width=t*e+\"px\"):this.ghostEl.style.width=\"0px\";syncDecemberPlayerInfo(this,this._curHP,this._maxHP)}"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "var pbe={x:101,y:42,w:154,h:29},mbe={x:0,y:0,w:154,h:29}",
+      "new": "var pbe={x:109,y:55,w:154,h:29},mbe={x:0,y:0,w:154,h:29}"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "_drawOwn(t){let e=this.world,n=e.character&&e.character.nanos?e.character.nanos.conditionFlags|0:0,s=0;for(let c of this._ids(n,!1)){if(this._ownExpired(c))continue;let u=v2.x+s*tN;s++,t=this._slot(t,\"own:\"+c,u,v2.y,this._iconOf(c),this._ownRemain(c),1)}let r=v2.x+s*tN,o=t;t=this._cooldown(t,r,v2.y,Ozt,\"walljump\",e._time-(e.wallJumpAt===void 0?-999:e.wallJumpAt),e.wallJumpDur||0),t>o&&(r+=tN),o=t;let a=e.dash?e.dash.coolState():null;t=this._cooldown(t,r,v2.y,kzt,\"dash\",a?a.elapsed:0,a?a.max:0),t>o&&(r+=tN);let l=e.knockdown?e.knockdown.coolState():null;return t=this._cooldown(t,r,v2.y,Dzt,\"knockdown\",l?l.elapsed:0,l?l.max:0),t}",
+      "new": "_drawOwn(t){let e=this.world,n=e.character&&e.character.nanos?e.character.nanos.conditionFlags|0:0,s=0,_oy=e.nanos&&e.nanos.live&&e.nanos.live.get(\"own\")?88:76;for(let c of this._ids(n,!1)){if(this._ownExpired(c))continue;let u=v2.x+s*tN;s++,t=this._slot(t,\"own:\"+c,u,_oy,this._iconOf(c),this._ownRemain(c),1)}let r=v2.x+s*tN,o=t;t=this._cooldown(t,r,_oy,Ozt,\"walljump\",e._time-(e.wallJumpAt===void 0?-999:e.wallJumpAt),e.wallJumpDur||0),t>o&&(r+=tN),o=t;let a=e.dash?e.dash.coolState():null;t=this._cooldown(t,r,_oy,kzt,\"dash\",a?a.elapsed:0,a?a.max:0),t>o&&(r+=tN);let l=e.knockdown?e.knockdown.coolState():null;return t=this._cooldown(t,r,_oy,Dzt,\"knockdown\",l?l.elapsed:0,l?l.max:0),t}"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "if(!t){this.bRender=!1,this.target=null,this.portrait.setTarget(null),this.el.style.display!==\"none\"&&(this.el.style.display=\"none\");return}",
+      "new": "if(!t){this.bRender=!1,this.target=null,this.portrait.setTarget(null),syncMobPortraitSpinner(this,!1),this.el.style.display!==\"none\"&&(this.el.style.display=\"none\");return}"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "t.invisible?(this.portrait.setTarget(null),this._portraitFailed=!0,this._syncIcon()):(this.portrait.attachTo(n.el,n.portraitBefore),this.portrait.setTarget(t))",
+      "new": "t.invisible?(this.portrait.setTarget(null),this._portraitFailed=!0,syncMobPortraitSpinner(this,!1),this._syncIcon()):(syncMobPortraitSpinner(this,!0),this.portrait.attachTo(n.el,n.portraitBefore),this.portrait.setTarget(t))"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "this.portrait.attachTo(this.user.el,this.user.portraitBefore),this.portrait.setTarget(t)",
+      "new": "syncMobPortraitSpinner(this,!0),this.portrait.attachTo(this.user.el,this.user.portraitBefore),this.portrait.setTarget(t)"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "_portraitReady(t,e){this._iconHidden=!!t,t?this._portraitFailed=!1:e&&(this._portraitFailed=!0);for(let n of[this.mob,this.npc])n.icon.style.visibility=t?\"hidden\":\"\";this._syncIcon()}",
+      "new": "_portraitReady(t,e){this._iconHidden=!!t,t?this._portraitFailed=!1:e&&(this._portraitFailed=!0),(t||e)&&syncMobPortraitSpinner(this,!1);for(let n of[this.mob,this.npc])n.icon.style.visibility=t?\"hidden\":\"\";this._syncIcon()}"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "var lDt=[Uat,rDt,oDt,PC+\"Rarity_rare.png\",PC+\"Rarity_rare_h.png\",sF,aDt]",
+      "new": "var lDt=[Uat,rDt,oDt,PC+\"Rarity_rare.png\",PC+\"Rarity_rare_h.png\",PC+\"Rarity_legendary.png\",PC+\"Rarity_legendary_h.png\",sF,aDt]"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "M1+\"Rarity_normal_h.png\",M1+\"Rarity_rare.png\",M1+\"Rarity_rare_h.png\",ff,Om",
+      "new": "M1+\"Rarity_normal_h.png\",M1+\"Rarity_rare.png\",M1+\"Rarity_rare_h.png\",M1+\"Rarity_legendary.png\",M1+\"Rarity_legendary_h.png\",\"FFRGui/common/itemlock.png\",ff,Om"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "Nn(PY+\"usericon_break.png\",38,33)]",
+      "new": "Nn(PY+\"usericon_break.png\",38,33),Nn(PY+\"usericon_battery.png\",38,33)]"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "A(t,{x:0,y:e+2,w:60,h:19},n,pS),A(t,{x:0,y:e,w:sh,h:30},\"0\",Ms)",
+      "new": "A(t,{x:0,y:e+2,w:60,h:19},n,pS),A(t,{x:2,y:e+15,w:sh-4,h:15},\"0\",Ms)"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "locked.el.addEventListener(\"pointerenter\",()=>this._slotEntered(slot));this.slots.push(locked);",
+      "new": "locked.el.addEventListener(\"pointerenter\",()=>this._slotEntered(slot));locked.el.addEventListener(\"pointerup\",ev=>{ev.button===0&&!isBagSlotUnlocked(slot)&&this.screen._say&&this.screen._say(\"That slot is locked. An Inventory Slot Opener opens five more.\")});this.slots.push(locked);"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "_buildPreviewControls(){this.turnLeft=vs(this.group,kn.avatarRotLeftBtn,\"\",PN),this.turnRight=vs(this.group,kn.avatarRotRightBtn,\"\",mq),this.resetBtn=dt(this.group,kn.TryOnResetBtn,k0.reset,LN,()=>this.screen.resetAll());for(let t of[this.turnLeft,this.turnRight,this.resetBtn])t.el.classList.add(\"dye-over-preview\")}",
+      "new": "_buildPreviewControls(){this.turnLeft=vs(this.group,kn.avatarRotLeftBtn,\"\",PN),this.turnRight=vs(this.group,kn.avatarRotRightBtn,\"\",mq),this.resetBtn=dt(this.group,kn.TryOnResetBtn,k0.reset,LN,()=>this.screen.resetAll());for(let t of[this.turnLeft,this.turnRight,this.resetBtn])t.el.classList.add(\"dye-over-preview\");mountDyeEffectColoursTab(this)}"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "let s=this.selectedEntry();if(s){let a=s.equipped?s.slotNum:s.itemType;n[a]={type:s.itemType,id:s.realId,opt:s.opt,dye:this.packed()}}let r=this.screen.session",
+      "new": "let s=this.selectedEntry();if(s){let a=s.equipped?s.slotNum:s.itemType;n[a]={type:s.itemType,id:s.realId,opt:s.opt,dye:this.packed()}}this._hideWeapon&&delete n[0];let r=this.screen.session"
+    },
+    {
+      "group": "85-december-ui-hud-parity",
+      "count": 1,
+      "old": "if(!this._checkSpam())return;let e=this.selectTab===2?this.buddyList.selected():null;sDt(this.session,this.selectTab,encodeItemLinks(t,this._itemLinks),e?{uid:e.row.pcuid,slot:e.slot}:null)",
+      "new": "if(hasTypedItemLink(t)){this.addChatString&&this.addChatString(1,\"Item links are made with shift + click on an item, not by typing.\");return}if(!this._checkSpam())return;let e=this.selectTab===2?this.buddyList.selected():null;sDt(this.session,this.selectTab,encodeItemLinks(t,this._itemLinks),e?{uid:e.row.pcuid,slot:e.slot}:null)"
     }
   ],
   "total_ops": 825

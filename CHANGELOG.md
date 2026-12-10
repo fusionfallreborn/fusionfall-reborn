@@ -1,5 +1,30 @@
 # Changelog
 
+## [v1.4.2] - December Player Health Bar & Complete UI/HUD Polish
+
+### Added
+- **December Player Health Bar (`game/runtime/december-hud-ui.js`, `game/runtime/offline.css`, `tools/patches/clean-patches.json`):**
+  - Upgraded the top-left `PlayerInfo` HUD to December's taller health bar design using a crisp 2x-DPR vertical 3-slice of `character_info.png` (`[0, 0, 18, 46]` -> `255x75`, `12.88px` bar trough), top gloss sheen, bottom inner shadow, glowing leading fill edge, 9 segment tick markers (10% minor + 50% major), and centered two-tone 5-pass outlined `cur / max` live HP numbers (including server max HP and Player Store Blessing `+50 Health`).
+  - Shifted `LVL`, portrait, disk, freechat badge, active `NanoInfo` sub-bar (`x=109, y=55` flush with `PlayerInfo`), and the Buff Bar to align cleanly beneath the taller health bar.
+- **Loading Screen Tips, Phase Badges, Weak Connection Notice & Streaming Bar (`game/runtime/december-hud-ui.js`, `game/runtime/offline.css`):**
+  - Added 11 December gameplay tips to the loading screen, `VERIFYING` / `DOWNLOADING` / `PREPARING` phase badges, a weak-connection recovery banner, a software WebGL notice, and December's `128x6` shimmering world-streaming progress bar (`LOADING WORLD` / `FINISHING UP`).
+- **Target Portrait Loading Spinner (`game/runtime/december-hud-ui.js`, `tools/patches/clean-patches.json`):**
+  - Added a cyan loading spinner inside target `MobInfo` portrait frames while 3D mob, NPC, and player portraits warm up.
+- **Costume Dye Native `EFFECT COLOURS` Tab & `HIDE WEAPON` Preview (`game/runtime/december-hud-ui.js`, `game/runtime/december-hud-plus.js`, `tools/patches/clean-patches.json`):**
+  - Moved Effect Colours into a native `COLOR PARTS` | `EFFECT COLOURS` tab switcher inside Costume Dye alongside a `HIDE WEAPON` / `SHOW WEAPON` preview toggle, removing the extra button beside Stats on the Character Sheet.
+- **Wired Remaining Recovered December UI Art (`game/runtime/december-activities.js`, `game/runtime/guide-travel.js`, `tools/patches/clean-patches.json`):**
+  - Wired `te_kind0..6.png` icons into Timed Events headers, `usericon_battery.png` into NPC dialog icons, `ben/dexter/edd/mojo confirm.png` into the Guide confirmation dialog, and `skillicon_999..1002.png` icon resolution.
+
+### Fixed & Polished
+- **Desktop Potion & Boost Counters (`game/runtime/offline.css`):** Moved `.nw-batt` to bottom-right next to Nano pod 1 so it no longer overlaps quickbar slots `8` and `9`, and hid it cleanly when defeated or during hidden HUD states.
+- **Minimap 3-Icon Orbit (`game/runtime/december-activities.js`):** Daily Bonus, Timed Events, and Leaderboard icons arc cleanly along the left minimap rim when Comms is closed and glide into a clean horizontal row directly underneath Computress when Comms is open, clear of the unread mail icon and quest tracker.
+- **Legendary Inspect Frames (`tools/patches/clean-patches.json`):** Fixed `Mwe` in Player Inspect so rarity 5 renders `Rarity_legendary.png` / `Rarity_legendary_h.png` instead of `Rarity_rare.png`, and preloaded Legendary frames + `itemlock.png` in both Inspect and Inventory.
+- **Timed Events, Leaderboard, Achievements, My Titles, Inventory & Chat (`december-activities.js`, `december-ranking.js`, `december-medals.js`, `item-links.js`, `december-activities.css`):**
+  - Cleaned up Timed Events `HOW TO PLAY`, added the tall cyan Today column frame, restored non-next event location text, tightened World Map beacon guards, and simplified the `PLAYER STORE BLESSING` tooltip.
+  - Polished DexLabs Leaderboard active tabs, pedestal name placement, `INSPECT PLAYER` trapezoid button, comma-free Fusion Matter display, and right-aligned pagination.
+  - Fixed clipped `SHOW` filter buttons (`ALL` / `EARNED` / `LOCKED`), flipped bottom-row achievement tooltips upward so they never clip, brightened selected title row highlight and active sort-pill text contrast, and fixed inline Player Inspect Achievements grid alignment.
+  - Fixed `BOOSTS` / `POTIONS` counters overlapping their labels in Inventory, added padlock click hints on locked bag slots, and added December's Shift+Click reminder when manually typing `{i:...}` tokens in chat.
+
 ## [v1.4.1] - Distance Sky, Tree & Bloom Post-FX Rendering Fix
 
 ### Fixed

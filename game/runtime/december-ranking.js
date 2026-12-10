@@ -57,7 +57,7 @@ export function bindRanking(c,preview,recipe) {
       });
       b.className='dec-rank-row'+(rankNum===1?' rank-top1':rankNum===2?' rank-top2':rankNum===3?' rank-top3':'');
       const scoreText=category===2?(Math.floor(score/3600)+'h '+Math.floor(score%3600/60)+'m'):score.toLocaleString();
-      const otherText=category===0?other.toLocaleString():String(other);
+      const otherText=String(other);
       for(const val of [rankNum,name,scoreText,otherText])b.append(el('span',String(val)));
       table.append(b);
       if(i===0)b.click();

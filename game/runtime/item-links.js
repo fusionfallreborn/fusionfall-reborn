@@ -31,6 +31,10 @@ export function encodeItemLinks(text, pending = []) {
   return text;
 }
 
+export function hasTypedItemLink(text) {
+  return /\{i:[^}]{1,40}\}/.test(String(text || ''));
+}
+
 export function insertItemLink(screen, descriptor, event) {
   if (!screen.ready || event.button !== 0 || !event.shiftKey || ![0, 1, 3].includes(descriptor.container)) return false;
   const item = screen.itemAt(descriptor.container, descriptor.slot), chat = screen.world?.chat;

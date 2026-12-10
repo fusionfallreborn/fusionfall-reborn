@@ -1,5 +1,14 @@
 # Changelog
 
+## [v1.1.2] - Frankie Nano Ear & Earring Redesign
+
+### Improved
+- **Frankie Foster Nano (ID 42) Ear & Earring Redesign (V39):** Rebuilt Frankie's ears and piercings across five zoomed comparative passes against the official reference frames (`nano_42.json`, `frankie_nano.png`):
+  - Replaced the rounded icosphere ear stubs with sculpted, compact, flat-fronted slanted cartoon ear fins (`z=0.281..0.329`) with smooth rounded top arches, soft warm-terracotta inner ear shading, and zero lobe cap artifacts.
+  - Replaced the thick circular side-pegs with Frankie's authentic 3-piece metallic silver piercing set on each ear: a compact top-helix silver stud plus twin sleek parallel chamfered flat-band silver cuffs angled cleanly (`25.5°`) perpendicular to the slanted ear rim, with seamless position-based UVs and smooth cool silver-to-steel shading.
+  - Adjusted the viewer-left front hair strand framing so both ears and all three silver piercings on each side read cleanly from front, 3/4, side, and live WebGL2 pedestal views.
+- **Launcher Boot & Clean Shutdown Reliability:** Includes the per-install Electron profile lock (`fusionfall-reborn-december`), HTTP keep-alive socket teardown (`server.closeAllConnections()`), destroyed-window guards, and 4.5 s exit failsafe so an older or lingering release never blocks startup.
+
 ## [v1.1.1] - Full December Restoration: Frankie Nano, Dual Gauntlets, Timed Events, Points Exchange & UI Parity
 
 ### Added

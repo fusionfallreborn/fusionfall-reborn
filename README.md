@@ -1,6 +1,6 @@
 # FusionFall Reborn: December Restoration
 
-Play on localhost with the September-derived WebGL2 client and C++17 OpenFusion server, recovered December game files, and complete offline implementations of December systems. **4,689 of 6,577 catalogued packages have been recovered.** The Windows release includes those packages and the full catalogue. [Download December v1.1.1 for Windows](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.1.1) · [Play clean September](https://github.com/fusionfallreborn/fusionfall-reborn-september/releases/tag/v1.0.1)
+Play on localhost with the September-derived WebGL2 client and C++17 OpenFusion server, recovered December game files, and complete offline implementations of December systems. **4,689 of 6,577 catalogued packages have been recovered.** The Windows release includes those packages and the full catalogue. [Download December v1.1.2 for Windows](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.1.2) · [Play clean September](https://github.com/fusionfallreborn/fusionfall-reborn-september/releases/tag/v1.0.1)
 
 ## Major changes from September
 
@@ -41,8 +41,8 @@ Play on localhost with the September-derived WebGL2 client and C++17 OpenFusion 
 </p>
 
 <p align="center">
-  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.1.1">
-    <img src="https://img.shields.io/badge/Download-December%20v1.1.1-4cc71e?style=for-the-badge&color=4cc71e" alt="Download December v1.1.1">
+  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.1.2">
+    <img src="https://img.shields.io/badge/Download-December%20v1.1.2-4cc71e?style=for-the-badge&color=4cc71e" alt="Download December v1.1.2">
   </a>
   <img src="https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20Linux%20Server-0f86cf?style=for-the-badge" alt="Platform Windows x64 and Linux">
   <img src="https://img.shields.io/badge/Levels-1%E2%80%9336%20Unlocked-3de9ff?style=for-the-badge" alt="Levels 1 to 36">
@@ -59,7 +59,7 @@ Play on localhost with the September-derived WebGL2 client and C++17 OpenFusion 
 
 Looking to **download FusionFall** or **download FusionFall Reborn** for instant offline singleplayer without configuring a database, web host, or account server?
 
-1. Open the **[Releases page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.1.1)** and download **`FusionFall-Reborn-December-v1.1.1-win64.zip`**.
+1. Open the **[Releases page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.1.2)** and download **`FusionFall-Reborn-December-v1.1.2-win64.zip`**.
 2. Extract the entire ZIP to a normal writable folder (for example `C:\Games\FusionFall-Reborn\`; avoid `Program Files` so portable saves stay next to the `.exe`).
 3. Double-click **`FusionFall Reborn.exe`**, wait ~2–3 seconds until all three green status lights turn on, and click **PLAY NOW**.
    - On the in-game login screen, click **CREATE A NEW ACCOUNT** and pick any username (4+ characters) and password (8+ characters). Your account is saved locally on your PC inside `saves\save.db` with bcrypt password hashing.
@@ -217,7 +217,7 @@ python -B tools/rebuild-client-bundle.py --verify
 - **[Protocol Changes](docs/PROTOCOL-CHANGES.md):** Clean packet additions on top of OpenFusion (`char-select` reorder, costume dye sync, etc.).
 - **[Parity Matrix](docs/UNITY-PARITY-MATRIX.md)** & **[Patch Notes](PARITY-AND-PATCHES.md):** Unity Reborn comparison and every applied bug-fix group.
 - **[Security Guide](SECURITY.md):** Threat model, loopback isolation, hardening & password hashing.
-- **[Changelog](CHANGELOG.md):** Release history (`v1.1.1`, `v1.1.0`, `v1.0.1`, `v1.0.0`).
+- **[Changelog](CHANGELOG.md):** Release history (`v1.1.2`, `v1.1.1`, `v1.1.0`, `v1.0.1`, `v1.0.0`).
 
 ---
 

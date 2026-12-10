@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.2.1">
-    <img src="docs/screenshots/hero-banner.jpg" alt="FusionFall Reborn offline WebGL2 singleplayer banner showing studio 3D renders of Frankie Nano 42, Singularity Smashers, Blue Electric Gauntlets, and Plasma Core Gauntlets" width="100%">
+    <img src="docs/screenshots/hero-banner-v2.jpg" alt="FusionFall Reborn offline WebGL2 singleplayer banner showing studio 3D renders of Frankie Nano 42, Singularity Smashers, Blue Electric Gauntlets, and Plasma Core Gauntlets" width="100%">
   </a>
 </p>
 
@@ -64,7 +64,7 @@ All images below are real in-game WebGL2 captures and 3D renders taken directly 
 
 ### Modeled Hollow-Cuff Gauntlets (3D Studio Renders)
 <p align="center">
-  <img src="docs/screenshots/showcase-weapons-gauntlets.jpg" alt="3D studio renders of Singularity Smashers (0:730), Blue Electric Gauntlets (0:728), and Plasma Core Gauntlets (0:725) with open hollow wrist cuffs and itemN spawn codes" width="100%">
+  <img src="docs/screenshots/showcase-weapons-gauntlets-v2.jpg" alt="3D studio renders of Singularity Smashers (0:730), Blue Electric Gauntlets (0:728), and Plasma Core Gauntlets (0:725) with open hollow wrist cuffs and itemN spawn codes" width="100%">
 </p>
 
 ### Playable December Nanos: Frankie Foster (#42) & Lee Kanker (#41)

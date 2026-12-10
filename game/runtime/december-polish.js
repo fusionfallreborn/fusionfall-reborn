@@ -497,3 +497,181 @@ export function enhanceDecemberItemPopup(popup, item) {
     if (popup.el.style) popup.el.style.height = needH + 'px';
   }
 }
+
+// ============================================================================
+// December Verbatim ffCuff* Sleeve & Hand Tucking Solver
+// Drives the recovered December GLSL ffCuffOn / ffCuffP / ffCuffM0 / ffCuffM1
+// uniforms on every AvatarBuilder (live world player, Character Sheet, Inspect,
+// Leaderboard) so jacket sleeves, forearms, wrists, and hands slide smoothly
+// INSIDE the open hollow wrist cuffs of all 7 gauntlets with zero clipping!
+// ============================================================================
+const GAUNTLET_CUFF_SPECS = {
+  PurpleVoidGauntlet:   { yRim: 0.195, rInner: 0.068, yBot: -0.20, ramp: 0.065 },
+  BlueElectricGauntlet: { yRim: 0.214, rInner: 0.056, yBot: -0.18, ramp: 0.060 },
+  RedBoxerGauntlet:     { yRim: 0.168, rInner: 0.048, yBot: -0.16, ramp: 0.055 },
+  MagmaGauntlet:        { yRim: 0.168, rInner: 0.048, yBot: -0.16, ramp: 0.055 },
+  PlasmaCoreGauntlet:   { yRim: 0.159, rInner: 0.048, yBot: -0.16, ramp: 0.055 },
+  BlueCyberGauntlet:    { yRim: 0.172, rInner: 0.048, yBot: -0.16, ramp: 0.055 },
+  RedMechaGauntlet:     { yRim: 0.160, rInner: 0.047, yBot: -0.15, ramp: 0.055 },
+};
+
+let cuffScratch = null;
+
+function getCuffScratch(M4) {
+  if (cuffScratch && cuffScratch.M4 === M4) return cuffScratch;
+  const rotXNeg90 = new M4().makeRotationX(-Math.PI * 0.5);
+  cuffScratch = {
+    M4,
+    rotXNeg90,
+    invW: new M4(),
+    cuffWorldR: new M4(),
+    cuffWorldL: new M4(),
+    m0: new M4(),
+    mi0: new M4(),
+    m1: new M4(),
+    mi1: new M4(),
+  };
+  return cuffScratch;
+}
+
+function detectGauntletCuffSpec(weaponObj) {
+  if (!weaponObj) return null;
+  if (weaponObj.userData?._decCuffSpec !== undefined) return weaponObj.userData._decCuffSpec;
+  let found = null;
+  if (typeof weaponObj.traverse === 'function') {
+    weaponObj.traverse(node => {
+      if (found || !node?.name) return;
+      const n = String(node.name);
+      for (const prefix in GAUNTLET_CUFF_SPECS) {
+        if (n.startsWith(prefix)) {
+          found = GAUNTLET_CUFF_SPECS[prefix];
+          return;
+        }
+      }
+    });
+  }
+  // Only cache once child meshes have loaded
+  if (found || (weaponObj.children && weaponObj.children.length > 0)) {
+    weaponObj.userData = weaponObj.userData || {};
+    weaponObj.userData._decCuffSpec = found;
+  }
+  return found;
+}
+
+function resolveArmBoneRange(bones, sideChar) {
+  let foreIdx = -1;
+  let handIdx = -1;
+  const armIndices = [];
+  const reFore = new RegExp('^Bip01\\s+' + sideChar + '\\s+Forearm$', 'i');
+  const reHand = new RegExp('^Bip01\\s+' + sideChar + '\\s+Hand$', 'i');
+  // Include Forearm, Hand, all Finger0..42 bones, and any interleaved Rweapon01/Lweapon01 attachment node
+  const reAny = new RegExp('^Bip01\\s+' + sideChar + '\\s*(Forearm|Hand|Finger\\w*|weapon\\w*)$', 'i');
+  for (let i = 0; i < bones.length; i++) {
+    const nm = bones[i]?.name || '';
+    if (reFore.test(nm)) foreIdx = i;
+    else if (reHand.test(nm)) handIdx = i;
+    if (reAny.test(nm)) armIndices.push(i);
+  }
+  if (!armIndices.length) return [-1, -1];
+  const minI = armIndices[0];
+  const maxI = armIndices[armIndices.length - 1];
+  // Contiguous Biped arm+hand+finger block (allowing unused weapon mount node inside): a <= b enables full range match in ffCuffW!
+  if (maxI - minI + 1 === armIndices.length) return [minI, maxI];
+  // Check if Hand + all Finger bones alone form a contiguous sub-block
+  const hfIndices = [];
+  const reHF = new RegExp('^Bip01\\s+' + sideChar + '\\s*(Hand|Finger\\w*|weapon\\w*)$', 'i');
+  for (let i = 0; i < bones.length; i++) {
+    if (reHF.test(bones[i]?.name || '')) hfIndices.push(i);
+  }
+  if (hfIndices.length > 1 && hfIndices[hfIndices.length - 1] - hfIndices[0] + 1 === hfIndices.length) {
+    return [hfIndices[0], hfIndices[hfIndices.length - 1]];
+  }
+  if (foreIdx >= 0 && handIdx >= 0) return [Math.max(foreIdx, handIdx), Math.min(foreIdx, handIdx)];
+  const single = foreIdx >= 0 ? foreIdx : handIdx;
+  return [single, single];
+}
+
+function getMeshArmBones(mesh) {
+  if (mesh.userData?._ffCuffBones !== undefined) return mesh.userData._ffCuffBones;
+  const bones = mesh.skeleton?.bones;
+  if (!bones || !bones.length) return null;
+  const [rA, rB] = resolveArmBoneRange(bones, 'R');
+  const [lA, lB] = resolveArmBoneRange(bones, 'L');
+  const res = (rA >= 0 || lA >= 0) ? { rA, rB, lA, lB } : null;
+  mesh.userData = mesh.userData || {};
+  mesh.userData._ffCuffBones = res;
+  return res;
+}
+
+function disableCuffOnBuilder(builder) {
+  if (!builder?._ffCuffWasOn || !builder.group) return;
+  builder._ffCuffWasOn = false;
+  builder.group.traverse(node => {
+    if (!node?.isSkinnedMesh || node.userData?.ffOutline || !node.material) return;
+    const mats = Array.isArray(node.material) ? node.material : [node.material];
+    for (const m of mats) {
+      if (m?.uniforms?.ffCuffOn) m.uniforms.ffCuffOn.value = 0;
+    }
+  });
+}
+
+export function syncGauntletCuff(builder) {
+  if (!builder?.group || !builder._partObjects) return;
+  const wR = builder._partObjects.weapon?.[0] || null;
+  const wL = builder._partObjects.weaponL?.[0] || null;
+  const spec = (wR && wL) ? detectGauntletCuffSpec(wR) : null;
+  if (!spec) {
+    disableCuffOnBuilder(builder);
+    return;
+  }
+
+  builder._ffCuffWasOn = true;
+  wR.updateWorldMatrix(true, false);
+  wL.updateWorldMatrix(true, false);
+
+  const M4 = wR.matrixWorld?.constructor;
+  if (!M4) return;
+  const sc = getCuffScratch(M4);
+
+  // cuffWorld = RotX(-90 deg) * inv(weapon.matrixWorld)
+  // Maps world space -> unscaled gauntlet local space with +Z pointing DOWN INTO the hollow cuff!
+  sc.invW.copy(wR.matrixWorld).invert();
+  sc.cuffWorldR.multiplyMatrices(sc.rotXNeg90, sc.invW);
+  sc.invW.copy(wL.matrixWorld).invert();
+  sc.cuffWorldL.multiplyMatrices(sc.rotXNeg90, sc.invW);
+
+  const zRim = -spec.yRim + 0.006;
+  const zBot = -spec.yBot + 0.08;
+  const rIn = spec.rInner * 0.88;
+  const ramp = spec.ramp;
+
+  builder.group.traverse(node => {
+    if (!node?.isSkinnedMesh || node.userData?.ffOutline || !node.material) return;
+    const arm = getMeshArmBones(node);
+    if (!arm) return;
+    node.updateWorldMatrix(true, false);
+
+    sc.m0.multiplyMatrices(sc.cuffWorldR, node.matrixWorld);
+    sc.mi0.copy(sc.m0).invert();
+    sc.m1.multiplyMatrices(sc.cuffWorldL, node.matrixWorld);
+    sc.mi1.copy(sc.m1).invert();
+
+    const mats = Array.isArray(node.material) ? node.material : [node.material];
+    for (const m of mats) {
+      const u = m?.uniforms;
+      if (!u || !u.ffCuffOn || !u.ffCuffP) continue;
+      u.ffCuffOn.value = 1;
+      u.ffCuffM0.value.copy(sc.m0);
+      u.ffCuffMi0.value.copy(sc.mi0);
+      u.ffCuffM1.value.copy(sc.m1);
+      u.ffCuffMi1.value.copy(sc.mi1);
+      const pe = u.ffCuffP.value.elements;
+      // Col 0 = a0 (cx, cy, zRim, rIn), Col 1 = b0 (zBot, rA, rB, ramp)
+      pe[0] = 0; pe[1] = 0; pe[2] = zRim; pe[3] = arm.rA >= 0 ? rIn : 0;
+      pe[4] = zBot; pe[5] = arm.rA; pe[6] = arm.rB; pe[7] = ramp;
+      // Col 2 = a1 (cx, cy, zRim, rIn), Col 3 = b1 (zBot, lA, lB, ramp)
+      pe[8] = 0; pe[9] = 0; pe[10] = zRim; pe[11] = arm.lA >= 0 ? rIn : 0;
+      pe[12] = zBot; pe[13] = arm.lA; pe[14] = arm.lB; pe[15] = ramp;
+    }
+  });
+}

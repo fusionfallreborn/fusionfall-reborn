@@ -43,15 +43,19 @@ test('server skill IDs select the correct power for every defined Nano', () => {
   assert.equal(runtime.resolveNanoTune(lee, 99999, tune), 99999, 'unknown skill is not granted a power');
 });
 
-test('special-Nano visibility requires authoritative ownership, without becoming progression', () => {
+test('Lee Kanker and Frankie appear in the Nano Book even when unowned, while other special Nanos require ownership', () => {
+  const frankie = table.nanos['42'];
+  const ben = table.nanos['39'];
   assert.equal(lee.group, -1);
   assert.equal(lee.level, -1);
-  assert.equal(runtime.nanoVisible(lee, 41, 1, []), false);
-  assert.equal(runtime.nanoVisible(lee, 41, 1, {41: {id: 0}}), false);
-  assert.equal(runtime.nanoVisible(lee, 41, 1, {41: {id: 40}}), false);
+  assert.equal(runtime.nanoVisible(lee, 41, 1, []), true);
+  assert.equal(runtime.nanoVisible(lee, 41, 1, {41: {id: 0}}), true);
   assert.equal(runtime.nanoVisible(lee, 41, 1, {41: {id: 41, skill: 0}}), true);
   assert.equal(runtime.nanoVisible(lee, 41, 1, {41: {iID: 41, iSkillID: 19}}), true,
     'the player-inspect wire format uses iID');
+  assert.equal(runtime.nanoVisible(frankie, 42, 1, []), true);
+  assert.equal(runtime.nanoVisible(ben, 39, 1, []), false);
+  assert.equal(runtime.nanoVisible(ben, 39, 1, {39: {id: 39, skill: 0}}), true);
   assert.equal(runtime.nanoVisible({group: 0, level: 2}, 2, 1, {2: {id: 2}}), false);
   assert.equal(runtime.nanoVisible({group: 0, level: 2}, 2, 2, []), true);
   assert.equal(runtime.nanoVisible({group: 2, level: 36}, 35, 1, []), true);

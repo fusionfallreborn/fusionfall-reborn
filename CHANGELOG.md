@@ -1,5 +1,16 @@
 # Changelog
 
+## [v1.2.1] - Unowned Lee & Frankie Nano Book Visibility, Hollow Open Gauntlet Cuffs & Sleeve-Tucking Fit
+
+### Added
+- **Unowned Lee Kanker & Frankie Nano Book Visibility:** Both **Lee Kanker** (ID `41`, under `SPECIAL NANOS`) and **Frankie Foster** (ID `42`, under `WORLD NANOS`) now appear in the Nano Book even when unowned with their recovered locked silhouettes, tooltips, and Nano Cards (`game/runtime/special-nanos.js`), with widened `.ff-nano-caption` styling so `SPECIAL` renders unclipped (`game/runtime/december-activities.css`).
+- **True Hollow Open Wrist Cuffs on All 7 Gauntlets:** Remodeled all 14 left/right gauntlet meshes (`0:724 Megas Boxer`, `0:725 Plasma Core`, `0:728 Blue Electric`, `0:729 Magma Honeycomb`, `0:730 Singularity Smashers`, `0:733 Blue Cyber`, `0:734 Red Mecha`) by removing solid top-cap lids and sculpting thick beveled open wrist-cuff rims with deep dark-shaded hollow interior sleeve cavities.
+- **Verbatim December `ffCuff*` GLSL Sleeve & Hand Tucking Shader:** Ported December's `ffCuffOn` / `ffCuffP` / `ffCuffM0` / `ffCuffMi0` / `ffCuffM1` / `ffCuffMi1` vertex shader uniforms into both the avatar toon shader and outline hull shader (`tools/patches/clean-patches.json`, `game/play/reborn-client.js`), driven every frame by `syncGauntletCuff` (`game/runtime/december-polish.js`) across the live world and all 3D character previews so jacket sleeves, forearms, and hands slide smoothly inside each hollow gauntlet cuff with zero poking fingers or sleeve clipping.
+
+### Fixed
+- **Consistent Bone-Calibrated Glove Sizing Across All 7 Gauntlets:** Measured live `Bip01 R/L Forearm`, `Hand`, `Rweapon01`, and `Lweapon01` bone transforms to calibrate coaxial forearm alignment, centered wrist positioning, and cohesive male/female glove scales (`fitM` / `fitF`) across all 7 gauntlets so none appear oversized, undersized, or shifted off the wrist.
+- **Removed Stale Lee Kanker 404 Fallback in `nanoprops.json`:** Cleaned up the unrecovered `nano_41.json` / `nano_leekanker.png` overlay reference in `game/overlays/nanoprops.json` so Lee Kanker loads cleanly from `FFRShared.resourceFile` with zero 404 console warnings.
+
 ## [v1.2.0] - HD Gauntlet Parity, Fixed Glove Equips, Real 60-Slot Bags, Minimap & December Client Code Parity
 
 ### Added

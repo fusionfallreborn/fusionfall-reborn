@@ -3,8 +3,8 @@
   "base_build": "2026-09-01-px1",
   "base_sha256": "2124d26b4411ca00958eadefde00d9a211d8bf289392e79b6744a90a5ac02372",
   "output_filename": "reborn-client.js",
-  "output_sha256": "8bcffdced2056e4d3eb1e9cfa203d42a72ad817b535e0030aef1015845aeb021",
-  "header": "import {fadeSwappedPart,applyDecemberWeaponParts,isDecemberGauntlet,mountStatsButton,syncLockedBagSlots,enhanceDecemberItemPopup,getUnlockedExtraBagSlots,isBagSlotUnlocked,syncSlotEnchantBadge} from \"../runtime/december-polish.js\";\nimport {bindDecemberActivities,openDecemberView,tickDecemberTitle,renderInlineInspectMedals,clearInlineInspectMedals} from \"../runtime/december-activities.js\";\nimport {spin,catchShot,spinOnCritical,tickSpin,clearSpin} from \"../runtime/december-combat.js\";\nimport {groundCover,groundSnowUniforms,pavedLayer,snowBlend,footprints,iceSurface,winterUniforms,iceAt,winterTick,winterProp} from \"../runtime/december-winter.js\";\nimport {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {applyNanoBookSubset,nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
+  "output_sha256": "5dc3da82b25cc8be076216b3c6a1b0c1c7ca32a3e07eaa05655a915e6555ed07",
+  "header": "import {fadeSwappedPart,applyDecemberWeaponParts,isDecemberGauntlet,mountStatsButton,syncLockedBagSlots,enhanceDecemberItemPopup,getUnlockedExtraBagSlots,isBagSlotUnlocked,syncSlotEnchantBadge,syncGauntletCuff} from \"../runtime/december-polish.js\";\nimport {bindDecemberActivities,openDecemberView,tickDecemberTitle,renderInlineInspectMedals,clearInlineInspectMedals} from \"../runtime/december-activities.js\";\nimport {spin,catchShot,spinOnCritical,tickSpin,clearSpin} from \"../runtime/december-combat.js\";\nimport {groundCover,groundSnowUniforms,pavedLayer,snowBlend,footprints,iceSurface,winterUniforms,iceAt,winterTick,winterProp} from \"../runtime/december-winter.js\";\nimport {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {applyNanoBookSubset,nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
   "groups": [
     {
       "name": "01-core-gameplay",
@@ -305,7 +305,8 @@
     {
       "name": "75-december-polish-and-titles",
       "count": 10
-    }
+    },
+    "77-december-gauntlet-cuff"
   ],
   "ops": [
     {
@@ -4939,7 +4940,42 @@
       "old": "_={1:1,2:1,3:2,4:3,10:6,11:4}[v.equipType]||0,g=Ole(y.id)===6?6:_;",
       "new": "_={1:1,2:1,3:2,4:3,10:6,11:4}[v.equipType]||0,g=Ole(y.id)===6?6:_,isDecemberGauntlet(y.id)&&(_=0,g=1);",
       "count": 1
+    },
+    {
+      "group": "77-december-gauntlet-cuff",
+      "kind": "replace",
+      "old": "Bn.PARS_VERT,B_.PARS,",
+      "new": "Bn.PARS_VERT,B_.PARS,\"#ifdef USE_SKINNING\",\"\tuniform float ffCuffOn;\",\"\tuniform mat4 ffCuffP;\",\"\tuniform mat4 ffCuffM0;\",\"\tuniform mat4 ffCuffMi0;\",\"\tuniform mat4 ffCuffM1;\",\"\tuniform mat4 ffCuffMi1;\",\"\tfloat ffCuffMatch( float idx, float a, float b ) { return a <= b ? ((idx >= a - 0.5 && idx <= b + 0.5) ? 1.0 : 0.0) : ((abs(idx - a) < 0.5 || abs(idx - b) < 0.5) ? 1.0 : 0.0); }\",\"\tfloat ffCuffW( float a, float b ) {\",\"\t\tfloat w = 0.0;\",\"\t\tw += ffCuffMatch( skinIndex.x, a, b ) * skinWeight.x;\",\"\t\tw += ffCuffMatch( skinIndex.y, a, b ) * skinWeight.y;\",\"\t\tw += ffCuffMatch( skinIndex.z, a, b ) * skinWeight.z;\",\"\t\tw += ffCuffMatch( skinIndex.w, a, b ) * skinWeight.w;\",\"\t\treturn clamp( w, 0.0, 1.0 );\",\"\t}\",\"\tvec3 ffCuffOne( vec3 p, mat4 m, mat4 mi, vec4 a, vec4 b ) {\",\"\t\tif ( a.w <= 0.0 ) return p;\",\"\t\tfloat w = ffCuffW( b.y, b.z );\",\"\t\tif ( w <= 0.0 ) return p;\",\"\t\tvec3 h = ( m * vec4( p, 1.0 ) ).xyz;\",\"\t\tif ( h.z < a.z - b.w || h.z > b.x ) return p;\",\"\t\tvec2 d = h.xy - a.xy;\",\"\t\tfloat rr = length( d );\",\"\t\tfloat k = w * clamp( ( h.z - a.z + b.w ) / max( b.w, 1e-4 ), 0.0, 1.0 );\",\"\t\tfloat deep = clamp( ( h.z - a.z ) / max( b.x - a.z, 1e-4 ), 0.0, 1.0 );\",\"\t\tfloat rLim = mix( a.w, a.w * 0.42, smoothstep( 0.22, 0.72, deep ) );\",\"\t\tif ( rr > rLim ) h.xy = a.xy + d * ( mix( rr, rLim, k ) / max( rr, 1e-5 ) );\",\"\t\tfloat zCap = b.x - 0.095;\",\"\t\tif ( h.z > zCap ) h.z = mix( h.z, zCap, k );\",\"\t\treturn ( mi * vec4( h, 1.0 ) ).xyz;\",\"\t}\",\"#endif\",",
+      "count": 2
+    },
+    {
+      "group": "77-december-gauntlet-cuff",
+      "kind": "replace",
+      "old": "\"\t#include <skinning_vertex>\",B_.APPLY,",
+      "new": "\"\t#include <skinning_vertex>\",\"\t#ifdef USE_SKINNING\",\"\tif ( ffCuffOn > 0.5 ) {\",\"\t\ttransformed = ffCuffOne( transformed, ffCuffM0, ffCuffMi0, ffCuffP[ 0 ], ffCuffP[ 1 ] );\",\"\t\ttransformed = ffCuffOne( transformed, ffCuffM1, ffCuffMi1, ffCuffP[ 2 ], ffCuffP[ 3 ] );\",\"\t}\",\"\t#endif\",B_.APPLY,",
+      "count": 2
+    },
+    {
+      "group": "77-december-gauntlet-cuff",
+      "kind": "replace",
+      "old": "ffOpacity:{value:1},ffFadeOut:{value:0},ffAlphaTest:{value:.5},ffFat:{value:0}",
+      "new": "ffOpacity:{value:1},ffFadeOut:{value:0},ffCuffOn:{value:0},ffCuffP:{value:new vt},ffCuffM0:{value:new vt},ffCuffMi0:{value:new vt},ffCuffM1:{value:new vt},ffCuffMi1:{value:new vt},ffAlphaTest:{value:.5},ffFat:{value:0}",
+      "count": 1
+    },
+    {
+      "group": "77-december-gauntlet-cuff",
+      "kind": "replace",
+      "old": "ffOpacity:{value:1},ffFadeOut:{value:0},ffAlphaTest:{value:.5},ffFat:t&&t.userData&&t.userData.fatUniform||{value:0}",
+      "new": "ffOpacity:{value:1},ffFadeOut:{value:0},ffCuffOn:t&&t.uniforms&&t.uniforms.ffCuffOn||{value:0},ffCuffP:t&&t.uniforms&&t.uniforms.ffCuffP||{value:new vt},ffCuffM0:t&&t.uniforms&&t.uniforms.ffCuffM0||{value:new vt},ffCuffMi0:t&&t.uniforms&&t.uniforms.ffCuffMi0||{value:new vt},ffCuffM1:t&&t.uniforms&&t.uniforms.ffCuffM1||{value:new vt},ffCuffMi1:t&&t.uniforms&&t.uniforms.ffCuffMi1||{value:new vt},ffAlphaTest:{value:.5},ffFat:t&&t.userData&&t.userData.fatUniform||{value:0}",
+      "count": 1
+    },
+    {
+      "group": "77-december-gauntlet-cuff",
+      "kind": "replace",
+      "old": "this._updateHairCap(),vEt(this)",
+      "new": "this._updateHairCap(),syncGauntletCuff(this),vEt(this)",
+      "count": 1
     }
   ],
-  "total_ops": 772
+  "total_ops": 777
 }

@@ -12,6 +12,7 @@ export function ownsNano(bank, id) {
 
 export function nanoVisible(row, id, levelCap, bank) {
   if (!row || !(id > 0)) return false;
+  if (id === LEE_ID || id === FRANKIE_ID) return true;
   if ((row.group | 0) < 0) return ownsNano(bank, id);
   return !((row.group | 0) === 0 && levelCap >= 0 && (row.level | 0) > levelCap);
 }

@@ -215,10 +215,6 @@
   }
  },
  "41": {
-  "swaps": {
-   "DefaultMaterial_Base_color.png": "nano_leekanker.png",
-   "Material.002": "nano_leekanker.png"
-  },
   "icons": {
    "number": 42,
    "normal": "nanoicon_42.png",
@@ -230,8 +226,7 @@
     158504,
     2795
    ]
-  },
-  "overlay": true
+  }
  },
  "42": {
   "icons": {

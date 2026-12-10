@@ -1920,3 +1920,11 @@ body.ff-offline .hud > .act > * {
   cursor: pointer;
 }
 .dec-ehud-act button:disabled { opacity: 0.55; cursor: default; }
+
+/* Keep Nano Book "SPECIAL" caption centered and unclipped on 67px Nano tiles */
+.ff-nano-caption {
+  left: 8px !important;
+  width: 56px !important;
+  font-size: 9px !important;
+  letter-spacing: -0.02em;
+}

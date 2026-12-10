@@ -1,25 +1,25 @@
 <p align="center">
-  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.2.1">
-    <img src="docs/screenshots/hero-banner-v2.jpg" alt="FusionFall Reborn offline WebGL2 singleplayer banner showing studio 3D renders of Frankie Nano 42, Singularity Smashers, Blue Electric Gauntlets, and Plasma Core Gauntlets" width="100%">
+  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.4.0">
+    <img src="docs/screenshots/hero-banner-v2.jpg" alt="FusionFall Reborn offline WebGL2 and WebAssembly singleplayer banner showing studio 3D renders of Frankie Nano 42, Singularity Smashers, Blue Electric Gauntlets, and Plasma Core Gauntlets" width="100%">
   </a>
 </p>
 
 <h1 align="center">FusionFall Reborn (Offline Singleplayer &amp; Open-Source Server)</h1>
 
 <p align="center">
-  <strong>Download and play FusionFall offline on your own PC in WebGL2 &amp; JavaScript, or host your own moddable OpenFusion server with zero programming required.</strong><br>
-  One portable Windows ZIP includes the desktop launcher, C++17 OpenFusion server fork, WebGL2 browser client, all 393 original UnityWeb bundles, Levels 1-36, December Nanos, hollow-cuff gauntlets, hourly events, 247 achievements, titles, and a built-in Save Data Inspector.
+  <strong>Download and play FusionFall offline on your own PC in WebAssembly SIMD128 &amp; WebGL2, or host your own moddable OpenFusion server with zero programming required.</strong><br>
+  One portable Windows ZIP includes the desktop launcher, C++17 OpenFusion server fork, 14-unit C++20/WASM SIMD128 hybrid WebGL2 client (direct HAL Bloom/Lens-Flare post-FX, zero-GC packet codec, single-canvas GPU UI, December retina cursors, clickable Quick Slots &amp; Desktop HUD), all 393 high-resolution original UnityWeb bundles, Levels 1-36, December Nanos, hollow-cuff gauntlets, hourly events, 247 achievements with MKFX bursts, titles, Effect Colours, and a built-in Save Data Inspector.
 </p>
 
 <p align="center">
-  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.2.1">
-    <img src="https://img.shields.io/badge/Download-Windows%20v1.2.1%20(Latest)-4cc71e?style=for-the-badge" alt="Download Windows v1.2.1 Latest">
+  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.4.0">
+    <img src="https://img.shields.io/badge/Download-Windows%20v1.4.0%20(Latest)-4cc71e?style=for-the-badge" alt="Download Windows v1.4.0 Latest">
   </a>
   <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases">
     <img src="https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20Linux%20Server-0f86cf?style=for-the-badge" alt="Windows x64 and Linux Server">
   </a>
   <img src="https://img.shields.io/badge/Levels-1--36%20Unlocked-27d4ff?style=for-the-badge" alt="Levels 1 to 36 Unlocked">
-  <img src="https://img.shields.io/badge/Engine-WebGL2%20%2B%20JavaScript%20%2B%20C%2B%2B17-1b9aaa?style=for-the-badge" alt="WebGL2 JavaScript and C++17">
+  <img src="https://img.shields.io/badge/Engine-WASM%20SIMD128%20%2B%20WebGL2%20%2B%20C%2B%2B20-1b9aaa?style=for-the-badge" alt="WebAssembly SIMD128 WebGL2 and C++20">
   <a href="LICENSE.md">
     <img src="https://img.shields.io/badge/Code%20License-MIT-76e838?style=for-the-badge" alt="MIT License">
   </a>
@@ -47,7 +47,7 @@
 
 Looking to **download FusionFall**, **play FusionFall offline**, or run an **open-source OpenFusion / OpenFusionFall** server without configuring a database, web host, or account server? Everything runs locally on `127.0.0.1`.
 
-1. Open the **[v1.2.1 Release Page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.2.1)** and download **`FusionFall-Reborn-December-v1.2.1-win64.zip`**.
+1. Open the **[v1.4.0 Release Page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.4.0)** and download **`FusionFall-Reborn-December-v1.4.0-win64.zip`**.
 2. Extract the entire ZIP to a normal writable folder such as `C:\Games\FusionFall-Reborn\` (avoid `Program Files` so your saves stay portable next to the `.exe`).
 3. Double-click **`FusionFall Reborn.exe`**, wait 2-3 seconds for the three green status lights, and click **PLAY NOW**.
    - On the login screen, click **CREATE A NEW ACCOUNT** and pick any username (4+ characters) and password (8+ characters). Progress saves locally inside `saves\save.db` with bcrypt password hashing.
@@ -107,7 +107,7 @@ This project packs both the **September Reborn WebGL2 foundation** and the **Dec
 
 | Category | Added in September Reborn Base | Added in December Expansion (v1.2.1) |
 | :--- | :--- | :--- |
-| **Client & Engine** | Full Unity-to-WebGL2/JavaScript port (Three.js r184), HQ desktop toon shader (`ffTexHQ`), `TOON OUTLINE` toggle, multi-threaded WASM LZMA worker + IndexedDB cache, mobile/tablet touch UI. | Direct on-demand loading of recovered December packages (`270 / 392` containers) with local fallbacks, `ffCuff*` sleeve-tucking shader, smooth equipment-swap fade transitions, orbital minimap icons. |
+| **Client & Engine** | Full Unity-to-WebGL2/JavaScript port (Three.js r184), HQ desktop toon shader (`ffTexHQ`), `TOON OUTLINE` toggle, multi-threaded WASM LZMA worker + IndexedDB cache, mobile/tablet touch UI. | **Hybrid C++20/WASM SIMD128 core (`81 KiB` `ffr-core.wasm`, 3.08x geomean hot-loop speedup)** + zero-copy WebGL2 HAL + **single-canvas 9-mode analytical GPU UI** (incl. zero-DOM combat damage numbers/hit markers & `F3` telemetry) + **Native Win32/OpenGL 3.3 desktop target**, `ffCuffOne` sleeve-tucking, shared-outline `ffFadeOut` 4x4 Bayer dither, unified `FFSnow::iceAt` water/ice, and high-res September textures preserved. |
 | **Progression & World** | Levels **1-36** unlocked (Future + Past, 296 warps, 138 instances, 2,636 mission rows), repeatable Fusion & drop lairs, permanent vehicles (no 7-day rental expiry), `~` Skip Tutorial & Skip Future dialogs. | 17 added NPC placements (including Mandroid M-80, Ranger Edanur, Numbuh 818), updated mob spawns, four winter environment squares, snow/ice shaders, snow footprints and footsteps, FOV 50 & `MOUSE LOCK`. |
 | **Nanos** | 40 base Nanos + improved Nano Book layout, Nano emotes, self-area power fix, and `RETROROCKET_SELF` confirmation. | **Frankie Foster (#42)** custom 32-clip Blastons Nano (*NOT IN MY HOUSE!*, *COMING THROUGH!*, *CLEAN SWEEP*) and **Lee Kanker (#41)** Adaptium Nano; both visible in the Nano Book even before unlock (`WORLD NANOS` / `SPECIAL NANOS`). |
 | **Weapons & Combat** | 1-second weapon-swap cooldown, Croc Pot preserving item enchantments, Heal Potion level gates (`20/25/30`), 4.5s corpse ground-settle, combat smoothing & fire-timer carry. | **Singularity Smashers**, **Blue Electric Gauntlets**, and **Plasma Core Gauntlets** with hollow open wrist cuffs, `ffCuff*` sleeve-tucking shaders, live void/lightning/plasma VFX, custom boxing combat animations, critical-hit spin, knockback, and heavy-hit recoil (plus `Stop Sign Smasher` from Points Exchange). |
@@ -341,6 +341,14 @@ npm start
 powershell -ExecutionPolicy Bypass -File .\launcher\package-win64.ps1 -Zip
 ```
 
+### Build & Benchmark the Clean-Room C++20 / WASM SIMD128 Core + Native OpenGL 3.3 App
+
+```bash
+python -B tools/build-wasm-engine.py --native --run-native-test --native-app --run-native-smoke
+node --test tools/test-wasm-engine.mjs
+node tools/bench-wasm-engine.mjs
+```
+
 ### Reproducibly Rebuild `game/play/reborn-client.js`
 
 ```bash
@@ -355,6 +363,7 @@ python -B tools/rebuild-client-bundle.py --verify
 
 <br>
 
+- **[Hybrid C++20 / WebAssembly SIMD128 Engine](docs/WASM-HYBRID-ENGINE.md):** Architecture, 9-unit C++20 core, zero-copy WebGL2 HAL, 9-mode GPU UI shader, verified A/B benchmarks, Native Win32/OpenGL 3.3 build, Forever Engine shared kernels, and `window.FFWasm` modding API.
 - **[Installation & Build Guide](docs/INSTALL-AND-BUILD.md):** Windows & Linux setup, compiling `fusion`, packaging Electron.
 - **[Launcher, Saves & Controls Guide](docs/LAUNCHER-AND-SAVES.md):** Where `save.db` lives, WAL backups, JSON exports, keyboard shortcuts & singleplayer GM commands.
 - **[December Nano Port Guide](docs/DECEMBER-NANO-PORT.md):** Access, provenance, and validation for Lee Kanker & Special Nanos.

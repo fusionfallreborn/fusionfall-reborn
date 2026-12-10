@@ -99,41 +99,75 @@ export function snapField(field, tick) {
   if (field.fading) for (const n of field.fading) snapNpc(n, tick);
 }
 const drawn = [];
+const entryPool = [];
+let poolIdx = 0;
+
+function acquireLerpEntry() {
+  let e = entryPool[poolIdx];
+  if (!e) {
+    e = {
+      n: null, g: null, cx: 0, cy: 0, cz: 0, lx: 0, ly: 0, lz: 0,
+      cr: 0, lr: 0, yaw: false, m: null,
+      mc: new Float64Array(6), ml: new Float64Array(6),
+    };
+    entryPool[poolIdx] = e;
+  }
+  poolIdx++;
+  return e;
+}
+
+function lerpOneNpc(n, tick, a) {
+  const s = n && n.__cs, g = n && n.group;
+  if (!s || !g || s.t !== tick) return;
+  const p = g.position, cx = p.x, cy = p.y, cz = p.z, dx = cx - s.px, dy = cy - s.py, dz = cz - s.pz;
+  if (dx * dx + dy * dy + dz * dz > SMOOTH.teleportM * SMOOTH.teleportM) { api.stats.teleports++; return; }
+  const e = acquireLerpEntry();
+  e.n = n; e.g = g;
+  e.cx = cx; e.cy = cy; e.cz = cz;
+  e.lx = s.px + dx * a; e.ly = s.py + dy * a; e.lz = s.pz + dz * a;
+  e.cr = g.rotation.y; e.lr = 0; e.yaw = false; e.m = null;
+  const dr = wrapAngle(e.cr - s.ry);
+  if (Math.abs(dr) < SMOOTH.yawSnap && Math.abs(dr) > 1e-7) { e.yaw = true; e.lr = s.ry + dr * a; }
+  p.set(e.lx, e.ly, e.lz);
+  if (e.yaw) g.rotation.y = e.lr;
+  const m = n.model && n.model.group;
+  if (m && m === s.m) {
+    const mp = m.position, ms = m.scale;
+    if (mp.x !== s.mx || mp.y !== s.my || mp.z !== s.mz || ms.x !== s.sx || ms.y !== s.sy || ms.z !== s.sz) {
+      e.m = m;
+      const mc = e.mc, ml = e.ml;
+      mc[0] = mp.x; mc[1] = mp.y; mc[2] = mp.z;
+      mc[3] = ms.x; mc[4] = ms.y; mc[5] = ms.z;
+      ml[0] = s.mx + (mp.x - s.mx) * a;
+      ml[1] = s.my + (mp.y - s.my) * a;
+      ml[2] = s.mz + (mp.z - s.mz) * a;
+      ml[3] = s.sx + (ms.x - s.sx) * a;
+      ml[4] = s.sy + (ms.y - s.sy) * a;
+      ml[5] = s.sz + (ms.z - s.sz) * a;
+      mp.set(ml[0], ml[1], ml[2]);
+      ms.set(ml[3], ml[4], ml[5]);
+    }
+  }
+  drawn.push(e);
+}
+
 export function lerpField(field, tick, alpha) {
   drawn.length = 0;
+  poolIdx = 0;
   if (!field) return drawn;
   const a = alpha >= 0 ? Math.min(1, alpha) : 1;
-  const one = n => {
-    const s = n && n.__cs, g = n && n.group;
-    if (!s || !g || s.t !== tick) return;
-    const p = g.position, cx = p.x, cy = p.y, cz = p.z, dx = cx - s.px, dy = cy - s.py, dz = cz - s.pz;
-    if (dx * dx + dy * dy + dz * dz > SMOOTH.teleportM * SMOOTH.teleportM) { api.stats.teleports++; return; }
-    const e = {n, g, cx, cy, cz, lx: s.px + dx * a, ly: s.py + dy * a, lz: s.pz + dz * a, cr: g.rotation.y, lr: 0, yaw: false, m: null};
-    const dr = wrapAngle(e.cr - s.ry);
-    if (Math.abs(dr) < SMOOTH.yawSnap && Math.abs(dr) > 1e-7) { e.yaw = true; e.lr = s.ry + dr * a; }
-    p.set(e.lx, e.ly, e.lz);
-    if (e.yaw) g.rotation.y = e.lr;
-    const m = n.model && n.model.group;
-    if (m && m === s.m) {
-      const mp = m.position, ms = m.scale;
-      if (mp.x !== s.mx || mp.y !== s.my || mp.z !== s.mz || ms.x !== s.sx || ms.y !== s.sy || ms.z !== s.sz) {
-        e.m = m;
-        e.mc = [mp.x, mp.y, mp.z, ms.x, ms.y, ms.z];
-        e.ml = [s.mx + (mp.x - s.mx) * a, s.my + (mp.y - s.my) * a, s.mz + (mp.z - s.mz) * a,
-          s.sx + (ms.x - s.sx) * a, s.sy + (ms.y - s.sy) * a, s.sz + (ms.z - s.sz) * a];
-        mp.set(e.ml[0], e.ml[1], e.ml[2]); ms.set(e.ml[3], e.ml[4], e.ml[5]);
-      }
-    }
-    drawn.push(e);
-  };
-  if (field.npcs) for (const n of field.npcs.values()) one(n);
-  if (field.fading) for (const n of field.fading) one(n);
+  if (field.npcs) for (const n of field.npcs.values()) lerpOneNpc(n, tick, a);
+  if (field.fading) {
+    const fading = field.fading;
+    for (let i = 0; i < fading.length; i++) lerpOneNpc(fading[i], tick, a);
+  }
   api.stats.lerped += drawn.length;
   return drawn;
 }
 // back to the simulated state after the frame; a value someone else changed during the frame is kept
 export function restoreField(list) {
-  for (const e of list) {
+  for (let i = 0; i < list.length; i++) {
+    const e = list[i];
     const p = e.g.position;
     if (p.x === e.lx && p.y === e.ly && p.z === e.lz) p.set(e.cx, e.cy, e.cz);
     if (e.yaw && e.g.rotation.y === e.lr) e.g.rotation.y = e.cr;
@@ -142,14 +176,27 @@ export function restoreField(list) {
       if (mp.x === l[0] && mp.y === l[1] && mp.z === l[2]) mp.set(c[0], c[1], c[2]);
       if (ms.x === l[3] && ms.y === l[4] && ms.z === l[5]) ms.set(c[3], c[4], c[5]);
     }
+    e.n = null; e.g = null; e.m = null;
   }
   list.length = 0;
+  poolIdx = 0;
 }
 
 // ---- 3 chase / lunge (wraps Npc.prototype.update / move / attack) ----------------------------------------------------
 // The original update jumps half the error when it exceeds 2x speed (Unity NpcMoveController; desktop dropped it) and
 // creeps error x dt between far move ticks. Desktop: constant speed to the last point. Here the target is brought to at
 // most one second ahead for the original code (no jump, constant speed on every tick), restored right after.
+const chasePool = [];
+let chaseDepth = 0;
+function acquireChaseRec() {
+  let rec = chasePool[chaseDepth];
+  if (!rec) {
+    rec = { save: { x: 0, y: 0, z: 0 }, set: { x: 0, y: 0, z: 0 } };
+    chasePool[chaseDepth] = rec;
+  }
+  chaseDepth++;
+  return rec;
+}
 export function chaseStep(n, t) {
   const g = n.group.position, tg = n.target;
   const L = n.__csLunge;
@@ -162,15 +209,20 @@ export function chaseStep(n, t) {
   const dx = tg.x - g.x, dy = tg.y - g.y, dz = tg.z - g.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz), sp = n.moveSpeed;
   if (d > SMOOTH.snapM && typeof n.resync === 'function') { n.__csLunge = null; n.resync(); api.stats.snaps++; return null; }
   if (!(sp > .05) || d <= sp) return null;
-  const save = {x: tg.x, y: tg.y, z: tg.z}, k = sp / d;
+  const rec = acquireChaseRec();
+  const sv = rec.save, st = rec.set;
+  sv.x = tg.x; sv.y = tg.y; sv.z = tg.z;
+  const k = sp / d;
   tg.x = g.x + dx * k; tg.y = g.y + dy * k; tg.z = g.z + dz * k;
+  st.x = tg.x; st.y = tg.y; st.z = tg.z;
   api.stats.clamps++;
-  return {save, set: {x: tg.x, y: tg.y, z: tg.z}};
+  return rec;
 }
 export function chaseRestore(n, r) {
   if (!r) return;
   const tg = n.target;
   if (tg.x === r.set.x && tg.y === r.set.y && tg.z === r.set.z) { tg.x = r.save.x; tg.y = r.save.y; tg.z = r.save.z; }
+  if (chaseDepth > 0 && chasePool[chaseDepth - 1] === r) chaseDepth--;
 }
 export function startLunge(n, now) {
   if (!n || n.dead || n.invisible || n.dashDur > 0 || !n.group || !n.target || !(n.anim && n.anim.standAttack)) return false;   // only a swing that holds the creature

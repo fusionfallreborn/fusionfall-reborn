@@ -1,4 +1,6 @@
 // Keep the existing collision response from pushing a player through a thin roof/wall.
+const SWEEP_HEIGHTS = [0.35, 0.65, 1.3];
+
 export function sweepPlayer(map, from, to) {
   if (!map?.propCollision) return false;
   let x = from.x, y = from.y, z = from.z, ceiling = false;
@@ -9,7 +11,8 @@ export function sweepPlayer(map, from, to) {
     let hit = null;
     // The native resolver handles the 0.3 m step region. A foot ray catches
     // bridge deck seams beneath the capsule and prevents ordinary walking.
-    for (const height of [.35, .65, 1.3]) {
+    for (let i = 0; i < SWEEP_HEIGHTS.length; i++) {
+      const height = SWEEP_HEIGHTS[i];
       const candidate = map.cameraClip(-x, y + height, z,
         -to.x, to.y + height, to.z, true, true);
       if (candidate && candidate.t > 1e-5 && candidate.t < .99999 &&

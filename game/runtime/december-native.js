@@ -1,9 +1,50 @@
 import { bundles } from '../december/native-index.js';
+import { copyBulkSpansWasm } from './wasm-engine.js';
 
 const base = new URL('../december/', import.meta.url);
 const decoder = new TextDecoder('ascii');
 const hex = bytes => Array.from(bytes, n => n.toString(16).padStart(2, '0')).join('');
-let fullStore;
+const CORE_BUNDLES = new Set(['TableData.resourceFile', 'Effects.resourceFile']);
+// Always preserve September's full-resolution (256x256) character textures over December's downsized (128x128) web pack
+const PRESERVE_HIGHRES_SEPTEMBER = new Set(['CharTexture.resourceFile']);
+let cataloguePromise = null;
+const failedBundles = new Set();
+
+function normalizePath(p) {
+  return String(p || '').replace(/\\/g, '/').replace(/^\/+/, '');
+}
+
+function loadCatalogueSet() {
+  if (!cataloguePromise) {
+    cataloguePromise = fetch(new URL('catalogue.json', base))
+      .then(r => (r.ok ? r.json() : null))
+      .then(list => {
+        if (!Array.isArray(list)) return null;
+        const present = new Set();
+        for (const item of list) {
+          if (item && item.present !== false && item.path) {
+            present.add(normalizePath(item.path));
+          }
+        }
+        return present;
+      })
+      .catch(() => null);
+  }
+  return cataloguePromise;
+}
+
+export async function isDecemberBundleAvailable(name) {
+  if (PRESERVE_HIGHRES_SEPTEMBER.has(name)) return false;
+  const entry = bundles[name];
+  if (!entry?.sha256 || !entry.graph || failedBundles.has(name)) return false;
+  if (entry.dependencies != null && entry.available != null && entry.available < entry.dependencies) {
+    return false;
+  }
+  if (CORE_BUNDLES.has(name)) return true;
+  const catalogue = await loadCatalogueSet();
+  if (!catalogue) return false;
+  return catalogue.has(normalizePath(entry.graph));
+}
 
 async function localBytes(path) {
   const response = await fetch(new URL(path, base));
@@ -56,9 +97,11 @@ export async function assembleDecemberBundle(entry, read = localBytes) {
       const id = hex(graph.subarray(at, at + 8));
       const pack = await read('Game/Reborn/store/p/' + id + '.ffp');
       if (pack.length !== u32(at + 8) || decoder.decode(pack.subarray(0, 4)) !== 'FFP1') throw Error('Invalid payload ' + id);
-      for (const {dst, src, size} of byPack[slot]) {
-        if (src + size > pack.length) throw Error('Short payload ' + id);
-        output.set(pack.subarray(src, src + size), dst);
+      if (!copyBulkSpansWasm(output, pack, byPack[slot])) {
+        for (const {dst, src, size} of byPack[slot]) {
+          if (src + size > pack.length) throw Error('Short payload ' + id);
+          output.set(pack.subarray(src, src + size), dst);
+        }
       }
     }
   }
@@ -70,15 +113,13 @@ export async function assembleDecemberBundle(entry, read = localBytes) {
 
 export async function readDecemberBundle(name, onProgress) {
   const entry = bundles[name];
-  if (!entry?.sha256) return null;
-  if (name !== 'TableData.resourceFile' && name !== 'Effects.resourceFile') {
-    fullStore ??= fetch(new URL('catalogue.json', base), {method: 'HEAD'}).then(r => r.ok).catch(() => false);
-    if (!await fullStore) return null;
-  }
+  if (!entry?.sha256 || !entry.graph || failedBundles.has(name)) return null;
+  if (!await isDecemberBundleAvailable(name)) return null;
   try {
-    onProgress?.({phase: 'download', name});
+    onProgress?.({ phase: 'download', name });
     return await assembleDecemberBundle(entry);
   } catch {
+    failedBundles.add(name);
     return null; // The ordinary September bundle path handles incomplete local installations.
   }
 }

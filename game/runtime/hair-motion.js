@@ -28,64 +28,157 @@ export const WIND = Object.freeze([.85, 0, .53]);   // a steady cross wind (worl
 export const WIND_AMP = .004, WIND_PERIOD = 20;     // the gusts (0.35 and 0.8 Hz) repeat every 20 s: the clock wraps there
 export const VERSION = 1;
 
-const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const len = v => Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
 
+// Module-level zero-GC scratch vectors for stepSpring
+const _rootVel = new Float32Array(3);
+const _eased = new Float32Array(3);
+const _acc = new Float32Array(3);
+const _travel = new Float32Array(3);
+const _from = new Float32Array(3);
+const _windIn = new Float32Array([WIND[0], WIND[1], WIND[2]]);
+
+function applyToAvatar(toAvatar, src, out) {
+  if (typeof toAvatar === 'function') {
+    const r = toAvatar(src, out);
+    if (r && r !== out) {
+      out[0] = r[0];
+      out[1] = r[1];
+      out[2] = r[2];
+    }
+    return;
+  }
+  const e = toAvatar;
+  const x = src[0], y = src[1], z = src[2];
+  out[0] = e[0] * x + e[3] * y + e[6] * z;
+  out[1] = e[1] * x + e[4] * y + e[7] * z;
+  out[2] = e[2] * x + e[5] * y + e[8] * z;
+}
+
 export function createSpring() {
-  return {started: false, reset: false, raw: [0, 0, 0], anchor: [0, 0, 0], tip: [0, 0, 0], anchorVel: [0, 0, 0],
-    tipVel: [0, 0, 0], rootVel: [0, 0, 0], rootPos: [0, 0, 0], wind: 0, shift: [0, 0, 0], windDir: [0, 0, 0]};
+  const buf = new Float32Array(28);
+  const flags = new Int32Array(2);
+  return {
+    buf,
+    flags,
+    started: false,
+    reset: false,
+    raw: buf.subarray(0, 3),
+    anchor: buf.subarray(3, 6),
+    tip: buf.subarray(6, 9),
+    anchorVel: buf.subarray(9, 12),
+    tipVel: buf.subarray(12, 15),
+    rootVel: buf.subarray(15, 18),
+    rootPos: buf.subarray(18, 21),
+    shift: buf.subarray(21, 24),
+    windDir: buf.subarray(24, 27),
+    wind: 0,
+  };
 }
 
 // One step of UpdateHairMotion, line for line. dt: seconds since the last step; raw: the head's tip point in avatar space;
-// root: the avatar root's world position; toAvatar(v): a world vector into avatar space (rotation and scale, the mirror
-// included). Leaves s.shift (the tips' offset from the eased point) and s.windDir (the wind) in avatar space, and s.wind
-// (the wind clock).
+// root: the avatar root's world position; toAvatar: either a column-major 3x3 matrix array (9 floats, zero-alloc) or a
+// function(v) mapping a world vector into avatar space (rotation and scale, the mirror included). Leaves s.shift (the
+// tips' offset from the eased point) and s.windDir (the wind) in avatar space, and s.wind (the wind clock).
 export function stepSpring(s, dt, raw, root, toAvatar) {
+  if (typeof window !== 'undefined' && window.FFWasm && typeof window.FFWasm.stepHairSpring === 'function' &&
+      s.buf && s.flags && toAvatar && typeof toAvatar !== 'function' && toAvatar.length >= 9) {
+    s.buf[27] = s.wind;
+    s.flags[0] = s.started ? 1 : 0;
+    s.flags[1] = s.reset ? 1 : 0;
+    if (window.FFWasm.stepHairSpring(s.buf, s.flags, dt, raw, root, toAvatar) === true) {
+      s.wind = s.buf[27];
+      s.started = s.flags[0] !== 0;
+      s.reset = s.flags[1] !== 0;
+      return s;
+    }
+  }
+
+  const sRaw = s.raw, sAnc = s.anchor, sTip = s.tip;
+  const sAncV = s.anchorVel, sTipV = s.tipVel, sRootV = s.rootVel, sRootP = s.rootPos;
   if (!s.started || s.reset || dt > RESET_DT) {
-    s.raw = raw.slice(); s.anchor = raw.slice(); s.tip = raw.slice();
-    s.anchorVel = [0, 0, 0]; s.tipVel = [0, 0, 0]; s.rootVel = [0, 0, 0];
-    s.rootPos = root.slice();
-    s.started = true; s.reset = false;
+    sRaw[0] = raw[0]; sRaw[1] = raw[1]; sRaw[2] = raw[2];
+    sAnc[0] = raw[0]; sAnc[1] = raw[1]; sAnc[2] = raw[2];
+    sTip[0] = raw[0]; sTip[1] = raw[1]; sTip[2] = raw[2];
+    sAncV[0] = 0; sAncV[1] = 0; sAncV[2] = 0;
+    sTipV[0] = 0; sTipV[1] = 0; sTipV[2] = 0;
+    sRootV[0] = 0; sRootV[1] = 0; sRootV[2] = 0;
+    sRootP[0] = root[0]; sRootP[1] = root[1]; sRootP[2] = root[2];
+    s.started = true;
+    s.reset = false;
   } else if (dt > 0) {
     // 2. the body's travel: velocity eased over .12 s, its change is the acceleration the hair feels
-    const rootVel = [(root[0] - s.rootPos[0]) / dt, (root[1] - s.rootPos[1]) / dt, (root[2] - s.rootPos[2]) / dt];
-    s.rootPos = root.slice();
+    const invDt = 1 / dt;
+    _rootVel[0] = (root[0] - sRootP[0]) * invDt;
+    _rootVel[1] = (root[1] - sRootP[1]) * invDt;
+    _rootVel[2] = (root[2] - sRootP[2]) * invDt;
+    sRootP[0] = root[0]; sRootP[1] = root[1]; sRootP[2] = root[2];
     const k = 1 - Math.exp(-dt / TRAVEL_EASE);
-    const eased = [s.rootVel[0] + (rootVel[0] - s.rootVel[0]) * k, s.rootVel[1] + (rootVel[1] - s.rootVel[1]) * k,
-      s.rootVel[2] + (rootVel[2] - s.rootVel[2]) * k];
-    const travel = toAvatar([(eased[0] - s.rootVel[0]) / dt, (eased[1] - s.rootVel[1]) / dt, (eased[2] - s.rootVel[2]) / dt]);
-    s.rootVel = eased;
-    const ta = len(travel);
-    if (ta > TRAVEL_MAX) for (let i = 0; i < 3; i++) travel[i] *= TRAVEL_MAX / ta;
+    _eased[0] = sRootV[0] + (_rootVel[0] - sRootV[0]) * k;
+    _eased[1] = sRootV[1] + (_rootVel[1] - sRootV[1]) * k;
+    _eased[2] = sRootV[2] + (_rootVel[2] - sRootV[2]) * k;
+    _acc[0] = (_eased[0] - sRootV[0]) * invDt;
+    _acc[1] = (_eased[1] - sRootV[1]) * invDt;
+    _acc[2] = (_eased[2] - sRootV[2]) * invDt;
+    applyToAvatar(toAvatar, _acc, _travel);
+    sRootV[0] = _eased[0]; sRootV[1] = _eased[1]; sRootV[2] = _eased[2];
+    const ta = Math.sqrt(_travel[0] * _travel[0] + _travel[1] * _travel[1] + _travel[2] * _travel[2]);
+    if (ta > TRAVEL_MAX) {
+      const sc = TRAVEL_MAX / ta;
+      _travel[0] *= sc; _travel[1] *= sc; _travel[2] *= sc;
+    }
     // a head that jumps further in one frame than it can move (a clip switch with no blend) carries the whole spring
-    const jump = sub(raw, s.raw);
-    if (len(jump) > JUMP) for (let i = 0; i < 3; i++) { s.raw[i] += jump[i]; s.anchor[i] += jump[i]; s.tip[i] += jump[i]; }
-    const we = EASE_W, w = SPRING_W, zeta = ZETA;
-    const steps = Math.ceil(dt / SUBSTEP), h = dt / steps, from = s.raw.slice();
+    const jx = raw[0] - sRaw[0], jy = raw[1] - sRaw[1], jz = raw[2] - sRaw[2];
+    if (jx * jx + jy * jy + jz * jz > JUMP * JUMP) {
+      sRaw[0] += jx; sRaw[1] += jy; sRaw[2] += jz;
+      sAnc[0] += jx; sAnc[1] += jy; sAnc[2] += jz;
+      sTip[0] += jx; sTip[1] += jy; sTip[2] += jz;
+    }
+    const we2 = EASE_W * EASE_W, we2d = 2 * EASE_W;
+    const w2 = SPRING_W * SPRING_W, w2z = 2 * ZETA * SPRING_W;
+    const steps = Math.ceil(dt / SUBSTEP), h = dt / steps;
+    _from[0] = sRaw[0]; _from[1] = sRaw[1]; _from[2] = sRaw[2];
+    const drx = raw[0] - _from[0], dry = raw[1] - _from[1], drz = raw[2] - _from[2];
+    const tx = _travel[0], ty = _travel[1], tz = _travel[2];
     for (let n = 0; n < steps; n++) {
       const f = (n + 1) / steps;
-      for (let i = 0; i < 3; i++) {
-        const target = from[i] + (raw[i] - from[i]) * f;
-        const ea = (target - s.anchor[i]) * (we * we) - s.anchorVel[i] * (2 * we);
-        s.anchorVel[i] += ea * h;
-        s.anchor[i] += s.anchorVel[i] * h;
-        const tb = (s.anchor[i] - s.tip[i]) * (w * w) - (s.tipVel[i] - s.anchorVel[i]) * (2 * zeta * w) - travel[i];
-        s.tipVel[i] += tb * h;
-        s.tip[i] += s.tipVel[i] * h;
-      }
+      const t0 = _from[0] + drx * f;
+      sAncV[0] += ((t0 - sAnc[0]) * we2 - sAncV[0] * we2d) * h;
+      sAnc[0] += sAncV[0] * h;
+      sTipV[0] += ((sAnc[0] - sTip[0]) * w2 - (sTipV[0] - sAncV[0]) * w2z - tx) * h;
+      sTip[0] += sTipV[0] * h;
+
+      const t1 = _from[1] + dry * f;
+      sAncV[1] += ((t1 - sAnc[1]) * we2 - sAncV[1] * we2d) * h;
+      sAnc[1] += sAncV[1] * h;
+      sTipV[1] += ((sAnc[1] - sTip[1]) * w2 - (sTipV[1] - sAncV[1]) * w2z - ty) * h;
+      sTip[1] += sTipV[1] * h;
+
+      const t2 = _from[2] + drz * f;
+      sAncV[2] += ((t2 - sAnc[2]) * we2 - sAncV[2] * we2d) * h;
+      sAnc[2] += sAncV[2] * h;
+      sTipV[2] += ((sAnc[2] - sTip[2]) * w2 - (sTipV[2] - sAncV[2]) * w2z - tz) * h;
+      sTip[2] += sTipV[2] * h;
     }
-    s.raw = raw.slice();
-    const lag = sub(s.tip, s.anchor), l = len(lag);
+    sRaw[0] = raw[0]; sRaw[1] = raw[1]; sRaw[2] = raw[2];
+    const lx = sTip[0] - sAnc[0], ly = sTip[1] - sAnc[1], lz = sTip[2] - sAnc[2];
+    const l = Math.sqrt(lx * lx + ly * ly + lz * lz);
     if (l > LAG_LIMIT) {   // as far as the hair swings: held there, its speed relative to the head eased
-      for (let i = 0; i < 3; i++) {
-        s.tip[i] = s.anchor[i] + lag[i] * (LAG_LIMIT / l);
-        s.tipVel[i] = s.anchorVel[i] + (s.tipVel[i] - s.anchorVel[i]) * LAG_KEEP;
-      }
+      const sc = LAG_LIMIT / l;
+      sTip[0] = sAnc[0] + lx * sc;
+      sTip[1] = sAnc[1] + ly * sc;
+      sTip[2] = sAnc[2] + lz * sc;
+      sTipV[0] = sAncV[0] + (sTipV[0] - sAncV[0]) * LAG_KEEP;
+      sTipV[1] = sAncV[1] + (sTipV[1] - sAncV[1]) * LAG_KEEP;
+      sTipV[2] = sAncV[2] + (sTipV[2] - sAncV[2]) * LAG_KEEP;
     }
     s.wind += dt;
   }
-  s.shift = sub(s.tip, s.anchor);
-  s.windDir = toAvatar(WIND.slice());
+  s.shift[0] = sTip[0] - sAnc[0];
+  s.shift[1] = sTip[1] - sAnc[1];
+  s.shift[2] = sTip[2] - sAnc[2];
+  applyToAvatar(toAvatar, _windIn, s.windDir);
+  if (s.buf) s.buf[27] = s.wind;
   return s;
 }
 
@@ -112,7 +205,9 @@ export function swayWeight(a, f, l, underHat) {
 // range: {a, f, l: [min, max]}, max}.
 export function swayWeights(positions, toHead, underHat) {
   const n = Math.floor(positions.length / 3), e = toHead, weights = new Float32Array(n);
-  const range = {a: [Infinity, -Infinity], f: [Infinity, -Infinity], l: [Infinity, -Infinity]};
+  let aMin = Infinity, aMax = -Infinity;
+  let fMin = Infinity, fMax = -Infinity;
+  let lMin = Infinity, lMax = -Infinity;
   let moving = 0, max = 0;
   for (let v = 0; v < n; v++) {
     const x = positions[v * 3], y = positions[v * 3 + 1], z = positions[v * 3 + 2];
@@ -122,11 +217,14 @@ export function swayWeights(positions, toHead, underHat) {
     weights[v] = w;
     if (w > .01) moving++;
     if (w > max) max = w;
-    for (const [key, value] of [['a', a], ['f', f], ['l', l]]) {
-      if (value < range[key][0]) range[key][0] = value;
-      if (value > range[key][1]) range[key][1] = value;
-    }
+    if (a < aMin) aMin = a;
+    if (a > aMax) aMax = a;
+    if (f < fMin) fMin = f;
+    if (f > fMax) fMax = f;
+    if (l < lMin) lMin = l;
+    if (l > lMax) lMax = l;
   }
+  const range = {a: [aMin, aMax], f: [fMin, fMax], l: [lMin, lMax]};
   return {weights, moving, range, max};
 }
 
@@ -167,13 +265,22 @@ export function createHairMotion(THREE) {
   const m1 = new T.Matrix4(), m2 = new T.Matrix4(), m3 = new T.Matrix3(), inv = new T.Matrix4();
   const v1 = new T.Vector3(), p1 = new T.Vector3();
   const tip = new T.Vector3(TIP[0], TIP[1], TIP[2]);
+  const stepRoot = new Float32Array(3);
+  const stepRaw = new Float32Array(3);
   let on = true;
 
   function stateOf(builder) {
     let st = builder._ffHair;
     if (!st || st.group !== builder.group) {
-      st = builder._ffHair = {group: builder.group, spring: createSpring(), meshes: [], head: null, lastRoot: null,
-        uniforms: {ffSwayShift: {value: new T.Vector3()}, ffSwayWind: {value: new T.Vector3()}, ffSwayTime: {value: 0}}};
+      st = builder._ffHair = {
+        group: builder.group,
+        spring: createSpring(),
+        meshes: [],
+        head: null,
+        hasLastRoot: false,
+        lastRoot: new Float32Array(3),
+        uniforms: {ffSwayShift: {value: new T.Vector3()}, ffSwayWind: {value: new T.Vector3()}, ffSwayTime: {value: 0}},
+      };
     }
     return st;
   }
@@ -321,7 +428,12 @@ export function createHairMotion(THREE) {
     const st = builder && builder._ffHair;
     if (!st || st.group !== builder.group || !st.head || !builder.group) return;
     const U = st.uniforms;
-    if (!on || isCat(builder) || !st.meshes.some(m => m.parent)) {
+    let hasMountedMesh = false;
+    const meshes = st.meshes;
+    for (let i = 0; i < meshes.length; i++) {
+      if (meshes[i].parent) { hasMountedMesh = true; break; }
+    }
+    if (!on || isCat(builder) || !hasMountedMesh) {
       U.ffSwayShift.value.set(0, 0, 0); U.ffSwayWind.value.set(0, 0, 0);
       st.spring.reset = true;
       return;
@@ -332,14 +444,18 @@ export function createHairMotion(THREE) {
     inv.copy(group.matrixWorld).invert();
     m3.setFromMatrix4(inv);
     p1.setFromMatrixPosition(group.matrixWorld);
-    const root = [p1.x, p1.y, p1.z];
+    stepRoot[0] = p1.x; stepRoot[1] = p1.y; stepRoot[2] = p1.z;
     v1.copy(tip).applyMatrix4(st.head.matrixWorld).applyMatrix4(inv);
-    const raw = [v1.x, v1.y, v1.z];
+    stepRaw[0] = v1.x; stepRaw[1] = v1.y; stepRaw[2] = v1.z;
     const last = st.lastRoot;
-    if (last && Math.hypot(root[0] - last[0], root[1] - last[1], root[2] - last[2]) > TELEPORT + TELEPORT_SPEED * Math.max(dt, 0))
-      st.spring.reset = true;   // a warp or a teleport
-    st.lastRoot = root;
-    stepSpring(st.spring, dt, raw, root, v => { v1.set(v[0], v[1], v[2]).applyMatrix3(m3); return [v1.x, v1.y, v1.z]; });
+    if (st.hasLastRoot) {
+      const dx = stepRoot[0] - last[0], dy = stepRoot[1] - last[1], dz = stepRoot[2] - last[2];
+      const limit = TELEPORT + TELEPORT_SPEED * (dt > 0 ? dt : 0);
+      if (dx * dx + dy * dy + dz * dz > limit * limit) st.spring.reset = true;   // a warp or a teleport
+    }
+    last[0] = stepRoot[0]; last[1] = stepRoot[1]; last[2] = stepRoot[2];
+    st.hasLastRoot = true;
+    stepSpring(st.spring, dt, stepRaw, stepRoot, m3.elements);
     const s = st.spring;
     U.ffSwayShift.value.set(s.shift[0], s.shift[1], s.shift[2]);
     U.ffSwayWind.value.set(s.windDir[0], s.windDir[1], s.windDir[2]);
@@ -354,8 +470,15 @@ export function createHairMotion(THREE) {
         const st = builder && builder._ffHair;
         if (!st) return null;
         const s = st.spring;
-        return {meshes: st.meshes.filter(m => m.parent).length, started: s.started, shift: s.shift.slice(), lag: len(s.shift),
-          windDir: s.windDir.slice(), wind: s.wind, lastBuild: st.lastBuild || null};
+        return {
+          meshes: st.meshes.filter(m => m.parent).length,
+          started: s.started,
+          shift: [s.shift[0], s.shift[1], s.shift[2]],
+          lag: len(s.shift),
+          windDir: [s.windDir[0], s.windDir[1], s.windDir[2]],
+          wind: s.wind,
+          lastBuild: st.lastBuild || null,
+        };
       }
     }
   };

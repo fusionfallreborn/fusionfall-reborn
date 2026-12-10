@@ -132,3 +132,235 @@ if ( ffPaveSnow > 0.0 && vFfRoof < 0.99 ) {
 		vec3 sc = ffSnowColor * mix( 0.86, 1.0, smoothstep( 0.5, 0.75, n ) );
 		albedo = mix( albedo, sc, cv );
 	}`;
+
+// 1b8383f253f2dc26f3c49181b7b898eeddbf99c8bf838565c93d96d208556af8 (shader-3.glsl)
+// Cloth/hair outline sheet deformer: offsets screen-space XY by outline width and
+// pushes back along the view ray by slope-scaled depth to eliminate sheet z-fighting.
+export const outlineSheetDeform = `#ifdef FF_OUTLINE_SHEET
+attribute vec3 ffSheetNormal;
+uniform float ffSheetBack;
+uniform float ffSheetSlopeMax;
+void ffOutlineSheetDeform( inout vec4 mvPosition, vec3 nv, float frac, float dist ) {
+  float wpx = frac * dist;
+  mvPosition.xy += nv.xy * wpx;
+  float slope = min( length( nv.xy ) / max( abs( nv.z ), 0.08 ), ffSheetSlopeMax );
+  mvPosition.xyz += normalize( mvPosition.xyz ) * max( ( ffSheetBack + 1.5 * slope ) * wpx, 0.002 );
+}
+#endif`;
+
+// 006da65338e9ce7221b391c1d0ac2ef68eec5bb391ce230faa0858fe7862159a (shader-150.glsl)
+// December hair root tint gradient blending vertical scalp distance, front hairline
+// mask, and raw texture luminance tone curve (ffHairRootTone).
+export const hairRootTonePatch = `uniform vec3 ffHairRoot;
+uniform float ffHairRootMin;
+uniform float ffHairRootMax;
+uniform vec2 ffHairRootFront;
+uniform vec3 ffHairRootTone;
+varying float vFfHairS;
+varying float vFfHairFront;
+vec3 ffApplyHairRootTone( vec3 texRgb, vec3 rawRgb, vec3 diffuse ) {
+  float ffHairTy = clamp( ( vFfHairS - ffHairRootMin ) / max( ffHairRootMax - ffHairRootMin, 1e-4 ), 0.0, 1.0 );
+  float ffHairTz = clamp( ( vFfHairFront - ffHairRootFront.x ) / max( ffHairRootFront.y - ffHairRootFront.x, 1e-4 ), 0.0, 1.0 );
+  float ffHairT = mix( ffHairTy, ffHairTz, 0.280 );
+  float ffRootF = 1.0 - smoothstep( 0.28, 0.62, ffHairT );
+  float rawLum = dot( rawRgb, vec3( 0.2126, 0.7152, 0.0722 ) );
+  ffRootF = mix( ffRootF, 1.0 - smoothstep( ffHairRootTone.x, ffHairRootTone.y, rawLum ), ffHairRootTone.z );
+  return texRgb * mix( diffuse, ffHairRoot, ffRootF );
+}`;
+
+// 83a75948b028f3ea0bd6105dae844b156545270c73a242df1a3a4df93aa6c3c3 (shader-119/123.glsl)
+// Deterministic golden-ratio broken streetlamp sputter (uFault, uFaultRate, uFaultLow).
+export const faultyLampFlicker = `uniform float uTime;
+uniform float uFault;
+uniform float uFaultRate;
+uniform float uFaultLow;
+float ffFault( float phase ) {
+  if ( uFault <= 0.0 ) return 1.0;
+  float k = uTime * uFaultRate + phase * 0.5;
+  float slot = mod( floor( k ), 97.0 );
+  if ( fract( slot * 0.618034 + phase * 0.1591549 ) >= uFault ) return 1.0;
+  float f = fract( k );
+  float blink = step( 0.45, fract( uTime * 9.0 + phase ) );
+  if ( f < 0.12 || f > 0.86 ) return 1.0;
+  if ( f < 0.30 || f > 0.74 ) return mix( uFaultLow, 1.0, blink );
+  return uFaultLow;
+}`;
+
+// 006da65338e9ce7221b391c1d0ac2ef68eec5bb391ce230faa0858fe7862159a (shader-149/150.glsl)
+// Procedural animated Fusion infestation veins, molten seams, Fresnel rim, and glowing
+// eye sockets across all 14 December FF_INFUSE uniforms.
+export const fusionInfuseShader = `#ifdef FF_INFUSE
+#ifdef FF_INFUSE_VERT
+uniform float ffInfSize;
+varying vec3 vFfInfPos;
+void ffInfuseVert( vec3 objPos ) {
+  vFfInfPos = objPos / max( ffInfSize, 1e-4 );
+}
+#else
+varying vec3 vFfInfPos;
+uniform vec3 ffInfDeep;
+uniform vec3 ffInfBody;
+uniform vec3 ffInfEdge;
+uniform vec3 ffInfLow;
+uniform vec3 ffInfHigh;
+uniform vec3 ffInfRim;
+uniform vec3 ffInfIris;
+uniform vec3 ffInfHeart;
+uniform vec4 ffInfEyeA;
+uniform vec4 ffInfEyeB;
+uniform vec3 ffInfVein;
+uniform float ffInfFlow;
+uniform float ffInfTime;
+float ffInfEyeDist( vec2 uv, vec4 e ) {
+  return e.z > 0.0 ? length( ( uv - e.xy ) / e.zw ) : 9.0;
+}
+float ffInfHash( vec3 p ) {
+  p = fract( p * 0.3183099 + vec3( 0.1, 0.2, 0.3 ) );
+  p *= 17.0;
+  return fract( p.x * p.y * p.z * ( p.x + p.y + p.z ) );
+}
+float ffInfNoise( vec3 x ) {
+  vec3 i = floor( x ), f = fract( x );
+  f = f * f * ( 3.0 - 2.0 * f );
+  return mix(
+    mix(
+      mix( ffInfHash( i ), ffInfHash( i + vec3( 1.0, 0.0, 0.0 ) ), f.x ),
+      mix( ffInfHash( i + vec3( 0.0, 1.0, 0.0 ) ), ffInfHash( i + vec3( 1.0, 1.0, 0.0 ) ), f.x ),
+      f.y
+    ),
+    mix(
+      mix( ffInfHash( i + vec3( 0.0, 0.0, 1.0 ) ), ffInfHash( i + vec3( 1.0, 0.0, 1.0 ) ), f.x ),
+      mix( ffInfHash( i + vec3( 0.0, 1.0, 1.0 ) ), ffInfHash( i + vec3( 1.0, 1.0, 1.0 ) ), f.x ),
+      f.y
+    ),
+    f.z
+  );
+}
+vec2 ffInfLine( float n, float w ) {
+  float d = abs( n - 0.5 ), aa = max( fwidth( n ), 1e-4 );
+  float thin = min( w / aa, 1.0 );
+  float edge = max( w, aa );
+  float core = ( 1.0 - smoothstep( edge - aa * 0.5, edge + aa * 0.5, d ) ) * thin;
+  float halo = 1.0 - smoothstep( w, w * 4.0 + aa, d );
+  return vec2( core, halo * halo * thin );
+}
+vec3 ffInfuseAlbedo( vec3 texRgb, vec2 ffUv, out float infSick, out float infIris, out float infHeart, out float infSocket, out float infSpill ) {
+  float lum = dot( texRgb, vec3( 0.2126, 0.7152, 0.0722 ) );
+  float infL = sqrt( clamp( lum, 0.0, 1.0 ) );
+  #ifdef FF_INFUSE_SOLID
+    infSick = 0.0;
+  #else
+    infSick = smoothstep( 0.08, 0.24, texRgb.g - max( texRgb.r, texRgb.b * 1.05 ) );
+  #endif
+  float infRed = smoothstep( 0.36, 0.50, texRgb.r - max( texRgb.g, texRgb.b ) ) * smoothstep( 0.45, 0.62, texRgb.r );
+  float infD = min( ffInfEyeDist( ffUv, ffInfEyeA ), ffInfEyeDist( ffUv, ffInfEyeB ) );
+  infIris = max( 1.0 - smoothstep( 0.85, 1.02, infD ), infRed );
+  infHeart = max( 1.0 - smoothstep( 0.20, 0.55, infD ), infRed * smoothstep( 0.80, 0.98, texRgb.r ) * 0.7 );
+  infSocket = 1.0 - smoothstep( 1.45, 1.95, infD );
+  infSpill = 1.0 - smoothstep( 1.0, 1.6, infD );
+  infSick *= 1.0 - infSocket;
+  vec3 albedo = mix( ffInfDeep, ffInfBody, smoothstep( 0.12, 0.62, infL ) );
+  albedo = mix( albedo, ffInfEdge, smoothstep( 0.60, 0.88, infL ) );
+  albedo = mix( albedo, ffInfDeep, infSick );
+  return albedo;
+}
+vec3 ffInfuseApply( vec3 col, vec3 NS, vec3 V, float worldUpY, float infSick, float infIris, float infHeart, float infSocket, float infSpill ) {
+  float t = ffInfTime * ffInfFlow;
+  vec3 q = vFfInfPos * ffInfVein.x;
+  vec3 bend = vec3( ffInfNoise( q * 0.7 ), ffInfNoise( q * 0.7 + 19.1 ), ffInfNoise( q * 0.7 + 47.3 ) ) - 0.5;
+  vec3 w = q + bend * 1.7;
+  vec2 trunk = ffInfLine( ffInfNoise( w ), ffInfVein.y );
+  vec2 twig = ffInfLine( ffInfNoise( w * 2.6 + 7.7 ), ffInfVein.y * 0.6 );
+  float region = ffInfNoise( q * 0.45 + 3.3 );
+  float open = smoothstep( 0.20, 0.40, region );
+  float twigs = smoothstep( 0.45, 0.65, region ) * 0.6;
+  float run = 0.5 + 0.5 * sin( ( w.x + w.y + w.z ) * 2.2 - t * 4.0 );
+  run = run * run * run * run;
+  float beat = 0.85 + 0.15 * sin( t * 2.4 );
+  float core = max( trunk.x * open, twig.x * twigs );
+  float halo = max( trunk.y * open, twig.y * twigs );
+  vec3 glow = ffInfLow * ( halo * ( 0.25 + 0.55 * run ) );
+  glow += mix( ffInfLow, ffInfHigh, 0.2 + 0.8 * run ) * ( core * ( 0.85 + 0.9 * run ) );
+  float boil = ffInfNoise( q * 1.8 + bend + vec3( t * 0.5, -t * 0.8, t * 0.3 ) );
+  vec2 seam = ffInfLine( boil, 0.05 );
+  vec3 molten = ffInfLow * ( 0.10 + 0.55 * seam.y );
+  molten = mix( molten, mix( ffInfLow, ffInfHigh, 0.35 + 0.65 * run ), seam.x );
+  glow = mix( glow, molten, infSick );
+  glow *= 1.0 - max( infSocket, infIris );
+  col = col * ( 1.0 - clamp( core, 0.0, 1.0 ) * 0.8 ) * ( 1.0 - infSocket * 0.65 ) + glow * ffInfVein.z * beat;
+  float f = 1.0 - clamp( abs( dot( NS, V ) ), 0.0, 1.0 );
+  float aa = max( fwidth( f ), 0.01 );
+  float upper = 0.45 + 0.55 * clamp( worldUpY * 0.5 + 0.5, 0.0, 1.0 );
+  float edgeWide = smoothstep( 0.55, 1.0, f ) * 0.16;
+  float edgeBand = smoothstep( 0.84 - aa, 0.84 + aa, f ) * 0.5;
+  col += ffInfRim * ( edgeWide + edgeBand ) * upper * ( 1.0 - infSocket );
+  col += ffInfIris * infSpill * ( 1.0 - infIris ) * 0.70;
+  col = mix( col, mix( ffInfIris, ffInfHeart, infHeart ) * ( 0.95 + 0.15 * beat ), infIris );
+  return col;
+}
+#endif
+#endif`;
+
+// Separate effect color tinting for December EFFECT COLOURS / Flowing light controls.
+export const effectFlowDyePatch = `uniform vec3 ffFusHue;
+uniform float ffFusHueAmt;
+vec3 ffEffectFlowDye( vec3 col ) {
+  if ( ffFusHueAmt <= 0.0001 ) return col;
+  float lum = dot( col, vec3( 0.2126, 0.7152, 0.0722 ) );
+  float hi = max( col.r, max( col.g, col.b ) );
+  float lo = min( col.r, min( col.g, col.b ) );
+  float sat = hi > 1e-4 ? ( hi - lo ) / hi : 0.0;
+  float hueLum = max( dot( ffFusHue, vec3( 0.2126, 0.7152, 0.0722 ) ), 0.08 );
+  vec3 dyed = ffFusHue * ( lum / hueLum );
+  float core = smoothstep( 0.72, 1.0, lo );
+  vec3 target = mix( dyed, vec3( lum ), core * 0.45 );
+  target = mix( vec3( lum ) * ffFusHue * 1.15, target, clamp( sat * 1.25 + 0.25, 0.0, 1.0 ) );
+  return mix( col, max( target, vec3( 0.0 ) ), clamp( ffFusHueAmt, 0.0, 1.0 ) );
+}`;
+
+// Procedural snow footprint decal fragment shader: ball + heel + sculpted medial arch
+// + ribbed boot sole tread + compressed snow rim shading.
+export const snowPrintDecalShader = `precision highp float;
+uniform float uFade;
+uniform float uSide;
+uniform vec3 uSnowColor;
+uniform vec3 uShadowTint;
+varying vec2 vUv;
+
+// Returns vec3(depth, rim, tread) for local footprint coords p in [-1, 1]
+vec3 ffSnowPrint( vec2 p, float side ) {
+  vec2 q = vec2( p.x * ( side < 0.0 ? -1.0 : 1.0 ), p.y );
+  // Forefoot ball oval (slightly wider laterally, tapered toward toe)
+  float toeTaper = mix( 1.0, 0.84, smoothstep( 0.20, 0.82, q.y ) );
+  float ball = length( ( q - vec2( 0.04, 0.30 ) ) / vec2( 0.44 * toeTaper, 0.48 ) );
+  // Heel pad oval
+  float heel = length( ( q - vec2( -0.02, -0.54 ) ) / vec2( 0.34, 0.31 ) );
+  // Midfoot bridge + medial arch cutout
+  float bridge = length( ( q - vec2( 0.06, -0.14 ) ) / vec2( 0.28, 0.28 ) );
+  float archCut = length( ( q - vec2( -0.34, -0.14 ) ) / vec2( 0.24, 0.25 ) );
+  float sole = min( min( ball, heel ), bridge );
+  sole = max( sole, 1.0 - smoothstep( 0.58, 1.05, archCut ) * 0.42 );
+  float depth = 1.0 - smoothstep( 0.68, 1.0, sole );
+  // Transverse boot sole tread lugs on ball and heel pads
+  float lugMask = max( 1.0 - smoothstep( 0.72, 0.94, ball ), 1.0 - smoothstep( 0.72, 0.94, heel ) );
+  float treadWave = 0.5 + 0.5 * sin( q.y * 28.0 + abs( q.x ) * 4.5 );
+  float tread = smoothstep( 0.35, 0.78, treadWave ) * lugMask * depth;
+  // Slightly raised compressed snow rim around sole perimeter
+  float rim = smoothstep( 0.88, 1.04, sole ) * ( 1.0 - smoothstep( 1.04, 1.24, sole ) );
+  return vec3( depth, rim, tread );
+}
+
+void main() {
+  vec2 p = ( vUv - 0.5 ) * 2.0;
+  vec3 fp = ffSnowPrint( p, uSide );
+  float depth = fp.x;
+  float rim = fp.y;
+  float tread = fp.z;
+  float alpha = clamp( ( depth * 0.76 + rim * 0.26 ) * uFade, 0.0, 1.0 );
+  if ( alpha < 0.002 ) discard;
+  vec3 deepCol = mix( uSnowColor * 0.68, uShadowTint, 0.55 );
+  vec3 treadCol = mix( deepCol, uSnowColor * 0.56, tread * 0.45 );
+  vec3 rimCol = min( uSnowColor * 1.12, vec3( 1.0 ) );
+  vec3 col = mix( treadCol, rimCol, clamp( rim / max( depth + rim, 1e-4 ), 0.0, 1.0 ) );
+  gl_FragColor = vec4( col, alpha );
+}`;

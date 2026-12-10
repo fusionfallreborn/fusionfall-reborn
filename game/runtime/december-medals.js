@@ -11,7 +11,7 @@ const CATEGORIES = [
   { name: 'GEAR',                  ids: [571,572,573,581,582,583,591,592,593,601,602,603] },
   { name: 'COLLECTION & CRAFTING', ids: [321,322,323,331,332,333,341,342,343,351,352,353,361,362,363,371,372,373,380,391,392,393] },
   { name: 'RACING',                ids: [260,271,272,273,281,282,283,291,292,293,301,302,303,310,981,982,983,991,992,993,1001,1002,1003,1010] },
-  { name: 'VEHICLES',              ids: [610,621,622,623,631,632,633,1021,1022,1023,1061,1062,1063,1031,1032,1033,1041,1042,1043,971,972,973,1071,1072,1073] },
+  { name: 'VEHICLES',              ids: [610,621,622,623,631,632,633,1021,1022,1023,1061,1062,1063,1031,1032,1033,1041,1042,1043,971,972,973,1071,1072,1073,1081,1082,1083] },
   { name: 'ECONOMY',               ids: [441,442,443,451,452,453,641,642,643,651,652,653,661,662,663] },
   { name: 'SOCIAL',                ids: [401,402,403,411,412,413,421,422,423,431,432,433] },
   { name: 'EVENTS & TIME',         ids: [461,462,463,471,472,473,481,482,483,490,501,502,503,511,512,513,521,522,523] },
@@ -37,6 +37,18 @@ const tierColors = {
 const points = [25, 10, 20, 30];
 const sprites = new Map();
 const stampUrls = new Map();
+const hoverStampUrls = new Map();
+const mkfxUrls = new Map();
+
+// All 28 unused December MKFX celebration & hover stamp sprites wired via december-art.js
+const MKFX_SPRITE_LIST = [
+  'stamph_bronze', 'stamph_silver', 'stamph_gold', 'stamph_cyan',
+  'fx_glow', 'fx_line', 'fx_shard', 'fx_crack',
+  'fx_ring', 'fx_ring_bronze', 'fx_ring_silver', 'fx_ring_gold', 'fx_ring_cyan',
+  'fx_star', 'fx_star_bronze', 'fx_star_silver', 'fx_star_gold', 'fx_star_cyan',
+  'fx_spark', 'fx_spark_bronze', 'fx_spark_silver', 'fx_spark_gold', 'fx_spark_cyan',
+  'fx_puff', 'fx_puff_bronze', 'fx_puff_silver', 'fx_puff_gold', 'fx_puff_cyan',
+];
 
 // Exact preserved titles for tests + authentic December titles observed in Screenshots 2-12
 const explicitTitles = {
@@ -78,6 +90,9 @@ const explicitTitles = {
   1010: 'Grand Racer',
   1021: 'Jet Cruiser',
   1050: 'Early Bird',
+  1081: 'Hovercar Driver I',
+  1082: 'Hovercar Driver II',
+  1083: 'Hovercar Driver III',
   2001: 'DexLabs Explorer',
   2002: 'Sugar Zombie',
   2003: 'Double Shift Hero',
@@ -101,6 +116,9 @@ const TITLE_BONUSES = {
   670:  { stat: 'Hoverboard Speed', val: 3,  unit: '%' },
   850:  { stat: 'Health Regen',     val: 4,  unit: '' },
   1050: { stat: 'Vehicle Speed',    val: 1,  unit: '%' },
+  1081: { stat: 'Vehicle Speed',    val: 1,  unit: '%' },
+  1082: { stat: 'Vehicle Speed',    val: 2,  unit: '%' },
+  1083: { stat: 'Vehicle Speed',    val: 3,  unit: '%' },
   2001: { stat: 'Health Regen',     val: 2,  unit: '' },
   2003: { stat: 'Hoverboard Speed', val: 2,  unit: '%' },
   2007: { stat: 'Defense',          val: 5,  unit: '' },
@@ -112,6 +130,9 @@ const CUSTOM_GOALS = {
   1050: 'Be in the world between 06:00 and 08:00 UTC.',
   670:  'Complete missions across both the Past and Future timelines.',
   780:  'Explore far corners of Sector V and the Suburbs.',
+  1081: 'Ride Hovercar vehicles across the Suburbs and Downtown.',
+  1082: 'Master high-speed Hovercar travel across the world.',
+  1083: 'Become a legendary Hovercar driver across all zones.',
 };
 
 export const SPECIAL_TITLES = [
@@ -168,6 +189,130 @@ function resolveStamp(tier) {
     if (entry) stampUrls.set(key, readDecemberArt(entry, assetRoot));
   }
   return stampUrls.get(key);
+}
+
+function resolveHoverStamp(tier) {
+  const key = tierKeys[tier] || 'bronze';
+  if (!hoverStampUrls.has(key)) {
+    const entry = decemberArt('FFRGui/Icons/MKFX/stamph_' + key + '.png');
+    if (entry) hoverStampUrls.set(key, readDecemberArt(entry, assetRoot));
+  }
+  return hoverStampUrls.get(key);
+}
+
+function resolveMkfx(name) {
+  const k = String(name || '').toLowerCase();
+  if (!mkfxUrls.has(k)) {
+    const entry = decemberArt('FFRGui/Icons/MKFX/' + k + '.png');
+    if (entry) mkfxUrls.set(k, readDecemberArt(entry, assetRoot));
+  }
+  return mkfxUrls.get(k);
+}
+
+// Preload all 4 hover stamps and core celebration FX lazily when Medal Book opens
+function prewarmMkfx() {
+  for (const name of MKFX_SPRITE_LIST) resolveMkfx(name);
+  for (let t = 0; t < 4; t++) {
+    resolveStamp(t);
+    resolveHoverStamp(t);
+  }
+}
+
+export function playMedalCelebration(anchorEl, tier = 3, isHidden = false) {
+  if (typeof document === 'undefined' || !anchorEl || !anchorEl.getBoundingClientRect) return;
+  const r = anchorEl.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2) return;
+  const tk = tierKeys[tier] || 'bronze';
+
+  const burst = document.createElement('div');
+  burst.className = 'dec-mkfx-burst tier-' + tk;
+  burst.style.left = Math.round(r.left + r.width * 0.5) + 'px';
+  burst.style.top = Math.round(r.top + r.height * 0.5) + 'px';
+
+  const spawn = (spriteName, cls, vars = {}) => {
+    const img = document.createElement('img');
+    img.alt = '';
+    img.decoding = 'async';
+    img.className = 'dec-mkfx-p ' + cls;
+    for (const [k, v] of Object.entries(vars)) img.style.setProperty(k, String(v));
+    resolveMkfx(spriteName)?.then(src => { if (src) img.src = src; });
+    burst.append(img);
+  };
+
+  // Core radial glow + expanding tier ring + white accent ring
+  spawn('fx_glow', 'p-glow', { '--dur': '680ms', '--scale': '1.9' });
+  spawn('fx_ring_' + tk, 'p-ring', { '--dur': '620ms', '--scale': '2.35' });
+  spawn('fx_ring', 'p-ring', { '--dur': '760ms', '--delay': '70ms', '--scale': '2.65' });
+
+  // Impact crack flash on Gold, Special, or Hidden unlock/preview
+  if (isHidden || tier === 3 || tier === 0) {
+    spawn('fx_crack', 'p-crack', { '--dur': '520ms', '--scale': '1.55' });
+  }
+
+  // 4 radial streak lines
+  for (let i = 0; i < 4; i++) {
+    const ang = i * 45 + 15;
+    spawn('fx_line', 'p-ray', {
+      '--rot': ang + 'deg',
+      '--dur': (460 + i * 50) + 'ms',
+      '--delay': (i * 25) + 'ms',
+    });
+  }
+
+  // 4 expanding smoke puffs (tier + neutral)
+  for (let i = 0; i < 4; i++) {
+    const rad = (i * Math.PI * 0.5) + 0.35;
+    const dist = 24 + (i % 2) * 10;
+    spawn(i % 2 === 0 ? ('fx_puff_' + tk) : 'fx_puff', 'p-puff', {
+      '--dx': Math.round(Math.cos(rad) * dist) + 'px',
+      '--dy': Math.round(Math.sin(rad) * dist) + 'px',
+      '--dur': (640 + i * 55) + 'ms',
+      '--delay': (i * 30) + 'ms',
+    });
+  }
+
+  // 5 spinning stars (tier + neutral)
+  for (let i = 0; i < 5; i++) {
+    const rad = (i / 5) * Math.PI * 2 - 0.3;
+    const dist = 36 + (i % 3) * 14;
+    spawn(i === 4 ? 'fx_star' : ('fx_star_' + tk), 'p-star', {
+      '--dx': Math.round(Math.cos(rad) * dist) + 'px',
+      '--dy': Math.round(Math.sin(rad) * dist) + 'px',
+      '--rot': (i % 2 ? 140 : -140) + 'deg',
+      '--dur': (680 + i * 45) + 'ms',
+      '--delay': (i * 35) + 'ms',
+    });
+  }
+
+  // 6 flying sparks (tier + neutral)
+  for (let i = 0; i < 6; i++) {
+    const rad = (i / 6) * Math.PI * 2 + 0.25;
+    const dist = 42 + (i % 2) * 18;
+    spawn(i === 5 ? 'fx_spark' : ('fx_spark_' + tk), 'p-spark', {
+      '--dx': Math.round(Math.cos(rad) * dist) + 'px',
+      '--dy': Math.round(Math.sin(rad) * dist) + 'px',
+      '--rot': Math.round((rad * 180) / Math.PI + 90) + 'deg',
+      '--dur': (540 + i * 40) + 'ms',
+      '--delay': (i * 22) + 'ms',
+    });
+  }
+
+  // 4 flying metallic shards
+  for (let i = 0; i < 4; i++) {
+    const rad = (i / 4) * Math.PI * 2 + 0.78;
+    const dist = 46 + (i % 2) * 14;
+    spawn('fx_shard', 'p-shard', {
+      '--dx': Math.round(Math.cos(rad) * dist) + 'px',
+      '--dy': Math.round(Math.sin(rad) * dist) + 'px',
+      '--rot': (i % 2 ? 210 : -210) + 'deg',
+      '--dur': (620 + i * 45) + 'ms',
+      '--delay': (30 + i * 25) + 'ms',
+    });
+  }
+
+  const host = document.getElementById('dec-panel')?.open ? document.getElementById('dec-panel') : document.body;
+  host.append(burst);
+  setTimeout(() => burst.remove(), 1050);
 }
 
 export function titleOf(id) {
@@ -238,13 +383,15 @@ function showMedalToast(m) {
   const right = el('div'); right.className = 'dec-toast-stamp';
   const iconImg = imageOf(m, true); iconImg.className = 'dec-toast-medal';
   const stampImg = el('img'); stampImg.className = 'dec-toast-ring'; stampImg.alt = '';
-  resolveStamp(m.tier)?.then(src => { if (src) stampImg.src = src; });
+  const stampPromise = m.hidden ? resolveHoverStamp(m.tier) : resolveStamp(m.tier);
+  stampPromise?.then(src => { if (src) stampImg.src = src; });
   right.append(iconImg, stampImg);
   card.append(left, right);
   box.append(tab, card);
   box.classList.remove('show');
   void box.offsetWidth;
   box.classList.add('show');
+  setTimeout(() => playMedalCelebration(right, m.tier, m.hidden), 120);
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => box.classList.remove('show'), 5200);
 }
@@ -399,6 +546,7 @@ function showTooltip(m, anchorEl, playerName) {
 
 export function drawMedals(parent, showTitles, refresh, viewed = null, selectedTitle = 0, equipTitle = null, playerName = 'Hero') {
   hideTooltip();
+  prewarmMkfx();
   const shown = viewed ? medals.map(m => ({ ...m, earned: viewed.has(m.id) })) : medals;
   const byId = new Map(shown.map(m => [m.id, m]));
   const earned = shown.filter(m => m.earned);
@@ -454,21 +602,53 @@ export function drawMedals(parent, showTitles, refresh, viewed = null, selectedT
     const grid = el('div'); grid.className = 'dec-medals';
     for (const m of visible) {
       const desc = (m.hidden && !m.earned ? 'Hidden Medal' : titleOf(m.id)) + ' - ' + goalTextOf(m);
+      let stampOverlay = null;
       const b = button('', () => {
         chosen = m.id;
         for (const x of book.querySelectorAll('.dec-medals button.selected')) x.classList.remove('selected');
         b.classList.add('selected');
         showTooltip(m, b, playerName);
+        if (m.earned) {
+          playMedalCelebration(b, m.tier, m.hidden);
+        }
         if (!viewed && m.earned && equipTitle && selectedTitle !== m.id) {
-          // Clicking an earned medal shows its full tooltip; double-clicking equips its title
+          // Clicking an earned medal previews its celebration burst & tooltip; double-clicking equips its title
         }
       });
       b.ondblclick = () => { if (!viewed && m.earned && equipTitle) equipTitle(m.id); };
-      b.onmouseenter = () => showTooltip(m, b, playerName);
-      b.onfocus = () => showTooltip(m, b, playerName);
+      b.onmouseenter = () => {
+        showTooltip(m, b, playerName);
+        if (stampOverlay) {
+          resolveHoverStamp(m.tier)?.then(src => { if (src && stampOverlay) stampOverlay.src = src; });
+        }
+      };
+      b.onmouseleave = () => {
+        if (stampOverlay) {
+          resolveStamp(m.tier)?.then(src => { if (src && stampOverlay) stampOverlay.src = src; });
+        }
+      };
+      b.onfocus = () => {
+        showTooltip(m, b, playerName);
+        if (stampOverlay) {
+          resolveHoverStamp(m.tier)?.then(src => { if (src && stampOverlay) stampOverlay.src = src; });
+        }
+      };
+      b.onblur = () => {
+        if (stampOverlay) {
+          resolveStamp(m.tier)?.then(src => { if (src && stampOverlay) stampOverlay.src = src; });
+        }
+      };
       b.setAttribute('aria-label', desc);
       b.className = (m.earned ? 'earned' : 'locked') + (m.hidden ? ' hidden-medal' : '') + (chosen === m.id ? ' selected' : '');
       b.append(imageOf(m));
+      if (m.earned) {
+        stampOverlay = el('img');
+        stampOverlay.alt = '';
+        stampOverlay.decoding = 'async';
+        stampOverlay.className = 'dec-medal-stamp tier-' + tierKeys[m.tier];
+        resolveStamp(m.tier)?.then(src => { if (src) stampOverlay.src = src; });
+        b.append(stampOverlay);
+      }
       grid.append(b);
     }
     book.append(grid);

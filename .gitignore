@@ -14,10 +14,11 @@ config/gateway.json
 *.pfx
 *.p12
 
-# Compiled server binaries & object directories
+# Compiled server & native desktop engine binaries
 server/bin/
 server/build/
 server/build-obj-*/
+engine/build/
 server/src/version.h
 server/version.h
 *.o

@@ -16,8 +16,13 @@ export function attachFreeLook(canvas, world, input) {
   canvas.dataset.mouseLook = 'ready';
   // B170: the journal counts too. The mission reward window opens by itself at the end of a "go to" / defeat / collect
   // step (Missions.openRewardWindow, no modeOpen), and with the mouse still captured nothing in it could be clicked.
+  const isPopupOpen = id => {
+    const el = document.getElementById(id);
+    return !!(el && !el.hidden);
+  };
   const paused = () => world.menuMode || world.modeOpen || world.npcTalk?.isOpen?.() ||
-    world.pcTalk?.isOpen?.() || world.journal?.isOpen?.() || !!document.querySelector('dialog[open]');
+    world.pcTalk?.isOpen?.() || world.journal?.isOpen?.() || !!document.querySelector('dialog[open]') ||
+    isPopupOpen('dec-stats-popup') || isPopupOpen('dec-ex-popup');
   const allowed = () => input.mouseLock && canvas.isConnected && !paused() && !world.dead && !input.isTyping() &&
     !(world.tutorial && world.tutorial.cameraFrozen());
   const reset = () => { dx = dy = 0; };

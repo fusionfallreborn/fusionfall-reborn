@@ -1,7 +1,8 @@
 import {decemberArt,readDecemberArt} from './december-art.js';
-import {drawMedals,drawTitles,setMedals,resetMedals,hideTooltip,titleOf,titleStyleOf,getTitleBonusTotals,getTitleBonusSummary} from './december-medals.js';
+import {drawMedals,drawTitles,setMedals,resetMedals,hideTooltip,titleOf,titleStyleOf,getTitleBonusTotals,getTitleBonusSummary,playMedalCelebration} from './december-medals.js';
 import {drawRanking,bindRanking,clearRanking} from './december-ranking.js';
 import {syncLockedBagSlots,updateLiveServerStats} from './december-polish.js';
+import {attachDecemberHudPlus,detachDecemberHudPlus,reopenStore} from './december-hud-plus.js';
 
 // December Timed Events & 3-Page 24-Item Points Exchange, Item Detail Popups,
 // Active Buff Icons (Player Store Blessing + Blossom's Strategic Energy),
@@ -568,12 +569,20 @@ function showExchangeItemPopup(offer) {
   const top = element('div'); top.className = 'dec-expop-top';
   const ico = element('div'); ico.className = 'dec-expop-ico';
   ico.append(element('span', '1'), shopSprite(offer.art));
+  const titleWrap = element('div'); titleWrap.className = 'dec-expop-title-wrap';
   const title = element('h4', offer.name.toUpperCase());
+  titleWrap.append(title);
+  const isBatteryOffer = offer.id === 7 || offer.id === 8;
+  if (isBatteryOffer) {
+    const bTag = element('div'); bTag.className = 'dec-expop-batt-tag';
+    bTag.append(shopSprite('FFRGui/Common/battery_icon.png'), element('span', 'BATTERY POWER MODULE'));
+    titleWrap.append(bTag);
+  }
   const close = element('button');
   close.className = 'dec-close-btn';
   close.setAttribute('aria-label', 'Close item info');
   close.onclick = closeExchangeItemPopup;
-  top.append(ico, title, close);
+  top.append(ico, titleWrap, close);
 
   const desc = element('div', offer.desc);
   desc.className = 'dec-expop-desc';
@@ -581,7 +590,13 @@ function showExchangeItemPopup(offer) {
   const band = element('div'); band.className = 'dec-expop-band';
   const foot = element('div'); foot.className = 'dec-expop-foot';
 
-  pop.append(top, desc, band, foot);
+  if (isBatteryOffer) {
+    const plate = element('div'); plate.className = 'dec-expop-batt-plate';
+    plate.append(shopSprite('FFRGui/Common/battery_top_plate.png'));
+    pop.append(top, plate, desc, band, foot);
+  } else {
+    pop.append(top, desc, band, foot);
+  }
   for (const ev of ['pointerdown', 'pointerup', 'wheel', 'keydown']) {
     pop.addEventListener(ev, e => e.stopPropagation());
   }
@@ -602,8 +617,25 @@ const STORE_BLESSING_SVG =
   '<path d="M9 15 Q11.5 18 14 15 Q16.5 18 19 15 Q21.5 18 24 15 Q26 18 27 15" fill="none" stroke="#186e2a" stroke-width="1.3"/>' +
   '</svg>';
 
-function hideBuffTooltip() {
-  if (buffTipEl) buffTipEl.hidden = true;
+let buffTipHideTimer = 0;
+
+function cancelBuffTooltipHide() {
+  if (buffTipHideTimer) {
+    clearTimeout(buffTipHideTimer);
+    buffTipHideTimer = 0;
+  }
+}
+
+function hideBuffTooltip(immediate = false) {
+  cancelBuffTooltipHide();
+  if (immediate) {
+    if (buffTipEl) buffTipEl.hidden = true;
+    return;
+  }
+  buffTipHideTimer = setTimeout(() => {
+    buffTipHideTimer = 0;
+    if (buffTipEl) buffTipEl.hidden = true;
+  }, 180);
 }
 
 function showBuffTooltip(spec, anchorEl) {
@@ -611,8 +643,15 @@ function showBuffTooltip(spec, anchorEl) {
     buffTipEl = element('div');
     buffTipEl.id = 'dec-buff-tip';
     buffTipEl.hidden = true;
+    buffTipEl.style.pointerEvents = 'auto';
+    buffTipEl.onmouseenter = cancelBuffTooltipHide;
+    buffTipEl.onmouseleave = () => hideBuffTooltip(false);
+    for (const ev of ['pointerdown', 'pointerup', 'click']) {
+      buffTipEl.addEventListener(ev, e => e.stopPropagation());
+    }
     document.body.append(buffTipEl);
   }
+  cancelBuffTooltipHide();
   buffTipEl.replaceChildren();
   const hdr = element('div'); hdr.className = 'dec-btip-hdr';
   const icoWrap = element('div'); icoWrap.className = 'dec-btip-ico';
@@ -633,13 +672,13 @@ function showBuffTooltip(spec, anchorEl) {
   dur.append(element('h6', 'DURATION'), element('p', spec.duration));
   if (spec.reopenStore) {
     const reopen = element('button', 'REOPEN MY STORE');
+    reopen.type = 'button';
     reopen.className = 'dec-te-map-btn';
     reopen.style.marginTop = '8px';
-    reopen.onclick = () => {
-      hideBuffTooltip();
-      if (activeWorld?.store?.reopen) activeWorld.store.reopen();
-      else if (activeWorld?.store?.open) activeWorld.store.open();
-      else activeWorld?.chat?.send?.('/reopenstore');
+    reopen.onclick = e => {
+      e.stopPropagation();
+      hideBuffTooltip(true);
+      reopenStore(activeWorld || window.FFClient?.world);
     };
     dur.append(reopen);
   }
@@ -657,10 +696,10 @@ function renderActiveBuffBar() {
   const w = activeWorld;
   if (!w || w.modeOpen || w.inventory?.open || w.dead) {
     buffBarEl.hidden = true;
-    hideBuffTooltip();
+    hideBuffTooltip(true);
     return;
   }
-  const storeOn = !!(extras.storeBlessingActive || w.store?.open || w.store?.isOpen?.());
+  const storeOn = !!(extras.storeBlessingActive || w.store?.isOpen?.());
   const blossomSecs = Math.max(0, Math.ceil((extras.blossomUntilMs - Date.now()) / 1000));
   const buffs = [];
   if (storeOn) {
@@ -692,7 +731,7 @@ function renderActiveBuffBar() {
     buffBarEl.hidden = true;
     buffBarEl.dataset.keys = '';
     buffBarEl.replaceChildren();
-    hideBuffTooltip();
+    hideBuffTooltip(true);
     return;
   }
   buffBarEl.hidden = false;
@@ -717,11 +756,11 @@ function renderActiveBuffBar() {
       tm.hidden = !b.badge;
       btn.append(tm);
       btn._buffData = b;
-      btn.onmouseenter = () => showBuffTooltip(btn._buffData, btn);
-      btn.onfocus = () => showBuffTooltip(btn._buffData, btn);
-      btn.onmouseleave = hideBuffTooltip;
-      btn.onblur = hideBuffTooltip;
-      btn.onclick = () => showBuffTooltip(btn._buffData, btn);
+      btn.onmouseenter = () => { cancelBuffTooltipHide(); showBuffTooltip(btn._buffData, btn); };
+      btn.onfocus = () => { cancelBuffTooltipHide(); showBuffTooltip(btn._buffData, btn); };
+      btn.onmouseleave = () => hideBuffTooltip(false);
+      btn.onblur = () => hideBuffTooltip(false);
+      btn.onclick = e => { e.stopPropagation(); cancelBuffTooltipHide(); showBuffTooltip(btn._buffData, btn); };
       buffBarEl.append(btn);
     }
   } else {
@@ -1107,14 +1146,20 @@ function renderTimedEvents(completedCount) {
   };
   whereRow.append(mapBtn);
 
-  // HOW TO PLAY Box with [1] [2] [3] cyan badges (verbatim from all 7 screenshots!)
+  // HOW TO PLAY Box with Computress Guide Portrait + [1] [2] [3] cyan badges
   const howBox = element('div'); howBox.className = 'dec-te-howto';
-  howBox.append(element('h4', 'HOW TO PLAY'));
+  const howGuide = element('div'); howGuide.className = 'dec-compu-guide';
+  const compuImg = shopSprite('FFRGui/Main/compu_portrait.png');
+  compuImg.className = 'dec-compu-portrait';
+  const howContent = element('div'); howContent.className = 'dec-compu-steps';
+  howContent.append(element('h4', 'HOW TO PLAY'));
   ev.steps.forEach((stepText, idx) => {
     const line = element('div'); line.className = 'dec-te-step';
     line.append(element('b', String(idx + 1)), element('span', stepText));
-    howBox.append(line);
+    howContent.append(line);
   });
+  howGuide.append(compuImg, howContent);
+  howBox.append(howGuide);
 
   // Hidden semantic progress elements keeping visual card 100% clean while satisfying automated tests
   const srGoals = element('div'); srGoals.className = 'dec-sr-only';
@@ -1234,7 +1279,15 @@ function renderPointsExchange(spendablePoints, nowDate) {
     icoBox.append(shopSprite(offer.art));
 
     const info = element('div'); info.className = 'dec-ex-info';
-    info.append(element('strong', offer.name));
+    const nameRow = element('div'); nameRow.className = 'dec-ex-name-row';
+    nameRow.append(element('strong', offer.name));
+    if (offer.id === 7 || offer.id === 8) {
+      const bIco = shopSprite('FFRGui/Common/battery_icon.png');
+      bIco.className = 'dec-ex-batt-badge';
+      bIco.title = 'Battery Power Item';
+      nameRow.append(bIco);
+    }
+    info.append(nameRow);
     const costLine = element('div'); costLine.className = 'dec-ex-cost';
     costLine.append(sprite('te_points'), element('span', offer.cost + ' points'));
     const limitLine = element('small', limitLabel + ', ' + offer.lvLabel);
@@ -1412,6 +1465,8 @@ function init() {
     clearInlineInspectMedals,
     getPlayerTitle,
     titleStyleOf,
+    playMedalCelebration,
+    reopenStore: () => reopenStore(activeWorld || window.FFClient?.world),
     joinLiveEvent,
     reportEventProgress,
     getTitleBonusTotals: () => getTitleBonusTotals(extras.specialTitleMask >= 0 ? extras.specialTitleMask : 0),
@@ -1432,6 +1487,9 @@ function init() {
     ranklight: 'ranking/rankplayerbg_light', rankbanner: 'ranking/dexbannernew',
     trophy: 'ranking/dexboard_btn_n', trophyhover: 'ranking/dexboard_btn_h',
     statsbtn: 'common/stats_bt_n', statsbtnhover: 'common/stats_bt_h',
+    compuportrait: 'main/compu_portrait',
+    batteryicon: 'common/battery_icon',
+    batteryplate: 'common/battery_top_plate',
   };
   for (const [key, path] of Object.entries(skin)) {
     const entry = decemberArt('FFRGui/' + path + '.png');
@@ -1451,8 +1509,9 @@ function init() {
       launcher.hidden = true;
       buffBarEl.hidden = true;
       eventHudEl.hidden = true;
-      hideBuffTooltip();
+      hideBuffTooltip(true);
       if (panel.open) panel.close();
+      if (activeWorld) detachDecemberHudPlus();
       activeWorld = null; state = null;
       if (titleBadge) { titleBadge.textContent = ''; titleBadge.hidden = true; }
       return;
@@ -1468,6 +1527,7 @@ function init() {
     stepMinimapOrbit(live);
     if (activeWorld !== live) {
       activeWorld = live;
+      attachDecemberHudPlus(live);
       request();
       resyncAllWorldTitles(live);
       syncLockedBagSlots(extras.extraBagSlots);

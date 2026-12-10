@@ -98,7 +98,7 @@ if (Test-Path $assetsSrc) {
 {
   "name": "fusionfall-reborn-december",
   "productName": "FusionFall Reborn December",
-  "version": "1.2.1",
+  "version": "1.4.0",
   "main": "main.js",
   "private": true
 }
@@ -115,7 +115,10 @@ Write-Host "  [4/5] Copying WebGL2 client & all 393 original UnityWeb bundles...
 $webDst = Join-Path $OutDir "resources\game\game"
 Copy-TreeRobocopy (Join-Path $RepoRoot "game") $webDst
 if ($DecemberResources) {
-    $catalogue = Join-Path $RepoRoot "docs/december/catalogue.json"
+    $catalogue = Join-Path $DecemberResources "catalogue.json"
+    if (!(Test-Path -LiteralPath $catalogue)) {
+        $catalogue = Join-Path $RepoRoot "docs/december/catalogue.json"
+    }
     $decemberDst = Join-Path $webDst "december"
     foreach ($item in (Get-Content -LiteralPath $catalogue -Raw | ConvertFrom-Json)) {
         if (!$item.present) { continue }

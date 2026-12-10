@@ -90,9 +90,24 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
             page.evaluate('FFClient.world.session.activateNano(0)')
             page.wait_for_function('FFClient.world.character.nanos.active===0')
             # Move today's goals within one accepted cast of completion.
-            # Some hours have no power objective, so only test the bonus when applicable.
-            hour=int(time.time()//3600)
-            goals=[(4,0,0),(0,4,0),(0,0,1),(3,2,0),(2,0,1),(0,2,1),(2,2,1)][hour%7]
+            # Matches RebornFeatures.cpp currentScheduledEventIndex() across all UTC hours.
+            now_s=time.time()
+            hour=int(now_s//3600)
+            utc=time.gmtime(now_s)
+            sched_h=(1,12,16,19,22)
+            sched_grid=((0,1,3,2,6),(1,6,4,5,0),(3,0,1,2,4),(6,4,0,5,1),(0,3,6,2,4),(1,6,4,5,0),(3,0,1,2,6))
+            ev_idx=sched_grid[0][0]
+            if utc.tm_hour in sched_h:
+                ev_idx=sched_grid[utc.tm_wday][sched_h.index(utc.tm_hour)]
+            else:
+                found=False
+                for doff in range(7):
+                    d=(utc.tm_wday+doff)%7
+                    for r,hr in enumerate(sched_h):
+                        if doff*1440+(hr*60-(utc.tm_hour*60+utc.tm_min))>0:
+                            ev_idx=sched_grid[d][r];found=True;break
+                    if found:break
+            goals=[(4,0,0),(0,4,0),(0,0,1),(3,2,0),(2,0,1),(0,2,1),(2,2,1)][ev_idx]
             if goals[1]:
                 with sqlite3.connect(g.db) as db:
                     db.execute('UPDATE DecemberActivities SET Hour=?,HourKills=?,HourPowers=?,HourMissions=?',(hour,goals[0],goals[1]-1,goals[2]))

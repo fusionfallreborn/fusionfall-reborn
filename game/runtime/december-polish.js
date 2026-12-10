@@ -3,6 +3,7 @@
 //  - Character Sheet stats button & accurate server-synced Character Stats breakdown popup (Refs 01 & 03)
 //  - Dual-hand custom Gauntlet weapon attachments (IDs 724, 725, 728, 729, 730, 733, 734) + Stop Sign Smasher (723)
 //  - Real 60-slot bag lock state sync + generalized December Item Popup stat tables + Enchant (+1..+10) slot badges
+import { solveGauntletCuffWasm } from './wasm-engine.js';
 
 const FADE_LABELS = new Set([
   'hat', 'hatEx', 'shirt', 'pants', 'shoes', 'glass', 'faceEx1', 'faceEx2',
@@ -651,10 +652,22 @@ export function syncGauntletCuff(builder) {
     if (!arm) return;
     node.updateWorldMatrix(true, false);
 
-    sc.m0.multiplyMatrices(sc.cuffWorldR, node.matrixWorld);
-    sc.mi0.copy(sc.m0).invert();
-    sc.m1.multiplyMatrices(sc.cuffWorldL, node.matrixWorld);
-    sc.mi1.copy(sc.m1).invert();
+    // SIMD128 WASM fast path: computes M0, Mi0, M1, Mi1 directly in flat float32 memory
+    const usedWasm = solveGauntletCuffWasm(
+      wR.matrixWorld.elements,
+      wL.matrixWorld.elements,
+      node.matrixWorld.elements,
+      sc.m0.elements,
+      sc.mi0.elements,
+      sc.m1.elements,
+      sc.mi1.elements
+    );
+    if (!usedWasm) {
+      sc.m0.multiplyMatrices(sc.cuffWorldR, node.matrixWorld);
+      sc.mi0.copy(sc.m0).invert();
+      sc.m1.multiplyMatrices(sc.cuffWorldL, node.matrixWorld);
+      sc.mi1.copy(sc.m1).invert();
+    }
 
     const mats = Array.isArray(node.material) ? node.material : [node.material];
     for (const m of mats) {

@@ -9,7 +9,8 @@ const os = require('os');
 const path = require('path');
 
 const AEQUIP_COUNT = 12;
-const AINVEN_COUNT = 50;
+const AINVEN_BASE_COUNT = 50;
+const AINVEN_COUNT = 60;
 const ABANK_COUNT = 200;
 
 const EQUIP_SLOT_NAMES = {
@@ -338,6 +339,7 @@ function decodeItemRow(row, catalog, dyeMap, lockSet) {
   let section = 'bank';
   let localSlot = rawSlot - AEQUIP_COUNT - AINVEN_COUNT;
   let slotLabel = `Bank #${localSlot + 1}`;
+  let isBonusBag = false;
   if (rawSlot < AEQUIP_COUNT) {
     section = 'equipped';
     localSlot = rawSlot;
@@ -345,7 +347,8 @@ function decodeItemRow(row, catalog, dyeMap, lockSet) {
   } else if (rawSlot < AEQUIP_COUNT + AINVEN_COUNT) {
     section = 'inventory';
     localSlot = rawSlot - AEQUIP_COUNT;
-    slotLabel = `Bag #${localSlot + 1}`;
+    isBonusBag = localSlot >= AINVEN_BASE_COUNT;
+    slotLabel = isBonusBag ? `Bag #${localSlot + 1} (Bonus)` : `Bag #${localSlot + 1}`;
   }
 
   return {
@@ -353,6 +356,7 @@ function decodeItemRow(row, catalog, dyeMap, lockSet) {
     section,
     localSlot,
     slotLabel,
+    isBonusBag,
     type,
     typeName: ITEM_TYPE_NAMES[type] || `Type ${type}`,
     id,
@@ -706,6 +710,7 @@ module.exports = {
   createCleanBackup,
   listBackups,
   AEQUIP_COUNT,
+  AINVEN_BASE_COUNT,
   AINVEN_COUNT,
   ABANK_COUNT,
 };

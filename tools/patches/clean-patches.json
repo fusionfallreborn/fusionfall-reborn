@@ -3,311 +3,89 @@
   "base_build": "2026-09-01-px1",
   "base_sha256": "2124d26b4411ca00958eadefde00d9a211d8bf289392e79b6744a90a5ac02372",
   "output_filename": "reborn-client.js",
-  "output_sha256": "5dc3da82b25cc8be076216b3c6a1b0c1c7ca32a3e07eaa05655a915e6555ed07",
-  "header": "import {fadeSwappedPart,applyDecemberWeaponParts,isDecemberGauntlet,mountStatsButton,syncLockedBagSlots,enhanceDecemberItemPopup,getUnlockedExtraBagSlots,isBagSlotUnlocked,syncSlotEnchantBadge,syncGauntletCuff} from \"../runtime/december-polish.js\";\nimport {bindDecemberActivities,openDecemberView,tickDecemberTitle,renderInlineInspectMedals,clearInlineInspectMedals} from \"../runtime/december-activities.js\";\nimport {spin,catchShot,spinOnCritical,tickSpin,clearSpin} from \"../runtime/december-combat.js\";\nimport {groundCover,groundSnowUniforms,pavedLayer,snowBlend,footprints,iceSurface,winterUniforms,iceAt,winterTick,winterProp} from \"../runtime/december-winter.js\";\nimport {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {applyNanoBookSubset,nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
-  "groups": [
-    {
-      "name": "01-core-gameplay",
-      "count": 38
-    },
-    {
-      "name": "02-nano-emotes",
-      "count": 5
-    },
-    {
-      "name": "03-mobile-unlock-gate",
-      "count": 1
-    },
-    {
-      "name": "04-camera-chat-hooks",
-      "count": 2
-    },
-    {
-      "name": "05-core-adaptations",
-      "count": 196
-    },
-    {
-      "name": "06-ui-fixes",
-      "count": 9
-    },
-    {
-      "name": "07-world-travel",
-      "count": 22
-    },
-    {
-      "name": "08-mission-fixes",
-      "count": 37
-    },
-    {
-      "name": "09-race-checkpoints",
-      "count": 1
-    },
-    {
-      "name": "10-mobile-hit-regions",
-      "count": 5
-    },
-    {
-      "name": "11-touch-transport",
-      "count": 4
-    },
-    {
-      "name": "12-ziplines",
-      "count": 18
-    },
-    {
-      "name": "13-transport-art",
-      "count": 1
-    },
-    {
-      "name": "14-npc-voices",
-      "count": 1
-    },
-    {
-      "name": "15-journal-input",
-      "count": 4
-    },
-    {
-      "name": "16-inv-bar-style",
-      "count": 1
-    },
-    {
-      "name": "17-mobile-memory",
-      "count": 5
-    },
-    {
-      "name": "18-mobile-fusion-fx",
-      "count": 1
-    },
-    {
-      "name": "19-enchant-dye-cap",
-      "count": 18
-    },
-    {
-      "name": "20-combat-fixes",
-      "count": 9
-    },
-    {
-      "name": "21-nano-fixes",
-      "count": 13
-    },
-    {
-      "name": "22-nano-self-area",
-      "count": 1
-    },
-    {
-      "name": "23-world-fixes",
-      "count": 5
-    },
-    {
-      "name": "24-ui8-fixes",
-      "count": 8
-    },
-    {
-      "name": "25-charsel-reorder",
-      "count": 8
-    },
-    {
-      "name": "26-email-messages",
-      "count": 3
-    },
-    {
-      "name": "27-weapon-input-aim",
-      "count": 4
-    },
-    {
-      "name": "28-single-word-names",
-      "count": 1
-    },
-    {
-      "name": "29-vendor-sell-hint",
-      "count": 1
-    },
-    {
-      "name": "30-reconnect",
-      "count": 5
-    },
-    {
-      "name": "31-nano-book-layout",
-      "count": 10
-    },
-    {
-      "name": "32-eye-tint",
-      "count": 1
-    },
-    {
-      "name": "33-chat-tabs-fit",
-      "count": 2
-    },
-    {
-      "name": "34-forever-bugfixes",
-      "count": 48
-    },
-    {
-      "name": "35-bugfix-1026",
-      "count": 12
-    },
-    {
-      "name": "36-guide-potion-level",
-      "count": 4
-    },
-    {
-      "name": "37-layout-1026",
-      "count": 19
-    },
-    {
-      "name": "38-dye-fix",
-      "count": 4
-    },
-    {
-      "name": "39-desktop-quality",
-      "count": 4
-    },
-    {
-      "name": "40-web-gfx",
-      "count": 4
-    },
-    {
-      "name": "41-bugfix-b131",
-      "count": 12
-    },
-    {
-      "name": "43-bugfix-b132",
-      "count": 6
-    },
-    {
-      "name": "44-texheal-b132",
-      "count": 2
-    },
-    {
-      "name": "45-texwarp-fix",
-      "count": 4
-    },
-    {
-      "name": "46-session-resume",
-      "count": 13
-    },
-    {
-      "name": "47-bundle-queue-priority",
-      "count": 3
-    },
-    {
-      "name": "49-bugfix-b170",
-      "count": 14
-    },
-    {
-      "name": "51-mystuff-swap-perf",
-      "count": 5
-    },
-    {
-      "name": "53-repeatable-lairs",
-      "count": 1
-    },
-    {
-      "name": "54-stock-hair-motion",
-      "count": 3
-    },
-    {
-      "name": "55-no-inner-br-404",
-      "count": 1
-    },
-    {
-      "name": "56-combat-smooth-carry",
-      "count": 1
-    },
-    {
-      "name": "57-mobile-ui-hud-init",
-      "count": 1
-    },
-    {
-      "name": "58-bundles-directory",
-      "count": 1
-    },
-    {
-      "name": "59-clean-gateway-url",
-      "count": 1
-    },
-    {
-      "name": "52-content-cap-36",
-      "count": 1
-    },
-    {
-      "name": "42-lazy-card-collection-dom",
-      "count": 3
-    },
-    {
-      "name": "60-scrub-nebula-guards",
-      "count": 21
-    },
-    {
-      "name": "61-portrait-fail-once",
-      "count": 3
-    },
-    {
-      "name": "62-missing-helpers-and-stock-art",
-      "count": 6
-    },
-    {
-      "name": "63-fix-overlay-map-urls",
-      "count": 2
-    },
-    {
-      "name": "64-fix-graphics-and-streamer",
-      "count": 6
-    },
-    {
-      "name": "65-tutorial-and-future-skip",
-      "count": 4
-    },
-    {
-      "name": "66-special-nanos-lee",
-      "count": 25
-    },
-    {
-      "name": "67-december-reconstruction",
-      "count": 7
-    },
-    {
-      "name": "68-december-native-store",
-      "count": 2
-    },
-    {
-      "name": "69-december-activities-combat-winter",
-      "count": 17
-    },
-    {
-      "name": "70-december-ui-parity",
-      "count": 9
-    },
-    {
-      "name": "71-december-medal-book-and-leaderboard",
-      "count": 6
-    },
-    {
-      "name": "70-december-frankie-overlay",
-      "count": 2
-    },
-    {
-      "name": "71-december-bag-expansion-preview",
-      "count": 2
-    },
-    {
-      "name": "72-december-extended-nano-bank",
-      "count": 2
-    },
-    {
-      "name": "73-restore-extended-bank-after-login",
-      "count": 2
-    },
-    {
-      "name": "74-december-ground-snow",
-      "count": 12
-    },
-    {
-      "name": "75-december-polish-and-titles",
-      "count": 10
-    },
-    "77-december-gauntlet-cuff"
-  ],
+  "output_sha256": "769f486bee8a70348b112178e26f4e2ec755e23e2e9419e34464e4215e086702",
+  "header": "import {attachWasmRenderer,beginWasmFrame,renderWasmGpuUi,accelerateSkeletonUpdate,raycastColliderInstanceWasm,sheetFramesWasm,decodeTexRgba8Wasm,decodeDxtRowsWasm,dilateAlphaWasm,alphaWeightedMipmapsWasm,unpackIntsWasm,unpackFloatsWasm,unpackNormalsWasm,unpackSkinWasm,destripWasm,smoothNormalsWasm,computeVertexNormalsWasm,buildShatterAttrsWasm,pushGpuFloatNum,pushGpuHitMark,renderPostWasm,unpackQuatsWasm,netEncryptWasm,netDecryptWasm,netRxResetWasm,netRxPushWasm,netRxNextWasm,quickSlotAllowedWasm} from \"../runtime/wasm-engine.js\";\nimport {attachDecemberCursors} from \"../runtime/december-cursor.js\";\nimport {attachDecemberHudPlus,detachDecemberHudPlus} from \"../runtime/december-hud-plus.js\";\nimport {fadeSwappedPart,applyDecemberWeaponParts,isDecemberGauntlet,mountStatsButton,syncLockedBagSlots,enhanceDecemberItemPopup,getUnlockedExtraBagSlots,isBagSlotUnlocked,syncSlotEnchantBadge,syncGauntletCuff} from \"../runtime/december-polish.js\";\nimport {bindDecemberActivities,openDecemberView,tickDecemberTitle,renderInlineInspectMedals,clearInlineInspectMedals} from \"../runtime/december-activities.js\";\nimport {spin,catchShot,spinOnCritical,tickSpin,clearSpin} from \"../runtime/december-combat.js\";\nimport {groundCover,groundSnowUniforms,pavedLayer,snowBlend,footprints,iceSurface,winterUniforms,iceAt,winterTick,winterProp,grassSnowPars,grassSnowVert,playSnowFootstep} from \"../runtime/december-winter.js\";\nimport {bindDecemberEggs,tickDecemberEggs,clearDecemberEggs} from \"../runtime/december-eggs.js\";\nimport {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {applyNanoBookSubset,nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks} from \"../runtime/item-links.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
+  "groups": {
+    "01-core-gameplay": 38,
+    "02-nano-emotes": 5,
+    "03-mobile-unlock-gate": 1,
+    "04-camera-chat-hooks": 2,
+    "05-core-adaptations": 196,
+    "06-ui-fixes": 9,
+    "07-world-travel": 22,
+    "08-mission-fixes": 37,
+    "09-race-checkpoints": 1,
+    "10-mobile-hit-regions": 5,
+    "11-touch-transport": 4,
+    "12-ziplines": 18,
+    "13-transport-art": 1,
+    "14-npc-voices": 1,
+    "15-journal-input": 4,
+    "16-inv-bar-style": 1,
+    "17-mobile-memory": 5,
+    "18-mobile-fusion-fx": 1,
+    "19-enchant-dye-cap": 18,
+    "20-combat-fixes": 9,
+    "21-nano-fixes": 13,
+    "22-nano-self-area": 1,
+    "23-world-fixes": 5,
+    "24-ui8-fixes": 8,
+    "25-charsel-reorder": 8,
+    "26-email-messages": 3,
+    "27-weapon-input-aim": 4,
+    "28-single-word-names": 1,
+    "29-vendor-sell-hint": 1,
+    "30-reconnect": 5,
+    "31-nano-book-layout": 10,
+    "32-eye-tint": 1,
+    "33-chat-tabs-fit": 2,
+    "34-forever-bugfixes": 48,
+    "35-bugfix-1026": 12,
+    "36-guide-potion-level": 4,
+    "37-layout-1026": 19,
+    "38-dye-fix": 4,
+    "39-desktop-quality": 4,
+    "40-web-gfx": 4,
+    "41-bugfix-b131": 12,
+    "43-bugfix-b132": 6,
+    "44-texheal-b132": 2,
+    "45-texwarp-fix": 4,
+    "46-session-resume": 13,
+    "47-bundle-queue-priority": 3,
+    "49-bugfix-b170": 14,
+    "51-mystuff-swap-perf": 5,
+    "53-repeatable-lairs": 1,
+    "54-stock-hair-motion": 3,
+    "55-no-inner-br-404": 1,
+    "56-combat-smooth-carry": 1,
+    "57-mobile-ui-hud-init": 1,
+    "58-bundles-directory": 1,
+    "59-clean-gateway-url": 1,
+    "52-content-cap-36": 1,
+    "42-lazy-card-collection-dom": 3,
+    "60-scrub-nebula-guards": 21,
+    "61-portrait-fail-once": 3,
+    "62-missing-helpers-and-stock-art": 6,
+    "63-fix-overlay-map-urls": 2,
+    "64-fix-graphics-and-streamer": 6,
+    "65-tutorial-and-future-skip": 4,
+    "66-special-nanos-lee": 25,
+    "67-december-reconstruction": 7,
+    "68-december-native-store": 2,
+    "69-december-activities-combat-winter": 17,
+    "70-december-ui-parity": 9,
+    "71-december-medal-book-and-leaderboard": 6,
+    "70-december-frankie-overlay": 2,
+    "71-december-bag-expansion-preview": 2,
+    "72-december-extended-nano-bank": 2,
+    "73-restore-extended-bank-after-login": 2,
+    "74-december-ground-snow": 12,
+    "75-december-polish-and-titles": 11,
+    "76-december-v120-parity": 26,
+    "77-december-gauntlet-cuff": 5,
+    "78-wasm-hybrid-engine": 25,
+    "79-december-full-parity": 13
+  },
   "ops": [
     {
       "group": "01-core-gameplay",
@@ -4975,7 +4753,312 @@
       "old": "this._updateHairCap(),vEt(this)",
       "new": "this._updateHairCap(),syncGauntletCuff(this),vEt(this)",
       "count": 1
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "update(){let t=this.bones,e=this.boneInverses,n=this.boneMatrices,s=this.boneTexture;for(let r=0,o=t.length;r<o;r++){let",
+      "new": "update(){if(accelerateSkeletonUpdate(this))return;let t=this.bones,e=this.boneInverses,n=this.boneMatrices,s=this.boneTexture;for(let r=0,o=t.length;r<o;r++){let"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "var UJt=[\"uniform vec4 uWaveSpeed;\",\"uniform float uWaveScale;\"",
+      "new": "var UJt=[\"uniform vec4 uIce; uniform sampler2D uSnowNoise;\",\"uniform vec4 uWaveSpeed;\",\"uniform float uWaveScale;\""
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "\"  float amp = uWaveAmp * uQuality * mix(1.0, 0.25, shoal);\",\"  wp.y += h * amp * aShore;\",\"  float rp = wd * uShoreFreq",
+      "new": "\"  float amp = uWaveAmp * uQuality * mix(1.0, 0.25, shoal);\",\"  float still = 1.0;\",\"  if (uIce.x > 0.0) { vec2 ip = gp.xz * uIce.w; float inoise = texture2D(uSnowNoise, ip).r * 0.75 + texture2D(uSnowNoise, ip * 4.3 + 0.21).r * 0.25; float th = 1.0 - uIce.y; still = 1.0 - smoothstep(th - uIce.z, th + uIce.z, inoise) * uIce.x; }\",\"  amp *= still;\",\"  wp.y += h * amp * aShore;\",\"  float rp = wd * uShoreFreq"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "attachRenderer:h(function(i,t){this.renderer=i,this.camera3=t;try{PQ(!!(i.extensions&&i.extensions.has(\"WEBGL_compressed",
+      "new": "attachRenderer:h(function(i,t){this.renderer=i,this.camera3=t;try{attachWasmRenderer(i)}catch{}try{PQ(!!(i.extensions&&i.extensions.has(\"WEBGL_compressed"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": ".scene.updateMatrixWorld(),this.scene.matrixWorldAutoUpdate=!1,Wt.done(\"draw.mtx\")",
+      "new": ".scene.updateMatrixWorld(),this.scene.matrixWorldAutoUpdate=!1,beginWasmFrame(),Wt.done(\"draw.mtx\")"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "this.renderer.render(this.scene,i),this.scene.matrixWorldAutoUpdate=!0,s&&(s.visible=!0),this.renderer.autoClear=n,this.scene.background=e,i.layers.set(0),Wt.done(\"draw.tags\"),this.gpuTime&&this.gpuTime.end()",
+      "new": "this.renderer.render(this.scene,i),this.scene.matrixWorldAutoUpdate=!0,s&&(s.visible=!0),this.renderer.autoClear=n,this.scene.background=e,i.layers.set(0),Wt.done(\"draw.tags\"),renderWasmGpuUi(this.renderer,i),this.gpuTime&&this.gpuTime.end()"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "function db(i,t,e,n,s,r,o,a){var l=i.aabb;if(vbt(t,e,n,s,r,o,a.t,l.minX,l.minY,l.minZ,l.maxX,l.maxY,l.maxZ)){var c=i.inv.elements",
+      "new": "function db(i,t,e,n,s,r,o,a){var l=i.aabb;if(vbt(t,e,n,s,r,o,a.t,l.minX,l.minY,l.minZ,l.maxX,l.maxY,l.maxZ)){if(raycastColliderInstanceWasm(i,t,e,n,s,r,o,a))return;var c=i.inv.elements"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "function Y1t(i,t,e,n){for(var s=new Float32Array(n*9),r=e?e.length:n,o=0;o+2<r;o+=3){",
+      "new": "function Y1t(i,t,e,n){if(i===t){var _wf=sheetFramesWasm(i,e,n);if(_wf)return _wf}for(var s=new Float32Array(n*9),r=e?e.length:n,o=0;o+2<r;o+=3){"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "function m_t(i,t,e,n,s,r,o){for(var a=n===nR?8:16,l=Math.max(1,t+3>>2),c=r*l*a",
+      "new": "function m_t(i,t,e,n,s,r,o){if(decodeDxtRowsWasm(i,t,e,n,s,r,o))return;for(var a=n===nR?8:16,l=Math.max(1,t+3>>2),c=r*l*a"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "function QKt(i,t,e,n,s){var r=t*e,o,a;if(n===nR||n===wQ||n===Bk)o=jKt(i,t,e,n);",
+      "new": "function QKt(i,t,e,n,s){var _wd=decodeTexRgba8Wasm(i,t,e,n,!!s);if(_wd)return _wd;var r=t*e,o,a;if(n===nR||n===wQ||n===Bk)o=jKt(i,t,e,n);"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "function AJt(i,t,e,n){var s=t*e,r,o=!1;for(r=0;r<s;r++)if(i[r*4+3]<250){o=!0;break}",
+      "new": "function AJt(i,t,e,n){var _wda=dilateAlphaWasm(i,t,e,n||6);if(_wda!==null)return _wda;var s=t*e,r,o=!1;for(r=0;r<s;r++)if(i[r*4+3]<250){o=!0;break}"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "function RJt(i,t,e){for(var n=[{data:i,width:t,height:e}],s=i,r=t,o=e;r>1||o>1;){",
+      "new": "function RJt(i,t,e){var _wm=alphaWeightedMipmapsWasm(i,t,e);if(_wm)return _wm;for(var n=[{data:i,width:t,height:e}],s=i,r=t,o=e;r>1||o>1;){"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "function PT(i){for(var t=i.m_NumItems,e=i.m_BitSize,n=N_(i.m_Data),s=new Uint32Array(t),r=0,o=0;o<t;o++){",
+      "new": "function PT(i){var _dn=N_(i.m_Data),_wi=unpackIntsWasm(_dn,i.m_NumItems,i.m_BitSize);if(_wi)return _wi;for(var t=i.m_NumItems,e=i.m_BitSize,n=_dn,s=new Uint32Array(t),r=0,o=0;o<t;o++){"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "function fR(i){for(var t=PT(i),e=t.length,n=i.m_BitSize,s=n>=32?1:Math.pow(2,n)-1,r=i.m_Range,o=i.m_Start,a=new Float32Array(e),l=0;l<e;l++)a[l]=o+t[l]*r/s;return a}",
+      "new": "function fR(i){var _wf=unpackFloatsWasm(N_(i.m_Data),i.m_NumItems,i.m_BitSize,i.m_Start,i.m_Range);if(_wf)return _wf;for(var t=PT(i),e=t.length,n=i.m_BitSize,s=n>=32?1:Math.pow(2,n)-1,r=i.m_Range,o=i.m_Start,a=new Float32Array(e),l=0;l<e;l++)a[l]=o+t[l]*r/s;return a}"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "function Dgt(i){for(var t=[],e=0;e+2<i.length;e++){var n=i[e],s=i[e+1],r=i[e+2];",
+      "new": "function Dgt(i){var _wd=destripWasm(i);if(_wd)return _wd;for(var t=[],e=0;e+2<i.length;e++){var n=i[e],s=i[e+1],r=i[e+2];"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "function CQt(i,t,e){for(var n=PT(i),s=PT(t),r=new Float32Array(e*4),o=new Uint16Array(e*4)",
+      "new": "function CQt(i,t,e){var _ws=unpackSkinWasm(N_(i.m_Data),i.m_NumItems,i.m_BitSize,N_(t.m_Data),t.m_NumItems,t.m_BitSize,e);if(_ws)return _ws;for(var n=PT(i),s=PT(t),r=new Float32Array(e*4),o=new Uint16Array(e*4)"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "if(o.m_Normals&&o.m_Normals.m_NumItems>0){for(var f=fR(o.m_Normals),d=PT(o.m_NormalSigns),p=o.m_Normals.m_NumItems/2|0,m=new Float32Array(p*3),_=0;_<p;_++){var g=f[_*2],y=f[_*2+1],v=1-g*g-y*y,E;if(v>=0)E=Math.sqrt(v);else{E=0;var x=Math.sqrt(g*g+y*y)||1;g/=x,y/=x}d[_]===0&&(E=-E),m[_*3]=g,m[_*3+1]=y,m[_*3+2]=E}r.normals=m}",
+      "new": "if(o.m_Normals&&o.m_Normals.m_NumItems>0){var _wn=o.m_NormalSigns?unpackNormalsWasm(N_(o.m_Normals.m_Data),o.m_Normals.m_NumItems/2|0,o.m_Normals.m_BitSize,o.m_Normals.m_Start,o.m_Normals.m_Range,N_(o.m_NormalSigns.m_Data),o.m_NormalSigns.m_BitSize):null;if(_wn)r.normals=_wn;else{for(var f=fR(o.m_Normals),d=PT(o.m_NormalSigns),p=o.m_Normals.m_NumItems/2|0,m=new Float32Array(p*3),_=0;_<p;_++){var g=f[_*2],y=f[_*2+1],v=1-g*g-y*y,E;if(v>=0)E=Math.sqrt(v);else{E=0;var x=Math.sqrt(g*g+y*y)||1;g/=x,y/=x}d[_]===0&&(E=-E),m[_*3]=g,m[_*3+1]=y,m[_*3+2]=E}r.normals=m}}"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "function VD(i){if(!(!i||i.getAttribute(\"ffSmoothNormal\"))){var t=i.getAttribute(\"position\"),e=i.getAttribute(\"normal\");if(!(!t||!e)){var n=t.count,s=new Float32Array(n*3),r={},o,a;",
+      "new": "function VD(i){if(!(!i||i.getAttribute(\"ffSmoothNormal\"))){var t=i.getAttribute(\"position\"),e=i.getAttribute(\"normal\");if(!(!t||!e)){var n=t.count;if(t.array instanceof Float32Array&&e.array instanceof Float32Array&&!t.isInterleavedBufferAttribute&&!e.isInterleavedBufferAttribute){var _wsn=smoothNormalsWasm(t.array,e.array,n);if(_wsn){i.setAttribute(\"ffSmoothNormal\",new bt(_wsn,3));return}}var s=new Float32Array(n*3),r={},o,a;"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "computeVertexNormals(){let t=this.index,e=this.getAttribute(\"position\");if(e!==void 0){let n=this.getAttribute(\"normal\");if(n===void 0)n=new bt(new Float32Array(3*e.count),3),this.setAttribute(\"normal\",n);else for(let d=0,p=n.count;d<p;d++)n.setXYZ(d,0,0,0);let s=new N",
+      "new": "computeVertexNormals(){let t=this.index,e=this.getAttribute(\"position\");if(e!==void 0){let n=this.getAttribute(\"normal\");if(n===void 0)n=new bt(new Float32Array(3*e.count),3),this.setAttribute(\"normal\",n);if(e.array instanceof Float32Array&&!e.isInterleavedBufferAttribute&&n.array instanceof Float32Array&&!n.isInterleavedBufferAttribute&&(!t||!t.isInterleavedBufferAttribute)&&computeVertexNormalsWasm(e.array,e.count,t?t.array:null,n.array)){n.needsUpdate=!0;return}for(let d=0,p=n.count;d<p;d++)n.setXYZ(d,0,0,0);let s=new N"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "function XQt(i,t){var e=i.index?i.toNonIndexed():i,n=e.getAttribute(\"position\");if(!n)return e;var s=n.count,r=new N;e.computeBoundingBox()",
+      "new": "function XQt(i,t){var e=i.index?i.toNonIndexed():i,n=e.getAttribute(\"position\");if(!n)return e;var s=n.count;if(n.array instanceof Float32Array&&!n.isInterleavedBufferAttribute){var _wsh=buildShatterAttrsWasm(n.array,s,t,(Math.random()*4294967295)>>>0);if(_wsh)return e.setAttribute(\"ffShardCenter\",new bt(_wsh.center,3)),e.setAttribute(\"ffShardVel\",new bt(_wsh.vel,4)),e.setAttribute(\"ffShardAxis\",new bt(_wsh.axis,4)),e}var r=new N;e.computeBoundingBox()"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "function bYt(i,t,e){var n,s;switch(i){case\"u8x\":return n=new Uint8Array(e.d.subarray(e.p,e.p+t)),e.p+=t,n;case\"u16x\":for(n=new Uint16Array(t),s=0;s<t;s++)n[s]=e.v.getUint16(e.p,e.little),e.p+=2;return n;case\"f32x\":for(n=new Float32Array(t),s=0;s<t;s++)n[s]=e.v.getFloat32(e.p,e.little),e.p+=4;return n;case\"i32x\":for(n=new Int32Array(t),s=0;s<t;s++)n[s]=e.v.getInt32(e.p,e.little),e.p+=4;return n;case\"u32x\":for(n=new Uint32Array(t),s=0;s<t;s++)n[s]=e.v.getUint32(e.p,e.little),e.p+=4;return n}",
+      "new": "function bYt(i,t,e){var n,s;switch(i){case\"u8x\":return n=new Uint8Array(e.d.subarray(e.p,e.p+t)),e.p+=t,n;case\"u16x\":if(e.little&&((e.d.byteOffset+e.p)&1)===0)return n=new Uint16Array(t),n.set(new Uint16Array(e.d.buffer,e.d.byteOffset+e.p,t)),e.p+=t*2,n;for(n=new Uint16Array(t),s=0;s<t;s++)n[s]=e.v.getUint16(e.p,e.little),e.p+=2;return n;case\"i16x\":if(e.little&&((e.d.byteOffset+e.p)&1)===0)return n=new Int16Array(t),n.set(new Int16Array(e.d.buffer,e.d.byteOffset+e.p,t)),e.p+=t*2,n;for(n=new Int16Array(t),s=0;s<t;s++)n[s]=e.v.getInt16(e.p,e.little),e.p+=2;return n;case\"f32x\":if(e.little&&((e.d.byteOffset+e.p)&3)===0)return n=new Float32Array(t),n.set(new Float32Array(e.d.buffer,e.d.byteOffset+e.p,t)),e.p+=t*4,n;for(n=new Float32Array(t),s=0;s<t;s++)n[s]=e.v.getFloat32(e.p,e.little),e.p+=4;return n;case\"i32x\":if(e.little&&((e.d.byteOffset+e.p)&3)===0)return n=new Int32Array(t),n.set(new Int32Array(e.d.buffer,e.d.byteOffset+e.p,t)),e.p+=t*4,n;for(n=new Int32Array(t),s=0;s<t;s++)n[s]=e.v.getInt32(e.p,e.little),e.p+=4;return n;case\"u32x\":if(e.little&&((e.d.byteOffset+e.p)&3)===0)return n=new Uint32Array(t),n.set(new Uint32Array(e.d.buffer,e.d.byteOffset+e.p,t)),e.p+=t*4,n;for(n=new Uint32Array(t),s=0;s<t;s++)n[s]=e.v.getUint32(e.p,e.little),e.p+=4;return n}"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "add(t,e,n){if(!ee.display.bFloatNumber||!t)return;let s=Rue(e|0,n|0);s!==null&&this.list.push(new Nnt(this.root,t,e|0,s,this.time))}",
+      "new": "add(t,e,n){if(!ee.display.bFloatNumber||!t)return;if(pushGpuFloatNum(t,e|0,n|0))return;let s=Rue(e|0,n|0);s!==null&&this.list.push(new Nnt(this.root,t,e|0,s,this.time))}"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "add(t,e){if(!nn.enabled||!t)return;let n=this.pool.pop()||this._make();n.style.color=nn.mark.color[e]",
+      "new": "add(t,e){if(!nn.enabled||!t)return;if(t.group&&pushGpuHitMark({x:t.group.position.x,y:t.group.position.y+(t.height>.2?t.height:SAe)*.55,z:t.group.position.z},e>=2))return;let n=this.pool.pop()||this._make();n.style.color=nn.mark.color[e]"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "this.player.position.lerpVectors(this._prevPos,this._simPos,c);let u=this.player.position.clone();u.y+=e.height;",
+      "new": "this.player.position.lerpVectors(this._prevPos,this._simPos,c);let u=(this._camFocus||(this._camFocus=new N)).copy(this.player.position);u.y+=e.height;"
+    },
+    {
+      "group": "78-wasm-hybrid-engine",
+      "count": 1,
+      "old": "function l(E,x){return Math.min(a-1,Math.max(0,Math.floor((E-x)/fd)))}h(l,\"cell\");for(var c=l(t.x-o,i.originX),u=l(t.x+o,i.originX),f=l(t.z-o,i.originZ),d=l(t.z+o,i.originZ)",
+      "new": "for(var c=Math.min(a-1,Math.max(0,Math.floor((t.x-o-i.originX)/fd))),u=Math.min(a-1,Math.max(0,Math.floor((t.x+o-i.originX)/fd))),f=Math.min(a-1,Math.max(0,Math.floor((t.z-o-i.originZ)/fd))),d=Math.min(a-1,Math.max(0,Math.floor((t.z+o-i.originZ)/fd)))"
+    },
+    {
+      "group": "79-december-full-parity",
+      "count": 1,
+      "old": "ffOpacity:{value:1},ffFadeOut:{value:0},ffCuffOn:t&&t.uniforms&&t.uniforms.ffCuffOn||{value:0}",
+      "new": "ffOpacity:{value:1},ffFadeOut:t&&t.uniforms&&t.uniforms.ffFadeOut||{value:0},ffCuffOn:t&&t.uniforms&&t.uniforms.ffCuffOn||{value:0}"
+    },
+    {
+      "group": "79-december-full-parity",
+      "count": 4,
+      "old": "float ffFadeRank(vec2 f){vec2 a=mod(floor(f),4.0);return ffFadeCell(a)+ffFadeCell(floor(a*0.5))*0.25;}",
+      "new": "float ffFadeRank(vec2 f){vec2 a=mod(floor(f),4.0);return ffFadeCell(a)+ffFadeCell(floor(a*0.5))*0.25+0.03125;}"
+    },
+    {
+      "group": "79-december-full-parity",
+      "count": 1,
+      "old": "\"varying float vDepth;\",\"vec4 ffFastSin( vec4 val ) {\"",
+      "new": "\"varying float vDepth;\",grassSnowPars,\"vec4 ffFastSin( vec4 val ) {\""
+    },
+    {
+      "group": "79-december-full-parity",
+      "count": 1,
+      "old": "\"  vColor = min( tint * waveColor * 2.0, vec3( 1.0 ) );\",\"  vGround = aGround;\",\"  vUv = uv;\",\"  vec4 mv = modelViewMatrix * vec4( p, 1.0 );\"",
+      "new": "\"  vColor = min( tint * waveColor * 2.0, vec3( 1.0 ) );\",\"  vGround = aGround;\",grassSnowVert,\"  vUv = uv;\",\"  vec4 mv = modelViewMatrix * vec4( p, 1.0 );\""
+    },
+    {
+      "group": "79-december-full-parity",
+      "count": 1,
+      "old": "\"  c = mix( c, vGround, rb );\",\"  c=mix(c,vec3(0.84,0.90,0.96),smoothstep(0.28,0.85,vUv.y)*0.56);\"",
+      "new": "\"  c = mix( c, vGround, rb );\""
+    },
+    {
+      "group": "79-december-full-parity",
+      "count": 1,
+      "old": "uniforms:{uMap:{value:i},uWave:uL,uTint:uwt,uGround:SE,uLook:CE,uPush:K$,uPushP:ME,uCamRight:fwt,uCamUp:dwt,fogColor:t.uFogColor,fogDensity:t.uFogDensity}",
+      "new": "uniforms:Object.assign({uMap:{value:i},uWave:uL,uTint:uwt,uGround:SE,uLook:CE,uPush:K$,uPushP:ME,uCamRight:fwt,uCamUp:dwt,fogColor:t.uFogColor,fogDensity:t.uFogDensity},winterUniforms(O))"
+    },
+    {
+      "group": "79-december-full-parity",
+      "count": 1,
+      "old": "t.map.playSfx(\"FFRSound^Footsteps^\"+o[1]+\"0\"+a+\".wav\",n,e.y,s,{pitch:l,gain:Vge[o[1]]||1,fallback:\"FFRSound^Footsteps^\"+c[1]+\"0\"+(1+Math.floor(Math.random()*c[2]))+\".wav\"})}",
+      "new": "t.map.playSfx(\"FFRSound^Footsteps^\"+o[1]+\"0\"+a+\".wav\",n,e.y,s,{pitch:l,gain:Vge[o[1]]||1,fallback:\"FFRSound^Footsteps^\"+c[1]+\"0\"+(1+Math.floor(Math.random()*c[2]))+\".wav\"}),!t.groundIsProp&&playSnowFootstep(t)}"
+    },
+    {
+      "group": "79-december-full-parity",
+      "count": 1,
+      "old": "bindDecemberActivities(r,(parent,rect,opts)=>new qd(parent,rect,opts),Ca),r.on(822083703",
+      "new": "bindDecemberActivities(r,(parent,rect,opts)=>new qd(parent,rect,opts),Ca),bindDecemberEggs(r),r.on(822083703"
+    },
+    {
+      "group": "79-december-full-parity",
+      "count": 1,
+      "old": "winterTick(this,i,O);tickDecemberTitle(this);",
+      "new": "winterTick(this,i,O);tickDecemberEggs(this,i,O);tickDecemberTitle(this);"
+    },
+    {
+      "group": "79-december-full-parity",
+      "count": 1,
+      "old": "yhe={1:\"Common\",2:\"Uncommon\",3:\"Rare\",4:\"Ultra rare\"}",
+      "new": "yhe={1:\"Common\",2:\"Uncommon\",3:\"Rare\",4:\"Ultra rare\",5:\"Legendary\"}"
+    },
+    {
+      "group": "79-december-full-parity",
+      "count": 1,
+      "old": "function Mwe(i){return i===4?{normal:PC+\"Rarity_rare.png\",hover:PC+\"Rarity_rare_h.png\",inset:1}:{normal:rDt,hover:oDt,inset:1}}",
+      "new": "function Mwe(i){return i>=4?{normal:PC+\"Rarity_rare.png\",hover:PC+\"Rarity_rare_h.png\",inset:1}:{normal:rDt,hover:oDt,inset:1}}"
+    },
+    {
+      "group": "79-december-full-parity",
+      "count": 1,
+      "old": "bAnisotropicFiltering:!0,bFade:!0,bSoftVegetation:!0,eShadowDetail:Xu.AllCharacters,iMsaa:4,fRenderScale:1}",
+      "new": "bAnisotropicFiltering:!0,bFade:!0,bSoftVegetation:!1,eShadowDetail:Xu.AllCharacters,iMsaa:4,fRenderScale:1}"
+    },
+    {
+      "group": "79-december-full-parity",
+      "count": 1,
+      "old": "firstFreeBagSlot(){let t=this.character.inven||[];for(let e=0;e<t.length;e++)if(!t[e])return e;return-1}",
+      "new": "firstFreeBagSlot(){let t=this.character.inven||[],_c=Math.min(t.length,50+getUnlockedExtraBagSlots());for(let e=0;e<_c;e++)if(!t[e])return e;return-1}"
+    },
+    {
+      "group": "80-wasm-v140-deep-port",
+      "note": "Attach December 1x/2x hardware cursor state machine & world hover entity picker",
+      "old": "Qt.attach(this.renderer.domElement),attachFreeLook(this.renderer.domElement,this,Qt),attachSoftwareRendererNotice(this.renderer)",
+      "new": "Qt.attach(this.renderer.domElement),attachFreeLook(this.renderer.domElement,this,Qt),attachDecemberCursors(this),attachSoftwareRendererNotice(this.renderer)",
+      "count": 1
+    },
+    {
+      "group": "80-wasm-v140-deep-port",
+      "note": "Attach December clickable HUD Plus (Quick Slots, Nano Wheel, Minimap, Effect Colors, Item Notes, Reopen Store) on session bind",
+      "old": "k.quickSlot&&k.quickSlot.attachSession(k.session),",
+      "new": "k.quickSlot&&k.quickSlot.attachSession(k.session),attachDecemberHudPlus(k),",
+      "count": 1
+    },
+    {
+      "group": "80-wasm-v140-deep-port",
+      "note": "Detach December HUD Plus cleanly on world teardown",
+      "old": "k.bodyLean.reset(),k.vehicle&&k.vehicle.clear(),",
+      "new": "k.bodyLean.reset(),detachDecemberHudPlus(),k.vehicle&&k.vehicle.clear(),",
+      "count": 1
+    },
+    {
+      "group": "80-wasm-v140-deep-port",
+      "note": "Route quickSlotAllowed (aMt) through C++20 WASM rules enabling December Quickslot Vehicles (type 10)",
+      "old": "function aMt(i,t){if(i===9)return!0;if(i!==7)return!1;",
+      "new": "function aMt(i,t){let _w=quickSlotAllowedWasm(i,t,!0);if(_w!==null)return _w;if(i===9||i===10)return!0;if(i!==7)return!1;",
+      "count": 1
+    },
+    {
+      "group": "80-wasm-v140-deep-port",
+      "note": "Accelerate Login/Shard binary packet encryption and decryption with C++20 SIMD128 WASM",
+      "old": "function Det(i,t,e){let n=ZSt(t),s=eCt(e);return $St(i,n,e),tCt(s,i,e)}h(Det,\"encryptData\");function iCt(i,t,e){let n=ZSt(t),s=eCt(e);return tCt(s,i,e),$St(i,n,e)}h(iCt,\"decryptData\");",
+      "new": "function Det(i,t,e){if(netEncryptWasm(i,t,e))return;let n=ZSt(t),s=eCt(e);return $St(i,n,e),tCt(s,i,e)}h(Det,\"encryptData\");function iCt(i,t,e){if(netDecryptWasm(i,t,e))return;let n=ZSt(t),s=eCt(e);return tCt(s,i,e),$St(i,n,e)}h(iCt,\"decryptData\");",
+      "count": 1
+    },
+    {
+      "group": "80-wasm-v140-deep-port",
+      "note": "Use zero-allocation C++20 WASM 2-channel ring-buffer PacketReader (Oet) with automatic JS fallback",
+      "old": "var Oet=class{static{h(this,\"PacketReader\")}constructor(t){this.buf=new Uint8Array(0),this.getRecvKey=t}push(t){let e=new Uint8Array(this.buf.length+t.length);e.set(this.buf),e.set(t,this.buf.length),this.buf=e}next(){if(this.buf.length<4)return null;let t=new DataView(this.buf.buffer,this.buf.byteOffset,4).getUint32(0,!0);if(t<4||t>8192)return this.buf=new Uint8Array(0),null;if(this.buf.length<4+t)return null;let e=this.buf.slice(4,4+t);iCt(e,this.getRecvKey(),t);let n=new DataView(e.buffer),s=n.getUint32(0,!0);return this.buf=this.buf.slice(4+t),{type:s,body:e.subarray(4),bview:n}}}",
+      "new": "var Oet=class{static{h(this,\"PacketReader\")}constructor(t){this.buf=new Uint8Array(0),this.getRecvKey=t,this._ch=-1,this._w=0}push(t){if(this.buf.length===0&&this._w>=0){if(this._ch<0){this._ch=(Oet._s=((Oet._s|0)+1)&1);netRxResetWasm(this._ch)}if(netRxPushWasm(this._ch,t)>=0){this._w=1;return}}this._w=-1;let e=new Uint8Array(this.buf.length+t.length);e.set(this.buf),e.set(t,this.buf.length),this.buf=e}next(){if(this._w===1&&this._ch>=0){let r=netRxNextWasm(this._ch,this.getRecvKey());return r&&r.corrupt?null:r}if(this.buf.length<4)return null;let t=new DataView(this.buf.buffer,this.buf.byteOffset,4).getUint32(0,!0);if(t<4||t>8192)return this.buf=new Uint8Array(0),null;if(this.buf.length<4+t)return null;let e=this.buf.slice(4,4+t);iCt(e,this.getRecvKey(),t);let n=new DataView(e.buffer),s=n.getUint32(0,!0);return this.buf=this.buf.slice(4+t),{type:s,body:e.subarray(4),bview:n}}}",
+      "count": 1
+    },
+    {
+      "group": "80-wasm-v140-deep-port",
+      "note": "Accelerate Unity PackedQuatVector unpacking (Ete) by 6.72x via C++20 SIMD128 WASM",
+      "old": "function Ete(i){for(var t=We(i.m_Data),e=i.m_NumItems,n=AJ(t),s=new Float32Array(e*4),r=0;r<e;r++){",
+      "new": "function Ete(i){var t=We(i.m_Data),e=i.m_NumItems,_wq=unpackQuatsWasm(t,e);if(_wq)return _wq;for(var n=AJ(t),s=new Float32Array(e*4),r=0;r<e;r++){",
+      "count": 1
+    },
+    {
+      "group": "80-wasm-v140-deep-port",
+      "note": "Drive FFGlow bloom/Kawase/grading/lens-flare directly through C++20 WebGL2 HAL (ffr_post_render) with seamless fallback",
+      "old": "this._ensureTargets(i),i.setRenderTarget(this._src),i.render(t,e);var r=cL();n.scene=n.scene*.85+(r-s)*.15;var o=i.autoClear;",
+      "new": "this._ensureTargets(i),i.setRenderTarget(this._src),i.render(t,e);var r=cL();n.scene=n.scene*.85+(r-s)*.15;if(!this._fxOn){i.setRenderTarget(null);var _fc=this.filterColor,_gt=this.glowTint,_gr=this.grade,_uf=this._compose.uniforms.uFlare.value,_gn=.25+Math.min(1,Math.max(0,(this.glowIntensity-1)/4)),_gg=2*Math.pow(_gn/.25,this.blurIterations);if(renderPostWasm(i,this._src.texture,this._src.width,this._src.height,{filter:[_fc.r,_fc.g,_fc.b],glowGain:_gg,tint:[_gt.r,_gt.g,_gt.b],plainAmt:this._down.uniforms.uPlain.value,blurIters:this.blurIterations,grade:_gr.on?{bri:_gr.bri,sat:_gr.sat,con:_gr.con,vig:_gr.vig,tint:[_gr.tint.r,_gr.tint.g,_gr.tint.b],tintAmt:_gr.tintAmt}:{bri:1,sat:1,con:1,vig:0,tint:[1,1,1],tintAmt:0},flare:{x:_uf.x,y:_uf.y,intensity:_uf.z,aspect:_uf.w}})>0){n.compose=n.compose*.85+(cL()-r)*.15;return}}var o=i.autoClear;",
+      "count": 1
+    },
+    {
+      "group": "80-wasm-v140-deep-port",
+      "note": "Declare December Effect Colours (ffFusHue / ffFusHueAmt) uniforms in ToonMaterial fragment shader",
+      "old": "\"uniform float ffFadeOut;\",\"float ffFadeCell(vec2 p){return fract(p.x*0.5+p.y*p.y*0.75);}\",",
+      "new": "\"uniform float ffFadeOut;\",\"uniform vec3 ffFusHue;\",\"uniform float ffFusHueAmt;\",\"float ffFadeCell(vec2 p){return fract(p.x*0.5+p.y*p.y*0.75);}\",",
+      "count": 4
+    },
+    {
+      "group": "80-wasm-v140-deep-port",
+      "note": "Apply December Effect Colours (ffFusHue / ffFusHueAmt) tint in ToonMaterial fragment output",
+      "old": "\"\tcol = mix( col, ffHitColor, ffHit );\",Bn.edge(\"col\"),\"\tgl_FragColor = vec4( col, alpha );\",",
+      "new": "\"\tcol = mix( col, ffHitColor, ffHit );\",Bn.edge(\"col\"),\"\tif ( ffFusHueAmt > 0.001 ) { float _fm = max( col.r, max( col.g, col.b ) ); col = mix( col, ffFusHue * _fm, clamp( ffFusHueAmt, 0.0, 1.0 ) ); }\",\"\tgl_FragColor = vec4( col, alpha );\",",
+      "count": 1
+    },
+    {
+      "group": "80-wasm-v140-deep-port",
+      "note": "Initialize ffFusHue and ffFusHueAmt uniforms on ToonMaterial",
+      "old": "ffOpacity:{value:1},ffFadeOut:{value:0},ffCuffOn:{value:0},",
+      "new": "ffOpacity:{value:1},ffFadeOut:{value:0},ffFusHue:{value:new Et(1,1,1)},ffFusHueAmt:{value:0},ffCuffOn:{value:0},",
+      "count": 1
     }
   ],
-  "total_ops": 777
+  "total_ops": 815
 }

@@ -1,6 +1,6 @@
 {
   "name": "fusionfall-reborn-december",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Self-contained offline/singleplayer Electron desktop launcher for FusionFall Reborn (December Restoration).",
   "main": "main.js",
   "private": true,

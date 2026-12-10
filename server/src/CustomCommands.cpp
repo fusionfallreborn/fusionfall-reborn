@@ -1354,12 +1354,18 @@ static void pathCommand(std::string full, std::vector<std::string>& args, CNSock
     Chat::sendServerMessage(sock, "[PATH] Unknown argument '" + args[1] + "'");
 }
 
+static void reopenStoreCommand(std::string full, std::vector<std::string>& args, CNSocket* sock) {
+    if (!RebornFeatures::reopenPlayerStore(sock))
+        Chat::sendServerMessage(sock, "You do not have an active Player Store to reopen.");
+}
+
 static void registerCommand(std::string cmd, int requiredLevel, CommandHandler handlr, std::string help) {
     commands[cmd] = ChatCommand(requiredLevel, handlr, help);
 }
 
 void CustomCommands::init() {
     registerCommand("help", 100, helpCommand, "list all unlocked server-side commands");
+    registerCommand("reopenstore", 100, reopenStoreCommand, "reopen your active Player Store without using another opener");
     registerCommand("access", 100, accessCommand, "check or change access levels");
     registerCommand("instance", 30, instanceCommand, "print or change your current instance");
     registerCommand("mss", 30, mssCommand, "edit Monkey Skyway routes");

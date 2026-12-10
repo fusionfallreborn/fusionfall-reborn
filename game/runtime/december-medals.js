@@ -103,6 +103,7 @@ const TITLE_BONUSES = {
   1050: { stat: 'Vehicle Speed',    val: 1,  unit: '%' },
   2001: { stat: 'Health Regen',     val: 2,  unit: '' },
   2003: { stat: 'Hoverboard Speed', val: 2,  unit: '%' },
+  2007: { stat: 'Defense',          val: 5,  unit: '' },
 };
 
 // Special/Hidden custom goal flavor lines matching Image 9
@@ -114,13 +115,13 @@ const CUSTOM_GOALS = {
 };
 
 export const SPECIAL_TITLES = [
-  { id: 2001, label: 'DexLabs Explorer',  desc: 'Always available for DexLabs field agents.',          tier: 0, color: 0x66efff, css: '#66efff', shimmer: false },
-  { id: 2002, label: 'Sugar Zombie',      desc: 'Sweet-tooth survivor of the Fusion outbreak.',        tier: 0, color: 0xa7ef4a, css: '#a7ef4a', shimmer: true  },
-  { id: 2003, label: 'Double Shift Hero', desc: "Aid Frankie at Foster's Home (Lv 6+ or Frankie).",    tier: 0, color: 0xff7eb6, css: '#ff7eb6', shimmer: true  },
-  { id: 2004, label: 'Winter Wanderer',   desc: 'Roam the snow-dusted Suburbs and Sector V.',          tier: 0, color: 0x9ae8ff, css: '#9ae8ff', shimmer: true  },
-  { id: 2005, label: 'Tread Head',        desc: 'Dedicated FusionFall monster card hunter.',           tier: 0, color: 0xffb84d, css: '#ffb84d', shimmer: false },
-  { id: 2006, label: 'Community Legend',  desc: 'Cosmetic open-source FusionFall Reborn banner.',      tier: 3, color: 0xffaa33, css: '#ffaa33', shimmer: true  },
-  { id: 2007, label: 'Unspoken Person',   desc: 'Grants you Unspoken Person title.',                   tier: 0, color: 0xc298ff, css: '#c298ff', shimmer: true  },
+  { id: 2001, bit: 1 << 0, label: 'DexLabs Explorer',  desc: 'Reach Level 4+ and explore outside Sector V.',         tier: 0, color: 0x66efff, css: '#66efff', shimmer: false },
+  { id: 2002, bit: 1 << 1, label: 'Sugar Zombie',      desc: 'Defeat 50 Fusion monsters across the world.',          tier: 0, color: 0xa7ef4a, css: '#a7ef4a', shimmer: true  },
+  { id: 2003, bit: 1 << 2, label: 'Double Shift Hero', desc: "Aid Frankie at Foster's Home (Lv 6+ or Frankie Nano).",tier: 0, color: 0xff7eb6, css: '#ff7eb6', shimmer: true  },
+  { id: 2004, bit: 1 << 3, label: 'Winter Wanderer',   desc: 'Complete at least 1 Timed Event.',                     tier: 0, color: 0x9ae8ff, css: '#9ae8ff', shimmer: true  },
+  { id: 2005, bit: 1 << 4, label: 'Tread Head',        desc: 'Unlock at least 1 Monster Card.',                      tier: 0, color: 0xffb84d, css: '#ffb84d', shimmer: false },
+  { id: 2006, bit: 1 << 5, label: 'Community Legend',  desc: 'Earn 10 or more Medals in the Achievement Book.',      tier: 3, color: 0xffaa33, css: '#ffaa33', shimmer: true  },
+  { id: 2007, bit: 1 << 6, label: 'Unspoken Person',   desc: 'Use the Title - Unspoken Person item from Points Exchange.', tier: 0, color: 0xc298ff, css: '#c298ff', shimmer: true  },
 ];
 
 // Thematic curated pools per category so every single one of the 247 medals has a distinct FusionFall name
@@ -254,8 +255,14 @@ export function setMedals(packet) {
   const today = todayIso();
   for (let off = 0; off < packet.byteLength; off += 20) {
     const [id, group, metric, target, earned] = [0, 4, 8, 12, 16].map(n => v.getInt32(off + n, true));
-    const isEarned = !!earned;
-    if (isEarned && !earnedDates.has(id)) earnedDates.set(id, today);
+    const isEarned = earned > 0;
+    if (isEarned) {
+      if (earned >= 1000000000) {
+        earnedDates.set(id, new Date(earned * 1000).toISOString().slice(0, 10));
+      } else if (!earnedDates.has(id)) {
+        earnedDates.set(id, today);
+      }
+    }
     result.push({ id, group, metric, target, earned: isEarned, tier: id % 10, hidden: HIDDEN_IDS.has(id) });
   }
   if (earnedInit) {
@@ -265,6 +272,36 @@ export function setMedals(packet) {
   prevEarned = new Set(result.filter(m => m.earned).map(m => m.id));
   earnedInit = true;
   medals = result;
+}
+
+export function getTitleBonusTotals(specialMask = 0) {
+  const totals = { healthRegen: 0, hoverboardPct: 0, vehiclePct: 0, pointDamage: 0, defense: 0 };
+  const addBonus = b => {
+    if (!b) return;
+    if (b.stat === 'Health Regen') totals.healthRegen += b.val;
+    else if (b.stat === 'Hoverboard Speed') totals.hoverboardPct += b.val;
+    else if (b.stat === 'Vehicle Speed') totals.vehiclePct += b.val;
+    else if (b.stat === 'Point Damage') totals.pointDamage += b.val;
+    else if (b.stat === 'Defense') totals.defense += b.val;
+  };
+  for (const sp of SPECIAL_TITLES) {
+    if ((specialMask & sp.bit) !== 0) addBonus(TITLE_BONUSES[sp.id]);
+  }
+  for (const m of medals) {
+    if (m.earned) addBonus(TITLE_BONUSES[m.id]);
+  }
+  return totals;
+}
+
+export function getTitleBonusSummary(specialMask = 0) {
+  const t = getTitleBonusTotals(specialMask);
+  const parts = [];
+  if (t.healthRegen) parts.push('Regen +' + t.healthRegen);
+  if (t.pointDamage) parts.push('PD +' + t.pointDamage);
+  if (t.defense) parts.push('DEF +' + t.defense);
+  if (t.hoverboardPct) parts.push('Hover +' + t.hoverboardPct + '%');
+  if (t.vehiclePct) parts.push('Veh +' + t.vehiclePct + '%');
+  return parts.join(', ');
 }
 
 export function resetMedals() {
@@ -444,18 +481,20 @@ export function drawMedals(parent, showTitles, refresh, viewed = null, selectedT
 // Left: OWNED TITLES header + SORT: NEWEST | A-Z | RARITY + X titles + sleek rows + "titles collected: X / 249" bar
 // Right Top: TOTAL TITLE BONUS stat table
 // Right Bottom: SELECTED TITLE card with "SHOW ON NAME" button
-export function drawTitles(parent, selected, equip, back, playerName = 'Hero', hasFrankie = false, hasUnspoken = false) {
+export function drawTitles(parent, selected, equip, back, playerName = 'Hero', hasFrankie = false, hasUnspoken = false, specialMask = -1) {
   hideTooltip();
   const wrap = el('div'); wrap.className = 'dec-titles-layout';
   const today = todayIso();
 
-  // Build unified catalog (7 special titles + 247 medal titles; display target matches 249 cleanly)
+  // Build unified catalog (7 special titles gated by server specialMask + 247 medal titles)
   const catalog = [];
   for (const sp of SPECIAL_TITLES) {
-    const unlocked = sp.id === 2003 ? hasFrankie : (sp.id === 2007 ? hasUnspoken : true);
+    const unlocked = specialMask >= 0
+      ? ((specialMask & sp.bit) !== 0)
+      : (sp.id === 2003 ? hasFrankie : (sp.id === 2007 ? hasUnspoken : false));
     const bonus = TITLE_BONUSES[sp.id] || null;
     catalog.push({
-      id: sp.id, label: sp.label, desc: 'Grants you ' + sp.label + ' title.',
+      id: sp.id, label: sp.label, desc: sp.desc,
       earned: unlocked, tier: sp.tier, rank: sp.tier === 3 ? 4 : 3,
       css: sp.css, date: today, bonus, order: 10000 + sp.id,
     });

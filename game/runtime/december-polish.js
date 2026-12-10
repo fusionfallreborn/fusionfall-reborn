@@ -1,5 +1,8 @@
-// December visual polish, smooth 3D equip-item fade transition, Character Sheet
-// stats button (Refs 01 & 03), and dual-hand custom Gauntlet weapon attachments (IDs 724, 728, 730, 733, 734).
+// December visual polish:
+//  - Smooth December equip-item transition (drives real December GLSL ffFadeOut 4x4 Bayer dither when present + cyan sheen)
+//  - Character Sheet stats button & accurate server-synced Character Stats breakdown popup (Refs 01 & 03)
+//  - Dual-hand custom Gauntlet weapon attachments (IDs 724, 725, 728, 729, 730, 733, 734) + Stop Sign Smasher (723)
+//  - Real 60-slot bag lock state sync + generalized December Item Popup stat tables + Enchant (+1..+10) slot badges
 
 const FADE_LABELS = new Set([
   'hat', 'hatEx', 'shirt', 'pants', 'shoes', 'glass', 'faceEx1', 'faceEx2',
@@ -23,8 +26,8 @@ function collectMaterials(objs) {
   return mats;
 }
 
-// Smooth ~320ms fade-in + subtle cyan energy sheen whenever an item is equipped or swapped
-// in either the 3D world avatar or the Character Sheet 3D preview!
+// Smooth ~340ms December equip transition: drives authentic December GLSL ffFadeOut 4x4 Bayer dither
+// (when available on the toon shader) + crisp cyan energy sheen on every equipped/swapped part!
 export function fadeSwappedPart(builder, label) {
   if (!builder || !FADE_LABELS.has(label)) return;
   const objs = builder._partObjects?.[label];
@@ -41,10 +44,12 @@ export function fadeSwappedPart(builder, label) {
     const u = m.uniforms || null;
     return {
       m,
+      hasFadeOut: !!(u && u.ffFadeOut),
       hasFf: !!(u && u.ffOpacity),
       hasHit: !!(u && u.ffHit && u.ffHitColor),
       origTrans: !!m.transparent,
       origDepth: m.depthWrite !== false,
+      origFade: u && u.ffFadeOut ? u.ffFadeOut.value : 0,
       origOp: u && u.ffOpacity ? u.ffOpacity.value : (typeof m.opacity === 'number' ? m.opacity : 1),
       origHit: u && u.ffHit ? u.ffHit.value : 0,
       origHitRgb: u && u.ffHitColor?.value ? [u.ffHitColor.value.r, u.ffHitColor.value.g, u.ffHitColor.value.b] : null,
@@ -62,18 +67,23 @@ export function fadeSwappedPart(builder, label) {
 
   let raf = 0, cancelled = false;
   const start = performance.now();
-  const duration = 320;
+  const duration = 340;
 
   function apply(t) {
     const ease = 1 - Math.pow(1 - t, 3);
-    const alpha = 0.08 + 0.92 * ease;
-    const glow = Math.max(0, 1 - t * 1.45) * 0.42;
+    const dither = Math.max(0, (1 - ease) * 0.92);
+    const alpha = 0.14 + 0.86 * ease;
+    const glow = Math.max(0, 1 - t * 1.45) * 0.44;
     for (const s of saved) {
       const m = s.m;
       if (t < 1) {
-        if (!s.origTrans) m.transparent = true;
-        if (s.hasFf) m.uniforms.ffOpacity.value = s.origOp * alpha;
-        else m.opacity = s.origOp * alpha;
+        if (s.hasFadeOut) {
+          m.uniforms.ffFadeOut.value = Math.max(s.origFade, dither);
+        } else {
+          if (!s.origTrans) m.transparent = true;
+          if (s.hasFf) m.uniforms.ffOpacity.value = s.origOp * alpha;
+          else m.opacity = s.origOp * alpha;
+        }
         if (s.hasHit) {
           m.uniforms.ffHit.value = Math.max(s.origHit, glow);
           m.uniforms.ffHitColor.value.setRGB(0.42, 0.94, 1.0);
@@ -81,6 +91,7 @@ export function fadeSwappedPart(builder, label) {
       } else {
         m.transparent = s.origTrans;
         m.depthWrite = s.origDepth;
+        if (s.hasFadeOut) m.uniforms.ffFadeOut.value = s.origFade;
         if (s.hasFf) m.uniforms.ffOpacity.value = s.origOp;
         else m.opacity = s.origOp;
         if (s.hasHit) {
@@ -115,10 +126,16 @@ export function fadeSwappedPart(builder, label) {
   raf = requestAnimationFrame(step);
 }
 
-// Dual-hand custom December Gauntlet bindings (all 5 sculpted gauntlets!)
+// Custom December Weapon & Dual-Hand Gauntlet bindings (all 7 gauntlets + Stop Sign Smasher!)
+const CUSTOM_SINGLE_WEAPONS = {
+  723: 'StopSignSmasher',
+};
+
 const CUSTOM_DUAL_GAUNTLETS = {
   724: { right: 'RedBoxerGauntletR',     left: 'RedBoxerGauntletL' },
+  725: { right: 'PlasmaCoreGauntletR',   left: 'PlasmaCoreGauntletL' },
   728: { right: 'BlueElectricGauntletR', left: 'BlueElectricGauntletL' },
+  729: { right: 'MagmaGauntletR',        left: 'MagmaGauntletL' },
   730: { right: 'PurpleVoidGauntletR',   left: 'PurpleVoidGauntletL' },
   733: { right: 'BlueCyberGauntletR',    left: 'BlueCyberGauntletL' },
   734: { right: 'RedMechaGauntletR',     left: 'RedMechaGauntletL' },
@@ -129,8 +146,7 @@ export function isDecemberGauntlet(itemId) {
 }
 
 export function applyDecemberWeaponParts(itemId, gender, parts, dye, trail, reflect) {
-  const spec = CUSTOM_DUAL_GAUNTLETS[itemId | 0];
-  if (!spec) return false;
+  const id = itemId | 0;
   const g = gender === 2 ? 2 : 1;
   const mk = (label, bone, overlay) => {
     const p = { kind: 'attach', bone, label, mesh: { overlay, gender: g } };
@@ -139,13 +155,81 @@ export function applyDecemberWeaponParts(itemId, gender, parts, dye, trail, refl
     if (reflect >= 4) p.reflect = reflect;
     return p;
   };
+  const single = CUSTOM_SINGLE_WEAPONS[id];
+  if (single) {
+    parts.push(mk('weapon', 'Rweapon01', single));
+    return true;
+  }
+  const spec = CUSTOM_DUAL_GAUNTLETS[id];
+  if (!spec) return false;
   parts.push(mk('weapon', 'Rweapon01', spec.right));
   parts.push(mk('weaponL', 'Lweapon01', spec.left));
   return true;
 }
 
+// Server-synced live player stats & maxHP cache (populated by 0x3100D306 & P_FE2CL_PLAYER_STATS)
+let liveServerStats = {
+  maxHP: 0,
+  pointDamage: 0,
+  groupDamage: 0,
+  defense: 0,
+  gearScore: 0,
+  titleBonusText: '',
+  enchants: [0, 0, 0],
+};
+
+export function updateLiveServerStats(patch) {
+  if (!patch || typeof patch !== 'object') return;
+  Object.assign(liveServerStats, patch);
+  const w = window.FFClient?.world;
+  if (patch.maxHP > 0 && w?.character) {
+    w.character.maxHP = patch.maxHP;
+    if (typeof w.hud?.setMaxHP === 'function') w.hud.setMaxHP(patch.maxHP);
+  }
+}
+
 // Character Sheet stats_bt_n/h button & Character Stats Breakdown popup (Refs 01 & 03)
 let statsPopup = null;
+let cachedItemLevels = null;
+
+function ensureItemLevelLookup() {
+  if (cachedItemLevels) return cachedItemLevels;
+  cachedItemLevels = new Map();
+  fetch('../client/fwyh8m/item-xdt.json')
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => {
+      if (!d?.types) return;
+      for (const [t, tbl] of Object.entries(d.types)) {
+        const items = tbl?.items;
+        if (!items) continue;
+        for (const [id, row] of Object.entries(items)) {
+          if (Array.isArray(row) && row.length > 9) {
+            cachedItemLevels.set(t + ':' + id, Number(row[9]) || 0);
+          }
+        }
+      }
+    })
+    .catch(() => {});
+  return cachedItemLevels;
+}
+ensureItemLevelLookup();
+
+function computeAccurateGearScore(ch) {
+  if (liveServerStats.gearScore > 0) return liveServerStats.gearScore;
+  const equip = ch?.look?.equip || window.FFClient?.world?.session?.character?.look?.equip || ch?.equip || [];
+  const lvMap = ensureItemLevelLookup();
+  let score = 0;
+  // Matches server RebornFeatures.cpp rankingPage: Equip[0..6] (weapon + 6 apparel slots)
+  for (let i = 0; i < 7; i++) {
+    const it = equip[i];
+    if (it && it.id > 0) {
+      const t = it.type != null ? (it.type | 0) : i;
+      const lv = lvMap.get(t + ':' + (it.id | 0)) ?? Number(it.level || it.minLevel || 0);
+      score += Math.max(1, lv);
+    }
+  }
+  return score;
+}
 
 function closeStatsPopup() {
   if (statsPopup) { statsPopup.remove(); statsPopup = null; }
@@ -166,27 +250,25 @@ function toggleStatsPopup(anchor) {
   hdr.append(title, close);
   popup.append(hdr);
 
-  const equip = ch?.look?.equip || w?.session?.character?.look?.equip || ch?.equip || [];
-  let gearScore = 0;
-  for (let i = 0; i < 9; i++) {
-    const it = equip[i];
-    if (it && it.id > 0) {
-      const lv = Number(it.level || it.minLevel || it.reqLv || 0) || Math.max(1, Number(ch?.level || 1));
-      gearScore += lv * 10 + ((it.opt || 0) * 5);
-    }
-  }
+  const gearScore = computeAccurateGearScore(ch);
   const nanosOwned = Object.values(ch?.nanos?.bank || {}).filter(n => n && n.id > 0).length;
   const activeTitle = window.FFDecember?.getPlayerTitle?.(w?.session?.playerId)?.label || 'None';
-  const maxHp = ch?.maxHP || ch?.maxHp || ch?.hpMax || ch?.maxHealth || (ch?.level ? 1000 + (ch.level - 1) * 132 : ch?.hp || 0);
+  const titleBonuses = window.FFDecember?.getTitleBonusSummary?.() || '';
+  const extraHp = (window.FFDecember?.getExtraHealth?.() | 0) || 0;
+  const baseMaxHp = (ch?.level ? 1000 + Math.max(0, (ch.level | 0) - 1) * 100 : 1000) + extraHp;
+  const maxHp = liveServerStats.maxHP || ch?.maxHP || ch?.maxHp || ch?.hpMax || baseMaxHp;
   const rows = [
     ['Character', ch?.name || 'Hero'],
     ['Level', String(ch?.level || 1)],
     ['Health', (ch?.hp || 0) + ' / ' + maxHp],
+    ...(liveServerStats.pointDamage > 0 ? [['Point / Group', liveServerStats.pointDamage + ' / ' + liveServerStats.groupDamage]] : []),
+    ...(liveServerStats.defense > 0 ? [['Defense', String(liveServerStats.defense)]] : []),
     ['Fusion Matter', (ch?.fusionMatter || 0).toLocaleString()],
     ['Taros', (ch?.taros || 0).toLocaleString()],
-    ['Equipped Gear Score', String(gearScore)],
+    ['Gear Score', String(gearScore)],
     ['Nanos Collected', String(nanosOwned)],
     ['Active Title', activeTitle],
+    ...(titleBonuses ? [['Title Bonuses', titleBonuses]] : []),
   ];
   const body = document.createElement('div');
   body.className = 'dec-stats-body';
@@ -204,8 +286,10 @@ function toggleStatsPopup(anchor) {
   }
   document.body.append(popup);
   const rect = anchor.getBoundingClientRect();
-  popup.style.left = Math.max(12, Math.min(window.innerWidth - 280, rect.right + 10)) + 'px';
-  popup.style.top = Math.max(12, Math.min(window.innerHeight - 280, rect.top - 120)) + 'px';
+  const popH = popup.offsetHeight || 380;
+  const popW = popup.offsetWidth || 284;
+  popup.style.left = Math.max(12, Math.min(window.innerWidth - popW - 14, rect.right + 10)) + 'px';
+  popup.style.top = Math.max(12, Math.min(window.innerHeight - popH - 16, rect.top - 180)) + 'px';
   statsPopup = popup;
 }
 
@@ -224,10 +308,16 @@ export function mountStatsButton(panel) {
 const ITEM_NAME_OVERRIDES = {
   723: 'Stop Sign Smasher',
   724: 'Megas Boxer Gauntlets',
+  725: 'Plasma Core Gauntlets',
   728: 'Blue Electric Gauntlets',
-  730: 'Void-Orb Gauntlets',
+  729: 'Magma Honeycomb Gauntlets',
+  730: 'Singularity Smashers',
+  731: 'Chrono Carbine',
+  732: 'C.O.M.E.B.A.C.K.',
   733: 'Blue Cyber Gauntlets',
   734: 'Red Mecha Gauntlets',
+  735: 'Cactus Cutter',
+  736: 'Subsonic Slicer',
 };
 
 export function cleanDecemberItemLabel(type, id, name) {
@@ -236,10 +326,20 @@ export function cleanDecemberItemLabel(type, id, name) {
 }
 
 // ============================================================================
-// December Extra Bag Slots (Inventory Slot Opener 7:627) & Native Item Popup
-// Stat Block (Blossom's Strategic Energy 7:634 - exact Image 12!)
+// December Real 60-Slot Bag Expansion (Inventory Slot Opener 7:627)
+// + Enchant Upgrade Badge Renderer (+1..+10 on equipped & bag slots - Ref 03!)
 // ============================================================================
 let unlockedExtraBagSlots = 0;
+
+export function getUnlockedExtraBagSlots() {
+  return unlockedExtraBagSlots;
+}
+
+export function isBagSlotUnlocked(slotIndex) {
+  const s = slotIndex | 0;
+  if (s < 50) return s >= 0;
+  return s < 50 + unlockedExtraBagSlots;
+}
 
 export function syncLockedBagSlots(extraSlots) {
   if (typeof extraSlots === 'number' && Number.isFinite(extraSlots)) {
@@ -252,15 +352,97 @@ export function syncLockedBagSlots(extraSlots) {
     el.classList.toggle('dec-unlocked-slot', isUnlocked);
     el.setAttribute('aria-disabled', isUnlocked ? 'false' : 'true');
     const lbl = isUnlocked
-      ? 'Unlocked bonus inventory slot'
+      ? 'Unlocked bonus inventory slot (' + (51 + lockIdx) + '/60)'
       : 'Locked inventory slot. Use an Inventory Slot Opener to unlock 5 slots.';
     el.title = lbl;
     el.setAttribute('aria-label', lbl);
   });
 }
 
-// Custom stat table entries rendered inside the native FusionFall Inventory Item Popup (Image 12!)
+// Sync +1..+10 Enchant Upgrade badges onto native equipped & bag slots (Ref 03!)
+// Note: Reborn stores equipment enchant stage as (visibleLevel + 1) in item.opt & 0xffff (1 = +0, 2 = +1, 7 = +6).
+export function syncSlotEnchantBadge(slotEl, item) {
+  if (!slotEl) return;
+  let badge = slotEl.querySelector('.dec-enchant-badge');
+  const isEquip = item && ((item.type >= 0 && item.type <= 6) || item.type === 10);
+  const raw = isEquip ? ((item.opt | 0) & 0xffff) : 0;
+  const lv = isEquip ? (item.enchant != null ? (item.enchant | 0) : (raw > 1 ? raw - 1 : 0)) : 0;
+  // Avoid duplicating native +N badge when hn.prototype.draw already rendered it in the slot's corner label
+  let hasNativePlus = false;
+  for (const ch of slotEl.children) {
+    if (ch !== badge && /^\+\d+$/.test((ch.textContent || '').trim())) {
+      hasNativePlus = true;
+      break;
+    }
+  }
+  if (lv <= 0 || lv > 15 || hasNativePlus) {
+    if (badge) badge.remove();
+    return;
+  }
+  if (!badge) {
+    badge = document.createElement('span');
+    badge.className = 'dec-enchant-badge';
+    slotEl.append(badge);
+  }
+  badge.textContent = '+' + lv;
+  badge.dataset.tier = lv >= 6 ? 'high' : (lv >= 3 ? 'mid' : 'low');
+}
+
+// Generalized stat table entries rendered inside the native FusionFall Inventory Item Popup (Ref 12!)
 const ITEM_STAT_BLOCKS = {
+  '7:186': [
+    { label: 'Mission Fusion Matter', value: '+25%',    cls: 'pos' },
+    { label: 'Duration',              value: '6 hours', cls: 'dur' },
+  ],
+  '7:187': [
+    { label: 'Monster Fusion Matter', value: '+25%',    cls: 'pos' },
+    { label: 'Monster Taros',         value: '+25%',    cls: 'pos' },
+    { label: 'Duration',              value: '6 hours', cls: 'dur' },
+  ],
+  '7:188': [
+    { label: 'Race Fusion Matter',    value: '+25%',    cls: 'pos' },
+    { label: 'Race Coins',            value: '+20%',    cls: 'pos' },
+    { label: 'Duration',              value: '6 hours', cls: 'dur' },
+  ],
+  '7:189': [
+    { label: 'Mission / Monster FM',  value: '+25%',    cls: 'pos' },
+    { label: 'Taros & Race Coins',    value: '+25%',    cls: 'pos' },
+    { label: 'Duration',              value: '6 hours', cls: 'dur' },
+  ],
+  '7:190': [
+    { label: 'Effect',                value: 'Restores all 3 Nanos', cls: 'pos' },
+    { label: 'Usage',                 value: 'Instant Consumable',   cls: 'dur' },
+  ],
+  '7:191': [
+    { label: 'Max Health',            value: '+50',      cls: 'pos' },
+    { label: 'Taros & FM Gain',       value: '+25%',     cls: 'pos' },
+    { label: 'Nano Durability',       value: '+10%',     cls: 'pos' },
+    { label: 'Duration',              value: '12 hours', cls: 'dur' },
+  ],
+  '7:625': [
+    { label: 'Weapon Boosts',         value: '+500',     cls: 'pos' },
+    { label: 'Nano Potions',          value: '+500',     cls: 'pos' },
+  ],
+  '7:626': [
+    { label: 'Effect',                value: 'Rebalances up to 500 charges', cls: 'pos' },
+  ],
+  '7:627': [
+    { label: 'Inventory Capacity',    value: '+5 Bag Slots (max 60)', cls: 'pos' },
+    { label: 'Persistence',           value: 'Permanent per character', cls: 'dur' },
+  ],
+  '7:628': [
+    { label: 'Unlocks Title',         value: 'Unspoken Person', cls: 'pos' },
+    { label: 'Title Bonus',           value: 'Defense +5',      cls: 'pos' },
+  ],
+  '7:631': [
+    { label: 'Fusion Matter',         value: '+100 to 250 FM',  cls: 'pos' },
+  ],
+  '7:632': [
+    { label: 'Fusion Matter',         value: '+250 to 500 FM',  cls: 'pos' },
+  ],
+  '7:633': [
+    { label: 'Fusion Matter',         value: '+500 to 1,000 FM', cls: 'pos' },
+  ],
   '7:634': [
     { label: 'Defense',                   value: '+10',        cls: 'pos' },
     { label: 'Health Regen',              value: '+25%',       cls: 'pos' },
@@ -297,7 +479,6 @@ export function enhanceDecemberItemPopup(popup, item) {
     box.append(line);
   }
   popup.el.classList.add('dec-has-stat-block');
-  // Resize the native popup plate & footer cleanly via popup._place() so the blue frame wraps the entire stat block!
   const commentTop = parseFloat(popup.comment?.style?.top) || 84;
   const commentH = parseFloat(popup.comment?.style?.height) || 68;
   const boxTop = Math.max(150, Math.round(commentTop + commentH + 4));

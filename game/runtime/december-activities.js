@@ -1,7 +1,7 @@
 import {decemberArt,readDecemberArt} from './december-art.js';
-import {drawMedals,drawTitles,setMedals,resetMedals,hideTooltip,titleOf,titleStyleOf} from './december-medals.js';
+import {drawMedals,drawTitles,setMedals,resetMedals,hideTooltip,titleOf,titleStyleOf,getTitleBonusTotals,getTitleBonusSummary} from './december-medals.js';
 import {drawRanking,bindRanking,clearRanking} from './december-ranking.js';
-import {syncLockedBagSlots} from './december-polish.js';
+import {syncLockedBagSlots,updateLiveServerStats} from './december-polish.js';
 
 // December Timed Events & 3-Page 24-Item Points Exchange, Item Detail Popups,
 // Active Buff Icons (Player Store Blessing + Blossom's Strategic Energy),
@@ -173,7 +173,7 @@ let inspectId = 0, inspectMedals = null;
 const playerTitles = new Map();
 let orbitT = 0, orbitLastTs = 0;
 
-// Authoritative server extras state (0x3100D306)
+// Authoritative server extras state (0x3100D306 - 160 bytes)
 let extras = {
   received: false,
   points: 0,
@@ -185,11 +185,35 @@ let extras = {
   storeBlessingActive: false,
   unspokenUnlocked: false,
   bought: new Array(24).fill(0),
+  maxHP: 0,
+  pointDamage: 0,
+  groupDamage: 0,
+  defense: 0,
+  gearScore: 0,
+  specialTitleMask: -1,
+  storeOpenSecs: 0,
+  activeEventEndSecs: 0,
 };
 
-// Local field event tracking state (Ghost Signal / Core Scramble / Supply Run / Matter Surge)
+// Local field event tracking + real 3D in-world collectibles & World Map blue beacon
 let trackedEventId = -1;
 let ghostTarget = null;
+let supplyTarget = null;
+let coreNodes = [];
+let event3dGroup = null;
+let mapBeaconEl = null;
+let inlineInspectContainer = null;
+let inlineInspectId = 0;
+let inlineInspectName = 'Hero';
+const EVENT_MAP_POS = [
+  { xPct: 51, yPct: 48 }, // 0 Matter Surge (Peach Creek Commons)
+  { xPct: 37, yPct: 58 }, // 1 Core Scramble (Tech Square)
+  { xPct: 58, yPct: 42 }, // 2 Colossus Alert (Eternal Meadows)
+  { xPct: 48, yPct: 41 }, // 3 Ghost Signal (Genius Grove)
+  { xPct: 54, yPct: 52 }, // 4 Supply Run (Sector V)
+  { xPct: 34, yPct: 55 }, // 5 Lab Lockdown (DexLabs)
+  { xPct: 68, yPct: 28 }, // 6 Overdrive Sprint (Mount Blackhead)
+];
 
 function syncWorldRoleTag(w, playerId, titleId) {
   const pid = Number(playerId) | 0;
@@ -240,16 +264,16 @@ export function tickDecemberTitle(w) {
     }
   }
   stepMinimapOrbit(w);
+  tickEventWorldObjects(w);
+  syncWorldMapBeacon(w);
 }
 
 function isCommunicatorOpen(w) {
   const nm = w?.nanoMessage;
   if (nm) {
-    if (nm.el && nm.el.style.display !== 'none' && nm.el.offsetWidth > 40) return true;
-    if (Array.isArray(nm.list) && nm.list.length > 0 && nm.el?.style.display !== 'none') return true;
+    if (typeof nm.pushDown === 'function' && nm.pushDown() > 1) return true;
+    if (Array.isArray(nm.list) && nm.list.length > 0) return true;
   }
-  const domComm = document.querySelector('.nmsg');
-  if (domComm && domComm.style.display !== 'none' && domComm.offsetWidth > 40) return true;
   return false;
 }
 
@@ -263,6 +287,24 @@ function stepMinimapOrbit(w) {
   launcher.hidden = hide;
   if (hide) return;
 
+  // Keep the Daily Bonus Calendar button ALWAYS visible & clickable along the minimap rim
+  // (even after claiming today's bonus so the 3-icon arc never develops a missing top gap!)
+  if (attendance.style.display === 'none') attendance.style.display = '';
+  if (attendance.style.visibility === 'hidden') attendance.style.visibility = '';
+  if (!attendance.dataset.decOrbitBound) {
+    attendance.dataset.decOrbitBound = '1';
+    attendance.classList.add('dec-orbit-icon', 'dec-orbit-att');
+    attendance.title = 'Daily Bonus';
+    attendance.setAttribute('aria-label', 'Daily Bonus');
+    // Fallback click handler so both pointerup (native dt()) and synthetic/keyboard clicks open Daily Bonus reliably!
+    attendance.addEventListener('click', () => {
+      const ww = window.FFClient?.world;
+      if (ww?.attendanceGui && !ww.attendanceGui.isOpen?.()) {
+        ww.attendanceGui.show(true);
+      }
+    });
+  }
+
   const now = performance.now();
   const dt = orbitLastTs ? Math.min(0.05, (now - orbitLastTs) / 1000) : 0.016;
   orbitLastTs = now;
@@ -273,45 +315,58 @@ function stepMinimapOrbit(w) {
   if (trkEl) trkEl.style.visibility = menuOpen ? 'hidden' : '';
   const targetT = commOpen ? 1 : 0;
   if (orbitT !== targetT) {
-    orbitT += (targetT - orbitT) * Math.min(1, dt * 8.5);
+    orbitT += (targetT - orbitT) * Math.min(1, dt * 7.8);
     if (Math.abs(targetT - orbitT) < 0.004) orbitT = targetT;
   }
 
-  if (!attendance.dataset.decOrbitBound) {
-    attendance.dataset.decOrbitBound = '1';
-    attendance.classList.add('dec-orbit-icon', 'dec-orbit-att');
+  // Measure the LIVE minimap bezel circle directly in stage's local coordinate system!
+  // Automatically compensates for viewport size, right:8px, DPI, AND Activities.update()'s pushDown!
+  let cx = 516.9, cy = 24.9, radius = 104;
+  const mmEl = document.querySelector('.hud > .mm .mm-frame')
+    || document.querySelector('.hud > .mm .mm-map')
+    || document.querySelector('.hud > .mm');
+  if (mmEl) {
+    const sr = stage.getBoundingClientRect();
+    const mr = mmEl.getBoundingClientRect();
+    if (sr.width > 10 && mr.width > 40) {
+      const scale = stage.offsetWidth > 10 ? (sr.width / stage.offsetWidth) : 1;
+      cx = (mr.left + mr.width * 0.5 - sr.left) / scale;
+      cy = (mr.top + mr.height * 0.5 - sr.top) / scale;
+      radius = Math.max(96, Math.min(114, (Math.min(mr.width, mr.height) * 0.5) / scale + 14));
+    }
   }
 
-  const key = orbitT.toFixed(4) + ':' + (menuOpen ? '1' : '0');
+  // Highlight Timed Events Siren when a scheduled event is live OR actively tracked
+  const nowD = new Date();
+  const isSchedLive = SCHEDULE_HOURS.includes(nowD.getUTCHours());
+  if (btnAct) btnAct.classList.toggle('dec-live-pulse', isSchedLive || trackedEventId >= 0);
+
+  const key = orbitT.toFixed(3) + ':' + Math.round(cx * 2) + ':' + Math.round(cy * 2) + ':' + Math.round(radius);
   if (key === lastOrbitKey) return;
   lastOrbitKey = key;
 
-  const cx = 566.5;
-  const cy = 24.9;
-  const radius = 113;
-  const e = orbitT < 0.5 ? 2 * orbitT * orbitT : 1 - Math.pow(-2 * orbitT + 2, 2) / 2;
-  const xShift = menuOpen ? -48 : 0;
+  // Smooth cubic ease-in-out orbiting along the circular minimap rim!
+  // At rest (e=0): 140 deg (Daily Bonus), 167 deg (Timed Events), 194 deg (Leaderboard) matching Ref a5cc6178.jpg
+  // and staying cleanly ABOVE the unread Mail notification icon (~212 deg)!
+  // When Computress opens (e=1): smoothly rotates counter-clockwise along the clean lower arc (228, 254, 280 deg)
+  // completely clear of the left EmailNotice icon AND the right-hand NanoMenu, with .mm-zoom safely inside minimap!
+  const e = orbitT < 0.5 ? 4 * orbitT * orbitT * orbitT : 1 - Math.pow(-2 * orbitT + 2, 3) / 2;
 
   const icons = [
-    { el: attendance, deg0: 152, degMid: 214, endX: 324 + xShift, endY: 70 },
-    { el: btnAct,     deg0: 176, degMid: 226, endX: 370 + xShift, endY: 70 },
-    { el: btnTrophy,  deg0: 200, degMid: 238, endX: 416 + xShift, endY: 70 },
+    { el: attendance, deg0: 140, deg1: 228 },
+    { el: btnAct,     deg0: 167, deg1: 254 },
+    { el: btnTrophy,  deg0: 194, deg1: 280 },
   ];
 
   for (let i = 0; i < icons.length; ++i) {
     const it = icons[i];
     if (!it.el) continue;
-    const rad0 = (it.deg0 * Math.PI) / 180;
-    const arcX0 = cx + Math.cos(rad0) * radius - 19.5;
-    const arcY0 = cy - Math.sin(rad0) * radius - 18;
-    const radM = (it.degMid * Math.PI) / 180;
-    const midX = cx + Math.cos(radM) * (radius + 6) - 19.5;
-    const midY = cy - Math.sin(radM) * (radius + 6) - 18;
-
-    const u = 1 - e;
-    const x = u * u * arcX0 + 2 * u * e * midX + e * e * it.endX;
-    const y = u * u * arcY0 + 2 * u * e * midY + e * e * it.endY;
-    const rotDeg = Math.sin(Math.PI * e) * (-16 + i * 5);
+    const deg = it.deg0 + (it.deg1 - it.deg0) * e;
+    const rad = (deg * Math.PI) / 180;
+    const rNow = radius + Math.sin(Math.PI * e) * 6;
+    const x = cx + Math.cos(rad) * rNow - 19.5;
+    const y = cy - Math.sin(rad) * rNow - 18;
+    const rotDeg = Math.sin(Math.PI * e) * (-18 + i * 4);
     it.el.style.left = x.toFixed(1) + 'px';
     it.el.style.top = y.toFixed(1) + 'px';
     it.el.style.transform = Math.abs(rotDeg) > 0.1 ? `rotate(${rotDeg.toFixed(1)}deg)` : '';
@@ -341,10 +396,17 @@ export function bindDecemberActivities(connection, createPreview, toRecipe) {
   activeWorld = null;
   trackedEventId = -1;
   ghostTarget = null;
+  supplyTarget = null;
+  clearEvent3dObjects();
+  hideWorldMapBeacon();
+  lastOrbitKey = '';
+  orbitT = 0;
   extras = {
     received: false, points: 0, doneToday: 0, liveEventId: 0, eventProg: 0,
     extraBagSlots: 0, blossomUntilMs: 0, storeBlessingActive: false,
     unspokenUnlocked: false, bought: new Array(24).fill(0),
+    maxHP: 0, pointDamage: 0, groupDamage: 0, defense: 0, gearScore: 0,
+    specialTitleMask: -1, storeOpenSecs: 0, activeEventEndSecs: 0,
   };
   playerTitles.clear();
   resetMedals();
@@ -352,7 +414,8 @@ export function bindDecemberActivities(connection, createPreview, toRecipe) {
 
   connection.on(0x3100D306, null, (_, packet) => {
     if (connection !== shard || packet.body.byteLength < 128) return;
-    const v = new DataView(packet.body.buffer, packet.body.byteOffset, 128);
+    const len = packet.body.byteLength;
+    const v = new DataView(packet.body.buffer, packet.body.byteOffset, len);
     extras.received = true;
     extras.points = v.getInt32(0, true);
     extras.doneToday = v.getInt32(4, true);
@@ -364,6 +427,23 @@ export function bindDecemberActivities(connection, createPreview, toRecipe) {
     extras.storeBlessingActive = v.getInt32(24, true) !== 0;
     extras.unspokenUnlocked = v.getInt32(28, true) !== 0;
     for (let i = 0; i < 24; ++i) extras.bought[i] = v.getInt32(32 + i * 4, true);
+    if (len >= 160) {
+      extras.maxHP = v.getInt32(128, true);
+      extras.pointDamage = v.getInt32(132, true);
+      extras.groupDamage = v.getInt32(136, true);
+      extras.defense = v.getInt32(140, true);
+      extras.gearScore = v.getInt32(144, true);
+      extras.specialTitleMask = v.getInt32(148, true);
+      extras.storeOpenSecs = Math.max(0, v.getInt32(152, true));
+      extras.activeEventEndSecs = Math.max(0, v.getInt32(156, true));
+      updateLiveServerStats({
+        maxHP: extras.maxHP,
+        pointDamage: extras.pointDamage,
+        groupDamage: extras.groupDamage,
+        defense: extras.defense,
+        gearScore: extras.gearScore,
+      });
+    }
     syncLockedBagSlots(extras.extraBagSlots);
     renderActiveBuffBar();
     renderEventHud();
@@ -381,9 +461,15 @@ export function bindDecemberActivities(connection, createPreview, toRecipe) {
   connection.on(0x3100D303, null, (_, p) => {
     if (connection !== shard || p.body.byteLength < 4 || p.body.byteLength % 4) return;
     const v = new DataView(p.body.buffer, p.body.byteOffset, p.body.byteLength);
-    if (!inspectId || inspectId !== v.getInt32(0, true)) return;
-    inspectMedals = new Set();
-    for (let i = 4; i < v.byteLength; i += 4) inspectMedals.add(v.getInt32(i, true));
+    const pid = v.getInt32(0, true);
+    const set = new Set();
+    for (let i = 4; i < v.byteLength; i += 4) set.add(v.getInt32(i, true));
+    if (inlineInspectContainer && inlineInspectId === pid) {
+      inlineInspectContainer.replaceChildren();
+      drawMedals(inlineInspectContainer, () => {}, () => {}, set, 0, () => {}, inlineInspectName);
+    }
+    if (!inspectId || inspectId !== pid) return;
+    inspectMedals = set;
     render();
   });
 
@@ -545,6 +631,18 @@ function showBuffTooltip(spec, anchorEl) {
 
   const dur = element('div'); dur.className = 'dec-btip-sec last';
   dur.append(element('h6', 'DURATION'), element('p', spec.duration));
+  if (spec.reopenStore) {
+    const reopen = element('button', 'REOPEN MY STORE');
+    reopen.className = 'dec-te-map-btn';
+    reopen.style.marginTop = '8px';
+    reopen.onclick = () => {
+      hideBuffTooltip();
+      if (activeWorld?.store?.reopen) activeWorld.store.reopen();
+      else if (activeWorld?.store?.open) activeWorld.store.open();
+      else activeWorld?.chat?.send?.('/reopenstore');
+    };
+    dur.append(reopen);
+  }
 
   buffTipEl.append(hdr, bon, dur);
   buffTipEl.hidden = false;
@@ -572,8 +670,11 @@ function renderActiveBuffBar() {
       svg: STORE_BLESSING_SVG,
       cls: 'store',
       badge: '',
+      reopenStore: true,
       bonuses: ['+50 Health', '+25% Taros', '+25% Fusion Matter', '+10% Nano Durability'],
-      duration: 'Lasts while your store stays open.',
+      duration: extras.storeOpenSecs > 0
+        ? ('Store active (' + Math.ceil(extras.storeOpenSecs / 60) + 'm left). Click below to reopen without another opener.')
+        : 'Lasts while your store stays open.',
     });
   }
   if (blossomSecs > 0) {
@@ -639,22 +740,202 @@ function renderActiveBuffBar() {
 }
 
 // ============================================================================
-// Live Event Field Tracker under Event Siren Button (Ghost Signal Cold/Warm/Hot!)
+// Live Event Field Tracker + Real 3D World Event Entities + World Map Beacon
 // ============================================================================
-function pickGhostTarget() {
+function pickFieldPoint(minDist, maxDist) {
   const pos = activeWorld?.player?.position;
   const px = pos ? pos.x : 0;
+  const py = pos ? pos.y : 0;
   const pz = pos ? pos.z : 0;
   const ang = Math.random() * Math.PI * 2;
-  const dist = 16 + Math.random() * 14;
-  return { x: px + Math.cos(ang) * dist, z: pz + Math.sin(ang) * dist };
+  const dist = minDist + Math.random() * (maxDist - minDist);
+  return { x: px + Math.cos(ang) * dist, y: py, z: pz + Math.sin(ang) * dist };
+}
+
+function clearEvent3dObjects() {
+  if (event3dGroup) {
+    if (event3dGroup.parent) event3dGroup.parent.remove(event3dGroup);
+    event3dGroup.traverse(n => {
+      if (n.geometry?.dispose) n.geometry.dispose();
+      if (n.material?.dispose) n.material.dispose();
+    });
+    event3dGroup = null;
+  }
+  coreNodes = [];
+}
+
+function make3dBeacon(THREE, colorHex, yHeight = 1.1, isCore = false) {
+  const grp = new THREE.Group();
+  const geo = isCore ? new THREE.OctahedronGeometry(0.42, 0) : new THREE.CylinderGeometry(0.28, 0.42, 1.35, 10);
+  const mat = new THREE.MeshBasicMaterial({
+    color: colorHex, transparent: true, opacity: 0.9,
+    blending: THREE.AdditiveBlending, depthWrite: false,
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.y = yHeight;
+  grp.add(mesh);
+
+  const ringGeo = new THREE.RingGeometry(0.65, 0.92, 24);
+  const ringMat = new THREE.MeshBasicMaterial({
+    color: colorHex, transparent: true, opacity: 0.78,
+    side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false,
+  });
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.rotation.x = Math.PI * 0.5;
+  ring.position.y = 0.14;
+  grp.add(ring);
+
+  const beamGeo = new THREE.CylinderGeometry(0.08, 0.24, 5.5, 8, 1, true);
+  const beamMat = new THREE.MeshBasicMaterial({
+    color: colorHex, transparent: true, opacity: 0.28,
+    side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false,
+  });
+  const beam = new THREE.Mesh(beamGeo, beamMat);
+  beam.position.y = 2.8;
+  grp.add(beam);
+  return { grp, mesh, mat, ring, ringMat, beamMat };
+}
+
+function spawnEventWorldObjects(w, eventId) {
+  clearEvent3dObjects();
+  const THREE = window.FFClient?.engine?.THREE;
+  if (!THREE || !w?.scene) return;
+  const root = new THREE.Group();
+  if (eventId === 1) {
+    // Core Scramble: 3 glowing floating Cyan Energy Cores around the player (walk over to bank!)
+    for (let i = 0; i < 3; i++) {
+      const pt = pickFieldPoint(8, 22);
+      const b = make3dBeacon(THREE, 0x56dcff, 1.05, true);
+      b.grp.position.set(pt.x, pt.y, pt.z);
+      root.add(b.grp);
+      coreNodes.push({ ...b, x: pt.x, y: pt.y, z: pt.z, born: performance.now(), ttlMs: 20000 });
+    }
+  } else if (eventId === 3) {
+    // Ghost Signal: hidden transmitter that fades into view at <12m, shuts down at <4.2m!
+    if (!ghostTarget) ghostTarget = pickFieldPoint(16, 30);
+    const b = make3dBeacon(THREE, 0xb884ff, 1.0, false);
+    b.grp.position.set(ghostTarget.x, ghostTarget.y, ghostTarget.z);
+    b.grp.visible = false;
+    root.add(b.grp);
+    coreNodes.push({ ...b, x: ghostTarget.x, y: ghostTarget.y, z: ghostTarget.z, isGhost: true });
+  } else if (eventId === 4) {
+    // Supply Run: glowing emerald Supply Waypoint stop!
+    if (!supplyTarget) supplyTarget = pickFieldPoint(14, 24);
+    const b = make3dBeacon(THREE, 0x4ee89e, 1.0, false);
+    b.grp.position.set(supplyTarget.x, supplyTarget.y, supplyTarget.z);
+    root.add(b.grp);
+    coreNodes.push({ ...b, x: supplyTarget.x, y: supplyTarget.y, z: supplyTarget.z, isSupply: true });
+  }
+  w.scene.add(root);
+  event3dGroup = root;
+}
+
+let lastAutoCollectMs = 0;
+function tickEventWorldObjects(w) {
+  if (trackedEventId < 0 || !w?.player?.position || w.dead) {
+    if (event3dGroup) clearEvent3dObjects();
+    return;
+  }
+  const ev = TIMED_EVENTS[trackedEventId];
+  if (!ev || (extras.eventProg | 0) >= ev.target) {
+    if (event3dGroup) clearEvent3dObjects();
+    return;
+  }
+  if ((trackedEventId === 1 || trackedEventId === 3 || trackedEventId === 4) && !event3dGroup) {
+    spawnEventWorldObjects(w, trackedEventId);
+  }
+  if (!coreNodes.length) return;
+  const now = performance.now();
+  const t = now * 0.001;
+  const pos = w.player.position;
+
+  for (let i = 0; i < coreNodes.length; i++) {
+    const n = coreNodes[i];
+    n.mesh.rotation.y = t * 2.8 + i;
+    n.mesh.position.y = 1.0 + Math.sin(t * 3.4 + i) * 0.22;
+    n.ring.scale.setScalar(1 + 0.16 * Math.sin(t * 4.2 + i));
+    const d = Math.hypot(pos.x - n.x, pos.z - n.z);
+
+    if (n.isGhost) {
+      const reveal = d <= 12;
+      n.grp.visible = reveal;
+      if (reveal) {
+        const vis = Math.max(0.25, Math.min(1, (12 - d) / 8));
+        n.mat.opacity = vis;
+        n.ringMat.opacity = vis * 0.85;
+        n.beamMat.opacity = vis * 0.35;
+      }
+      if (d <= 4.2 && now - lastAutoCollectMs > 1200) {
+        lastAutoCollectMs = now;
+        reportEventProgress(3, 1);
+        ghostTarget = pickFieldPoint(16, 30);
+        w.chat?.addChatString?.(1, '[Ghost Signal] Transmitter shut down! Tracking next signal...');
+        spawnEventWorldObjects(w, 3);
+        renderEventHud();
+        return;
+      }
+    } else if (n.isSupply) {
+      if (d <= 4.2 && now - lastAutoCollectMs > 1200) {
+        lastAutoCollectMs = now;
+        reportEventProgress(4, 1);
+        supplyTarget = pickFieldPoint(14, 24);
+        w.chat?.addChatString?.(1, '[Supply Run] Waypoint cleared! Moving to next stop...');
+        spawnEventWorldObjects(w, 4);
+        renderEventHud();
+        return;
+      }
+    } else {
+      // Core Scramble: walk over core to bank it, or respawn after 20s burnout!
+      if (d <= 3.0 && now - lastAutoCollectMs > 650) {
+        lastAutoCollectMs = now;
+        reportEventProgress(1, 1);
+        const pt = pickFieldPoint(8, 22);
+        n.x = pt.x; n.y = pos.y; n.z = pt.z; n.born = now;
+        n.grp.position.set(pt.x, pos.y, pt.z);
+        renderEventHud();
+      } else if (now - n.born > n.ttlMs) {
+        const pt = pickFieldPoint(8, 22);
+        n.x = pt.x; n.y = pos.y; n.z = pt.z; n.born = now;
+        n.grp.position.set(pt.x, pos.y, pt.z);
+      }
+    }
+  }
+}
+
+function hideWorldMapBeacon() {
+  if (mapBeaconEl) mapBeaconEl.hidden = true;
+}
+
+function syncWorldMapBeacon(w) {
+  if (trackedEventId < 0 || !TIMED_EVENTS[trackedEventId]) { hideWorldMapBeacon(); return; }
+  const mapNode = document.querySelector('.hud .wm, .hud .wmap, .hud .map-bg, .hud .mm-big');
+  const mapVisible = !!(mapNode && getComputedStyle(mapNode).display !== 'none' && getComputedStyle(mapNode).visibility !== 'hidden');
+  const r = mapVisible ? mapNode.getBoundingClientRect() : null;
+  if (!r || r.width < 120 || r.height < 120) { hideWorldMapBeacon(); return; }
+  if (!mapBeaconEl) {
+    mapBeaconEl = element('div');
+    mapBeaconEl.id = 'dec-map-beacon';
+    const ring = element('div'); ring.className = 'dec-map-ring';
+    const tag = element('span'); tag.className = 'dec-map-tag';
+    mapBeaconEl.append(ring, tag);
+    document.body.append(mapBeaconEl);
+  }
+  const ev = TIMED_EVENTS[trackedEventId];
+  const mp = EVENT_MAP_POS[ev.id] || { xPct: 50, yPct: 50 };
+  mapBeaconEl.hidden = false;
+  mapBeaconEl.style.left = Math.round(r.left + r.width * (mp.xPct / 100)) + 'px';
+  mapBeaconEl.style.top = Math.round(r.top + r.height * (mp.yPct / 100)) + 'px';
+  const tag = mapBeaconEl.querySelector('.dec-map-tag');
+  if (tag) tag.textContent = ev.name.toUpperCase() + ' - ' + ev.where.split(',')[0];
 }
 
 function joinLiveEvent(eventId) {
   const ev = TIMED_EVENTS[eventId | 0];
   if (!ev) return;
   trackedEventId = ev.id;
-  if (ev.id === 3) ghostTarget = pickGhostTarget();
+  if (ev.id === 3) ghostTarget = pickFieldPoint(16, 30);
+  if (ev.id === 4) supplyTarget = pickFieldPoint(14, 24);
+  if (activeWorld) spawnEventWorldObjects(activeWorld, ev.id);
   reportEventProgress(ev.id, 0);
   renderEventHud();
 }
@@ -662,7 +943,7 @@ function joinLiveEvent(eventId) {
 function renderEventHud() {
   if (!eventHudEl) return;
   const w = activeWorld;
-  if (!w || w.modeOpen || w.dead || trackedEventId < 0 || !TIMED_EVENTS[trackedEventId]) {
+  if (!w || w.modeOpen || w.dead || w.inspect?.isOpen?.() || panel?.open || trackedEventId < 0 || !TIMED_EVENTS[trackedEventId]) {
     eventHudEl.hidden = true;
     return;
   }
@@ -674,13 +955,13 @@ function renderEventHud() {
   top.append(element('strong', ev.name.toUpperCase()));
   const dismiss = element('button', 'x'); dismiss.className = 'dec-ehud-close';
   dismiss.title = 'Hide tracker';
-  dismiss.onclick = () => { trackedEventId = -1; renderEventHud(); };
+  dismiss.onclick = () => { trackedEventId = -1; clearEvent3dObjects(); hideWorldMapBeacon(); renderEventHud(); };
   top.append(dismiss);
 
   const prog = Math.min(ev.target, extras.eventProg | 0);
   const status = element('div'); status.className = 'dec-ehud-status';
   if (ev.id === 3) {
-    if (!ghostTarget) ghostTarget = pickGhostTarget();
+    if (!ghostTarget) ghostTarget = pickFieldPoint(16, 30);
     const pos = w.player?.position;
     const dx = (pos?.x || 0) - ghostTarget.x;
     const dz = (pos?.z || 0) - ghostTarget.z;
@@ -689,8 +970,17 @@ function renderEventHud() {
     const heatEl = element('span', heat + ' - ' + dist + 'm');
     heatEl.className = 'dec-heat-' + heat.toLowerCase();
     status.append(heatEl, element('b', prog + ' / ' + ev.target));
+  } else if (ev.id === 4 && supplyTarget) {
+    const pos = w.player?.position;
+    const dist = Math.round(Math.hypot((pos?.x || 0) - supplyTarget.x, (pos?.z || 0) - supplyTarget.z));
+    status.append(element('span', 'Next Stop - ' + dist + 'm'), element('b', prog + ' / ' + ev.target));
   } else {
-    status.append(element('span', ev.id === 0 ? '150% FM active' : ev.id === 6 ? '200% Race Coins' : 'Event Progress'), element('b', prog + ' / ' + ev.target));
+    const subTxt = ev.id === 0 ? '150% FM active (auto-kills)'
+      : ev.id === 1 ? 'Walk over glowing cores'
+      : ev.id === 2 ? 'Deal boss/mob damage'
+      : ev.id === 5 ? 'Defeat waves in-world'
+      : '200% Race Coins (IZ)';
+    status.append(element('span', subTxt), element('b', prog + ' / ' + ev.target));
   }
 
   const actRow = element('div'); actRow.className = 'dec-ehud-act';
@@ -700,7 +990,8 @@ function renderEventHud() {
   actBtn.disabled = prog >= ev.target;
   actBtn.onclick = () => {
     reportEventProgress(ev.id, stepAmt);
-    if (ev.id === 3) ghostTarget = pickGhostTarget();
+    if (ev.id === 3) { ghostTarget = pickFieldPoint(16, 30); spawnEventWorldObjects(w, 3); }
+    if (ev.id === 4) { supplyTarget = pickFieldPoint(14, 24); spawnEventWorldObjects(w, 4); }
   };
   actRow.append(actBtn);
 
@@ -801,21 +1092,20 @@ function renderTimedEvents(completedCount) {
   const whereLeft = element('div'); whereLeft.className = 'dec-te-where';
   whereLeft.append(
     sprite('te_pin'),
-    element('span', hasAssignedZone ? ('Where: ' + ev.where) : 'Where: chosen when it is the next event, then marked on your map')
+    element('span', hasAssignedZone ? ('Where: ' + ev.where) : ('Where: ' + ev.where + ' (solo track ready)'))
   );
   whereRow.append(whereLeft);
-  if (hasAssignedZone) {
-    const mapBtn = element('button'); mapBtn.className = 'dec-te-map-btn';
-    mapBtn.append(sprite('te_map'), element('span', 'SHOW ON MAP'));
-    mapBtn.onclick = () => {
-      joinLiveEvent(ev.id);
-      panel.close();
-      if (activeWorld?.openMap) activeWorld.openMap();
-      else if (activeWorld?.toggleMap) activeWorld.toggleMap();
-      activeWorld?.chat?.addChatString?.(1, '[Timed Events] ' + ev.name + ' - ' + ev.where);
-    };
-    whereRow.append(mapBtn);
-  }
+  const mapBtn = element('button'); mapBtn.className = 'dec-te-map-btn';
+  mapBtn.append(sprite('te_map'), element('span', hasAssignedZone ? 'SHOW ON MAP' : 'TRACK ON MAP'));
+  mapBtn.onclick = () => {
+    joinLiveEvent(ev.id);
+    panel.close();
+    if (activeWorld?.openMap) activeWorld.openMap();
+    else if (activeWorld?.toggleMap) activeWorld.toggleMap();
+    syncWorldMapBeacon(activeWorld);
+    activeWorld?.chat?.addChatString?.(1, '[Timed Events] ' + ev.name + ' - ' + ev.where);
+  };
+  whereRow.append(mapBtn);
 
   // HOW TO PLAY Box with [1] [2] [3] cyan badges (verbatim from all 7 screenshots!)
   const howBox = element('div'); howBox.className = 'dec-te-howto';
@@ -1018,10 +1308,29 @@ function render() {
     if (savedScroll) body.querySelector('.dec-book-grid').scrollTop = savedScroll;
   } else if (next === 'titles') {
     const hasFrankie = !!(activeWorld?.character?.nanos?.bank?.[42]?.id === 42 || (activeWorld?.character?.level || 0) >= 6);
-    drawTitles(body, selected, request, () => openDecemberView('Achievements'), pName, hasFrankie, extras.unspokenUnlocked);
+    drawTitles(body, selected, request, () => openDecemberView('Achievements'), pName, hasFrankie, extras.unspokenUnlocked, extras.specialTitleMask);
   } else {
     drawRanking(body, () => panel.close(), activeWorld);
   }
+}
+
+export function renderInlineInspectMedals(container, targetPlayerId, targetName = 'Hero') {
+  inlineInspectContainer = container || null;
+  inlineInspectId = Number(targetPlayerId) || 0;
+  inlineInspectName = targetName || 'Hero';
+  if (!inlineInspectContainer) return;
+  inlineInspectContainer.replaceChildren();
+  if (!inlineInspectId || inlineInspectId === (activeWorld?.session?.playerId | 0)) {
+    drawMedals(inlineInspectContainer, () => {}, () => {}, null, state?.[14] || 0, () => {}, inlineInspectName);
+    return;
+  }
+  inlineInspectContainer.append(element('p', 'Loading achievements...'));
+  if (shard) shard.send(0x1300D303, 'DecemberActivityAction', { selection: inlineInspectId });
+}
+
+export function clearInlineInspectMedals() {
+  inlineInspectContainer = null;
+  inlineInspectId = 0;
 }
 
 export function openDecemberView(view = 'Events', target = 0) {
@@ -1099,10 +1408,15 @@ function init() {
 
   window.FFDecember = Object.assign(window.FFDecember || {}, {
     openView: openDecemberView,
+    renderInlineInspectMedals,
+    clearInlineInspectMedals,
     getPlayerTitle,
     titleStyleOf,
     joinLiveEvent,
     reportEventProgress,
+    getTitleBonusTotals: () => getTitleBonusTotals(extras.specialTitleMask >= 0 ? extras.specialTitleMask : 0),
+    getTitleBonusSummary: () => getTitleBonusSummary(extras.specialTitleMask >= 0 ? extras.specialTitleMask : 0),
+    getExtraHealth: () => (extras.storeBlessingActive ? 50 : 0),
     getExtras: () => ({ ...extras }),
     showExchangeItemPopup: id => {
       const off = EXCHANGE_OFFERS.find(x => x.id === (id | 0));
@@ -1148,6 +1462,8 @@ function init() {
       stage.append(launcher);
       launcher.style.left = '0px';
       launcher.style.top = '0px';
+      lastOrbitKey = '';
+      orbitT = 0;
     }
     stepMinimapOrbit(live);
     if (activeWorld !== live) {

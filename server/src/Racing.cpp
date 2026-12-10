@@ -392,6 +392,7 @@ static void racingEnd(CNSocket* sock, CNPacketData* data) {
     resp.iFatigue_Level = 1;
 
     if (eligibleForRewards) {
+        RebornFeatures::onRaceCompleted(sock, player, podsCollected, info.maxPods);
         const double coinMultiplier = RebornFeatures::raceCoinMultiplier(player);
         const int32_t baseCoins = static_cast<int32_t>(
             std::max<std::size_t>(1, 6 - std::min<std::size_t>(rank, 5)));

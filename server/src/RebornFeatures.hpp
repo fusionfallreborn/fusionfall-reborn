@@ -22,6 +22,11 @@ namespace RebornFeatures {
     void onDecemberMission(CNSocket* sock);
     void onDecemberPower(CNSocket* sock);
     void onMobKilled(CNSocket* sock, Mob* mob);
+    void onMobDamaged(CNSocket* sock, Mob* mob, int damage);
+    void onRaceCompleted(CNSocket* sock, Player* player, int podsCollected, int maxPods);
+    void refreshPlayerStats(CNSocket* sock, Player* player);
+    int titleHealthRegenBonus(Player* player);
+    bool reopenPlayerStore(CNSocket* sock);
     bool isInventorySlotLocked(Player* player, int slot);
     bool canAttackPlayer(Player* attacker, Player* target);
     bool allowsBuddyWarp(Player* player);

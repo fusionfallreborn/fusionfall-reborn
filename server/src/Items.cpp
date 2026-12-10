@@ -521,6 +521,7 @@ static void itemMoveHandler(CNSocket* sock, CNPacketData* data) {
     }
     if (request->eFrom == (int)SlotType::EQUIP || request->eTo == (int)SlotType::EQUIP) {
         setItemStats(player);
+        RebornFeatures::refreshPlayerStats(sock, player);
     }
     RebornFeatures::notifyItemDyes(sock, player);
 }
@@ -1012,8 +1013,9 @@ static void chestOpenHandler(CNSocket *sock, CNPacketData *data) {
 // TODO: use this in cleaned up Items
 int Items::findFreeSlot(Player *plr) {
     int i;
+    const int cap = std::min(AINVEN_COUNT, 50 + RebornFeatures::extraBagSlots(plr));
 
-    for (i = 0; i < AINVEN_COUNT; i++)
+    for (i = 0; i < cap; i++)
         if (plr->Inven[i].iType == 0 && plr->Inven[i].iID == 0 && plr->Inven[i].iOpt == 0)
             return i;
 
@@ -1024,9 +1026,10 @@ int Items::findFreeSlot(Player *plr) {
 int Items::findSlotForItem(Player* plr, const sItemBase& item) {
     Item* data = getItemData(item.iID, item.iType);
     int maxStack = data == nullptr ? 1 : std::max(1, data->stackSize);
+    const int cap = std::min(AINVEN_COUNT, 50 + RebornFeatures::extraBagSlots(plr));
     if (maxStack > 1 && (item.iTimeLimit == 0
         || (item.iType == 9 && item.iTimeLimit > 0 && item.iTimeLimit <= 36))) {
-        for (int i = 0; i < AINVEN_COUNT; i++) {
+        for (int i = 0; i < cap; i++) {
             const sItemBase& current = plr->Inven[i];
             if (current.iType == item.iType && current.iID == item.iID
                 && current.iTimeLimit == item.iTimeLimit && current.iOpt + item.iOpt <= maxStack)

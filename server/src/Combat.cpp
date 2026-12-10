@@ -99,7 +99,8 @@ int Player::takeDamage(EntityRef src, int amt) {
 int Player::heal(EntityRef src, int amt) {
     if (!isAlive() || amt <= 0)
         return 0;
-    int heal = (int)std::floor(amt * RebornFeatures::healthRegenMultiplier(this) + 0.5);
+    int heal = (int)std::floor(amt * RebornFeatures::healthRegenMultiplier(this) + 0.5)
+        + RebornFeatures::titleHealthRegenBonus(this);
     if(HP + heal > getMaxHP()) heal = getMaxHP() - HP;
     HP += heal;
 
@@ -472,6 +473,8 @@ static void pcAttackNpcs(CNSocket *sock, CNPacketData *data) {
             (int)mob->data["m_iNpcStyle"], difficulty);
         plr->subtractCapped(CappedValueType::BATTERY_W, 6 + difficulty);
         damage.first = mob->takeDamage(sock, damage.first);
+        if (damage.first > 0)
+            RebornFeatures::onMobDamaged(sock, mob, damage.first);
 
         respdata[i].eCT = 4;
         respdata[i].iID = mob->id;
@@ -1060,6 +1063,8 @@ static void projectileHit(CNSocket* sock, CNPacketData* data) {
         damage = getDamage(damage.first, (int)mob->data["m_iProtection"], true, bullet.weaponBoost, Nanos::nanoStyle(plr->activeNano), (int)mob->data["m_iNpcStyle"], difficulty);
 
         damage.first = mob->takeDamage(sock, damage.first);
+        if (damage.first > 0)
+            RebornFeatures::onMobDamaged(sock, mob, damage.first);
 
         respdata[i].iID = mob->id;
         respdata[i].iDamage = damage.first;

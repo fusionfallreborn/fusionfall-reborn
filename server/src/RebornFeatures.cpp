@@ -413,18 +413,73 @@ struct DecemberExtrasState {
 };
 
 std::vector<std::array<int,4>> medalRules;
-std::unordered_map<int,std::set<int>> earnedMedals;
+std::unordered_map<int,std::unordered_map<int,int64_t>> earnedMedals;
 std::set<int> loadedMedals;
 std::unordered_map<int,int> activeTitleByPlayer;
 std::unordered_map<int,DecemberExtrasState> extrasByPlayer;
+std::unordered_map<int,int> trackedEventByPlayer;
+std::unordered_map<int,int> lastBuffMaskByPlayer;
+
+// Exact 5-slot/day UTC Weekly Schedule matching all 7 official Timed Events screenshots!
+static constexpr int TIMED_SCHEDULE_HOURS[5] = { 1, 12, 16, 19, 22 };
+static constexpr int TIMED_WEEKLY_GRID[7][5] = {
+    { 0, 1, 3, 2, 6 }, // MON
+    { 1, 6, 4, 5, 0 }, // TUE
+    { 3, 0, 1, 2, 4 }, // WED
+    { 6, 4, 0, 5, 1 }, // THU
+    { 0, 3, 6, 2, 4 }, // FRI
+    { 1, 6, 4, 5, 0 }, // SAT
+    { 3, 0, 1, 2, 6 }, // SUN
+};
 
 int utcDayNow() {
     return static_cast<int>(static_cast<int64_t>(std::time(nullptr)) / 86400);
 }
 
+int currentScheduledEventIndex(bool* isLiveSlotOut = nullptr, int* secsRemainingOut = nullptr) {
+    const std::time_t now = std::time(nullptr);
+    std::tm utc = {};
+#ifdef _WIN32
+    gmtime_s(&utc, &now);
+#else
+    gmtime_r(&now, &utc);
+#endif
+    const int dayIdx = (utc.tm_wday + 6) % 7; // MON=0 .. SUN=6
+    const int curHour = utc.tm_hour;
+    for (int r = 0; r < 5; ++r) {
+        if (TIMED_SCHEDULE_HOURS[r] == curHour) {
+            if (isLiveSlotOut) *isLiveSlotOut = true;
+            if (secsRemainingOut) *secsRemainingOut = std::max(0, 3600 - (utc.tm_min * 60 + utc.tm_sec));
+            return TIMED_WEEKLY_GRID[dayIdx][r];
+        }
+    }
+    if (isLiveSlotOut) *isLiveSlotOut = false;
+    // Pick the exact upcoming scheduled event so client & server agree 100%!
+    for (int dOff = 0; dOff < 7; ++dOff) {
+        const int d = (dayIdx + dOff) % 7;
+        for (int r = 0; r < 5; ++r) {
+            const int diffMins = dOff * 1440 + (TIMED_SCHEDULE_HOURS[r] * 60 - (curHour * 60 + utc.tm_min));
+            if (diffMins > 0) {
+                if (secsRemainingOut) *secsRemainingOut = diffMins * 60;
+                return TIMED_WEEKLY_GRID[d][r];
+            }
+        }
+    }
+    if (secsRemainingOut) *secsRemainingOut = 3600;
+    return TIMED_WEEKLY_GRID[0][0];
+}
+
 int currentLiveEventIndex() {
-    const int hour = static_cast<int>(std::time(nullptr) / 3600);
-    return ((hour % 7) + 7) % 7;
+    return currentScheduledEventIndex();
+}
+
+int activeEventForPlayer(int playerId) {
+    auto it = trackedEventByPlayer.find(playerId);
+    if (it != trackedEventByPlayer.end() && it->second >= 0 && it->second < 7)
+        return it->second;
+    bool liveNow = false;
+    int idx = currentScheduledEventIndex(&liveNow);
+    return liveNow ? idx : -1;
 }
 
 int currentWeekStart();
@@ -522,26 +577,83 @@ void loadAccountOfferCountsLocked(int accountId, std::array<int32_t, 24>& counts
     sqlite3_finalize(q);
 }
 
+int computePlayerGearScore(Player* player) {
+    if (!player) return 0;
+    int score = 0;
+    for (int i = 0; i < 7; ++i) {
+        if (player->Equip[i].iID > 0) {
+            auto item = Items::getItemData(player->Equip[i].iID, player->Equip[i].iType);
+            if (item) score += std::max(1, item->level);
+        }
+    }
+    return score;
+}
+
+int computeSpecialTitleMaskLocked(Player* player, const DecemberExtrasState& ex) {
+    if (!player) return 0;
+    int mask = 0;
+    int totalKills = 0, completedEvents = 0;
+    sqlite3_stmt* q = nullptr;
+    if (sqlite3_prepare_v2(db, "SELECT Kills,Completed FROM DecemberActivities WHERE PlayerID=?;", -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_int(q, 1, player->iID);
+        if (sqlite3_step(q) == SQLITE_ROW) {
+            totalKills = sqlite3_column_int(q, 0);
+            completedEvents = sqlite3_column_int(q, 1);
+        }
+        sqlite3_finalize(q);
+    }
+    if (player->level >= 4) mask |= (1 << 0);                                     // 2001 DexLabs Explorer
+    if (totalKills >= 50) mask |= (1 << 1);                                       // 2002 Sugar Zombie
+    if (player->Nanos[42].iID == 42 || player->level >= 6) mask |= (1 << 2);      // 2003 Double Shift Hero
+    if (completedEvents >= 1 || ex.doneToday >= 1) mask |= (1 << 3);              // 2004 Winter Wanderer
+    int unlockedCards = 0;
+    auto cIt = cardsByPlayer.find(player->iID);
+    if (cIt != cardsByPlayer.end()) {
+        for (const auto& kv : cIt->second) if (kv.second.unlocked) { ++unlockedCards; break; }
+    }
+    if (unlockedCards >= 1) mask |= (1 << 4);                                     // 2005 Tread Head
+    auto mIt = earnedMedals.find(player->iID);
+    if (mIt != earnedMedals.end() && mIt->second.size() >= 10) mask |= (1 << 5);  // 2006 Community Legend
+    if (ex.unspokenUnlocked != 0) mask |= (1 << 6);                               // 2007 Unspoken Person
+    return mask;
+}
+
 void sendExtrasState(CNSocket* sock, Player* player) {
     if (!sock || !player) return;
     DecemberExtrasState st;
     std::array<int32_t, 24> bought = {};
+    int specialMask = 0;
     {
         std::lock_guard<std::mutex> lock(dbCrit);
         st = loadExtrasLocked(player->iID);
         loadAccountOfferCountsLocked(player->accountId, bought);
+        specialMask = computeSpecialTitleMaskLocked(player, st);
     }
     const int64_t now = static_cast<int64_t>(std::time(nullptr));
-    int32_t pkt[32] = {};
+    int eventSecsLeft = 0;
+    const int schedIdx = currentScheduledEventIndex(nullptr, &eventSecsLeft);
+    int storeSecs = 0;
+    auto sIt = stallsByPlayer.find(player->iID);
+    if (sIt != stallsByPlayer.end() && sIt->second.expiresAt > now)
+        storeSecs = static_cast<int>(std::min<int64_t>(INT32_MAX, sIt->second.expiresAt - now));
+    int32_t pkt[40] = {};
     pkt[0] = st.points;
     pkt[1] = std::clamp(st.doneToday, 0, 3);
-    pkt[2] = currentLiveEventIndex();
+    pkt[2] = schedIdx;
     pkt[3] = st.eventProg;
     pkt[4] = std::clamp(st.extraBagSlots, 0, 10);
     pkt[5] = static_cast<int32_t>(std::max<int64_t>(0, st.blossomUntil - now));
     pkt[6] = isStoreBlessingActive(player->iID) ? 1 : 0;
     pkt[7] = st.unspokenUnlocked ? 1 : 0;
     for (int i = 0; i < 24; ++i) pkt[8 + i] = bought[i];
+    pkt[32] = player->maxHP;
+    pkt[33] = player->pointDamage;
+    pkt[34] = player->groupDamage;
+    pkt[35] = player->defense;
+    pkt[36] = computePlayerGearScore(player);
+    pkt[37] = specialMask;
+    pkt[38] = storeSecs;
+    pkt[39] = eventSecsLeft;
     sock->sendPacket(pkt, DECEMBER_EXTRAS_STATE, sizeof(pkt));
 }
 
@@ -569,34 +681,50 @@ void sendTitleState(CNSocket* viewer, int playerId, int titleId) {
 }
 
 bool isAllowedSpecialTitle(Player* player, int titleId) {
-    if (titleId < DECEMBER_SPECIAL_TITLE_MIN || titleId > DECEMBER_SPECIAL_TITLE_MAX) return false;
-    if (titleId == 2003) return player && (player->Nanos[42].iID == 42 || player->level >= 6);
-    if (titleId == 2007) return player && loadExtrasLocked(player->iID).unspokenUnlocked != 0;
-    return true;
+    if (titleId < DECEMBER_SPECIAL_TITLE_MIN || titleId > DECEMBER_SPECIAL_TITLE_MAX || !player) return false;
+    const int mask = computeSpecialTitleMaskLocked(player, loadExtrasLocked(player->iID));
+    const int bit = titleId - DECEMBER_SPECIAL_TITLE_MIN;
+    return (mask & (1 << bit)) != 0;
 }
 
 // Each rule has an original sprite ID, book section, counter and offline target.
+// Persists real EarnedAt Unix timestamp in DecemberMedals and evaluates real UTC clock windows (850 Night Owl, 1050 Early Bird)!
 bool updateMedals(Player* p,const DecemberProgress& progress) {
     auto& earned=earnedMedals[p->iID];
     if (!loadedMedals.count(p->iID)) {
         sqlite3_stmt* s=nullptr;
-        if (sqlite3_prepare_v2(db,"SELECT MedalID FROM DecemberMedals WHERE PlayerID=?",-1,&s,nullptr)!=SQLITE_OK) return false;
+        if (sqlite3_prepare_v2(db,"SELECT MedalID,EarnedAt FROM DecemberMedals WHERE PlayerID=?",-1,&s,nullptr)!=SQLITE_OK) return false;
         sqlite3_bind_int(s,1,p->iID);
-        while(sqlite3_step(s)==SQLITE_ROW) earned.insert(sqlite3_column_int(s,0));
+        while(sqlite3_step(s)==SQLITE_ROW) {
+            int mid = sqlite3_column_int(s,0);
+            int64_t ts = sqlite3_column_int64(s,1);
+            earned[mid] = ts > 0 ? ts : 1;
+        }
         sqlite3_finalize(s);
         loadedMedals.insert(p->iID);
     }
     int metrics[]={progress.total[0],progress.total[1],progress.total[2],progress.completed,p->level,0,0,static_cast<int>(collectionsByPlayer[p->iID].size())};
     for(const auto& n:p->Nanos) if(n.iID>0) ++metrics[5];
-    for(int i=0;i<7;++i) if(p->Equip[i].iID>0) {
-        auto item=Items::getItemData(p->Equip[i].iID,p->Equip[i].iType);
-        if(item) metrics[6]+=item->level;
-    }
+    metrics[6] = computePlayerGearScore(p);
+
+    const std::time_t nowTs = std::time(nullptr);
+    std::tm utc = {};
+#ifdef _WIN32
+    gmtime_s(&utc, &nowTs);
+#else
+    gmtime_r(&nowTs, &utc);
+#endif
     bool changed=false;
     for(const auto& rule:medalRules) {
-        if(earned.count(rule[0]) || metrics[rule[2]]<rule[3]) continue;
-        if(writeInts("INSERT OR IGNORE INTO DecemberMedals(PlayerID,MedalID) VALUES(?,?)",{p->iID,rule[0]})) {
-            earned.insert(rule[0]);changed=true;
+        if(earned.count(rule[0])) continue;
+        bool pass = false;
+        if (rule[0] == 850) pass = (utc.tm_hour == 3);                         // Night Owl: 03:00-04:00 UTC
+        else if (rule[0] == 1050) pass = (utc.tm_hour >= 6 && utc.tm_hour < 8); // Early Bird: 06:00-08:00 UTC
+        else pass = (metrics[rule[2]] >= rule[3]);
+        if (!pass) continue;
+        if(writeInts("INSERT OR IGNORE INTO DecemberMedals(PlayerID,MedalID,EarnedAt) VALUES(?,?,?)",{p->iID,rule[0],static_cast<int64_t>(nowTs)})) {
+            earned[rule[0]] = static_cast<int64_t>(nowTs);
+            changed=true;
         }
     }
     return changed;
@@ -611,7 +739,7 @@ void decemberState(CNSocket* sock, Activity activity = Activity::none, int selec
     if (!player) return;
     const auto now = std::time(nullptr);
     const int hour = static_cast<int>(now / 3600);
-    const int index = ((hour % 7) + 7) % 7;
+    const int index = currentScheduledEventIndex();
     const int* goal = goals[index];
     DecemberProgress s;
     std::vector<int32_t> medalPacket;
@@ -665,7 +793,12 @@ void decemberState(CNSocket* sock, Activity activity = Activity::none, int selec
         if (newMedal || activity==Activity::none) {
             for (const auto& rule:medalRules) {
                 medalPacket.insert(medalPacket.end(),rule.begin(),rule.end());
-                medalPacket.push_back(medals.count(rule[0])?1:0);
+                auto mit = medals.find(rule[0]);
+                int32_t tsVal = 0;
+                if (mit != medals.end()) {
+                    tsVal = mit->second > 1 ? static_cast<int32_t>(std::min<int64_t>(INT32_MAX, mit->second)) : 1;
+                }
+                medalPacket.push_back(tsVal);
             }
         }
         if ((selection==0 || medals.count(selection) || isAllowedSpecialTitle(player, selection)) && selection != s.title) {
@@ -696,20 +829,15 @@ void decemberAction(CNSocket* sock, CNPacketData* data) {
     if (selection >= -1 && selection <= DECEMBER_SPECIAL_TITLE_MAX) decemberState(sock, Activity::none, selection);
 }
 
-void decemberEventProgress(CNSocket* sock, CNPacketData* data) {
-    if (data->size != sizeof(int32_t)) return;
-    Player* player = PlayerManager::getPlayer(sock);
-    if (!player) return;
-    int32_t packed = 0;
-    std::memcpy(&packed, data->buf, sizeof(packed));
-    const int eventId = (packed >> 16) & 0xFF;
-    const int delta = std::clamp(packed & 0xFFFF, 0, 5000);
-    if (eventId < 0 || eventId >= 7) return;
+void advanceTimedEvent(CNSocket* sock, Player* player, int eventId, int delta, bool silentStep = false) {
+    if (!sock || !player || eventId < 0 || eventId >= 7) return;
     const auto& spec = TIMED_EVENT_SPECS[eventId];
     if (player->level < spec.minLv) {
-        Chat::sendServerMessage(sock, std::string(spec.name) + " requires Level " + std::to_string(spec.minLv) + "+.");
+        if (!silentStep)
+            Chat::sendServerMessage(sock, std::string(spec.name) + " requires Level " + std::to_string(spec.minLv) + "+.");
         return;
     }
+    trackedEventByPlayer[player->iID] = eventId;
     bool awardedJoin = false;
     bool awardedComplete = false;
     int newProg = 0;
@@ -731,7 +859,6 @@ void decemberEventProgress(CNSocket* sock, CNPacketData* data) {
                     ex.doneToday = std::min(3, ex.doneToday + 1);
                     awardedComplete = true;
                 }
-                // Keep Completed total & achievements aligned without double-awarding points
                 ex.seededCompleted += 1;
                 writeInts("UPDATE DecemberActivities SET Completed=Completed+1 WHERE PlayerID=?;", {player->iID});
             }
@@ -742,9 +869,20 @@ void decemberEventProgress(CNSocket* sock, CNPacketData* data) {
         Chat::sendServerMessage(sock, std::string("[Timed Event] Joined ") + spec.name + " (+" + std::to_string(spec.joinPts) + " points)!");
     if (awardedComplete)
         Chat::sendServerMessage(sock, std::string("[Timed Event] Completed ") + spec.name + " (+" + std::to_string(spec.completePts) + " points)!");
-    else if (delta > 0 && newProg > 0 && newProg < spec.target)
+    else if (!silentStep && delta > 0 && newProg > 0 && newProg < spec.target)
         Chat::sendServerMessage(sock, std::string("[Timed Event] ") + spec.name + " progress: " + std::to_string(newProg) + " / " + std::to_string(spec.target));
     decemberState(sock, Activity::none, -1);
+}
+
+void decemberEventProgress(CNSocket* sock, CNPacketData* data) {
+    if (data->size != sizeof(int32_t)) return;
+    Player* player = PlayerManager::getPlayer(sock);
+    if (!player) return;
+    int32_t packed = 0;
+    std::memcpy(&packed, data->buf, sizeof(packed));
+    const int eventId = (packed >> 16) & 0xFF;
+    const int delta = std::clamp(packed & 0xFFFF, 0, 5000);
+    advanceTimedEvent(sock, player, eventId, delta, false);
 }
 
 bool giveInventoryReward(CNSocket* sock, Player* player, const sItemBase& rewardItem, int npcType);
@@ -2063,7 +2201,7 @@ void RebornFeatures::loadTables(const nlohmann::json& xdt) {
     const auto& attendance = xdt.at("m_pAttendanceTable");
     attendanceOpen = attendance.at("m_iIsOpen") == 1;
     attendanceTitle = attendance.at("m_strTitle");
-    attendanceDescription = attendance.value("m_strDescription", std::string("Log in daily to claim attendance rewards."));
+    attendanceDescription = attendance.value("m_strDesc", attendance.value("m_strDescription", std::string("Log in daily to claim attendance rewards.")));
     const auto& days = attendance.at("m_pAttendanceData");
     if (days.size() != attendanceDays.size())
         throw std::runtime_error("Attendance table exceeds the captured wire layout");
@@ -2073,7 +2211,7 @@ void RebornFeatures::loadTables(const nlohmann::json& xdt) {
         day.iID = row.at("m_iID");
         day.iDay = row.at("m_iDay");
         day.iRare = row.at("m_iIsRare");
-        day.iReqLevel = 1;
+        day.iReqLevel = std::max(1, row.value("m_iReqLevel", 1));
         day.iDayRewardTaros = row.at("m_iRewardTaros");
         day.iDayRewardNano = row.at("m_iRewardNano");
         day.iDayRewardItem = {row.at("m_iRewardItemType"), row.at("m_iRewardItemID"),
@@ -2111,9 +2249,35 @@ std::array<int, 4> RebornFeatures::statBonuses(Player* player) {
     if (isStoreBlessingActive(player->iID))
         bonuses[3] += 50;
     // Blossom's Strategic Energy (+10 Defense while active)
-    if (loadExtrasCopy(player->iID).blossomUntil > static_cast<int64_t>(std::time(nullptr)))
+    DecemberExtrasState ex = loadExtrasCopy(player->iID);
+    if (ex.blossomUntil > static_cast<int64_t>(std::time(nullptr)))
         bonuses[2] += 10;
+    // Real TOTAL TITLE BONUS stat application (Point Damage + Defense from owned medals & special titles!)
+    {
+        std::lock_guard<std::mutex> lock(dbCrit);
+        auto mIt = earnedMedals.find(player->iID);
+        if (mIt != earnedMedals.end()) {
+            if (mIt->second.count(211)) bonuses[0] += 2; // Point Damage +2
+            if (mIt->second.count(530)) bonuses[2] += 3; // Defense +3
+        }
+        if (ex.unspokenUnlocked) bonuses[2] += 5;        // Unspoken Person: Defense +5
+    }
     return bonuses;
+}
+
+int RebornFeatures::titleHealthRegenBonus(Player* player) {
+    if (!player) return 0;
+    int bonus = 0;
+    std::lock_guard<std::mutex> lock(dbCrit);
+    auto mIt = earnedMedals.find(player->iID);
+    if (mIt != earnedMedals.end()) {
+        if (mIt->second.count(10))  bonus += 5;
+        if (mIt->second.count(403)) bonus += 5;
+        if (mIt->second.count(200)) bonus += 3;
+        if (mIt->second.count(850)) bonus += 4;
+    }
+    if (player->level >= 4) bonus += 2; // 2001 DexLabs Explorer: Health Regen +2
+    return bonus;
 }
 
 void RebornFeatures::openDatabase() {
@@ -2179,10 +2343,42 @@ void RebornFeatures::openDatabase() {
         sqlite3_free(error);
         exit(1);
     }
-    // Ensure legacy settings table has BlockBuddyWarp.
+    // Ensure legacy settings table has BlockBuddyWarp & DecemberMedals has EarnedAt timestamp.
     sqlite3_exec(db,
         "ALTER TABLE RebornPlayerSettings ADD COLUMN BlockBuddyWarp INTEGER NOT NULL DEFAULT 0;",
         nullptr, nullptr, nullptr);
+    sqlite3_exec(db,
+        "ALTER TABLE DecemberMedals ADD COLUMN EarnedAt INTEGER NOT NULL DEFAULT 0;",
+        nullptr, nullptr, nullptr);
+    // Safe one-time migration shifting legacy Bank slots (>= 62) by +10 to make room for real 60-slot Inventory (slots 12..71)!
+    sqlite3_exec(db,
+        "CREATE TABLE IF NOT EXISTS RebornMeta(Key TEXT PRIMARY KEY,Value TEXT NOT NULL);",
+        nullptr, nullptr, nullptr);
+    bool migrated60 = false;
+    {
+        sqlite3_stmt* q = nullptr;
+        if (sqlite3_prepare_v2(db, "SELECT Value FROM RebornMeta WHERE Key='bag_slots_v60';", -1, &q, nullptr) == SQLITE_OK) {
+            migrated60 = (sqlite3_step(q) == SQLITE_ROW);
+            sqlite3_finalize(q);
+        }
+    }
+    if (!migrated60) {
+        const char* migSql =
+            "BEGIN IMMEDIATE;"
+            "UPDATE Inventory SET Slot=-(Slot+10) WHERE Slot>=62;"
+            "UPDATE Inventory SET Slot=-Slot WHERE Slot<0;"
+            "UPDATE RebornItemDyes SET SlotNum=-(SlotNum+10) WHERE SlotNum>=62;"
+            "UPDATE RebornItemDyes SET SlotNum=-SlotNum WHERE SlotNum<0;"
+            "UPDATE RebornItemLocks SET SlotNum=-(SlotNum+10) WHERE SlotNum>=62;"
+            "UPDATE RebornItemLocks SET SlotNum=-SlotNum WHERE SlotNum<0;"
+            "INSERT OR REPLACE INTO RebornMeta(Key,Value) VALUES('bag_slots_v60','1');"
+            "COMMIT;";
+        if (sqlite3_exec(db, migSql, nullptr, nullptr, &error) != SQLITE_OK) {
+            std::cerr << "[WARN] bag_slots_v60 migration skipped: " << (error ? error : "") << std::endl;
+            if (error) { sqlite3_free(error); error = nullptr; }
+            sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
+        }
+    }
     loadPersistedStalls();
 }
 
@@ -2928,6 +3124,33 @@ void RebornFeatures::sendDyeLook(CNSocket* viewer, Player* player) {
     if (titleId > 0) sendTitleState(viewer, player->iID, titleId);
 }
 
+void checkBuffExpiries(CNServer*, time_t) {
+    const int64_t now = static_cast<int64_t>(std::time(nullptr));
+    for (auto& pair : PlayerManager::players) {
+        CNSocket* sock = pair.first;
+        Player* player = pair.second;
+        if (!sock || !player || !player->initialLoadDone) continue;
+        const bool blossomOn = loadExtrasCopy(player->iID).blossomUntil > now;
+        const bool storeOn = isStoreBlessingActive(player->iID);
+        const int mask = (blossomOn ? 1 : 0) | (storeOn ? 2 : 0);
+        auto it = lastBuffMaskByPlayer.find(player->iID);
+        if (it == lastBuffMaskByPlayer.end()) {
+            lastBuffMaskByPlayer[player->iID] = mask;
+            continue;
+        }
+        if (it->second != mask) {
+            const int prev = it->second;
+            it->second = mask;
+            sendPlayerStats(sock, player);
+            sendExtrasState(sock, player);
+            if ((prev & 1) && !(mask & 1))
+                Chat::sendServerMessage(sock, "Blossom's Strategic Energy has expired.");
+            if ((prev & 2) && !(mask & 2))
+                Chat::sendServerMessage(sock, "Player Store Blessing has expired.");
+        }
+    }
+}
+
 void RebornFeatures::init() {
     std::ifstream medalFile(settings::TDATADIR+"/december-medals.json");
     if (medalFile) medalRules=nlohmann::json::parse(medalFile).get<std::vector<std::array<int,4>>>();
@@ -2966,6 +3189,7 @@ void RebornFeatures::init() {
     CNShardServer::ShardPackets[REQ_STALL_PRICE_HINT] = stallPriceHint;
     REGISTER_SHARD_TIMER(checkpointOnline, 60000);
     REGISTER_SHARD_TIMER(attendanceRollover, 30000);
+    REGISTER_SHARD_TIMER(checkBuffExpiries, 5000);
 }
 
 void RebornFeatures::onInitialLoad(CNSocket* sock) {
@@ -3004,6 +3228,16 @@ void RebornFeatures::onInitialLoad(CNSocket* sock) {
     for (int i = 0; i < 4; i++)
         repeat.aRepeatPeriod[i] = 1;
     sock->sendPacket(&repeat, REP_REPEAT_QUEST_FLAG, sizeof(repeat));
+    // Sync any items stored in expanded bag slots 50..59 (since wire PCLoadData2CL holds slots 0..49)
+    for (int slot = 50; slot < AINVEN_COUNT; ++slot) {
+        if (player->Inven[slot].iID <= 0) continue;
+        INITSTRUCT(sP_FE2CL_REP_PC_GIVE_ITEM_SUCC, resp);
+        resp.eIL = (int)Items::SlotType::INVENTORY;
+        resp.iSlotNum = slot;
+        resp.Item = player->Inven[slot];
+        auto wireGive = Reborn::toWire(resp);
+        sock->sendPacket(&wireGive, P_FE2CL_REP_PC_GIVE_ITEM_SUCC, sizeof(wireGive));
+    }
     sendTitleState(sock, player->iID, loadPlayerTitle(player->iID));
     sendExtrasState(sock, player);
 }
@@ -3012,11 +3246,25 @@ void RebornFeatures::onDecemberPower(CNSocket* sock) { decemberState(sock, Activ
 void RebornFeatures::onDecemberMission(CNSocket* sock) { decemberState(sock, Activity::mission); }
 
 void RebornFeatures::onMobKilled(CNSocket* sock, Mob* mob) {
+    Player* killer = PlayerManager::getPlayer(sock);
     if (mob != nullptr && mob->type == 11) {
-        Player* killer = PlayerManager::getPlayer(sock);
         if (killer != nullptr && killer->Nanos[42].iID == 0) {
             if (Nanos::addNano(sock, 42, 0, false)) {
                 Chat::sendServerMessage(sock, "Double Shift complete! You acquired the Frankie Nano.");
+            }
+        }
+    }
+    if (killer != nullptr) {
+        const int activeEv = activeEventForPlayer(killer->iID);
+        if (activeEv == 0) {
+            // Matter Surge: defeating mobs automatically counts toward 40 kills!
+            advanceTimedEvent(sock, killer, 0, 1, true);
+        } else if (activeEv == 5) {
+            // Lab Lockdown: every 3 mob defeats clears a wave (8 waves total)!
+            static std::unordered_map<int, int> waveKills;
+            if (++waveKills[killer->iID] >= 3) {
+                waveKills[killer->iID] = 0;
+                advanceTimedEvent(sock, killer, 5, 1, false);
             }
         }
     }
@@ -3060,9 +3308,54 @@ int RebornFeatures::getHideFlags(Player* player) {
     return settingsByPlayer[player->iID].hideFlags;
 }
 
+void RebornFeatures::onMobDamaged(CNSocket* sock, Mob* mob, int damage) {
+    if (!sock || !mob || damage <= 0) return;
+    Player* player = PlayerManager::getPlayer(sock);
+    if (!player) return;
+    if (activeEventForPlayer(player->iID) == 2) {
+        // Colossus Alert: real combat damage advances the 4,000 personal damage goal!
+        advanceTimedEvent(sock, player, 2, std::min(damage, 2000), true);
+    }
+}
+
+void RebornFeatures::onRaceCompleted(CNSocket* sock, Player* player, int podsCollected, int maxPods) {
+    if (!sock || !player) return;
+    if (activeEventForPlayer(player->iID) == 6 && maxPods > 0 && podsCollected * 2 >= maxPods) {
+        // Overdrive Sprint: finishing an IZ race with >=50% pods completes the event!
+        advanceTimedEvent(sock, player, 6, 1, false);
+    }
+}
+
+void RebornFeatures::refreshPlayerStats(CNSocket* sock, Player* player) {
+    if (!sock || !player) return;
+    sendPlayerStats(sock, player);
+    sendExtrasState(sock, player);
+}
+
+bool RebornFeatures::reopenPlayerStore(CNSocket* sock) {
+    Player* player = PlayerManager::getPlayer(sock);
+    if (!player || player->isTrading) return false;
+    auto found = stallsByPlayer.find(player->iID);
+    const int64_t now = static_cast<int64_t>(std::time(nullptr));
+    if (found == stallsByPlayer.end() || found->second.expiresAt <= now)
+        return false;
+    StallState staged = found->second;
+    staged.open = true;
+    if (!Database::updatePlayers({}, [&] { return writeStall(player->iID, staged); }))
+        return false;
+    found->second = std::move(staged);
+    sendStallInfo(sock, player, found->second, true);
+    sendPlayerStats(sock, player);
+    sendExtrasState(sock, player);
+    Chat::sendServerMessage(sock, "Reopened your active Player Store without consuming a new opener!");
+    return true;
+}
+
 bool RebornFeatures::isInventorySlotLocked(Player* player, int slot) {
     if (player == nullptr || slot < 0 || slot >= AINVEN_COUNT)
         return false;
+    if (slot >= 50 && slot >= 50 + extraBagSlots(player))
+        return true;
     loadInventoryState(player->iID);
     return locksByPlayer[player->iID].count(slot + AEQUIP_COUNT) != 0;
 }
@@ -3363,7 +3656,7 @@ double RebornFeatures::mobFMMultiplier(Player* player) {
     loadTimedState(player->iID);
     double m = boostsByPlayer[player->iID].mobUntil > (int64_t)std::time(nullptr) ? 1.25 : 1.0;
     if (isStoreBlessingActive(player->iID)) m *= 1.25;
-    if (currentLiveEventIndex() == 0) m *= 1.50; // Matter Surge: 150% normal Fusion Matter!
+    if (activeEventForPlayer(player->iID) == 0) m *= 1.50; // Matter Surge: 150% normal Fusion Matter!
     return m;
 }
 
@@ -3390,7 +3683,7 @@ double RebornFeatures::raceCoinMultiplier(Player* player) {
         return 1.0;
     loadTimedState(player->iID);
     double m = boostsByPlayer[player->iID].raceUntil > (int64_t)std::time(nullptr) ? 1.2 : 1.0;
-    if (currentLiveEventIndex() == 6) m *= 2.0; // Overdrive Sprint: 200% normal Race Coins!
+    if (activeEventForPlayer(player->iID) == 6) m *= 2.0; // Overdrive Sprint: 200% normal Race Coins!
     return m;
 }
 
@@ -3613,6 +3906,8 @@ void RebornFeatures::onDisconnect(Player* player) {
     earnedMedals.erase(player->iID);
     activeTitleByPlayer.erase(player->iID);
     extrasByPlayer.erase(player->iID);
+    trackedEventByPlayer.erase(player->iID);
+    lastBuffMaskByPlayer.erase(player->iID);
     auto duel = activePvp.find(player->iID);
     if (duel != activePvp.end()) {
         Player* other = PlayerManager::getPlayerFromID(duel->second);

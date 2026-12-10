@@ -13,6 +13,46 @@ export function pavedLayer(layer, texture) {
   return layer.mode !== 0 || /pav(?:e|ing)|asphalt|concrete|sidewalk|brick|cobble|road|street|metal/i.test(texture?.name || '');
 }
 
+// Persistent Winter Snow toggle (default ON in Past outdoor zones, auto-muted in Future Sector V)
+let winterEnabled = true;
+try {
+  const saved = localStorage.getItem('ffr_winter_snow');
+  if (saved === '0' || saved === 'false') winterEnabled = false;
+} catch {}
+
+let snowAudioCtx = null;
+function playSnowStep() {
+  if (!winterEnabled || typeof window === 'undefined') return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!snowAudioCtx) snowAudioCtx = new AC();
+    if (snowAudioCtx.state === 'suspended') return;
+    const sr = snowAudioCtx.sampleRate;
+    const len = Math.floor(sr * 0.075);
+    const buf = snowAudioCtx.createBuffer(1, len, sr);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      const env = Math.sin((i / len) * Math.PI);
+      ch[i] = (Math.random() * 2 - 1) * env * env * 0.07;
+    }
+    const src = snowAudioCtx.createBufferSource();
+    src.buffer = buf;
+    const filt = snowAudioCtx.createBiquadFilter();
+    filt.type = 'bandpass';
+    filt.frequency.value = 1850 + Math.random() * 550;
+    filt.Q.value = 1.2;
+    src.connect(filt);
+    filt.connect(snowAudioCtx.destination);
+    src.start();
+  } catch {}
+}
+
+function isFutureZone(p) {
+  // Future Sector V & Future tutorial sit in north-east server space (server X > 580000, Y > 580000 -> Three.js x < -580, z > 580)
+  return !!(p && p.x < -580 && p.z > 580);
+}
+
 // The client saved the shaders but not their runtime noise texture. Generate one
 // repeatable field for the GPU and the matching bilinear foot collision sample.
 const size = 64, field = new Uint8Array(size * size * 4);
@@ -45,11 +85,21 @@ function sample(u,v) {
 }
 const ice = [1,.65,.055,.018];
 export function iceAt(x,z) {
+  if (!winterEnabled) return false;
+  if (x < -580 && z > 580) return false;
   const u=x*ice[3],v=z*ice[3];
   return .75*sample(u,v)+.25*sample(u*4.3+.21,v*4.3+.21) >= 1-ice[1];
 }
 const prints = new Float32Array(12*4);
 let uniforms, previousWorld, lastX, lastZ, step = 0, flakes;
+let activeSnowWeight = winterEnabled ? 0.94 : 0.0;
+
+function syncSnowUniforms(val) {
+  activeSnowWeight = val;
+  if (uniforms) uniforms.uSnowAmt.value = val;
+  if (groundUniforms) groundUniforms.uSnowAmt.value = val;
+}
+
 export function winterUniforms(T) {
   if (uniforms) return uniforms;
   const tex = new T.DataTexture(field,size,size,T.RGBAFormat);
@@ -57,7 +107,7 @@ export function winterUniforms(T) {
   tex.magFilter=tex.minFilter=T.LinearFilter;
   tex.needsUpdate=true;
   uniforms={
-    uSnowNoise:{value:tex},uSnowAmt:{value:.94},uSnowP:{value:[.8,.10,.075,.43]},
+    uSnowNoise:{value:tex},uSnowAmt:{value:activeSnowWeight},uSnowP:{value:[.8,.10,.075,.43]},
     uSnowLayer:{value:[.5,.10,.06,.2]},uSnowPave:{value:.86},uSnowColor:{value:[.86,.92,.98]},
     uSnowPlant:{value:[.55,.3,.12]},uIce:{value:ice},uWinterSteps:{value:prints}
   };
@@ -82,8 +132,6 @@ let groundUniforms;
 export function groundSnowUniforms(T) {
   if (!groundUniforms) {
     const base = winterUniforms(T);
-    // Ice collision uses the level-zero texture. Terrain needs mip levels so
-    // distant pixels average the grain over their screen footprint.
     const resolution = size * 4;
     const snow = new Uint8Array(resolution * resolution * 4);
     const height = (x,z) => 0.65*smoothNoise(x,z,8) + 0.25*smoothNoise(x,z,4) + 0.1*smoothNoise(x,z,1);
@@ -101,7 +149,7 @@ export function groundSnowUniforms(T) {
     noise.minFilter = T.LinearMipmapLinearFilter;
     noise.anisotropy = 4;
     noise.needsUpdate = true;
-    groundUniforms = {...base, uSnowNoise:{value:noise}, uSnowPave:{value:0.80},
+    groundUniforms = {...base, uSnowNoise:{value:noise}, uSnowAmt:{value:activeSnowWeight}, uSnowPave:{value:0.80},
       uSnowPlant:{value:[0.55, 0.3, 0.045]}};
   }
   return groundUniforms;
@@ -140,8 +188,10 @@ export function winterTick(world,dt,T) {
   const p=world.player?.position;
   if (!p || !world.map || !world.scene) return;
   const ground=world.map.sampleHeight(-p.x,p.z);
-  if (flakes) flakes.visible=ground!=null;
-  if (ground==null) { lastX=lastZ=undefined;return; }
+  const allowHere = winterEnabled && ground != null && !isFutureZone(p);
+  syncSnowUniforms(allowHere ? 0.94 : 0.0);
+  if (flakes) flakes.visible = allowHere;
+  if (!allowHere) { lastX=lastZ=undefined; return; }
   if (!flakes) {
     const geo=new T.BufferGeometry();
     const locations=Float32Array.from({length:180*3},(_,i)=>(random()-.5)*(i%3===1?18:28));
@@ -164,5 +214,19 @@ export function winterTick(world,dt,T) {
   const dx=(p.x-lastX)/distance,dz=(p.z-lastZ)/distance;
   const side=(step%2?.11:-.11);
   prints.set([p.x+side*dz,p.z-side*dx,Math.atan2(dx,dz),1],(step++%12)*4);
+  if (!world.vehicle?.active) playSnowStep();
   lastX=p.x;lastZ=p.z;
+}
+
+if (typeof window !== 'undefined') {
+  window.FFDecember = Object.assign(window.FFDecember || {}, {
+    setWinterSnow(on) {
+      winterEnabled = !!on;
+      try { localStorage.setItem('ffr_winter_snow', winterEnabled ? '1' : '0'); } catch {}
+      syncSnowUniforms(winterEnabled ? 0.94 : 0.0);
+      if (flakes) flakes.visible = winterEnabled;
+      return winterEnabled;
+    },
+    isWinterSnowEnabled: () => winterEnabled,
+  });
 }

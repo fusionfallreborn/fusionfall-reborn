@@ -1,4 +1,5 @@
-// Reborn ActorSkinCombiner.LinkObjectActive: use the captured rig's wear bones.
+// Reborn ActorSkinCombiner.LinkObjectActive: use the captured rig's wear bones,
+// and cleanly park dual-hand custom gauntlets (weapon + weaponL) when mounted!
 export function setVehicleWeapon(builder, mounted, part) {
   if (!builder) return;
   builder.vehicleWeapon = {mounted, part};
@@ -9,11 +10,34 @@ export function syncVehicleWeapon(builder) {
   const state = builder.vehicleWeapon;
   if (!state || !builder.rig) return;
   const name = (state.part?.mesh?.key || state.part?.mesh?.overlay || '').split('/').pop().replace(/^@/, '').toLowerCase();
-  const sword = /^(sword|melee|weapon_sword|greatsword)/.test(name);
+  const isGauntlet = /gauntlet/.test(name);
+  const sword = /^(sword|melee|weapon_sword|greatsword|stopsign)/.test(name);
   const rocket = /^(bazooka|rocket|thbazooka)/.test(name);
   const rifle = /^(rifle|rifie|pistol|weapon|thrifle|sniper|shotrun|shattergun)/.test(name);
   const wear = builder.rig.byName[sword ? 'Bip01 swordwear01' : rocket || rifle ? 'Bip01 riflewear01' : ''];
+
+  // Park / unpark left-hand dual gauntlet (weaponL) on vehicles
+  for (const lHolder of builder.partObjects('weaponL')) {
+    if (state.mounted) {
+      if (lHolder.userData._vehPrevVis === undefined) lHolder.userData._vehPrevVis = lHolder.visible;
+      lHolder.visible = false;
+    } else if (lHolder.userData._vehPrevVis !== undefined) {
+      lHolder.visible = lHolder.userData._vehPrevVis;
+      delete lHolder.userData._vehPrevVis;
+    }
+  }
+
   for (const holder of builder.partObjects('weapon')) {
+    if (isGauntlet) {
+      if (state.mounted) {
+        if (holder.userData._vehPrevVis === undefined) holder.userData._vehPrevVis = holder.visible;
+        holder.visible = false;
+      } else if (holder.userData._vehPrevVis !== undefined) {
+        holder.visible = holder.userData._vehPrevVis;
+        delete holder.userData._vehPrevVis;
+      }
+      continue;
+    }
     // Skinned attachment meshes stay in the scene; their bones follow the holder.
     if (holder.isSkinnedMesh) continue;
     let rest = holder.userData.vehicleWeaponRest;

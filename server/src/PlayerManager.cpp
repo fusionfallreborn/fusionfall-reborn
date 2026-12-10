@@ -385,8 +385,8 @@ static void enterPlayer(CNSocket* sock, CNPacketData* data) {
     // All twelve slots are visible equipment in the updated Reborn client.
     for (int i = 0; i < AEQUIP_COUNT; i++)
         response.PCLoadData2CL.aEquip[i] = plr->Equip[i];
-    // inventory
-    for (int i = 0; i < AINVEN_COUNT; i++)
+    // inventory (first 50 in PCLoadData2CL; unlocked extra slots 50..59 sync in RebornFeatures::onInitialLoad)
+    for (int i = 0; i < 50; i++)
         response.PCLoadData2CL.aInven[i] = plr->Inven[i];
     // quest inventory
     for (int i = 0; i < AQINVEN_COUNT; i++)

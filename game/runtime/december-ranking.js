@@ -71,7 +71,10 @@ export function bindRanking(c,preview,recipe) {
   });
   c.on(822083897,'DecemberRankLook',data=>{
     if(c!==shard||!table?.isConnected||!selected)return;
-    const p=data.PCStyle;if(!p || (p.szFirstName+' '+p.szLastName).trim()!==caption.textContent.trim())return;
+    const p=data.PCStyle;if(!p)return;
+    const lookName=((p.szFirstName||'')+' '+(p.szLastName||'')).trim();
+    const capName=(caption.textContent||'').trim();
+    if(lookName&&capName&&lookName.toLowerCase()!==capName.toLowerCase())return;
     const equip=data.aEquip.map((i,n)=>({id:i.iID,type:i.iType,opt:i.iOpt,dye:data.aiDyeColors[n]}));
     model?.destroy();
     model=createPreview(portrait,{x:0,y:0,w:300,h:345},{distance:2.12,height:1});
@@ -98,8 +101,10 @@ export function drawRanking(body,close,world) {
   crown=el('img');crown.className='dec-rank-crown';crown.alt='';crown.hidden=true;
   portrait.append(crown);
   caption=el('strong');caption.className='dec-rank-name';
-  inspect=action('Inspect Player',()=>{const target=selected;close();world.inspect?.request(target);});
+  inspect=action('',()=>{const target=selected;close();world.inspect?.request(target);});
   inspect.className='dec-inspect-btn';
+  inspect.setAttribute('aria-label','Inspect Player');
+  inspect.innerHTML='<svg class="dec-inspect-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="10.5" cy="8.7" r="2.1" fill="currentColor"/><path d="M6.8 14.3c.7-1.9 2.1-2.8 3.7-2.8s3 .9 3.7 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 16l4.6 4.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>INSPECT PLAYER</span>';
   inspect.disabled=true;
 
   table=el('div');table.className='dec-rank-table';

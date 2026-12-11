@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "updates": [
+    {
+      "id": "v1.7.0",
+      "version": "v1.7.0",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 11 - V1.7.0",
+      "title": "DECEMBER 11 UPDATE",
+      "subtitle": "Friday, December 11 - Version 1.7.0",
+      "dateCode": "2026.12.11",
+      "new": [
+        "Added the in-game Patch Notes viewer with an archive sidebar, category filters (All, New, Changes, Fixes), session view counter, like toggle, unread badges, and /patchnotes or /updates chat commands.",
+        "Added the 4th Megaphone and Wrench orbital minimap button along the left minimap rim with a glowing gold unread indicator dot."
+      ],
+      "changes": [
+        "Upgraded the minimap orbital dodge animation to December's staggered Hermite cubic smoothstep transition and 0.5-second linear return when Computress opens or closes.",
+        "Packed the new Patch Notes and orbital minimap WebP artwork into packed-icons.ffib (128 lossless WebP entries) with native UI button and screen audio feedback."
+      ],
+      "fixes": [
+        "Exposed FFClient.Audio through runtime startup so Patch Notes and custom December UI panels trigger native UI sound effects without altering the sealed client bundle."
+      ]
+    },
+    {
+      "id": "v1.6.2",
+      "version": "v1.6.2",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 11 - V1.6.2",
+      "title": "V1.6.2 UPDATE",
+      "subtitle": "Friday, December 11 - Player Titles, Regen & Vehicle Speed",
+      "dateCode": "2026.12.11",
+      "new": [],
+      "changes": [
+        "MY TITLES single-clicking now previews a title in SELECTED TITLE without auto-changing your overhead nameplate; click SHOW ON NAME or HIDE FROM NAME (or double-click) to equip or hide it.",
+        "Added real registration-date sorting for SORT: NEWEST, passive bonus clarity in TOTAL TITLE BONUS and SELECTED TITLE, and a LOCKED TITLES separator."
+      ],
+      "fixes": [
+        "Routed passive out-of-combat health regeneration through Player::heal() so Health Regen title bonuses apply to normal out-of-combat ticks as well as healing areas.",
+        "Fixed Hoverboard vs. Vehicle speed math so Hoverboards stack both Vehicle Speed and Hoverboard Speed while scooters, hovercars, and drones receive Vehicle Speed cleanly.",
+        "Loaded persisted SQLite medals on the first login stat pass and synced player stats immediately on medal unlock, Title - Unspoken Person use (+5 Defense), and level-up without relogging.",
+        "Synced client and server title bonus tables 1:1, removing unintended bonuses from no-bonus titles and mapping +1%/+2%/+3% Vehicle Speed to Hovercar Driver I-III."
+      ]
+    },
+    {
+      "id": "v1.6.1",
+      "version": "v1.6.1",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 10 - V1.6.1",
+      "title": "V1.6.1 UPDATE",
+      "subtitle": "Thursday, December 10 - Timed Events & Modal Auto-Fit",
+      "dateCode": "2026.12.10",
+      "new": [],
+      "changes": [
+        "Tightened vertical spacing across Timed Events and Points Exchange so both fit cleanly at 1.00x scale down to 1024x620 viewports.",
+        "Centered #dec-panel modals on the viewport and added proportional viewport auto-fit scaling on open, tab switch, and window resize."
+      ],
+      "fixes": [
+        "Removed the max-height frame clamp that caused the 19:00 and 22:00 Timed Events schedule rows and bottom legend to clip past the lower cyan window border on 1280x740 screens."
+      ]
+    },
+    {
+      "id": "v1.6.0",
+      "version": "v1.6.0",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 10 - V1.6.0",
+      "title": "V1.6.0 UPDATE",
+      "subtitle": "Thursday, December 10 - 15-Module WASM Core, S3TC VRAM & GPU HUD",
+      "dateCode": "2026.12.10",
+      "new": [
+        "Expanded the C++20/WASM SIMD128 core (ffr-core.wasm, 190 exports) to all 15 authoritative game-logic modules with a 3.65x geometric mean speedup across 12 SIMD hot loops.",
+        "Added Direct GPU S3TC texture compression to upload opaque DXT1 textures directly to WebGL2 VRAM, saving 125-181 MB per zone.",
+        "Added Zero-DOM GPU World HUD rendering for overhead Player Store signs, 9-slice chat bubbles with tails, JefferiesPX10 nearest-filtered text, and target/NPC/skill reticles.",
+        "Added the live F10 Engine & Visual Polish panel, persistent IndexedDB Vault caching, camera-synced HRTF 3D spatial audio, and lossless WebP packed icon blob."
+      ],
+      "changes": [
+        "Switched custom modals, buttons, checkboxes, close buttons, sliders, GPU toasts, and the F3 telemetry bar to FusionFall's native FFRGui artwork.",
+        "Expanded itemfit.json to 148 WASM fit rules covering sleeve cuffs, hats, and weapon trails across 91 entries."
+      ],
+      "fixes": [
+        "Fixed a session-resume crash when reloading the browser mid-session."
+      ]
+    },
+    {
+      "id": "v1.5.0",
+      "version": "v1.5.0",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 10 - V1.5.0",
+      "title": "V1.5.0 UPDATE",
+      "subtitle": "Thursday, December 10 - Player Stores, Combat VFX & Snowstep Audio",
+      "dateCode": "2026.12.10",
+      "new": [
+        "Rebuilt December Player Stores with enchanted (+1 to +10), Croc-Pot combined, and dyed gear preservation, MANAGE MY STORE / REOPEN MY STORE, /mystore and /closestore commands, live overhead signs and timers, Sold Items history, and market Price Hints.",
+        "Ported December weapon trails, dual-hand gauntlet SwordTrails, flowing FF_W7 enchant glow (+1 to +10), impact bursts, boss lane orbs, Blossom orb cloud, and dual-channel Effect Colours.",
+        "Added crunching snowstep audio, slope-aligned boot footprints, flickering winter streetlamps, and packed-icons.ffib icon bundling."
+      ],
+      "changes": [
+        "Upgraded analytical SDF/MSDF GPU UI rendering and locked listed bag slots against accidental edits while a Player Store is open."
+      ],
+      "fixes": [
+        "Fixed a slow-load race where characters with a slower initial zone load could falsely display the defeat screen at full HP."
+      ]
+    },
+    {
+      "id": "v1.4.2",
+      "version": "v1.4.2",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 10 - V1.4.2",
+      "title": "V1.4.2 UPDATE",
+      "subtitle": "Thursday, December 10 - December Health Bar & HUD Polish",
+      "dateCode": "2026.12.10",
+      "new": [
+        "Upgraded the top-left PlayerInfo HUD to December's taller health bar with 9 segment tick markers, leading fill glow, and centered two-tone outlined cur / max live HP numbers.",
+        "Added 11 December loading screen tips, VERIFYING / DOWNLOADING / PREPARING phase badges, a weak-connection recovery banner, and the 128x6 shimmering world-streaming bar.",
+        "Added a cyan target portrait loading spinner while 3D mob, NPC, and player portraits warm up, plus native COLOR PARTS and EFFECT COLOURS tabs inside Costume Dye."
+      ],
+      "changes": [
+        "Wired recovered December Timed Events kind icons, battery dialog icons, Guide confirmation portraits, and skill icons.",
+        "Moved desktop potion and boost counters beside Nano pod 1 so they never overlap quickbar slots 8 and 9."
+      ],
+      "fixes": [
+        "Fixed Legendary rarity 5 frames inside Player Inspect and preloaded Legendary frames and item lock art.",
+        "Fixed clipped SHOW filter buttons, bottom-row achievement tooltip direction, selected title contrast, inline inspect Achievements alignment, and Inventory boost/potion label overlap."
+      ]
+    },
+    {
+      "id": "v1.4.1",
+      "version": "v1.4.1",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 10 - V1.4.1",
+      "title": "V1.4.1 UPDATE",
+      "subtitle": "Thursday, December 10 - Sky, Tree & Bloom Post-FX Fix",
+      "dateCode": "2026.12.10",
+      "new": [],
+      "changes": [
+        "Added C-ABI post-process blur, grading, and flare color controls matching Three.js FFGlow per-pass gain and composite math bit-for-bit.",
+        "Restored desktop graphics default bSoftVegetation: true to match the original desktop preset."
+      ],
+      "fixes": [
+        "Eliminated 8-bit quarter-resolution bloom quantization halos that flickered across bright skyboxes, distant mountains, and trees.",
+        "Enabled mipmaps and 4x anisotropic filtering on uSnowNoise and added grain-free propFoliageCover to eliminate distance shimmer on foliage and canopies."
+      ]
+    },
+    {
+      "id": "v1.4.0",
+      "version": "v1.4.0",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 10 - V1.4.0",
+      "title": "V1.4.0 UPDATE",
+      "subtitle": "Thursday, December 10 - 14-Unit WASM Engine, Retina Cursors & Clickable HUD",
+      "dateCode": "2026.12.10",
+      "new": [
+        "Expanded the C++20/WASM SIMD128 engine to 14 units including Direct HAL Bloom/Kawase/Lens-Flare post-FX, SIMD128 packed quaternion unpacking, zero-GC binary packet crypto and ring-buffer framing, and a 512-node retained GPU UI tree.",
+        "Installed all 10 recovered December retina hardware cursors (normal, click, drag, inspect, rotation at 1x and 2x) with 6-level priority resolution and live 3D entity hover picking.",
+        "Added clickable HUD Quick Slots (with Quickslot Vehicles and drag-and-drop), clickable Desktop Nano Wheel, clickable Minimap, native Buff Bar hover tooltips, clickable Target Player context menu, and per-item custom notes.",
+        "Wired all 28 unused December Medal Book MKFX hover stamps and celebration VFX sprites plus Hovercar Driver I-III medals."
+      ],
+      "changes": [
+        "Added recovered December GLSL helpers (hair root tone, faulty lamp flicker, fusion infusion, snow footprints) and preserved September's higher-resolution CharTexture."
+      ],
+      "fixes": [
+        "Fixed all 6 quick-slot click and pointer-lock propagation bugs across gameplay and Menu Mode."
+      ]
+    },
+    {
+      "id": "v1.3.0",
+      "version": "v1.3.0",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 10 - V1.3.0",
+      "title": "V1.3.0 UPDATE",
+      "subtitle": "Thursday, December 10 - Hybrid WASM SIMD128 Core & GPU UI Compositor",
+      "dateCode": "2026.12.10",
+      "new": [
+        "Introduced the clean-room C++20/WASM SIMD128 core (ffr-core.wasm) and single-canvas 9-mode analytical GPU UI compositor with zero-DOM floating combat numbers and F3 live telemetry.",
+        "Added the standalone Windows x64 Win32 + OpenGL 3.3 Core desktop target compiled from the same C++20 engine units.",
+        "Added the full Shiny / Coco Egg runtime with glowing bobbing 3D Golden, Cyan, Vitality, and Fusion Coco Eggs and proximity auto-pickup."
+      ],
+      "changes": [
+        "Unified terrain snow, roof/prop snow, dynamic grass snow, walkable glacier ice (FFSnow::iceAt), and crunching snow footsteps under one single-frame toggle.",
+        "Aligned outline hulls to share base ffFadeOut uniforms with December's 4x4 Bayer half-step dither."
+      ],
+      "fixes": [
+        "Fixed phantom Store Blessing buff icons, Buff tooltip persistence, Rarity 5 Legendary framing, 60-slot bag and 200-slot bank Save Inspector indexing, and per-frame GC allocations."
+      ]
+    },
+    {
+      "id": "v1.2.1",
+      "version": "v1.2.1",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 10 - V1.2.1",
+      "title": "V1.2.1 UPDATE",
+      "subtitle": "Thursday, December 10 - Hollow Gauntlet Cuffs & Unowned Nano Book",
+      "dateCode": "2026.12.10",
+      "new": [
+        "Made unowned Lee Kanker (ID 41, SPECIAL NANOS) and Frankie Foster (ID 42, WORLD NANOS) visible in the Nano Book with locked silhouettes, tooltips, and Nano Cards.",
+        "Remodeled all 7 dual-hand gauntlets with true hollow open wrist cuffs and ported December's ffCuff* GLSL sleeve and hand tucking shader."
+      ],
+      "changes": [
+        "Calibrated male and female bone-aligned glove scales across all 7 gauntlets for cohesive forearm alignment."
+      ],
+      "fixes": [
+        "Removed stale Lee Kanker 404 fallback paths in nanoprops.json and widened .ff-nano-caption so SPECIAL renders unclipped."
+      ]
+    },
+    {
+      "id": "v1.2.0",
+      "version": "v1.2.0",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 10 - V1.2.0",
+      "title": "V1.2.0 UPDATE",
+      "subtitle": "Thursday, December 10 - HD Gauntlets, 60-Slot Bags & Server-Synced Events",
+      "dateCode": "2026.12.10",
+      "new": [
+        "Rebuilt 0:730 Singularity Smashers and 0:728 Blue Electric Gauntlets with 1024x1024 comic-inked textures, volumetric lightning arcs, orbiting singularity spheres, Boxer Guard, and 3-hit punch combo VFX.",
+        "Expanded player inventory end-to-end from 50 to 60 slots with automatic SQLite migration preserving legacy Bank slots.",
+        "Wired server-synced Timed Event progress packets (0x1300D306 / 0x3100D306), 3D field collectibles, World Map beacons, server Title Bonuses, and the inline 4th ACHIEVEMENTS tab inside Player Inspect."
+      ],
+      "changes": [
+        "Ported December ffFadeOut 4x4 Bayer screen-door equip transitions, desktop graphics defaults, movement constants, and 11 December NPC placements."
+      ],
+      "fixes": [
+        "Fixed client/server level requirement mismatches that prevented Lv 4-23 characters from equipping gauntlets.",
+        "Fixed minimap zoom buttons, Daily Bonus XDT descriptions, Character Sheet EQUIP label clipping, and Stop Sign Smasher mesh packing."
+      ]
+    },
+    {
+      "id": "v1.1.2",
+      "version": "v1.1.2",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 09 - V1.1.2",
+      "title": "V1.1.2 UPDATE",
+      "subtitle": "Wednesday, December 9 - Frankie Nano Redesign & Launcher Reliability",
+      "dateCode": "2026.12.09",
+      "new": [],
+      "changes": [
+        "Redesigned Frankie Foster Nano (ID 42) ears and authentic 3-piece metallic silver helix stud and parallel ear cuffs across front, 3/4, side, and pedestal views."
+      ],
+      "fixes": [
+        "Hardened launcher boot and shutdown reliability with per-install Electron profile locking, HTTP keep-alive teardown, and a clean exit failsafe."
+      ]
+    },
+    {
+      "id": "v1.1.1",
+      "version": "v1.1.1",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 09 - V1.1.1",
+      "title": "V1.1.1 UPDATE",
+      "subtitle": "Wednesday, December 9 - Full December Restoration",
+      "dateCode": "2026.12.09",
+      "new": [
+        "Added sculpted and 32-clip rigged Frankie Foster Nano (ID 42) with all three original Blastons powers (NOT IN MY HOUSE!, COMING THROUGH!, CLEAN SWEEP).",
+        "Added 5 sculpted dual-hand December gauntlets, all 7 UTC Timed Events with the 24-item 3-page Points Exchange, and 10 functional December consumables.",
+        "Added the Active Buff Bar, 247-medal Achievements Book, My Titles sidebar with overhead colored titles, and DexLabs 3D Leaderboard."
+      ],
+      "changes": [
+        "Improved ground snow filtering to preserve terrain and paving detail across distance and indexed all 4,689 recovered December packages."
+      ],
+      "fixes": []
+    },
+    {
+      "id": "v1.1.0",
+      "version": "v1.1.0",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 09 - V1.1.0",
+      "title": "V1.1.0 UPDATE",
+      "subtitle": "Wednesday, December 9 - December Restoration Foundation",
+      "dateCode": "2026.12.09",
+      "new": [
+        "Introduced the playable localhost December restoration branch with Medal Book, player titles, DexLabs rankings, hourly events, winter environment, Monster Cards, and captured December packages."
+      ],
+      "changes": [],
+      "fixes": [
+        "Restored saved extended Nano slots after the initial login snapshot."
+      ]
+    },
+    {
+      "id": "v1.0.1",
+      "version": "v1.0.1",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 08 - V1.0.1",
+      "title": "V1.0.1 UPDATE",
+      "subtitle": "Tuesday, December 8 - Classic ~ Skip Tutorial & Skip Future",
+      "dateCode": "2026.12.08",
+      "new": [
+        "Added the classic FusionFall ~ (Backquote) Skip Tutorial and Skip Future dialog rendered with native systemDialogBox.png 9-slice art and UI sound effects.",
+        "Added server-side Skip Future packet handling (0x130002B1 / 0x310002B1) with atomic SQLite updates and allowskipfuture configuration toggle."
+      ],
+      "changes": [],
+      "fixes": [
+        "Allowed Level 4+ Future overworld players to summon Dexter's Time Lab remotely via the minimap Time Machine button."
+      ]
+    },
+    {
+      "id": "v1.0.0",
+      "version": "v1.0.0",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 08 - V1.0.0",
+      "title": "V1.0.0 UPDATE",
+      "subtitle": "Tuesday, December 8 - Initial Public Release",
+      "dateCode": "2026.12.08",
+      "new": [
+        "Launched the standalone Windows x64 Electron Desktop Launcher with bundled C++17 OpenFusion Reborn server, loopback WebSocket gateway, and live Save Data Inspector.",
+        "Unlocked Levels 1-36 (Future and Past), 296 warps, 42 Nanos, 138 instances, 229 synced Monster Cards, and all 393 original UnityWeb bundles."
+      ],
+      "changes": [
+        "Optimized Electron memory, trimmed unused Chromium locale packs (~35 MB saved), and added ETag / 304 Not Modified bundle caching."
+      ],
+      "fixes": [
+        "Deduplicated clean-patches.json ToonMaterial shader ops, restored the TOON OUTLINE graphics row, and restored WASM LZMA Web Worker bundle decompression."
+      ]
+    }
+  ]
+}

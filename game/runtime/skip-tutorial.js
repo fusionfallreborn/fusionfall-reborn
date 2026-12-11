@@ -843,6 +843,8 @@ function handleGlobalKeyDown(e) {
 
 export function installSkipTutorial(deps) {
   state.deps = deps || state.deps;
+  const ff = deps?.FFClient || (typeof window !== 'undefined' ? window.FFClient : null);
+  if (deps?.Audio && ff && !ff.Audio) ff.Audio = deps.Audio;
   if (state.installed) return;
   state.installed = true;
   setGlobalOpenFlag(false);

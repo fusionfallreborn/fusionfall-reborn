@@ -3,11 +3,13 @@ import {drawMedals,drawTitles,setMedals,resetMedals,hideTooltip,titleOf,titleSty
 import {drawRanking,bindRanking,clearRanking} from './december-ranking.js';
 import {syncLockedBagSlots,updateLiveServerStats} from './december-polish.js';
 import {attachDecemberHudPlus,detachDecemberHudPlus,reopenStore} from './december-hud-plus.js';
+import {renderPatchNotes,getUnreadCount,getUnreadBannerText,onPatchNotesUnreadChange,playPatchNotesButton,playPatchNotesScreen,patchNotesApi} from './december-patch-notes.js';
 
 // December Timed Events & 3-Page 24-Item Points Exchange, Item Detail Popups,
 // Active Buff Icons (Player Store Blessing + Blossom's Strategic Energy),
 // Live Event Field Tracker (0x1300D306 / 0x3100D306), Medal Book, My Titles,
-// DexLabs Leaderboard, 3D Overhead Titles (0x3100D304), and Minimap 3-Icon Orbit!
+// DexLabs Leaderboard, Patch Notes Viewer, 3D Overhead Titles (0x3100D304),
+// and Minimap 4-Icon Orbit!
 
 const TIMED_EVENTS = [
   {
@@ -168,11 +170,13 @@ let shard, state, lastUpdate = 0, lastRequest = 0, activeWorld, tab = 'Events';
 let eventSubTab = 'events'; // 'events' | 'exchange'
 let selectedEventId = -1;
 let exchangePage = 0;
-let launcher, btnAct, btnTrophy, titleBadge, panel, body, tabs, timer, utcClockEl;
+let launcher, btnAct, btnTrophy, btnPatchNotes, pnUnreadDot, pnUnreadBanner, titleBadge, panel, body, tabs, timer, utcClockEl;
 let itemPopupEl = null, buffBarEl = null, buffTipEl = null, eventHudEl = null;
 let inspectId = 0, inspectMedals = null;
 const playerTitles = new Map();
-let orbitT = 0, orbitLastTs = 0;
+let orbitP = 0, orbitLastTs = 0;
+let orbitCurX = [null, null, null, null];
+let orbitLastCommBottomOffset = 82, orbitLastCommRightOffset = -118;
 
 // Authoritative server extras state (0x3100D306 - 160 bytes)
 let extras = {
@@ -280,6 +284,16 @@ function isCommunicatorOpen(w) {
 
 let lastOrbitKey = '';
 
+function syncPatchNotesUnreadUi() {
+  const unread = getUnreadCount();
+  if (pnUnreadDot) pnUnreadDot.hidden = unread <= 0;
+  if (pnUnreadBanner) {
+    const show = !!(panel?.open && panel.dataset.view === 'patchnotes' && unread > 0);
+    pnUnreadBanner.hidden = !show;
+    if (show) pnUnreadBanner.textContent = getUnreadBannerText();
+  }
+}
+
 function stepMinimapOrbit(w) {
   const stage = w?.activities?.stage?.el;
   const attendance = w?.activities?.content?.AttendanceEvent?.el;
@@ -289,7 +303,7 @@ function stepMinimapOrbit(w) {
   if (hide) return;
 
   // Keep the Daily Bonus Calendar button ALWAYS visible & clickable along the minimap rim
-  // (even after claiming today's bonus so the 3-icon arc never develops a missing top gap!)
+  // (even after claiming today's bonus so the 4-icon arc never develops a missing top gap!)
   if (attendance.style.display === 'none') attendance.style.display = '';
   if (attendance.style.visibility === 'hidden') attendance.style.visibility = '';
   if (!attendance.dataset.decOrbitBound) {
@@ -306,18 +320,32 @@ function stepMinimapOrbit(w) {
     });
   }
 
+  if (pnUnreadDot) pnUnreadDot.hidden = getUnreadCount() <= 0;
+
   const now = performance.now();
-  const dt = orbitLastTs ? Math.min(0.05, (now - orbitLastTs) / 1000) : 0.016;
+  const dt = orbitLastTs ? Math.min(0.25, Math.max(0.001, (now - orbitLastTs) / 1000)) : 0.016;
   orbitLastTs = now;
 
+  // Authentic December native-core.wasm func #8538 orbital dodge math:
+  // - On open (target >= orbitP): orbitP tracks push/62 directly
+  // - On close (target < orbitP): 0.5s linear return (orbitP -= dt * 2.0)
   const commOpen = isCommunicatorOpen(w);
   const menuOpen = !!(w.nanoMenu?.bViewMenu);
   const trkEl = document.querySelector('.hud > .trk');
   if (trkEl) trkEl.style.visibility = menuOpen ? 'hidden' : '';
-  const targetT = commOpen ? 1 : 0;
-  if (orbitT !== targetT) {
-    orbitT += (targetT - orbitT) * Math.min(1, dt * 7.8);
-    if (Math.abs(targetT - orbitT) < 0.004) orbitT = targetT;
+
+  const rawPush = (commOpen && typeof w?.nanoMessage?.pushDown === 'function')
+    ? Math.max(0, Number(w.nanoMessage.pushDown()) || 0)
+    : 0;
+  const hasRealSlideIn = typeof w?.nanoMessage?.newTime === 'number' && w.nanoMessage.newTime > 0;
+  const push = commOpen
+    ? (rawPush > 0 ? rawPush : (hasRealSlideIn ? 0 : (Array.isArray(w?.nanoMessage?.list) && w.nanoMessage.list.length > 0 ? 62 : 0)))
+    : 0;
+  const target = Math.min(1, Math.max(0, push / 62));
+  if (target >= orbitP) {
+    orbitP = target;
+  } else {
+    orbitP = Math.max(target, orbitP - dt * 2.0);
   }
 
   // Measure the LIVE minimap bezel circle AND NPC Comms box directly in stage's local coordinate system!
@@ -334,19 +362,29 @@ function stepMinimapOrbit(w) {
     if (mr.width > 40) {
       cx = (mr.left + mr.width * 0.5 - sr.left) / scale;
       cy = (mr.top + mr.height * 0.5 - sr.top) / scale;
-      radius = Math.max(96, Math.min(114, (Math.min(mr.width, mr.height) * 0.5) / scale + 14));
+      radius = Math.max(106, Math.min(122, (Math.min(mr.width, mr.height) * 0.5) / scale + 22));
       commRight = (mr.left - sr.left) / scale - 10;
     }
   }
-  const commEl = document.querySelector('.hud > .nmsg, .hud > .nanocom, .hud > .nm-msg');
-  if (commEl && commOpen && sr.width > 10) {
-    const cr = commEl.getBoundingClientRect();
-    if (cr.width > 40 && cr.height > 20) {
-      commBottom = (cr.bottom - sr.top) / scale + 6;
-      commRight = Math.min(commRight, (cr.right - sr.left) / scale - 6);
+  const commEl = document.querySelector('.hud > .nmsg .nmsg-plate')
+    || document.querySelector('.hud > .nmsg, .hud > .nanocom, .hud > .nm-msg');
+  if (commOpen) {
+    if (commEl && sr.width > 10) {
+      const cr = commEl.getBoundingClientRect();
+      if (cr.width > 40 && cr.height > 20) {
+        commBottom = (cr.bottom - sr.top) / scale + 8;
+        commRight = Math.min(commRight, (cr.right - sr.left) / scale - 6);
+      } else {
+        commBottom = Math.max(82, (rawPush || 62) + 44);
+      }
+    } else {
+      commBottom = Math.max(82, (rawPush || 62) + 44);
     }
-  } else if (commOpen && typeof w?.nanoMessage?.pushDown === 'function') {
-    commBottom = Math.max(82, (w.nanoMessage.pushDown() || 96) + 8);
+    orbitLastCommBottomOffset = commBottom - cy;
+    orbitLastCommRightOffset = commRight - cx;
+  } else if (orbitP > 0) {
+    commBottom = cy + orbitLastCommBottomOffset;
+    commRight = cx + orbitLastCommRightOffset;
   }
 
   // Highlight Timed Events Siren when a scheduled event is live OR actively tracked
@@ -354,39 +392,64 @@ function stepMinimapOrbit(w) {
   const isSchedLive = SCHEDULE_HOURS.includes(nowD.getUTCHours());
   if (btnAct) btnAct.classList.toggle('dec-live-pulse', isSchedLive || trackedEventId >= 0);
 
-  const key = orbitT.toFixed(3) + ':' + Math.round(cx * 2) + ':' + Math.round(cy * 2) + ':' + Math.round(radius) + ':' + Math.round(commBottom);
-  if (key === lastOrbitKey) return;
-  lastOrbitKey = key;
+  const restDegs = [147, 171, 195, 219];
+  const allIcons = [attendance, btnAct, btnTrophy, btnPatchNotes];
+  const visibleIcons = [];
+  for (let i = 0; i < allIcons.length; ++i) {
+    const el = allIcons[i];
+    if (el && !el.hidden && el.style.display !== 'none') visibleIcons.push({ el, idx: i });
+  }
+  const visibleCount = visibleIcons.length;
+  if (!visibleCount) return;
 
-  // Authentic December Minimap 3-Icon Orbit (verified against f_0037.jpg & f_0084.jpg):
-  // - Comms CLOSED (e=0): Vertical arc along the left rim of the minimap (140, 167, 194 deg).
-  // - Comms OPEN   (e=1): Smoothly glides into a clean HORIZONTAL row directly underneath
-  //   the NPC Comms box, left of the minimap (zero overlap with minimap rim or quest tracker!).
-  const e = orbitT < 0.5 ? 4 * orbitT * orbitT * orbitT : 1 - Math.pow(-2 * orbitT + 2, 3) / 2;
-
-  const restDegs = [140, 167, 194];
-  const icons = [attendance, btnAct, btnTrophy];
-  const horizSpacing = 44;
+  const STAGGER = 0.12;
+  const MIN_SPAN = 0.2;
+  const spacing = 44;
+  const xLerp = Math.min(1, dt * 10.0);
+  const lastIdx = visibleCount - 1;
+  const span = Math.max(MIN_SPAN, 1.0 - lastIdx * STAGGER);
   // Clear unread Mail notification icon sitting directly to the left of the minimap rim
   const rowRightX = commRight - 66;
+  const rowY = commBottom;
 
-  for (let i = 0; i < icons.length; ++i) {
-    const el = icons[i];
-    if (!el) continue;
-    const rad0 = (restDegs[i] * Math.PI) / 180;
-    const x0 = cx + Math.cos(rad0) * radius - 19.5;
-    const y0 = cy - Math.sin(rad0) * radius - 18;
-    // Horizontal target row right-to-left or left-to-right (Calendar, Siren, Trophy) underneath Comms
-    const x1 = rowRightX - (2 - i) * horizSpacing;
-    const y1 = commBottom;
-    // Smooth arc-loft midpoint so the icons glide gracefully around the curve
-    const arcLift = Math.sin(Math.PI * e) * 14;
-    const x = x0 + (x1 - x0) * e - arcLift;
-    const y = y0 + (y1 - y0) * e + arcLift * 0.4;
-    const rotDeg = Math.sin(Math.PI * e) * (-14 + i * 5);
-    el.style.left = x.toFixed(1) + 'px';
-    el.style.top = y.toFixed(1) + 'px';
-    el.style.transform = Math.abs(rotDeg) > 0.1 ? `rotate(${rotDeg.toFixed(1)}deg)` : '';
+  let curXSettled = true;
+  for (let slotIdx = 0; slotIdx < visibleCount; ++slotIdx) {
+    const targetX = rowRightX - (lastIdx - slotIdx) * spacing;
+    if (orbitCurX[slotIdx] === null || Math.abs(targetX - orbitCurX[slotIdx]) >= 0.05) {
+      curXSettled = false;
+      break;
+    }
+  }
+  const key = orbitP.toFixed(4) + ':' + visibleCount + ':' + Math.round(cx * 2) + ':' + Math.round(cy * 2)
+    + ':' + Math.round(radius) + ':' + Math.round(rowY * 2) + ':' + Math.round(rowRightX * 2);
+  if (curXSettled && (orbitP <= 0.0001 || orbitP >= 0.9999) && key === lastOrbitKey) return;
+  lastOrbitKey = (curXSettled && (orbitP <= 0.0001 || orbitP >= 0.9999)) ? key : '';
+
+  // Per-button staggered Hermite cubic smoothstep (func #8538):
+  // Pure smooth linear translation (tx, ty) from (restX, restY) to (curX, rowY)
+  for (let slotIdx = 0; slotIdx < visibleCount; ++slotIdx) {
+    const { el, idx } = visibleIcons[slotIdx];
+    const rad0 = (restDegs[idx] * Math.PI) / 180;
+    const restX = cx + Math.cos(rad0) * radius - 19.5;
+    const restY = cy - Math.sin(rad0) * radius - 18;
+    const targetX = rowRightX - (lastIdx - slotIdx) * spacing;
+
+    let curX = orbitCurX[slotIdx];
+    if (curX === null || !Number.isFinite(curX)) {
+      curX = targetX;
+    } else {
+      curX += (targetX - curX) * xLerp;
+      if (Math.abs(targetX - curX) < 0.05) curX = targetX;
+    }
+    orbitCurX[slotIdx] = curX;
+
+    const u = Math.min(1, Math.max(0, (orbitP - slotIdx * STAGGER) / span));
+    const ease = u * u * (3 - 2 * u);
+    const tx = restX + (curX - restX) * ease;
+    const ty = restY + (rowY - restY) * ease;
+    el.style.left = tx.toFixed(1) + 'px';
+    el.style.top = ty.toFixed(1) + 'px';
+    el.style.transform = '';
   }
 }
 
@@ -417,7 +480,8 @@ export function bindDecemberActivities(connection, createPreview, toRecipe) {
   clearEvent3dObjects();
   hideWorldMapBeacon();
   lastOrbitKey = '';
-  orbitT = 0;
+  orbitP = 0;
+  orbitCurX = [null, null, null, null];
   extras = {
     received: false, points: 0, doneToday: 0, liveEventId: 0, eventProg: 0,
     extraBagSlots: 0, blossomUntilMs: 0, storeBlessingActive: false,
@@ -1353,7 +1417,11 @@ function render() {
   const selected = state?.[14] || 0;
   if (titleBadge) titleBadge.textContent = titleOf(selected);
   if (!panel.open) return;
-  const next = tab === 'Leaderboard' ? 'ranking' : tab === 'Achievements' ? 'book' : tab === 'My Titles' ? 'titles' : 'events';
+  const next = tab === 'PatchNotes' ? 'patchnotes'
+    : tab === 'Leaderboard' ? 'ranking'
+    : tab === 'Achievements' ? 'book'
+    : tab === 'My Titles' ? 'titles'
+    : 'events';
   if (next === 'ranking' && panel.dataset.view === next && body.children.length) { fitPanelToViewport(); return; }
   const savedScroll = panel.dataset.view === next ? body.querySelector('.dec-book-grid')?.scrollTop : 0;
   if (panel.dataset.view === 'ranking') clearRanking();
@@ -1361,6 +1429,7 @@ function render() {
   closeExchangeItemPopup();
   panel.dataset.view = next;
   panel.querySelector('h2').textContent = {
+    patchnotes: 'PATCH NOTES',
     ranking: 'DEXLABS LEADERBOARD',
     book: 'ACHIEVEMENTS',
     titles: 'MY TITLES',
@@ -1370,6 +1439,19 @@ function render() {
   body.replaceChildren();
   timer = null;
   utcClockEl = null;
+  syncPatchNotesUnreadUi();
+
+  if (next === 'patchnotes') {
+    renderPatchNotes(body, {
+      onUnreadChange: syncPatchNotesUnreadUi,
+      onLayout: fitPanelToViewport,
+    });
+    syncPatchNotesUnreadUi();
+    fitPanelToViewport();
+    requestAnimationFrame(fitPanelToViewport);
+    return;
+  }
+
   if (!state) { body.append(element('p', 'Waiting for local shard...')); fitPanelToViewport(); return; }
 
   const completedPoints = state[13] | 0;
@@ -1412,15 +1494,25 @@ export function clearInlineInspectMedals() {
 }
 
 export function openDecemberView(view = 'Events', target = 0) {
-  if (!panel || !activeWorld) return;
-  inspectId = Number(target) || 0; inspectMedals = null;
-  if (inspectId === activeWorld.session.playerId) inspectId = 0;
-  tab = view;
-  if (view === 'Events') eventSubTab = 'events';
+  if (!panel) return;
+  const isPatchNotes = String(view || '').toLowerCase() === 'patchnotes';
+  if (!isPatchNotes && !activeWorld) return;
+  inspectId = isPatchNotes ? 0 : (Number(target) || 0);
+  inspectMedals = null;
+  if (!isPatchNotes && activeWorld?.session && inspectId === activeWorld.session.playerId) inspectId = 0;
+  tab = isPatchNotes ? 'PatchNotes' : view;
+  if (tab === 'Events') eventSubTab = 'events';
   document.exitPointerLock?.();
-  if (!panel.open) panel.showModal();
-  render(); request();
-  if (inspectId) shard.send(0x1300D303, 'DecemberActivityAction', { selection: inspectId });
+  const wasOpen = panel.open;
+  if (!wasOpen) {
+    panel.showModal();
+    if (isPatchNotes) playPatchNotesScreen('Open_Screen');
+  }
+  render();
+  if (!isPatchNotes) {
+    request();
+    if (inspectId && shard) shard.send(0x1300D303, 'DecemberActivityAction', { selection: inspectId });
+  }
 }
 
 function updateClock() {
@@ -1460,7 +1552,21 @@ function init() {
   btnTrophy.setAttribute('aria-label', 'DexLabs Leaderboard');
   btnTrophy.onclick = () => openDecemberView('Leaderboard');
 
-  launcher.append(btnAct, btnTrophy);
+  btnPatchNotes = element('button');
+  btnPatchNotes.className = 'dec-orbit-icon dec-patchnotes';
+  btnPatchNotes.title = 'Patch Notes';
+  btnPatchNotes.setAttribute('aria-label', 'Patch Notes');
+  pnUnreadDot = element('span');
+  pnUnreadDot.className = 'dec-pn-dot';
+  pnUnreadDot.setAttribute('aria-hidden', 'true');
+  pnUnreadDot.hidden = true;
+  btnPatchNotes.append(pnUnreadDot);
+  btnPatchNotes.onclick = () => {
+    playPatchNotesButton();
+    openDecemberView('PatchNotes');
+  };
+
+  launcher.append(btnAct, btnTrophy, btnPatchNotes);
 
   buffBarEl = element('div'); buffBarEl.id = 'dec-buff-bar'; buffBarEl.hidden = true;
   eventHudEl = element('div'); eventHudEl.id = 'dec-event-hud'; eventHudEl.hidden = true;
@@ -1468,17 +1574,31 @@ function init() {
   panel = element('dialog'); panel.id = 'dec-panel'; panel.setAttribute('aria-label', 'Activities');
   const header = element('header');
   const titleH2 = element('h2', 'TIMED EVENTS');
+  pnUnreadBanner = element('span');
+  pnUnreadBanner.className = 'dec-pn-unread-banner';
+  pnUnreadBanner.hidden = true;
   tabs = element('nav');
   tabs.hidden = true;
   const close = element('button');
   close.className = 'dec-close-btn';
   close.setAttribute('aria-label', 'Close'); close.title = 'Close';
   close.onclick = () => panel.close();
-  header.append(titleH2, close);
+  header.append(titleH2, pnUnreadBanner, close);
 
   body = element('section');
   panel.append(header, body);
-  panel.addEventListener('close', () => { clearRanking(); hideTooltip(); closeExchangeItemPopup(); panel.dataset.view = ''; panel.style.removeProperty('--dec-panel-scale'); });
+  panel.addEventListener('close', () => {
+    const wasPatchNotes = panel.dataset.view === 'patchnotes';
+    clearRanking();
+    hideTooltip();
+    closeExchangeItemPopup();
+    panel.dataset.view = '';
+    panel.style.removeProperty('--dec-panel-scale');
+    if (pnUnreadBanner) pnUnreadBanner.hidden = true;
+    if (wasPatchNotes) playPatchNotesScreen('Close_Screen');
+  });
+  onPatchNotesUnreadChange(syncPatchNotesUnreadUi);
+  syncPatchNotesUnreadUi();
   window.addEventListener('resize', fitPanelToViewport);
   for (const ev of ['keydown', 'keyup', 'pointerdown', 'pointerup', 'wheel']) {
     panel.addEventListener(ev, e => e.stopPropagation());
@@ -1487,6 +1607,9 @@ function init() {
 
   window.FFDecember = Object.assign(window.FFDecember || {}, {
     openView: openDecemberView,
+    openPatchNotes: () => openDecemberView('PatchNotes'),
+    patchNotes: patchNotesApi,
+    getOrbitState: () => ({ orbitP, orbitCurX: orbitCurX.slice() }),
     renderInlineInspectMedals,
     clearInlineInspectMedals,
     getPlayerTitle,
@@ -1536,7 +1659,7 @@ function init() {
       buffBarEl.hidden = true;
       eventHudEl.hidden = true;
       hideBuffTooltip(true);
-      if (panel.open) panel.close();
+      if (panel.open && panel.dataset.view !== 'patchnotes') panel.close();
       if (activeWorld) detachDecemberHudPlus();
       activeWorld = null; state = null;
       if (titleBadge) { titleBadge.textContent = ''; titleBadge.hidden = true; }
@@ -1548,7 +1671,8 @@ function init() {
       launcher.style.left = '0px';
       launcher.style.top = '0px';
       lastOrbitKey = '';
-      orbitT = 0;
+      orbitP = 0;
+      orbitCurX = [null, null, null, null];
     }
     stepMinimapOrbit(live);
     if (activeWorld !== live) {

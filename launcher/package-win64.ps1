@@ -98,7 +98,7 @@ if (Test-Path $assetsSrc) {
 {
   "name": "fusionfall-reborn-december",
   "productName": "FusionFall Reborn December",
-  "version": "1.6.2",
+  "version": "1.7.0",
   "main": "main.js",
   "private": true
 }

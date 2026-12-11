@@ -1,5 +1,24 @@
 # Changelog
 
+## [v1.7.0] - In-Game Patch Notes Viewer, 4th Orbital Minimap Button & Staggered Orbital Animation
+
+### Added
+- **In-Game `PATCH NOTES` Modal (`game/runtime/december-patch-notes.js`, `game/december/patch-notes.json`, `game/runtime/december-activities.css`):**
+  - Added the full December `PATCH NOTES` viewer inside `#dec-panel[data-view="patchnotes"]` with a month-grouped archive sidebar, active glowing white-to-cyan selection pills, gold unread indicator dots, `N UPDATE(S) NOT READ YET` header banner, 4 equal-width filter tabs (`ALL`, `NEW`, `CHANGES`, `FIXES`), a pinned Update Hero Card with session view counter (`patchnotes_eye.webp`) and interactive Like heart pill (`patchnotes_heart_idle.webp` / glowing white-cyan pink `patchnotes_heart_liked.webp`), categorized `NEW` / `CHANGES` / `FIXES` header bars with colored diamond bullets, authentic FusionFall cyan scrollbars, `< PREV` / `NEXT >` navigation, `MARK ALL READ`, and `localStorage` persistence (`ffr.patchNotes.v1`).
+  - Added `/patchnotes` and `/updates` local chat slash commands (`game/runtime/local-commands.js`) and `window.FFDecember.openPatchNotes()` / `window.FFDecember.patchNotes` APIs.
+- **4th Orbital Minimap Button (`game/runtime/december-activities.js`, `game/runtime/december-cursor.js`, `game/december/activities/`):**
+  - Added the Megaphone + Wrench Patch Notes orbital button (`activities_btn_04_n.webp` / `activities_btn_04_h.webp`) along the left minimap rim with a lockstep glowing gold unread dot (`span.dec-pn-dot`) and hardware click cursor support.
+  - Repositioned Future Lv 4+ `.mm-timemachine` cleanly along the lower-left minimap curve so it never overlaps the 4th orbital button.
+
+### Changed
+- **Authentic December Staggered Orbital Dodge Animation (`game/runtime/december-activities.js`):**
+  - Replaced the old arc-lift/rotation orbit with December's exact `native-core.wasm` `func #8538` math: direct `pushDown() / 62` tracking on Computress open, `0.5s` linear return (`dt * 2.0`) on close, `44px` horizontal row packing underneath Computress, and per-button staggered Hermite cubic smoothstep (`STAGGER = 0.12`, `MIN_SPAN = 0.2`, `xLerp = min(1, dt * 10.0)`) with pure linear `(tx, ty)` translation.
+- **Packed Lossless WebP Icon Blob (`game/december/packed-icons.ffib`, `game/runtime/packed-icon-blob.js`):**
+  - Packed all 5 new Patch Notes and orbital button WebP icons into `packed-icons.ffib` (`128` lossless WebP entries, `-38.3%`) and bumped `BLOB_VAULT_KEY` to `ffib:packed-icons-v3-webp`.
+
+### Fixed
+- **Runtime UI Audio Access (`game/runtime/skip-tutorial.js`):** Exposed `FFClient.Audio` during runtime initialization without touching `game/play/reborn-client.js` or `tools/patches/clean-patches.json`, enabling native `button()`, `Open_Screen`, and `Close_Screen` audio feedback across Patch Notes interactions.
+
 ## [v1.6.2] - Player Titles Stat Bonuses, Regen, Vehicle Speed & MY TITLES Polish
 
 ### Fixed

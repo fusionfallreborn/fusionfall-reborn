@@ -9,7 +9,7 @@ import { blobLookupWasm } from './wasm-engine.js';
 import { packVaultGet, packVaultPut } from './december-vault.js';
 
 const BLOB_URL = new URL('../december/packed-icons.ffib', import.meta.url).href;
-const BLOB_VAULT_KEY = 'ffib:packed-icons-v2-webp';
+const BLOB_VAULT_KEY = 'ffib:packed-icons-v3-webp';
 const GAME_ROOT_URL = new URL('../', import.meta.url).href;
 const MIME_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 

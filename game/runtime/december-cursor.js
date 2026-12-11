@@ -43,6 +43,8 @@ const CLICKABLE_SELECTOR = [
   '.mm-tap',
   '.dec-act-siren',
   '.dec-trophy',
+  '.dec-patchnotes',
+  '.dec-orbit-icon',
   '.chat-tab',
   '.ff-checkbox',
   '.st-check',

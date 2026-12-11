@@ -3,6 +3,15 @@ export function handleLocalCommand(session, line, codec) {
   const [command, ...args] = line.trim().split(/\s+/);
   const kind = command.toLowerCase();
   const say = text => session?.emitChat('onChat', {id: 0, name: 'System', text, emote: 0, own: false});
+  if (kind === '/patchnotes' || kind === '/updates') {
+    const dec = typeof window !== 'undefined' ? window.FFDecember : null;
+    if (dec && typeof dec.openView === 'function') {
+      dec.openView('PatchNotes');
+    } else {
+      say('Patch Notes are not available right now.');
+    }
+    return true;
+  }
   if (kind === '/mystore') {
     const w = typeof window !== 'undefined' ? window.FFClient?.world : null;
     const pid = session?.playerId | 0;

@@ -113,6 +113,8 @@ const LS_ITEM_NOTES     = 'ffr.itemNotes';
 
 const DEFAULT_EFFECT_STATE = {
   enabled: false,
+  allEffects: true,
+  flowingLight: true,
   preset: 'cyan',
   color: '#26e8ff',
   intensity: 75,
@@ -293,6 +295,8 @@ export function setEffectColors(patch) {
   effectColorState = Object.assign(cur, norm);
   effectColorState.intensity = clamp(Number(effectColorState.intensity) || 0, 0, 100);
   effectColorState.enabled = !!effectColorState.enabled;
+  effectColorState.allEffects = effectColorState.allEffects !== false;
+  effectColorState.flowingLight = effectColorState.flowingLight !== false;
   effectColorState.rainbow = !!effectColorState.rainbow;
   writeJson(LS_EFFECT_COLORS, effectColorState);
   applyEffectColorsNow();
@@ -327,11 +331,39 @@ function saveQuickVehicles(map) {
 }
 
 // ============================================================================
-// Reopen Player Store (Uses server /reopenstore)
+// Reopen / Manage Player Store (Uses server /reopenstore or RETURN manage UI)
 // ============================================================================
+export function getOwnStall(worldArg) {
+  const w = worldArg || attachedWorld || (typeof window !== 'undefined' ? window.FFClient?.world : null);
+  const pid = w?.session?.playerId | 0;
+  if (!w || pid <= 0 || typeof w.session?.stallAt !== 'function') return null;
+  return w.session.stallAt(pid) || null;
+}
+
+export function manageMyStore(worldArg) {
+  const w = worldArg || attachedWorld || (typeof window !== 'undefined' ? window.FFClient?.world : null);
+  if (!w) return false;
+  if (typeof w.openMyStore === 'function') {
+    if (w.menuMode && typeof w.setMenuMode === 'function') w.setMenuMode(false);
+    return !!w.openMyStore();
+  }
+  const pid = w.session?.playerId | 0;
+  if (pid > 0 && typeof w.openStoreBrowse === 'function') {
+    const ch = w.character;
+    const nm = ch ? ((ch.firstName || ch.name || '') + ' ' + (ch.lastName || '')).trim() : '';
+    if (w.menuMode && typeof w.setMenuMode === 'function') w.setMenuMode(false);
+    return !!w.openStoreBrowse(pid, true, nm);
+  }
+  return false;
+}
+
 export function reopenStore(worldArg) {
   const w = worldArg || attachedWorld || (typeof window !== 'undefined' ? window.FFClient?.world : null);
   if (!w) return false;
+  const own = getOwnStall(w);
+  if (own && own.isOpen) {
+    return manageMyStore(w);
+  }
   let sent = false;
   if (typeof w.chat?.send === 'function') {
     w.chat.send('/reopenstore');
@@ -481,6 +513,8 @@ function applyToMaterial(m, state, rgb, hueRad, amt, flowPulse) {
 
 function applyEffectColorsToBuilder(builder, state, rgb, hueRad, amt, flowPulse) {
   if (!builder) return;
+  const doAll = state.allEffects !== false;
+  const doFlow = state.flowingLight !== false;
   const parts = builder._partObjects || {};
   for (const [label, objs] of Object.entries(parts)) {
     if (!isEffectTargetPart(label) || !Array.isArray(objs)) continue;
@@ -491,18 +525,42 @@ function applyEffectColorsToBuilder(builder, state, rgb, hueRad, amt, flowPulse)
         const list = Array.isArray(node.material) ? node.material : [node.material];
         for (const mat of list) {
           if (isEffectMaterial(mat, node.name, label)) {
-            applyToMaterial(mat, state, rgb, hueRad, amt, flowPulse);
+            if (doAll) {
+              applyToMaterial(mat, state, rgb, hueRad, amt, flowPulse);
+            } else {
+              applyToMaterial(mat, { enabled: false }, rgb, hueRad, 0, flowPulse);
+            }
+            // Flowing-light (FF_W7) independent toggle boost on weapon materials
+            if (mat.uniforms?.ffW7c?.value && (label === 'weapon' || label === 'weaponL')) {
+              if (state.enabled && doFlow && amt > 0.01) {
+                mat.uniforms.ffW7c.value.x = Math.max(mat.uniforms.ffW7c.value.x, 0.55 + amt * 0.65);
+                mat.uniforms.ffW7c.value.y = Math.max(mat.uniforms.ffW7c.value.y, 0.42);
+                mat.uniforms.ffW7c.value.z = Math.max(mat.uniforms.ffW7c.value.z, 0.14);
+                mat.uniforms.ffW7c.value.w = Math.max(mat.uniforms.ffW7c.value.w, 1.0);
+              }
+            }
           }
         }
       });
     }
   }
-  // Weapon trail meshes & player VFX meshes attached to builder
+  // Tint ALL multi-hand SwordTrailMesh instances (left + right gauntlets & weapons!)
   const extraRoots = [builder.trail?.mesh, builder.weaponTrail?.mesh, builder._trailMesh];
+  if (Array.isArray(builder._swordTrails)) {
+    for (const tr of builder._swordTrails) {
+      if (tr?.mesh) extraRoots.push(tr.mesh);
+    }
+  }
+  if (builder._swordTrail?.mesh && !extraRoots.includes(builder._swordTrail.mesh)) {
+    extraRoots.push(builder._swordTrail.mesh);
+  }
   for (const r of extraRoots) {
     if (!r || !r.material) continue;
     const list = Array.isArray(r.material) ? r.material : [r.material];
-    for (const mat of list) applyToMaterial(mat, state, rgb, hueRad, amt, flowPulse);
+    for (const mat of list) {
+      if (doAll) applyToMaterial(mat, state, rgb, hueRad, amt, flowPulse);
+      else applyToMaterial(mat, { enabled: false }, rgb, hueRad, 0, flowPulse);
+    }
   }
 }
 
@@ -591,13 +649,30 @@ export function openEffectColors(anchorEl = null) {
 
   const body = el('div', 'dec-effdye-body');
 
-  // Master toggle
+  // Master toggle + December dual channel toggles ("All effects" + "Flowing light")
   const toggleRow = el('label', 'dec-effdye-toggle');
   const chk = document.createElement('input');
   chk.type = 'checkbox';
   chk.checked = st.enabled;
   const chkLbl = el('span', '', 'Effect Colours Enabled');
   toggleRow.append(chk, chkLbl);
+
+  const chanRow = el('div', 'dec-effdye-channels');
+  chanRow.style.cssText = 'display:flex;gap:12px;margin:4px 0 6px;font-size:12px;color:#bfefff;';
+  const allLbl = el('label', '');
+  allLbl.style.cssText = 'display:flex;align-items:center;gap:5px;cursor:pointer;';
+  const chkAll = document.createElement('input');
+  chkAll.type = 'checkbox';
+  chkAll.checked = st.allEffects !== false;
+  allLbl.append(chkAll, el('span', '', 'All effects'));
+
+  const flowLbl = el('label', '');
+  flowLbl.style.cssText = 'display:flex;align-items:center;gap:5px;cursor:pointer;';
+  const chkFlow = document.createElement('input');
+  chkFlow.type = 'checkbox';
+  chkFlow.checked = st.flowingLight !== false;
+  flowLbl.append(chkFlow, el('span', '', 'Flowing light'));
+  chanRow.append(allLbl, flowLbl);
 
   // Preset swatches
   const presetHdr = el('div', 'dec-effdye-lbl', 'PRESET FLOWS');
@@ -633,6 +708,8 @@ export function openEffectColors(anchorEl = null) {
 
   const updateUi = cur => {
     chk.checked = !!cur.enabled;
+    chkAll.checked = cur.allEffects !== false;
+    chkFlow.checked = cur.flowingLight !== false;
     colorInput.value = cur.color || '#26e8ff';
     hexReadout.textContent = cur.rainbow ? 'RAINBOW' : (cur.color || '#26e8ff').toUpperCase();
     slider.value = String(Math.round(cur.intensity));
@@ -673,6 +750,14 @@ export function openEffectColors(anchorEl = null) {
     const next = setEffectColors({ enabled: chk.checked });
     updateUi(next);
   };
+  chkAll.onchange = () => {
+    const next = setEffectColors({ allEffects: chkAll.checked });
+    updateUi(next);
+  };
+  chkFlow.onchange = () => {
+    const next = setEffectColors({ flowingLight: chkFlow.checked });
+    updateUi(next);
+  };
   colorInput.oninput = () => {
     const next = setEffectColors({
       enabled: true,
@@ -690,6 +775,7 @@ export function openEffectColors(anchorEl = null) {
   const foot = el('div', 'dec-effdye-foot');
   const resetBtn = el('button', 'dec-effdye-reset', 'RESET DEFAULT');
   resetBtn.type = 'button';
+  resetBtn.style.whiteSpace = 'nowrap';
   resetBtn.onclick = () => {
     const next = setEffectColors({ ...DEFAULT_EFFECT_STATE });
     updateUi(next);
@@ -699,7 +785,7 @@ export function openEffectColors(anchorEl = null) {
   doneBtn.onclick = closeEffectColors;
   foot.append(resetBtn, doneBtn);
 
-  body.append(toggleRow, previewBar, presetHdr, swatchGrid, customRow, sliderRow, foot);
+  body.append(toggleRow, chanRow, previewBar, presetHdr, swatchGrid, customRow, sliderRow, foot);
   modal.append(hdr, body);
 
   for (const ev of ['pointerdown', 'pointerup', 'click', 'wheel', 'keydown', 'keyup']) {
@@ -2080,10 +2166,29 @@ export function attachDecemberHudPlus(world) {
   }, { signal: sig });
 
   // --------------------------------------------------------------------------
-  // 7. REOPEN MY STORE Button (Menu Drawer + Player Store UI)
+  // 7. MANAGE / REOPEN MY STORE Button (Menu Drawer + Player Store UI)
   // --------------------------------------------------------------------------
   let menuStoreBtn = null;
   let panelStoreBtn = null;
+
+  function syncStoreButton() {
+    const own = getOwnStall(world);
+    const isOpen = !!(own && own.isOpen);
+    if (menuStoreBtn) {
+      menuStoreBtn.textContent = isOpen ? 'MANAGE MY STORE' : 'REOPEN MY STORE';
+      menuStoreBtn.title = isOpen
+        ? 'Manage your open Player Store, edit sign/items, view Sold Items, or stop selling (/mystore)'
+        : 'Reopen your paused Player Store without using another opener (/reopenstore)';
+      menuStoreBtn.setAttribute('aria-label', isOpen ? 'Manage My Store' : 'Reopen My Store');
+      menuStoreBtn.style.borderColor = isOpen ? '#5cf0ff' : '#66ff9e';
+    }
+    if (panelStoreBtn) {
+      const st = world.store?.state;
+      // Show REOPEN button inside the Store Panel only during Setup (MINE) or when viewing own paused store.
+      const showPanelBtn = !!(st && ((st.mode === 0 && !st.opened) || (st.mode === 2 && !isOpen)));
+      panelStoreBtn.style.display = showPanelBtn ? '' : 'none';
+    }
+  }
 
   function mountMenuReopenStore() {
     const nm = world.nanoMenu;
@@ -2106,10 +2211,13 @@ export function attachDecemberHudPlus(world) {
     btn.addEventListener('click', e => {
       e.stopPropagation();
       e.preventDefault();
-      reopenStore(world);
+      const own = getOwnStall(world);
+      if (own && own.isOpen) manageMyStore(world);
+      else reopenStore(world);
     }, { signal: sig });
     nm.menu.append(btn);
     menuStoreBtn = btn;
+    syncStoreButton();
   }
 
   function mountStorePanelReopenBtn() {
@@ -2126,6 +2234,7 @@ export function attachDecemberHudPlus(world) {
     }, { signal: sig });
     sp.el.append(btn);
     panelStoreBtn = btn;
+    syncStoreButton();
   }
 
   mountMenuReopenStore();
@@ -2298,6 +2407,7 @@ export function attachDecemberHudPlus(world) {
     tryPatchInventory();
     mountMenuReopenStore();
     mountStorePanelReopenBtn();
+    syncStoreButton();
     syncBuffBarTooltips();
     syncQuickVehicleBadges();
     if (world.vehicle?.active) rememberCurrentVehicle();
@@ -2312,6 +2422,8 @@ export function attachDecemberHudPlus(world) {
     world,
     detach: detachDecemberHudPlus,
     reopenStore: () => reopenStore(world),
+    manageMyStore: () => manageMyStore(world),
+    syncStoreButton,
     openEffectColors,
     closeEffectColors,
     getEffectColors,
@@ -2336,6 +2448,7 @@ export function attachDecemberHudPlus(world) {
   window.FFDecember = Object.assign(window.FFDecember || {}, {
     hudPlus: hudPlusApi,
     reopenStore: () => reopenStore(world),
+    manageMyStore: () => manageMyStore(world),
     openEffectColors,
     closeEffectColors,
     getEffectColors,

@@ -3,8 +3,7 @@
   "base_build": "2026-09-01-px1",
   "base_sha256": "2124d26b4411ca00958eadefde00d9a211d8bf289392e79b6744a90a5ac02372",
   "output_filename": "reborn-client.js",
-  "output_sha256": "e5465e7d8cadb1f24b1a4a05f478ab303b0d42c52f6326afce3bf14d25a974b4",
-  "header": "import {attachWasmRenderer,beginWasmFrame,renderWasmGpuUi,accelerateSkeletonUpdate,raycastColliderInstanceWasm,sheetFramesWasm,decodeTexRgba8Wasm,decodeDxtRowsWasm,dilateAlphaWasm,alphaWeightedMipmapsWasm,unpackIntsWasm,unpackFloatsWasm,unpackNormalsWasm,unpackSkinWasm,destripWasm,smoothNormalsWasm,computeVertexNormalsWasm,buildShatterAttrsWasm,pushGpuFloatNum,pushGpuHitMark,renderPostWasm,unpackQuatsWasm,netEncryptWasm,netDecryptWasm,netRxResetWasm,netRxPushWasm,netRxNextWasm,quickSlotAllowedWasm} from \"../runtime/wasm-engine.js\";\nimport {attachDecemberCursors} from \"../runtime/december-cursor.js\";\nimport {attachDecemberHudPlus,detachDecemberHudPlus} from \"../runtime/december-hud-plus.js\";\nimport {fadeSwappedPart,applyDecemberWeaponParts,isDecemberGauntlet,mountStatsButton,syncLockedBagSlots,enhanceDecemberItemPopup,getUnlockedExtraBagSlots,isBagSlotUnlocked,syncSlotEnchantBadge,syncGauntletCuff} from \"../runtime/december-polish.js\";\nimport {bindDecemberActivities,openDecemberView,tickDecemberTitle,renderInlineInspectMedals,clearInlineInspectMedals} from \"../runtime/december-activities.js\";\nimport {spin,catchShot,spinOnCritical,tickSpin,clearSpin} from \"../runtime/december-combat.js\";\nimport {groundCover,groundSnowUniforms,pavedLayer,snowBlend,footprints,iceSurface,winterUniforms,iceAt,winterTick,winterProp,grassSnowPars,grassSnowVert,playSnowFootstep} from \"../runtime/december-winter.js\";\nimport {bindDecemberEggs,tickDecemberEggs,clearDecemberEggs} from \"../runtime/december-eggs.js\";\nimport {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {applyNanoBookSubset,nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks,hasTypedItemLink} from \"../runtime/item-links.js\";\nimport {initDecemberPlayerInfo,syncDecemberPlayerInfo,syncMobPortraitSpinner,mountDyeEffectColoursTab} from \"../runtime/december-hud-ui.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\n",
+  "header": "import \"../runtime/packed-icon-blob.js\";\nimport {attachWasmRenderer,beginWasmFrame,renderWasmGpuUi,accelerateSkeletonUpdate,raycastColliderInstanceWasm,sheetFramesWasm,decodeTexRgba8Wasm,decodeDxtRowsWasm,dilateAlphaWasm,alphaWeightedMipmapsWasm,unpackIntsWasm,unpackFloatsWasm,unpackNormalsWasm,unpackSkinWasm,destripWasm,smoothNormalsWasm,computeVertexNormalsWasm,buildShatterAttrsWasm,pushGpuFloatNum,pushGpuHitMark,renderPostWasm,unpackQuatsWasm,netEncryptWasm,netDecryptWasm,netRxResetWasm,netRxPushWasm,netRxNextWasm,quickSlotAllowedWasm} from \"../runtime/wasm-engine.js\";\nimport {attachDecemberCursors} from \"../runtime/december-cursor.js\";\nimport {attachDecemberHudPlus,detachDecemberHudPlus} from \"../runtime/december-hud-plus.js\";\nimport {fadeSwappedPart,applyDecemberWeaponParts,isDecemberGauntlet,mountStatsButton,syncLockedBagSlots,enhanceDecemberItemPopup,getUnlockedExtraBagSlots,isBagSlotUnlocked,syncSlotEnchantBadge,syncGauntletCuff} from \"../runtime/december-polish.js\";\nimport {bindDecemberActivities,openDecemberView,tickDecemberTitle,renderInlineInspectMedals,clearInlineInspectMedals} from \"../runtime/december-activities.js\";\nimport {spin,catchShot,spinOnCritical,tickSpin,clearSpin} from \"../runtime/december-combat.js\";\nimport {groundCover,groundSnowUniforms,pavedLayer,snowBlend,footprints,iceSurface,winterUniforms,iceAt,winterTick,winterProp,grassSnowPars,grassSnowVert,playSnowFootstep} from \"../runtime/december-winter.js\";\nimport {bindDecemberEggs,tickDecemberEggs,clearDecemberEggs} from \"../runtime/december-eggs.js\";\nimport {readDecemberBundle} from \"../runtime/december-native.js\";\nimport {cardPortrait,decemberArt,readDecemberArt,showDecemberCard} from \"../runtime/december-art.js\";\nimport {applyNanoBookSubset,nanoVisible,specialNanoIcon,resolveNanoTune,nanoBookCaption,nanoBookTip,specialNanoSpec,prepareSpecialNanoModel,playSpecialNanoEffect,frameLeePreview} from \"../runtime/special-nanos.js\";\nimport {FFSession} from \"../runtime/session-resume.js\";\nimport {bindTouchAction,mountTouchHud,syncTouchHud,touchCameraFollow,unmountTouchHud} from \"../runtime/touch-controls.js\";\nimport {attachFreeLook} from \"../runtime/free-look.js\";\nimport {attachSoftwareRendererNotice,mobileBundleBudget,mobileRenderRatio,upgradeMobileGraphics,softwareGraphics,softwareRendering,graphicsChosen} from \"../runtime/mobile-policy.js\";\nimport {handleLocalCommand} from \"../runtime/local-commands.js\";\nimport {loadMobileBundle} from \"../runtime/mobile-bundle-loader.js\";\nimport {prepareCreationBuilder} from \"../runtime/creation-preview.js\";\nimport {prepareTutorial,prepareDexter} from \"../runtime/tutorial-loading.js\";\nimport {openGuide} from \"../runtime/guide-travel.js\";\nimport {setReadyIcon,setReadyInventoryIcon} from \"../runtime/inventory-icons.js\";\nimport {insertItemLink,encodeItemLinks,paintItemLinks,hasTypedItemLink} from \"../runtime/item-links.js\";\nimport {initDecemberPlayerInfo,syncDecemberPlayerInfo,syncMobPortraitSpinner,mountDyeEffectColoursTab} from \"../runtime/december-hud-ui.js\";\nimport {sweepPlayer} from \"../runtime/movement-collision.js\";\nimport {boundCameraMouse} from \"../runtime/game-input.js\";\nimport {setVehicleWeapon,syncVehicleWeapon} from \"../runtime/vehicle-weapon.js\";\nimport {mobileUi} from \"../runtime/mobile-ui.js\";\nimport {mobileHud} from \"../runtime/mobile-hud.js\";\nimport {clearDongFailure,guardTerrain,markDongFailure,prefetchFlightTerrain,releaseDistantTerrain,respawnWorld,retryDong,syncWorldEntities} from \"../runtime/world-transition.js\";\nimport {attachLauncherTouch,attachTutorialSkip,launcherTouchInput,updateTutorialSkip} from \"../runtime/touch-transport.js\";\nimport {applyRemoteZipline,createZipline,decodeZipline,findZipline,installZiplineStruct,isZiplineSchema} from \"../runtime/zipline.js\";\ndocument.title=\"FusionFall Reborn\";\nimport {installSkipTutorial,openTutorialSkipPrompt,triggerPendingFutureSkip} from \"../runtime/skip-tutorial.js\";\nimport {weaponFlowW7Pars,weaponFlowW7Apply,bossLaneTelegraphVert,fusionInfuseShader,outlineSheetDeform,faultyLampFlicker,effectFlowDyePatch} from \"../december/winter-shaders.js\";\nimport {tickDecemberVfx,applyDecemberBulletOverride,triggerBlossomOrbCloud,spawnSpinVfx,spawnBossLaneOrb,spawnAcidPool,spawnProceduralBurst,dispatchFxCue,SPIN_WEAPON_IDS} from \"../runtime/december-vfx.js\";\n",
   "groups": {
     "01-core-gameplay": 38,
     "02-nano-emotes": 5,
@@ -85,7 +84,8 @@
     "77-december-gauntlet-cuff": 5,
     "78-wasm-hybrid-engine": 25,
     "79-december-full-parity": 12,
-    "80-wasm-v140-deep-port": 11
+    "80-wasm-v140-deep-port": 11,
+    "86-december-vfx-trails-shaders": "Port all December VFX, 7 missing shaders (FF_W7, FF_INFUSE, FF_OUTLINE_SHEET, ffHairRootTone, ffFault, ffEffectFlowDye, DEPTH_LIFT=0.3), dual-hand SwordTrails, 30 weapon effectprops (14301..14343), Blossom 10050 orb cloud, spin VFX, boss lane orbs/pools, and FFIB1 packed icon blob boot loader."
   },
   "ops": [
     {
@@ -667,7 +667,7 @@
     {
       "group": "05-core-adaptations",
       "old": "this.map=new Fq(r),this.list=new Oq(r,o=>this.selectTrans(o),o=>this._goNow(o)),this.portrait=null",
-      "new": "this.map=new Fq(r),this.list=new Oq(r,o=>this.selectTrans(o),o=>this._goNow(o)),this.turbo=false,this.turboButton=document.createElement(\"button\"),this.turboButton.type=\"button\",this.turboButton.textContent=\"Turbo travel: 2× speed, 3× fare\",this.turboButton.setAttribute(\"aria-pressed\",\"false\"),Object.assign(this.turboButton.style,{position:\"absolute\",left:\"400px\",top:\"8px\",height:\"36px\",padding:\"0 12px\",zIndex:5,color:\"white\",background:\"#07334c\",border:\"1px solid #42d9ee\",borderRadius:\"6px\"}),this.turboButton.addEventListener(\"click\",()=>{if(this.bSend||this.bWarp)return;this.turbo=!this.turbo;this.turboButton.setAttribute(\"aria-pressed\",String(this.turbo));this.turboButton.style.background=this.turbo?\"#17667a\":\"#07334c\";this._buildList();this.list.setSelected(this.selected)}),r.append(this.turboButton),this.portrait=null",
+      "new": "this.map=new Fq(r),this.list=new Oq(r,o=>this.selectTrans(o),o=>this._goNow(o)),this.turbo=false,this.turboButton=document.createElement(\"button\"),this.turboButton.type=\"button\",this.turboButton.textContent=\"Turbo travel: 2\u00d7 speed, 3\u00d7 fare\",this.turboButton.setAttribute(\"aria-pressed\",\"false\"),Object.assign(this.turboButton.style,{position:\"absolute\",left:\"400px\",top:\"8px\",height:\"36px\",padding:\"0 12px\",zIndex:5,color:\"white\",background:\"#07334c\",border:\"1px solid #42d9ee\",borderRadius:\"6px\"}),this.turboButton.addEventListener(\"click\",()=>{if(this.bSend||this.bWarp)return;this.turbo=!this.turbo;this.turboButton.setAttribute(\"aria-pressed\",String(this.turbo));this.turboButton.style.background=this.turbo?\"#17667a\":\"#07334c\";this._buildList();this.list.setSelected(this.selected)}),r.append(this.turboButton),this.portrait=null",
       "count": 1
     },
     {
@@ -5173,7 +5173,230 @@
       "count": 1,
       "old": "if(!this._checkSpam())return;let e=this.selectTab===2?this.buddyList.selected():null;sDt(this.session,this.selectTab,encodeItemLinks(t,this._itemLinks),e?{uid:e.row.pcuid,slot:e.slot}:null)",
       "new": "if(hasTypedItemLink(t)){this.addChatString&&this.addChatString(1,\"Item links are made with shift + click on an item, not by typing.\");return}if(!this._checkSpam())return;let e=this.selectTab===2?this.buddyList.selected():null;sDt(this.session,this.selectTab,encodeItemLinks(t,this._itemLinks),e?{uid:e.row.pcuid,slot:e.slot}:null)"
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "jZt=[\"#include <common>\",\"#include <fog_pars_vertex>\",\"#include <skinning_pars_vertex>\",\"#include <shadowmap_pars_vertex>\",\"attribute vec3 ffSmoothNormal;\",rr.PARS_VERT,",
+      "new": "jZt=[\"#include <common>\",\"#include <fog_pars_vertex>\",\"#include <skinning_pars_vertex>\",\"#include <shadowmap_pars_vertex>\",\"attribute vec3 ffSmoothNormal;\",rr.PARS_VERT,\"#define FF_INFUSE_VERT\\n\"+fusionInfuseShader,",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "\tvec4 mvPosition = modelViewMatrix * ffLocal;\",Bn.vert(\"ffLocal\"),\"\tvec3 transformedNormal = normalMatrix * ffObjectNormal;",
+      "new": "\t#ifdef FF_INFUSE\\n\tffInfuseVert( transformed );\\n\t#endif\\n\tvec4 mvPosition = modelViewMatrix * ffLocal;\",Bn.vert(\"ffLocal\"),\"\tvec3 transformedNormal = normalMatrix * ffObjectNormal;",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "QZt=[\"#include <common>\",\"#include <lights_pars_begin>\",\"#include <shadowmap_pars_fragment>\",\"#include <shadowmask_pars_fragment>\",\"#include <fog_pars_fragment>\",\"uniform sampler2D ffMap;\",Bn.PARS_FRAG,\"#ifdef FF_TINTGREY\",\"\tuniform float ffTintLift;\",\"#endif\",\"uniform vec3 diffuse;\",\"uniform float ffOpacity;\",\"uniform float ffFadeOut;\",\"uniform vec3 ffFusHue;\",\"uniform float ffFusHueAmt;\",",
+      "new": "QZt=[\"#include <common>\",\"#include <lights_pars_begin>\",\"#include <shadowmap_pars_fragment>\",\"#include <shadowmask_pars_fragment>\",\"#include <fog_pars_fragment>\",\"uniform sampler2D ffMap;\",Bn.PARS_FRAG,\"#ifdef FF_TINTGREY\",\"\tuniform float ffTintLift;\",\"#endif\",\"uniform vec3 diffuse;\",\"uniform float ffOpacity;\",\"uniform float ffFadeOut;\",effectFlowDyePatch,weaponFlowW7Pars,fusionInfuseShader,\"uniform vec3 ffHairRootTone;\",",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "\"\t#ifdef FF_TINTGREY\",\"\t\ttexel.rgb = vec3( clamp( ffLum( texel.rgb ) * ffTintLift, 0.0, 1.0 ) );\",\"\t#endif\",rr.APPLY_FRAG,\"\tvec3 albedo = texel.rgb * diffuse;\",\"\t#ifdef FF_HAIR\",\"\t\tfloat ffHairTy = clamp( ( vFfHairS - ffHairRootMin ) / max( ffHairRootMax - ffHairRootMin, 1e-4 ), 0.0, 1.0 );\",\"\t\tfloat ffHairTz = clamp( ( vFfHairFront - ffHairRootFront.x ) / max( ffHairRootFront.y - ffHairRootFront.x, 1e-4 ), 0.0, 1.0 );\",\"\t\tfloat ffHairT = mix( ffHairTy, ffHairTz, \"+KZt.toFixed(3)+\" );\",\"\t\tfloat ffRootF = 1.0 - smoothstep( 0.28, 0.62, ffHairT );\",\"\t\talbedo = texel.rgb * mix( diffuse, ffHairRoot, ffRootF );\",\"\t#endif\",",
+      "new": "\"\tvec3 ffRawTex = texel.rgb;\",\"\t#ifdef FF_TINTGREY\",\"\t\ttexel.rgb = vec3( clamp( ffLum( texel.rgb ) * ffTintLift, 0.0, 1.0 ) );\",\"\t#endif\",rr.APPLY_FRAG,\"\tvec3 albedo = texel.rgb * diffuse;\",\"\t#ifdef FF_INFUSE\",\"\t\tfloat ffInfSick=0.0,ffInfIrisV=0.0,ffInfHeartV=0.0,ffInfSockV=0.0,ffInfSpillV=0.0;\",\"\t\talbedo = ffInfuseAlbedo( ffRawTex, vFfUv, ffInfSick, ffInfIrisV, ffInfHeartV, ffInfSockV, ffInfSpillV );\",\"\t#endif\",\"\t#ifdef FF_HAIR\",\"\t\tfloat ffHairTy = clamp( ( vFfHairS - ffHairRootMin ) / max( ffHairRootMax - ffHairRootMin, 1e-4 ), 0.0, 1.0 );\",\"\t\tfloat ffHairTz = clamp( ( vFfHairFront - ffHairRootFront.x ) / max( ffHairRootFront.y - ffHairRootFront.x, 1e-4 ), 0.0, 1.0 );\",\"\t\tfloat ffHairT = mix( ffHairTy, ffHairTz, \"+KZt.toFixed(3)+\" );\",\"\t\tfloat ffRootF = 1.0 - smoothstep( 0.28, 0.62, ffHairT );\",\"\t\tfloat ffRawLum = dot( ffRawTex, vec3( 0.2126, 0.7152, 0.0722 ) );\",\"\t\tffRootF = mix( ffRootF, 1.0 - smoothstep( ffHairRootTone.x, ffHairRootTone.y, ffRawLum ), ffHairRootTone.z );\",\"\t\talbedo = texel.rgb * mix( diffuse, ffHairRoot, ffRootF );\",\"\t#endif\",",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": ".0 ), rimTone, 0.35 ), washAmt );\",\"\t}\",D_.APPLY_FRAG,\"\t#ifdef FF_EYE_GLOW\",",
+      "new": ".0 ), rimTone, 0.35 ), washAmt );\",\"\t}\",D_.APPLY_FRAG,weaponFlowW7Apply,\"\t#ifdef FF_EYE_GLOW\",",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "\",rr.TINT_FRAG,\"\tcol = mix( col, ffHitColor, ffHit );\",Bn.edge(\"col\"),\"\tif ( ffFusHueAmt > 0.001 ) { float _fm = max( col.r, max( col.g, col.b ) ); col = mix( col, ffFusHue * _fm, clamp( ffFusHueAmt, 0.0, 1.0 ) ); }\",\"\tgl_FragColor = vec4( col, alpha );",
+      "new": "\",rr.TINT_FRAG,\"\t#ifdef FF_INFUSE\",\"\t\tcol = ffInfuseApply( col, NS, V, inverseTransformDirection( N, viewMatrix ).y, ffInfSick, ffInfIrisV, ffInfHeartV, ffInfSockV, ffInfSpillV );\",\"\t#endif\",\"\tcol = mix( col, ffHitColor, ffHit );\",Bn.edge(\"col\"),\"\tcol = ffEffectFlowDye( col );\",\"\tgl_FragColor = vec4( col, alpha );",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "ffFusHue:{value:new Et(1,1,1)},ffFusHueAmt:{value:0},ffCuffOn:{value:0},",
+      "new": "ffFusHue:{value:new Et(1,1,1)},ffFusHueAmt:{value:0},ffW7a:{value:byt()},ffW7b:{value:byt()},ffW7c:{value:new pe(0,0,0,0)},ffHairRootTone:{value:new N(.22,.72,.35)},ffInfSize:{value:1},ffInfDeep:{value:new Et(.03,.08,.04)},ffInfBody:{value:new Et(.08,.22,.1)},ffInfEdge:{value:new Et(.18,.48,.22)},ffInfLow:{value:new Et(.15,.75,.22)},ffInfHigh:{value:new Et(.65,1,.38)},ffInfRim:{value:new Et(.25,1,.35)},ffInfIris:{value:new Et(.25,1,.3)},ffInfHeart:{value:new Et(.88,1,.75)},ffInfEyeA:{value:new pe(0,0,0,0)},ffInfEyeB:{value:new pe(0,0,0,0)},ffInfVein:{value:new N(3.2,.045,1.35)},ffInfFlow:{value:1},ffInfTime:{value:0},ffCuffOn:{value:0},",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": ",a={};r&&(a.FF_REFLECT=\"\"),n&&(a.FF_HAIR=\"\"),",
+      "new": ",a={FF_W7:\"\"};t.infuse&&(a.FF_INFUSE=\"\"),r&&(a.FF_REFLECT=\"\"),n&&(a.FF_HAIR=\"\"),",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "var fJt=[\"#include <common>\",\"#include <fog_pars_vertex>\",\"#include <skinning_pars_vertex>\",\"attribute vec3 ffSmoothNormal;\",rr.PARS_VERT,",
+      "new": "var fJt=[\"#include <common>\",\"#include <fog_pars_vertex>\",\"#include <skinning_pars_vertex>\",\"attribute vec3 ffSmoothNormal;\",outlineSheetDeform,rr.PARS_VERT,",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "\"\tmvPosition.xyz += nv * ( frac * dist );\",\"\t#include <fog_vertex>\",\"\tgl_Position = projectionMatrix * mvPosition;\"",
+      "new": "\"\t#ifdef FF_OUTLINE_SHEET\",\"\t\tffOutlineSheetDeform( mvPosition, nv, frac, dist );\",\"\t#else\",\"\t\tmvPosition.xyz += nv * ( frac * dist );\",\"\t#endif\",\"\t#include <fog_vertex>\",\"\tgl_Position = projectionMatrix * mvPosition;\"",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "ffModelSize:{value:0},ffFit:{value:0}},rr.uniforms(),",
+      "new": "ffModelSize:{value:0},ffFit:{value:0},ffSheetBack:{value:.35},ffSheetSlopeMax:{value:6}},rr.uniforms(),",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "t&&t.defines&&t.defines.FF_HAIRCAP!==void 0&&(s.FF_HAIRCAP=\"\"),t&&t.defines&&t.defines.FF_HAIRCOL!==void 0&&(s.FF_HAIRCOL=\"\"),",
+      "new": "t&&t.defines&&t.defines.FF_HAIRCAP!==void 0&&(s.FF_HAIRCAP=\"\"),t&&t.defines&&t.defines.FF_HAIRCOL!==void 0&&(s.FF_HAIRCOL=\"\"),t&&t.defines&&t.defines.FF_OUTLINE_SHEET!==void 0&&(s.FF_OUTLINE_SHEET=\"\"),",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "var _vt=[\"uniform float uTime;\",\"uniform float uFlicker;\",\"uniform float uFlickerRate;\",\"float ffFlicker(float phase) {\",\"  return 1.0 + uFlicker * (0.6 * sin(uTime * uFlickerRate + phase)\",\"                         + 0.4 * sin(uTime * uFlickerRate * 2.3 + phase * 1.7));\",\"}\"].join(`\n`)",
+      "new": "var _vt=[\"uniform float uTime;\",\"uniform float uFlicker;\",\"uniform float uFlickerRate;\",\"float ffFlicker(float phase) {\",\"  return 1.0 + uFlicker * (0.6 * sin(uTime * uFlickerRate + phase)\",\"                         + 0.4 * sin(uTime * uFlickerRate * 2.3 + phase * 1.7));\",\"}\",faultyLampFlicker.replace(\"uniform float uTime;\\n\",\"\")].join(`\n`)",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "\"void main() {\",\"  vFlick = ffFlicker(ffPhase);\",\"  vec4 cv = modelViewMatrix * vec4(ffCenter, 1.0);",
+      "new": "\"void main() {\",\"  vFlick = ffFlicker(ffPhase) * ffFault(ffPhase);\",\"  vec4 cv = modelViewMatrix * vec4(ffCenter, 1.0);",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "\"  vR = ffR;\",\"  vFlick = ffFlicker(ffPhase);\",\"  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);",
+      "new": "\"  vR = ffR;\",\"  vFlick = ffFlicker(ffPhase) * ffFault(ffPhase);\",\"  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "function d$t(i){return{uColor:{value:i},uGrow:{value:Ke.grow},uMinAngle:{value:Ke.minAngle},uCore:{value:Ul(\"core\")},uBloom:{value:Ul(\"bloom\")},uTime:{value:0},uFlicker:{value:Ke.flicker},uFlickerRate:{value:Ke.flickerRate}}}",
+      "new": "function d$t(i){return{uColor:{value:i},uGrow:{value:Ke.grow},uMinAngle:{value:Ke.minAngle},uCore:{value:Ul(\"core\")},uBloom:{value:Ul(\"bloom\")},uTime:{value:0},uFlicker:{value:Ke.flicker},uFlickerRate:{value:Ke.flickerRate},uFault:{value:.14},uFaultRate:{value:.38},uFaultLow:{value:.18}}}",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "uTime:{value:0},uFlicker:{value:Ke.flicker},uFlickerRate:{value:Ke.flickerRate}},vertexShader:_$t,",
+      "new": "uTime:{value:0},uFlicker:{value:Ke.flicker},uFlickerRate:{value:Ke.flickerRate},uFault:{value:.14},uFaultRate:{value:.38},uFaultLow:{value:.18}},vertexShader:_$t,",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "var a=dEt(i.tip),l=dEt(i.base);return a&&l&&(t.tip=a,t.base=l),t}h(Nte,\"trailConfig\");",
+      "new": "var a=dEt(i.tip),l=dEt(i.base),al=dEt(i.tipL),bl=dEt(i.baseL);return a&&l&&(t.tip=a,t.base=l),al&&bl&&(t.tipL=al,t.baseL=bl),t}h(Nte,\"trailConfig\");",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "if(e){var r=kte(i,t);if(!r)return;var o=new j_(i.group,r[0],r[1],s,t);o.owned=r,i._swordTrails=[o],i._swordTrail=o,i.trailPreview&&o.start();return}",
+      "new": "if(e){var r=kte(i,t);if(!r)return;var o=new j_(i.group,r[0],r[1],s,t);o.owned=r;var arr=[o];if(t.tipL&&t.baseL){var wL=(i.partObjects(\"weaponL\")||[])[0]||null;if(wL){var sL=new Ci;sL.name=\"StagPlacedL01\",sL.position.set(t.tipL[0],t.tipL[1],t.tipL[2]),wL.add(sL);var bL=new Ci;bL.name=\"StagPlacedL02\",bL.position.set(t.baseL[0],t.baseL[1],t.baseL[2]),wL.add(bL);var oL=new j_(i.group,sL,bL,s,t);oL.owned=[sL,bL],arr.push(oL)}}i._swordTrails=arr,i._swordTrail=o;if(i.trailPreview)for(var ti=0;ti<arr.length;ti++)arr[ti].start();return}",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "function vEt(i){i._swordTrail&&i._swordTrail.update()}h(vEt,\"updateSwordTrails\");",
+      "new": "function vEt(i){if(i._swordTrails&&i._swordTrails.length){for(var t=0;t<i._swordTrails.length;t++)i._swordTrails[t].update()}else i._swordTrail&&i._swordTrail.update()}h(vEt,\"updateSwordTrails\");",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "kt.prototype.swordTrailOn=function(){this._swordTrail&&this._swordTrail.start()};kt.prototype.swordTrailOff=function(){this._swordTrail&&this._swordTrail.stop()};",
+      "new": "kt.prototype.swordTrailOn=function(){if(this._swordTrails&&this._swordTrails.length){for(var i=0;i<this._swordTrails.length;i++)this._swordTrails[i].start()}else this._swordTrail&&this._swordTrail.start()};kt.prototype.swordTrailOff=function(){if(this._swordTrails&&this._swordTrails.length){for(var i=0;i<this._swordTrails.length;i++)this._swordTrails[i].stop()}else this._swordTrail&&this._swordTrail.stop()};",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "vEe=`\nvarying vec2 vUv;\nvoid main() {\n    vUv = uv;\n    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);\n}`",
+      "new": "vEe=bossLaneTelegraphVert",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "let f={mesh:u,geo:l.geo,mat:c,t:0,dur:a>0?a:1,state:0,out:0};return this.marks.push(f),f}burst(t){!t||t.state===2||(t.state=2,t.out=0)}",
+      "new": "let f={mesh:u,geo:l.geo,mat:c,t:0,dur:a>0?a:1,state:0,out:0,ox:t,oy:e,oz:n,dx:s,dz:r,len:l.len};return this.marks.push(f),f}burst(t){if(!t||t.state===2)return;t.state=2,t.out=0;try{let dur=0.55,v=new O.Vector3(t.dx*t.len/dur,0,t.dz*t.len/dur),p=new O.Vector3(t.ox+t.dx*t.len,t.oy+0.8,t.oz+t.dz*t.len),g=new O.Vector3(t.ox+t.dx*t.len,t.oy+0.05,t.oz+t.dz*t.len);spawnBossLaneOrb(O,this.world.scene,new O.Vector3(t.ox,t.oy+0.8,t.oz),v,{duration:dur});spawnAcidPool(O,this.world.scene,g,{radius:1.4,duration:4.0});spawnProceduralBurst(O,this.world.scene,p,{kind:\"spark\",count:18,color:0x44ff77,speed:4.5})}catch{}}",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "add(t,e){t>0&&this.ready().then(()=>{let n=Zg(t);n&&this.bullets.push(new Brt(n,e,this.fx))})}",
+      "new": "add(t,e){t>0&&this.ready().then(()=>{let n=applyDecemberBulletOverride(this.world,Zg(t),e&&e.weaponId,e&&e.battery);n&&this.bullets.push(new Brt(n,e,this.fx))})}",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "if(i){t.bullets.add(e,{from:n,to:h(f=>f?i.firePoint(f,O3t):i.centerPoint(O3t),\"to\"),playSfx:r,damageType:0,src:\"own\",dst:i.id,dstKind:i.isPlayer?\"pc\":\"npc\",hit:h((f,d)=>i.bulletHit(f,d,\"own\"),\"hit\"),victim:i,srcStyle:o,targetStyle:i.isPlayer?t.nanos?t.nanos.styleOf(i.id):-1:i.row?i.row.style|0:-1});return}",
+      "new": "let wId=this.weapon.id|0,wBat=!!(t.character&&t.character.batteryW>0&&t.weaponBoost);if(i){t.bullets.add(e,{weaponId:wId,battery:wBat,from:n,to:h(f=>f?i.firePoint(f,O3t):i.centerPoint(O3t),\"to\"),playSfx:r,damageType:0,src:\"own\",dst:i.id,dstKind:i.isPlayer?\"pc\":\"npc\",hit:h((f,d)=>i.bulletHit(f,d,\"own\"),\"hit\"),victim:i,srcStyle:o,targetStyle:i.isPlayer?t.nanos?t.nanos.styleOf(i.id):-1:i.row?i.row.style|0:-1});return}",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "t.bullets.add(e,{from:n,to:u,playSfx:r,srcStyle:o,targetStyle:-1,stray:!0})},avatarAttack(i){let t=this.world;t.builder.swordTrailOn(),",
+      "new": "t.bullets.add(e,{weaponId:wId,battery:wBat,from:n,to:u,playSfx:r,srcStyle:o,targetStyle:-1,stray:!0})},avatarAttack(i){let t=this.world;t.builder.swordTrailOn();if(SPIN_WEAPON_IDS.has(this.weapon.id|0)&&t.player&&t.scene)spawnSpinVfx(O,t.scene,t.player.position.clone().add(new O.Vector3(0,1.0,0)),{duration:0.45,radius:0.95});",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "k.session&&(k.session.onNanoActive=s=>{sM.setSkillVisible(Lot(k,s)),k.nanoWheel&&k.nanoWheel.onNanoActive(s),k.nanos.syncOwn()},",
+      "new": "k.session&&(k.session.onNanoActive=s=>{sM.setSkillVisible(Lot(k,s)),k.nanoWheel&&k.nanoWheel.onNanoActive(s),k.nanos.syncOwn();let nb=k.character&&k.character.nanos,aid=s>=0&&nb&&nb.equipped?nb.equipped[s]|0:0;if(aid===2)triggerBlossomOrbCloud(k)},",
+      "count": 1
+    },
+    {
+      "group": "86-december-vfx-trails-shaders",
+      "old": "winterTick(this,i,O);tickDecemberEggs(this,i,O);",
+      "new": "winterTick(this,i,O);tickDecemberVfx(O,this,i);tickDecemberEggs(this,i,O);",
+      "count": 1
+    },
+    {
+      "group": "87-december-player-stores",
+      "old": "function Hnt(i){return i.store=jue(),i.store}h(Hnt,\"resetStore\");function w6(i,t){let e=i.store;if(!e)return null;for(let n of e.rows)if(n.listSlot===t)return n;return null}h(w6,\"storeRow\");function Gnt(i,t){let e=i.store;e&&(PI(i,t.listSlot),e.rows.push(t))}h(Gnt,\"addStoreRow\");function PI(i,t){let e=i.store;if(e)for(let n=e.rows.length-1;n>=0;n--)e.rows[n].listSlot===t&&e.rows.splice(n,1)}h(PI,\"removeStoreRow\");function JRt(i,t){let e=i.store;e&&e.sold.push(t)}h(JRt,\"addSoldRow\");function $Rt(i){return(i|0)>=UCt}h($Rt,\"isSoldSlot\");function tLt(i){let t=i.store;if(!t)return 0;let e=0;for(let n of t.rows)n.listSlot+1>e&&(e=n.listSlot+1);return e}h(tLt,\"highestShelf\");function eLt(i){let t=i.store;if(!t)return-1;for(let e=0;e<(t.maxSlots|0);e++)if(!w6(i,e))return e;return-1}h(eLt,\"firstFreeShelf\");",
+      "new": "function Hnt(i){return window.FFWasm?.stall?.reset?.(0,17,5),i.store=jue(),i.store}h(Hnt,\"resetStore\");function w6(i,t){let e=i.store;if(!e)return null;for(let n of e.rows)if(n.listSlot===t)return n;return null}h(w6,\"storeRow\");function Gnt(i,t){let e=i.store;if(e){PI(i,t.listSlot),e.rows.push(t);let n=t.item;n&&window.FFWasm?.stall?.addRow?.(t.listSlot|0,t.bagSlot==null?-1:t.bagSlot|0,n.type|0,n.id|0,n.opt|0,n.timeLimit|0,t.price|0,t.dye|0)}}h(Gnt,\"addStoreRow\");function PI(i,t){let e=i.store;if(e){for(let n=e.rows.length-1;n>=0;n--)e.rows[n].listSlot===t&&e.rows.splice(n,1);window.FFWasm?.stall?.removeRow?.(t|0)}}h(PI,\"removeStoreRow\");function JRt(i,t){let e=i.store;if(e){e.sold.push(t);let n=t.item;n&&window.FFWasm?.stall?.addSold?.(t.listSlot|0,n.type|0,n.id|0,n.opt|0,n.timeLimit|0,t.price|0,t.dye|0)}}h(JRt,\"addSoldRow\");function $Rt(i){return window.FFWasm?.stall?.isSoldSlot?window.FFWasm.stall.isSoldSlot(i|0):(i|0)>=UCt}h($Rt,\"isSoldSlot\");function tLt(i){let t=i.store;if(!t)return 0;let e=0;for(let n of t.rows)n.listSlot+1>e&&(e=n.listSlot+1);return e}h(tLt,\"highestShelf\");function eLt(i){let t=i.store;if(!t)return-1;for(let e=0;e<(t.maxSlots|0);e++)if(!w6(i,e))return e;return-1}h(eLt,\"firstFreeShelf\");",
+      "count": 1
+    },
+    {
+      "group": "87-december-player-stores",
+      "old": "this.signField.addEventListener(\"input\",()=>{let a=this.signField.value.replace(/[\\n\\r\\t]/g,\" \");a!==this.signField.value&&(this.signField.value=a),this.store.setTitle(a)});",
+      "new": "this.signField.addEventListener(\"input\",()=>{let a=this.signField.value.replace(/[\\n\\r\\t]/g,\" \");a!==this.signField.value&&(this.signField.value=a),this.store.setTitle(a)}),this.signField.addEventListener(\"keydown\",a=>{a.key===\"Enter\"&&this.st&&this.st.mode===dr.RETURN&&(a.preventDefault(),this.store.commitLiveTitle(this.signField.value),this.signField.blur())}),this.signField.addEventListener(\"blur\",()=>{this.st&&this.st.mode===dr.RETURN&&this.store.commitLiveTitle(this.signField.value)});",
+      "count": 1
+    },
+    {
+      "group": "87-december-player-stores",
+      "old": "let a=n&&!t.opened;this.signLabel.style.display=a?\"\":\"none\",this.signBox.style.display=a?\"\":\"none\",this.signField.style.display=a?\"\":\"none\",this.soldPlate.style.display=s?\"\":\"none\",this.soldBtn.el.style.display=s?\"\":\"none\";",
+      "new": "let a=n&&!t.opened||s&&!!o&&o.isOpen;this.signLabel.style.display=a?\"\":\"none\",this.signBox.style.display=a?\"\":\"none\",this.signField.style.display=a?\"\":\"none\",s&&o&&o.isOpen&&document.activeElement!==this.signField&&(this.signField.value=o.title||\"\"),this.soldPlate.style.display=s?\"\":\"none\",this.soldBtn.el.style.display=s?\"\":\"none\";",
+      "count": 1
+    },
+    {
+      "group": "87-december-player-stores",
+      "old": "setTitle(t){let e=this.state;e&&(e.title=String(t||\"\"))}",
+      "new": "setTitle(t){let e=this.state;e&&(e.title=String(t||\"\"))}commitLiveTitle(t){let e=this.state,n=this.world.session,s=this.stall();if(!e||!n||!n.stallSetTitle||!s||!s.isOpen)return;let r=String(t||\"\").replace(/[\\n\\r\\t]/g,\" \").trim().slice(0,31);r!==(s.title||\"\")&&(e.title=r,n.stallSetTitle(r),window.FFWasm?.ui?.toast?.(\"STORE SIGN UPDATED\",r||\"Player Store\",0x66EEFFFF,2200))}",
+      "count": 1
+    },
+    {
+      "group": "87-december-player-stores",
+      "old": "t.onStallReady=n=>{this._send(!1);let s=this.state;s&&(s.maxSlots=n.maxSlots|0,s.accepted=!0,s.slotType=17,s.mode=dr.MINE,s.opened=!1,this.screen&&this.screen.refresh())},t.onStallCancel=()=>{this._send(!1),this.world.closeStoreNow()},t.onStallRegist=n=>{let s=this.state;this._send(!1),s&&(Gnt(this.screen.ch,{listSlot:n.listSlot,bagSlot:n.bagSlot,item:n.item,price:n.price,dye:n.dye}),this.screen&&this.screen.refresh(),this._wantIcons())},t.onStallUnregist=n=>{let s=this.state;this._send(!1),s&&(PI(this.screen.ch,n|0),this.screen&&this.screen.refresh())},t.onStallSaleStart=()=>{let n=this.state;this._send(!1),n&&(n.opened=!0),this.world.closeStoreNow()},t.onStallList=(n,s)=>{let r=this.state;if(this._send(!1),!!r){r.rows.length=0,r.sold.length=0;for(let o of s){if($Rt(o.listSlot)){JRt(this.screen.ch,o);continue}Gnt(this.screen.ch,{listSlot:o.listSlot,bagSlot:-1,item:o.item,price:o.price,dye:o.dye})}this._showListItem(r.mode===dr.RETURN)}},t.onStallBought=n=>{this._send(!1),this.state&&(PI(this.screen.ch,n|0),this.screen&&this.screen.refresh())},t.onStallSold=n=>{this._send(!1),this.state&&(PI(this.screen.ch,n|0),this.screen&&this.screen.refresh())},t.onStallInfo=()=>{this.refresh()},t.onStallFail=(n,s)=>{this._send(!1);let r=this.state;if(n===\"ready\"){this._say(vSe[s]||ESe),this.world.closeStoreNow();return}if(n!==\"cancel\"){if(n===\"regist\"){r&&r.mode===dr.RETURN&&this._say(TSe[s]||bSe);return}if(n===\"start\"){this._say(SSe[s]||CSe);return}if(n===\"buy\"){this._say(xSe[s]||wSe);return}}};",
+      "new": "t.onStallReady=n=>{this._send(!1);let s=this.state;window.FFWasm?.stall?.reset?.(0,17,n.maxSlots|0),s&&(s.maxSlots=n.maxSlots|0,s.accepted=!0,s.slotType=17,s.mode=dr.MINE,s.opened=!1,this.screen&&this.screen.refresh())},t.onStallCancel=()=>{this._send(!1),this.world.closeStoreNow(),window.FFDecember?.hudPlus?.syncStoreButton?.()},t.onStallRegist=n=>{let s=this.state;this._send(!1),s&&(Gnt(this.screen.ch,{listSlot:n.listSlot,bagSlot:n.bagSlot,item:n.item,price:n.price,dye:n.dye}),this.screen&&this.screen.refresh(),this._wantIcons())},t.onStallUnregist=n=>{let s=this.state;this._send(!1),s&&(PI(this.screen.ch,n|0),this.screen&&this.screen.refresh())},t.onStallSaleStart=()=>{let n=this.state;this._send(!1),n&&(n.opened=!0),this.world.closeStoreNow(),window.FFWasm?.ui?.toast?.(\"STORE OPEN!\",\"Your Player Store is live for 12 hours!\",0x44FF88FF,3200),window.FFDecember?.hudPlus?.syncStoreButton?.()},t.onStallList=(n,s)=>{let r=this.state;if(this._send(!1),!!r){r.rows.length=0,r.sold.length=0,window.FFWasm?.stall?.reset?.(r.mode|0,18,5);for(let o of s){if($Rt(o.listSlot)){JRt(this.screen.ch,o);continue}Gnt(this.screen.ch,{listSlot:o.listSlot,bagSlot:-1,item:o.item,price:o.price,dye:o.dye})}this._showListItem(r.mode===dr.RETURN)}},t.onStallBought=n=>{this._send(!1),this.state&&(PI(this.screen.ch,n|0),this.screen&&this.screen.refresh()),window.FFWasm?.ui?.toast?.(\"ITEM PURCHASED!\",\"Added to your bag.\",0x66EEFFFF,2800)},t.onStallSold=n=>{this._send(!1);let s=this.state;if(s){let r=w6(this.screen.ch,n|0);r&&(JRt(this.screen.ch,{listSlot:100+(s.sold.length|0),item:r.item,price:r.price,dye:r.dye}),window.FFWasm?.ui?.toast?.(\"ITEM SOLD!\",\"+\"+(r.price|0).toLocaleString(\"en-US\")+\" Taros!\",0xFFD966FF,3600)),PI(this.screen.ch,n|0),this.screen&&this.screen.refresh()}X.play(\"Purchase01\")},t.onStallInfo=()=>{this.refresh(),window.FFDecember?.hudPlus?.syncStoreButton?.()},t.onStallFail=(n,s)=>{this._send(!1);let r=this.state;if(n===\"ready\"){this._say(vSe[s]||ESe),this.world.closeStoreNow();return}if(n===\"list\"){this._say(\"That store isn't open right now.\"),this.world.closeStoreNow();return}if(n!==\"cancel\"){if(n===\"regist\"){this._say(TSe[s]||bSe);return}if(n===\"start\"){this._say(SSe[s]||CSe);return}if(n===\"buy\"){this._say(xSe[s]||wSe);return}}};",
+      "count": 1
+    },
+    {
+      "group": "87-december-player-stores",
+      "old": "for(let[l,c]of this.signs)(!n.players.has(l)||!Tc(l))&&(c.sign.dispose(),this.signs.delete(l));for(let[l,c]of n.players){let u=Tc(l);if(!u)continue;",
+      "new": "let _sid=e.session?.playerId|0,_own=_sid>0?Tc(_sid):null,_ownOk=!!(_own&&_own.isOpen&&e.player&&e.player.position);for(let[l,c]of this.signs)if(l===-1){_ownOk||(c.sign.dispose(),this.signs.delete(-1))}else(!n.players.has(l)||!Tc(l)||!Tc(l).isOpen)&&(c.sign.dispose(),this.signs.delete(l));if(_ownOk){let c=this.signs.get(-1);c||(c={sign:new Plt(this.root),occl:Gc()},this.signs.set(-1,c));let u=e.character?((e.character.firstName||e.character.name||\"\")+\" \"+(e.character.lastName||\"\")).trim():\"\";if(c.sign.setText(this._label({name:u},_own)),e.hudVisible===!1||e.modeOpen){c.sign.hide()}else{let d=e.player.position;Ilt.set(d.x,d.y+Qm,d.z),MF.copy(Ilt).applyMatrix4(s.matrixWorldInverse),MF.z>-s.near?c.sign.hide():(MF.copy(Ilt).project(s),c.sign.draw((MF.x*.5+.5)*o,(-MF.y*.5+.5)*a-OSe))}}for(let[l,c]of n.players){let u=Tc(l);if(!u||!u.isOpen)continue;",
+      "count": 1
+    },
+    {
+      "group": "87-december-player-stores",
+      "old": "openStoreSetup(t){if(!this.store||!this.inventory||this.dead||!this.store.ready||!this.inventory.ready||(this.inventory.isOpen()&&this.inventory.close(),this.inventory.isOpen()))return!1;this.forceMenuModeOff(),this.modeOpen=!0,this.setHudVisible(!1),X.play(\"Open_Screen\");let e=this.character?((this.character.firstName||this.character.name||\"\")+\" \"+(this.character.lastName||\"\")).trim():\"\";return this.store.open(0,t|0,e)?(this.inventory.show(cs.STORE),this._setInvenMode(!0),!0):(this.modeOpen=!1,this.setHudVisible(!0),!1)}openStoreBrowse(t,e,n){return!this.store||!this.inventory||this.dead||this.inventory.isOpen()||!this.store.ready||!this.inventory.ready?!1:(this.forceMenuModeOff(),this.modeOpen=!0,this.setHudVisible(!1),X.play(\"Open_Screen\"),this.store.open(e?2:1,t|0,n||\"\")?(this.inventory.show(cs.STORE),this._setInvenMode(!0),!0):(this.modeOpen=!1,this.setHudVisible(!0),!1))}",
+      "new": "openStoreSetup(t){if(!this.store||!this.inventory||this.dead||!this.store.ready||!this.inventory.ready)return!1;let e=this.character?((this.character.firstName||this.character.name||\"\")+\" \"+(this.character.lastName||\"\")).trim():\"\",n=this.session?.playerId|0,s=n>0?Tc(n):null;if(s&&s.isOpen)return this.openStoreBrowse(n,!0,e);if(this.inventory.isOpen()&&this.inventory.close(),this.inventory.isOpen())return!1;return this.forceMenuModeOff(),this.modeOpen=!0,this.setHudVisible(!1),X.play(\"Open_Screen\"),this.store.open(0,t|0,e)?(this.inventory.show(cs.STORE),this._setInvenMode(!0),!0):(this.modeOpen=!1,this.setHudVisible(!0),!1)}openStoreBrowse(t,e,n){return!this.store||!this.inventory||this.dead||!this.store.ready||!this.inventory.ready||(this.inventory.isOpen()&&this.inventory.close(),this.inventory.isOpen())?!1:(this.forceMenuModeOff(),this.modeOpen=!0,this.setHudVisible(!1),X.play(\"Open_Screen\"),this.store.open(e?2:1,t|0,n||\"\")?(this.inventory.show(cs.STORE),this._setInvenMode(!0),!0):(this.modeOpen=!1,this.setHudVisible(!0),!1))}openMyStore(){let t=this.session?.playerId|0;if(t<=0)return!1;let e=this.character?((this.character.firstName||this.character.name||\"\")+\" \"+(this.character.lastName||\"\")).trim():\"\";return this.openStoreBrowse(t,!0,e)}",
+      "count": 1
+    },
+    {
+      "group": "87-december-player-stores",
+      "old": "_startTickWatch(){this._lastTick=Date.now(),this._tickWatch&&clearInterval(this._tickWatch),this._tickWatch=setInterval(()=>{!this.alive||this.dead||Date.now()-this._lastTick<15e3||(Lt.warn(\"[net] no server tick for 15s -- the shard has us dead\"),this._lastTick=Date.now(),this.setHP(0))},1e3)}",
+      "new": "_startTickWatch(){this._lastTick=Date.now(),this._gotTick=!1,this._tickKilled=!1,this._tickWatch&&clearInterval(this._tickWatch),this._tickWatch=setInterval(()=>{let _bg=typeof document!=\"undefined\"&&document.getElementById(\"loading-bg\"),_ld=_bg&&!_bg.classList.contains(\"hidden\")&&getComputedStyle(_bg).display!==\"none\";if(_ld){this._lastTick=Date.now();return}!this.alive||this.dead||!this._gotTick||Date.now()-this._lastTick<45e3||(Lt.warn(\"[net] no server tick for 45s -- the shard has us dead\"),this._lastTick=Date.now(),this._tickKilled=!0,this.setHP(0))},1e3)}",
+      "count": 1
+    },
+    {
+      "group": "87-december-player-stores",
+      "old": "r.on(V.FE2CL_REP_PC_TICK,\"sP_FE2CL_REP_PC_TICK\",I=>{o._lastTick=Date.now(),o.setHP(I.iHP);",
+      "new": "r.on(V.FE2CL_REP_PC_TICK,\"sP_FE2CL_REP_PC_TICK\",I=>{o._gotTick=!0,o._lastTick=Date.now();if(o._tickKilled&&o.dead&&(I.iHP|0)>0){o._tickKilled=!1,o.dead=!1;let _w=window.FFClient?.world;_w&&(_w.dead=!1,_w.setGrayscale&&_w.setGrayscale(!1),_w.setHudVisible&&_w.setHudVisible(!0),_w.resurrect&&(_w.resurrect.dead=!1,_w.resurrect.sent=!1,_w.resurrect.el.style.display=\"none\"))}o.setHP(I.iHP);",
+      "count": 1
     }
   ],
-  "total_ops": 825
+  "total_ops": 873,
+  "output_sha256": "9ca5e6e30bfad4fb9c143df1a044fde7e43e6195a4d1d5e16c50e910ac6bc31f"
 }

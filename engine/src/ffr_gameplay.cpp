@@ -1078,4 +1078,150 @@ FFR_EXPORT void ffr_combat_lerp_npcs_simd(uint32_t count, float dt,
     }
 }
 
+/* ============================================================================
+ * 15. December Player Store Shelf/Bag/Sold State Machine (stall-state parity)
+ * ============================================================================ */
+namespace {
+
+static constexpr int32_t kStallMaxRows = 16;
+static constexpr int32_t kStallMaxSold = 64;
+static constexpr int32_t kStallSoldSlotBase = 100;
+
+struct FfrStallRow {
+    int32_t listSlot;
+    int32_t bagSlot;
+    int32_t itemType;
+    int32_t itemId;
+    int32_t itemOpt;
+    int32_t timeLimit;
+    int32_t price;
+    int32_t dye;
+};
+
+struct FfrStallState {
+    int32_t mode;
+    int32_t slotType;
+    int32_t maxSlots;
+    int32_t rowCount;
+    int32_t soldCount;
+    FfrStallRow rows[kStallMaxRows];
+    FfrStallRow sold[kStallMaxSold];
+};
+
+static FfrStallState g_stallState = {};
+
+} // namespace
+
+FFR_EXPORT void ffr_stall_reset(int32_t mode, int32_t slotType, int32_t maxSlots) {
+    g_stallState.mode = mode;
+    g_stallState.slotType = slotType;
+    g_stallState.maxSlots = (maxSlots > 0 && maxSlots <= kStallMaxRows) ? maxSlots : 5;
+    g_stallState.rowCount = 0;
+    g_stallState.soldCount = 0;
+}
+
+FFR_EXPORT int32_t ffr_stall_remove_row(int32_t listSlot) {
+    int32_t removed = 0;
+    for (int32_t i = g_stallState.rowCount - 1; i >= 0; --i) {
+        if (g_stallState.rows[i].listSlot == listSlot) {
+            for (int32_t j = i; j + 1 < g_stallState.rowCount; ++j) {
+                g_stallState.rows[j] = g_stallState.rows[j + 1];
+            }
+            --g_stallState.rowCount;
+            removed = 1;
+        }
+    }
+    return removed;
+}
+
+FFR_EXPORT int32_t ffr_stall_add_row(int32_t listSlot, int32_t bagSlot,
+                                     int32_t itemType, int32_t itemId,
+                                     int32_t itemOpt, int32_t timeLimit,
+                                     int32_t price, int32_t dye) {
+    ffr_stall_remove_row(listSlot);
+    if (g_stallState.rowCount >= kStallMaxRows) return 0;
+    FfrStallRow& r = g_stallState.rows[g_stallState.rowCount++];
+    r.listSlot = listSlot;
+    r.bagSlot = bagSlot;
+    r.itemType = itemType;
+    r.itemId = itemId;
+    r.itemOpt = itemOpt;
+    r.timeLimit = timeLimit;
+    r.price = price;
+    r.dye = dye;
+    return 1;
+}
+
+FFR_EXPORT int32_t ffr_stall_add_sold(int32_t listSlot, int32_t itemType,
+                                      int32_t itemId, int32_t itemOpt,
+                                      int32_t timeLimit, int32_t price, int32_t dye) {
+    if (g_stallState.soldCount >= kStallMaxSold) {
+        for (int32_t i = 0; i + 1 < kStallMaxSold; ++i) {
+            g_stallState.sold[i] = g_stallState.sold[i + 1];
+        }
+        g_stallState.soldCount = kStallMaxSold - 1;
+    }
+    FfrStallRow& s = g_stallState.sold[g_stallState.soldCount++];
+    s.listSlot = listSlot;
+    s.bagSlot = -1;
+    s.itemType = itemType;
+    s.itemId = itemId;
+    s.itemOpt = itemOpt;
+    s.timeLimit = timeLimit;
+    s.price = price;
+    s.dye = dye;
+    return g_stallState.soldCount;
+}
+
+FFR_EXPORT int32_t ffr_stall_is_sold_slot(int32_t listSlot) {
+    return listSlot >= kStallSoldSlotBase ? 1 : 0;
+}
+
+FFR_EXPORT int32_t ffr_stall_highest_shelf(void) {
+    int32_t best = 0;
+    for (int32_t i = 0; i < g_stallState.rowCount; ++i) {
+        const int32_t next = g_stallState.rows[i].listSlot + 1;
+        if (next > best) best = next;
+    }
+    return best;
+}
+
+FFR_EXPORT int32_t ffr_stall_first_free_shelf(void) {
+    const int32_t limit = g_stallState.maxSlots > 0 ? g_stallState.maxSlots : 5;
+    for (int32_t slot = 0; slot < limit; ++slot) {
+        bool used = false;
+        for (int32_t i = 0; i < g_stallState.rowCount; ++i) {
+            if (g_stallState.rows[i].listSlot == slot) {
+                used = true;
+                break;
+            }
+        }
+        if (!used) return slot;
+    }
+    return -1;
+}
+
+FFR_EXPORT int32_t ffr_stall_bag_remaining(int32_t bagSlot, int32_t bagOpt, int32_t isStackable) {
+    if (bagOpt <= 0) return 0;
+    if (g_stallState.slotType != 17) return bagOpt;
+    int32_t staged = 0;
+    for (int32_t i = 0; i < g_stallState.rowCount; ++i) {
+        const FfrStallRow& r = g_stallState.rows[i];
+        if (r.bagSlot == bagSlot && r.itemId > 0) {
+            if (!isStackable) return 0;
+            staged += (r.itemOpt > 0 ? r.itemOpt : 1);
+        }
+    }
+    const int32_t rem = bagOpt - staged;
+    return rem > 0 ? rem : 0;
+}
+
+FFR_EXPORT int32_t ffr_stall_row_count(void) {
+    return g_stallState.rowCount;
+}
+
+FFR_EXPORT int32_t ffr_stall_sold_count(void) {
+    return g_stallState.soldCount;
+}
+
 } // extern "C"

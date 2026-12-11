@@ -183,13 +183,25 @@ struct StallListing {
     int dyeColor = 0;
 };
 
+struct StallSoldEntry {
+    sItemBase item = {};
+    int price = 0;
+    int dyeColor = 0;
+    int64_t soldAt = 0;
+};
+
 struct StallState {
     bool open = false;
     int openerSlot = -1;
     int earnings = 0;
     int64_t expiresAt = 0;
+    int standX = 0;
+    int standY = 0;
+    int standZ = 0;
+    int standAngle = 0;
     char16_t title[32] = {};
     std::map<int, StallListing> listings;
+    std::vector<StallSoldEntry> soldItems;
 };
 
 std::unordered_map<int, StallState> stallsByPlayer;
@@ -224,55 +236,92 @@ static bool writeStall(int playerId, const StallState& stall) {
                 listing.price, listing.dyeColor}))
             return false;
     }
+    if (!writeInts("DELETE FROM RebornPlayerStoreSold WHERE PlayerID=?;", {playerId}))
+        return false;
+    const size_t maxSold = 32;
+    const size_t startIdx = stall.soldItems.size() > maxSold ? stall.soldItems.size() - maxSold : 0;
+    for (size_t i = startIdx; i < stall.soldItems.size(); ++i) {
+        const StallSoldEntry& sold = stall.soldItems[i];
+        if (!writeInts(
+            "INSERT INTO RebornPlayerStoreSold(PlayerID,SoldSeq,ItemType,ItemID,ItemOpt,TimeLimit,Price,DyeColor,SoldAt) "
+            "VALUES(?,?,?,?,?,?,?,?,?);", {playerId, static_cast<int64_t>(i - startIdx),
+                sold.item.iType, sold.item.iID, sold.item.iOpt, sold.item.iTimeLimit,
+                sold.price, sold.dyeColor, sold.soldAt}))
+            return false;
+    }
     return true;
 }
 
 static void loadPersistedStalls() {
     // openDatabase owns dbCrit and has created the schema before this runs.
     sqlite3_stmt* stmt = nullptr;
-    sqlite3_prepare_v2(db,
-        "SELECT PlayerID,Open,OpenerSlot,Earnings,ExpiresAt,Title FROM RebornPlayerStores WHERE Open=1 AND ExpiresAt>?;",
-        -1, &stmt, nullptr);
-    sqlite3_bind_int64(stmt, 1, std::time(nullptr));
-    while (sqlite3_step(stmt) == SQLITE_ROW) {
-        int playerId = sqlite3_column_int(stmt, 0);
-        StallState& stall = stallsByPlayer[playerId];
-        stall.open = sqlite3_column_int(stmt, 1) != 0;
-        stall.openerSlot = sqlite3_column_int(stmt, 2);
-        stall.earnings = sqlite3_column_int(stmt, 3);
-        stall.expiresAt = sqlite3_column_int64(stmt, 4);
-        const void* title = sqlite3_column_blob(stmt, 5);
-        int bytes = sqlite3_column_bytes(stmt, 5);
-        if (title != nullptr)
-            memcpy(stall.title, title, std::min<int>(bytes, sizeof(stall.title)));
+    if (sqlite3_prepare_v2(db,
+        "SELECT PlayerID,Open,OpenerSlot,Earnings,ExpiresAt,Title FROM RebornPlayerStores WHERE ExpiresAt>?;",
+        -1, &stmt, nullptr) == SQLITE_OK) {
+        sqlite3_bind_int64(stmt, 1, std::time(nullptr));
+        while (sqlite3_step(stmt) == SQLITE_ROW) {
+            int playerId = sqlite3_column_int(stmt, 0);
+            StallState& stall = stallsByPlayer[playerId];
+            stall.open = sqlite3_column_int(stmt, 1) != 0;
+            stall.openerSlot = sqlite3_column_int(stmt, 2);
+            stall.earnings = sqlite3_column_int(stmt, 3);
+            stall.expiresAt = sqlite3_column_int64(stmt, 4);
+            const void* title = sqlite3_column_blob(stmt, 5);
+            int bytes = sqlite3_column_bytes(stmt, 5);
+            if (title != nullptr)
+                memcpy(stall.title, title, std::min<int>(bytes, sizeof(stall.title)));
+        }
+        sqlite3_finalize(stmt);
     }
-    sqlite3_finalize(stmt);
-    sqlite3_prepare_v2(db,
+    if (sqlite3_prepare_v2(db,
         "SELECT PlayerID,ListNum,InventorySlot,ItemType,ItemID,ItemOpt,TimeLimit,Price,DyeColor FROM RebornPlayerStoreItems;",
-        -1, &stmt, nullptr);
-    while (sqlite3_step(stmt) == SQLITE_ROW) {
-        int playerId = sqlite3_column_int(stmt, 0);
-        auto stall = stallsByPlayer.find(playerId);
-        if (stall == stallsByPlayer.end())
-            continue;
-        StallListing listing;
-        int listNum = sqlite3_column_int(stmt, 1);
-        listing.inventorySlot = sqlite3_column_int(stmt, 2);
-        listing.item.iType = sqlite3_column_int(stmt, 3);
-        listing.item.iID = sqlite3_column_int(stmt, 4);
-        listing.item.iOpt = sqlite3_column_int(stmt, 5);
-        listing.item.iTimeLimit = sqlite3_column_int(stmt, 6);
-        listing.price = sqlite3_column_int(stmt, 7);
-        listing.dyeColor = sqlite3_column_int(stmt, 8);
-        if (listNum < 0 || listNum >= _dCN_STREETSTALL__ITEMLIST_COUNT_MAX
-            || listing.inventorySlot < 0 || listing.inventorySlot >= AINVEN_COUNT
-            || listing.item.iID <= 0 || listing.item.iType < 0
-            || listing.item.iOpt <= 0 || listing.price <= 0
-            || listing.price > PC_CANDY_MAX)
-            continue;
-        stall->second.listings[listNum] = listing;
+        -1, &stmt, nullptr) == SQLITE_OK) {
+        while (sqlite3_step(stmt) == SQLITE_ROW) {
+            int playerId = sqlite3_column_int(stmt, 0);
+            auto stall = stallsByPlayer.find(playerId);
+            if (stall == stallsByPlayer.end())
+                continue;
+            StallListing listing;
+            int listNum = sqlite3_column_int(stmt, 1);
+            listing.inventorySlot = sqlite3_column_int(stmt, 2);
+            listing.item.iType = sqlite3_column_int(stmt, 3);
+            listing.item.iID = sqlite3_column_int(stmt, 4);
+            listing.item.iOpt = sqlite3_column_int(stmt, 5);
+            listing.item.iTimeLimit = sqlite3_column_int(stmt, 6);
+            listing.price = sqlite3_column_int(stmt, 7);
+            listing.dyeColor = sqlite3_column_int(stmt, 8);
+            if (listNum < 0 || listNum >= _dCN_STREETSTALL__ITEMLIST_COUNT_MAX
+                || listing.inventorySlot < 0 || listing.inventorySlot >= AINVEN_COUNT
+                || listing.item.iID <= 0 || listing.item.iType < 0
+                || listing.item.iOpt <= 0 || listing.price <= 0
+                || listing.price > PC_CANDY_MAX)
+                continue;
+            stall->second.listings[listNum] = listing;
+        }
+        sqlite3_finalize(stmt);
     }
-    sqlite3_finalize(stmt);
+    if (sqlite3_prepare_v2(db,
+        "SELECT PlayerID,ItemType,ItemID,ItemOpt,TimeLimit,Price,DyeColor,SoldAt "
+        "FROM RebornPlayerStoreSold ORDER BY PlayerID,SoldSeq;",
+        -1, &stmt, nullptr) == SQLITE_OK) {
+        while (sqlite3_step(stmt) == SQLITE_ROW) {
+            int playerId = sqlite3_column_int(stmt, 0);
+            auto stall = stallsByPlayer.find(playerId);
+            if (stall == stallsByPlayer.end())
+                continue;
+            StallSoldEntry sold;
+            sold.item.iType = sqlite3_column_int(stmt, 1);
+            sold.item.iID = sqlite3_column_int(stmt, 2);
+            sold.item.iOpt = sqlite3_column_int(stmt, 3);
+            sold.item.iTimeLimit = sqlite3_column_int(stmt, 4);
+            sold.price = sqlite3_column_int(stmt, 5);
+            sold.dyeColor = sqlite3_column_int(stmt, 6);
+            sold.soldAt = sqlite3_column_int64(stmt, 7);
+            if (sold.item.iID > 0 && sold.item.iType >= 0 && sold.item.iOpt > 0 && sold.price > 0)
+                stall->second.soldItems.push_back(sold);
+        }
+        sqlite3_finalize(stmt);
+    }
 }
 
 struct BoostState {
@@ -2333,6 +2382,11 @@ void RebornFeatures::openDatabase() {
         "PlayerID INTEGER NOT NULL,ListNum INTEGER NOT NULL,InventorySlot INTEGER NOT NULL,"
         "ItemType INTEGER NOT NULL,ItemID INTEGER NOT NULL,ItemOpt INTEGER NOT NULL,TimeLimit INTEGER NOT NULL,"
         "Price INTEGER NOT NULL,DyeColor INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(PlayerID,ListNum));"
+        "CREATE TABLE IF NOT EXISTS RebornPlayerStoreSold("
+        "PlayerID INTEGER NOT NULL,SoldSeq INTEGER NOT NULL,"
+        "ItemType INTEGER NOT NULL,ItemID INTEGER NOT NULL,ItemOpt INTEGER NOT NULL,TimeLimit INTEGER NOT NULL,"
+        "Price INTEGER NOT NULL,DyeColor INTEGER NOT NULL DEFAULT 0,SoldAt INTEGER NOT NULL DEFAULT 0,"
+        "PRIMARY KEY(PlayerID,SoldSeq));"
         "CREATE TABLE IF NOT EXISTS RebornEmailItemDyes("
         "PlayerID INTEGER NOT NULL,MsgIndex INTEGER NOT NULL,Slot INTEGER NOT NULL,Color INTEGER NOT NULL,"
         "PRIMARY KEY(PlayerID,MsgIndex,Slot),"
@@ -2554,6 +2608,40 @@ void RebornFeatures::saveQuickSlot(Player* player, int slot) {
     sqlite3_finalize(stmt);
 }
 
+static bool isSlotExplicitlyLockedOrBlocked(Player* player, int slot) {
+    if (player == nullptr || slot < 0 || slot >= AINVEN_COUNT)
+        return true;
+    if (slot >= 50 && slot >= 50 + RebornFeatures::extraBagSlots(player))
+        return true;
+    loadInventoryState(player->iID);
+    return locksByPlayer[player->iID].count(slot + AEQUIP_COUNT) != 0;
+}
+
+static bool stallHoldsSlot(int playerId, int slot) {
+    auto found = stallsByPlayer.find(playerId);
+    if (found == stallsByPlayer.end())
+        return false;
+    const StallState& stall = found->second;
+    const int64_t now = static_cast<int64_t>(std::time(nullptr));
+    const bool active = (stall.open && stall.expiresAt > now)
+        || (!stall.open && stall.openerSlot >= 0);
+    if (!active)
+        return false;
+    for (const auto& entry : stall.listings) {
+        if (entry.second.inventorySlot == slot)
+            return true;
+    }
+    return false;
+}
+
+static int stallEnchantStage(const sItemBase& item) {
+    Items::Item* data = Items::getItemData(item.iID, item.iType);
+    if (data == nullptr || data->stackSize > 1)
+        return 0;
+    const int optLo = item.iOpt & 0xFFFF;
+    return optLo > 1 ? optLo - 1 : 0;
+}
+
 static bool containsStallItem(const sItemBase& owned, const sItemBase& listed) {
     Items::Item* data = Items::getItemData(owned.iID, owned.iType);
     return data != nullptr && owned.iType == listed.iType && owned.iID == listed.iID
@@ -2563,7 +2651,7 @@ static bool containsStallItem(const sItemBase& owned, const sItemBase& listed) {
 
 static bool isValidStallItem(Player* owner, int slot, int64_t now) {
     if (owner == nullptr || owner->isTrading || slot < 0 || slot >= AINVEN_COUNT
-        || RebornFeatures::isInventorySlotLocked(owner, slot))
+        || isSlotExplicitlyLockedOrBlocked(owner, slot))
         return false;
 
     const sItemBase& item = owner->Inven[slot];
@@ -2591,46 +2679,78 @@ static bool inMarketArea(const Player* player) {
     return false;
 }
 
-static void sendStallInfo(CNSocket* ownerSock, Player* owner, const StallState& stall, bool broadcast = true) {
+static bool hasNearbyOtherOpenStore(const Player* player, int64_t now) {
+    if (player == nullptr)
+        return false;
+    for (const auto& pair : PlayerManager::players) {
+        Player* other = pair.second;
+        if (other == nullptr || other->iID == player->iID || other->instanceID != player->instanceID)
+            continue;
+        auto it = stallsByPlayer.find(other->iID);
+        if (it == stallsByPlayer.end() || !it->second.open || it->second.expiresAt <= now)
+            continue;
+        const int64_t dx = static_cast<int64_t>(player->x) - other->x;
+        const int64_t dy = static_cast<int64_t>(player->y) - other->y;
+        const int64_t dz = static_cast<int64_t>(player->z) - other->z;
+        if (dx * dx + dy * dy < 250LL * 250 && std::abs(dz) <= 1500)
+            return true;
+    }
+    return false;
+}
+
+static void sendStallInfo(CNSocket* ownerSock, Player* owner, const StallState& stall, bool broadcast = true, int ownerOnline = 1) {
     Reborn::StreetStallInfo info = {};
     info.iStallPC_ID = owner->iID;
     info.iOwnerPC_ID = owner->iID;
-    info.iState = stall.open && stall.expiresAt > std::time(nullptr) ? 0 : 1;
-    info.iSecondsLeft = stall.open ? (int)std::max<int64_t>(0, stall.expiresAt - std::time(nullptr)) : 0;
+    const int64_t now = static_cast<int64_t>(std::time(nullptr));
+    info.iState = stall.open && stall.expiresAt > now ? 0 : 1;
+    info.iSecondsLeft = stall.open ? static_cast<int>(std::max<int64_t>(0, stall.expiresAt - now)) : 0;
     info.iEarnings = stall.earnings;
-    info.iItemCount = (int)stall.listings.size();
-    info.iOwnerOnline = 1;
+    info.iItemCount = static_cast<int>(stall.listings.size());
+    info.iOwnerOnline = ownerOnline;
     std::copy(stall.title, stall.title + 32, info.szTitle);
-    ownerSock->sendPacket(&info, REP_STALL_INFO, sizeof(info));
-    if (broadcast) PlayerManager::sendToViewable(ownerSock, &info, REP_STALL_INFO, sizeof(info));
+    if (ownerSock != nullptr)
+        ownerSock->sendPacket(&info, REP_STALL_INFO, sizeof(info));
+    if (broadcast && ownerSock != nullptr)
+        PlayerManager::sendToViewable(ownerSock, &info, REP_STALL_INFO, sizeof(info));
 }
 
 static void stallReady(CNSocket* sock, CNPacketData* data) {
     auto* request = reinterpret_cast<sP_CL2FE_PC_STREETSTALL_REQ_READY*>(data->buf);
     Player* player = PlayerManager::getPlayer(sock);
+    const int64_t now = static_cast<int64_t>(std::time(nullptr));
     if (player == nullptr || request->iStreetStallItemInvenSlotNum < 0
         || request->iStreetStallItemInvenSlotNum >= AINVEN_COUNT) {
-        sendStallError(sock, REP_STALL_READY_FAIL, 1);
+        sendStallError(sock, REP_STALL_READY_FAIL, 5);
         return;
     }
-    if (player->isTrading || !inMarketArea(player)) {
-        sendStallError(sock, REP_STALL_READY_FAIL, player->isTrading ? 2 : 4);
+    if (player->isTrading) {
+        sendStallError(sock, REP_STALL_READY_FAIL, 2);
         return;
     }
     auto existing = stallsByPlayer.find(player->iID);
-    if (existing != stallsByPlayer.end() && existing->second.open && existing->second.expiresAt > std::time(nullptr)) {
+    if (existing != stallsByPlayer.end() && existing->second.open && existing->second.expiresAt > now) {
         sendStallError(sock, REP_STALL_READY_FAIL, 3);
+        return;
+    }
+    if (!inMarketArea(player)) {
+        sendStallError(sock, REP_STALL_READY_FAIL, 4);
+        return;
+    }
+    if (hasNearbyOtherOpenStore(player, now)) {
+        sendStallError(sock, REP_STALL_READY_FAIL, 8);
         return;
     }
     sItemBase& opener = player->Inven[request->iStreetStallItemInvenSlotNum];
     if (opener.iType != 7 || opener.iID != PLAYER_STORE_OPENER_ID || opener.iOpt <= 0
-        || Items::isExpired(opener, std::time(nullptr))
-        || RebornFeatures::isInventorySlotLocked(player,
-            request->iStreetStallItemInvenSlotNum)) {
-        sendStallError(sock, REP_STALL_READY_FAIL, 2);
+        || Items::isExpired(opener, now)
+        || isSlotExplicitlyLockedOrBlocked(player, request->iStreetStallItemInvenSlotNum)) {
+        sendStallError(sock, REP_STALL_READY_FAIL, 5);
         return;
     }
+    // Start a fresh setup draft so stale listings/earnings/sold rows from an older store never leak in.
     StallState& stall = stallsByPlayer[player->iID];
+    stall = StallState{};
     stall.openerSlot = request->iStreetStallItemInvenSlotNum;
     sP_FE2CL_PC_STREETSTALL_REP_READY_SUCC response = {};
     response.iStreetStallItemInvenSlotNum = stall.openerSlot;
@@ -2642,55 +2762,131 @@ static void stallReady(CNSocket* sock, CNPacketData* data) {
 
 static void stallSetTitle(CNSocket* sock, CNPacketData* data) {
     Player* player = PlayerManager::getPlayer(sock);
-    if (player == nullptr || player->isTrading)
+    if (player == nullptr || player->isTrading || !inMarketArea(player))
         return;
     auto* request = reinterpret_cast<Reborn::StreetStallSetTitleRequest*>(data->buf);
     auto found = stallsByPlayer.find(player->iID);
-    if (found == stallsByPlayer.end() || found->second.openerSlot < 0)
+    if (found == stallsByPlayer.end() || (!found->second.open && found->second.openerSlot < 0))
         return;
     StallState staged = found->second;
     std::copy(request->szTitle, request->szTitle + 32, staged.title);
     staged.title[31] = 0;
-    if (Database::updatePlayers({}, [&] { return writeStall(player->iID, staged); }))
+    if (Database::updatePlayers({}, [&] { return writeStall(player->iID, staged); })) {
         found->second = std::move(staged);
+        if (found->second.open)
+            sendStallInfo(sock, player, found->second, true);
+    }
 }
 
 static void stallRegisterItem(CNSocket* sock, CNPacketData* data) {
     auto* request = reinterpret_cast<Reborn::StreetStallRegisterRequest*>(data->buf);
     Player* player = PlayerManager::getPlayer(sock);
-    if (player == nullptr || request->iItemListNum < 0
-        || request->iItemListNum >= 5
-        || request->iItemInvenSlotNum < 0 || request->iItemInvenSlotNum >= AINVEN_COUNT
-        || request->iPrice <= 0 || request->iPrice > PC_CANDY_MAX
-        || !isValidStallItem(player, request->iItemInvenSlotNum, std::time(nullptr))) {
-        sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 1);
+    const int64_t now = static_cast<int64_t>(std::time(nullptr));
+    if (player == nullptr) {
+        sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 16);
         return;
     }
-
-    const sItemBase& authoritativeItem = player->Inven[request->iItemInvenSlotNum];
-    sItemBase requestedItem = authoritativeItem;
-    requestedItem.iOpt = request->Item.iOpt;
-    if (request->Item.iType != authoritativeItem.iType
-        || request->Item.iID != authoritativeItem.iID
-        || !containsStallItem(authoritativeItem, requestedItem)) {
-        sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 1);
+    if (player->isTrading) {
+        sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 13);
         return;
     }
-
     auto found = stallsByPlayer.find(player->iID);
-    if (found == stallsByPlayer.end() || found->second.openerSlot < 0 || !inMarketArea(player)) {
+    if (found == stallsByPlayer.end() || (!found->second.open && found->second.openerSlot < 0)) {
         sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 1);
         return;
     }
     StallState& stall = found->second;
+    if (!stall.open && stall.expiresAt > 0 && stall.expiresAt <= now) {
+        sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 12);
+        return;
+    }
+    if (!inMarketArea(player)) {
+        sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 14);
+        return;
+    }
+    if (request->iItemInvenSlotNum < 0 || request->iItemInvenSlotNum >= AINVEN_COUNT
+        || request->iPrice <= 0 || request->iPrice > PC_CANDY_MAX) {
+        sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 16);
+        return;
+    }
+    if (isSlotExplicitlyLockedOrBlocked(player, request->iItemInvenSlotNum)) {
+        sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 7);
+        return;
+    }
+
+    const sItemBase& authoritativeItem = player->Inven[request->iItemInvenSlotNum];
+    Items::Item* itemData = Items::getItemData(authoritativeItem.iID, authoritativeItem.iType);
+    if (authoritativeItem.iID <= 0 || authoritativeItem.iOpt <= 0 || itemData == nullptr
+        || Items::isExpired(authoritativeItem, now)) {
+        sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 16);
+        return;
+    }
+    if (!itemData->tradeable) {
+        sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 9);
+        return;
+    }
+    if (request->Item.iType != authoritativeItem.iType
+        || request->Item.iID != authoritativeItem.iID) {
+        sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 16);
+        return;
+    }
+
+    // For non-stackables (weapons/armor/vehicles/enchanted/combined/gilded gear), the Web client
+    // sends iOpt = 1 (quantity 1). Accept iOpt == 1 or exact authoritative iOpt, and always list
+    // the authoritative server item with its full enchant/croc-pot/gilded opt bits preserved.
+    sItemBase requestedItem = authoritativeItem;
+    if (itemData->stackSize > 1) {
+        if (request->Item.iOpt <= 0 || request->Item.iOpt > authoritativeItem.iOpt) {
+            sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 16);
+            return;
+        }
+        requestedItem.iOpt = request->Item.iOpt;
+    } else {
+        if (request->Item.iOpt != 1 && request->Item.iOpt != authoritativeItem.iOpt) {
+            sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 16);
+            return;
+        }
+        requestedItem = authoritativeItem;
+    }
+
+    // Never allow listing the last opener card reserved to open this draft store.
+    if (!stall.open && request->iItemInvenSlotNum == stall.openerSlot
+        && authoritativeItem.iOpt - requestedItem.iOpt < 1) {
+        sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 16);
+        return;
+    }
+
+    // In RETURN (live restock) mode, the client passes iItemListNum = 0 expecting the server
+    // to assign the first free shelf slot 0..4 (or fail with 15 = store full).
+    int targetListNum = request->iItemListNum;
+    if (stall.open) {
+        if (targetListNum < 0 || targetListNum >= 5 || stall.listings.count(targetListNum)) {
+            targetListNum = -1;
+            for (int slot = 0; slot < 5; ++slot) {
+                if (!stall.listings.count(slot)) {
+                    targetListNum = slot;
+                    break;
+                }
+            }
+            if (targetListNum < 0) {
+                sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 15);
+                return;
+            }
+        }
+    } else if (targetListNum < 0 || targetListNum >= 5) {
+        sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 15);
+        return;
+    }
+
     for (const auto& entry : stall.listings) {
-        if (entry.first != request->iItemListNum
+        if (entry.first != targetListNum
             && entry.second.inventorySlot == request->iItemInvenSlotNum) {
-            sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 1);
+            sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 16);
             return;
         }
     }
 
+    loadInventoryState(player->iID);
     StallListing listing = {};
     listing.inventorySlot = request->iItemInvenSlotNum;
     listing.item = requestedItem;
@@ -2699,19 +2895,21 @@ static void stallRegisterItem(CNSocket* sock, CNPacketData* data) {
     if (dye != dyesByPlayer[player->iID].end())
         listing.dyeColor = dye->second;
     StallState staged = stall;
-    staged.listings[request->iItemListNum] = listing;
+    staged.listings[targetListNum] = listing;
     if (!Database::updatePlayers({player}, [&] { return writeStall(player->iID, staged); })) {
-        sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 1);
+        sendStallError(sock, REP_STALL_REGISTER_ITEM_FAIL, 16);
         return;
     }
     stall = std::move(staged);
     Reborn::StreetStallRegisterSuccess response = {};
-    response.iItemListNum = request->iItemListNum;
+    response.iItemListNum = targetListNum;
     response.iItemInvenSlotNum = request->iItemInvenSlotNum;
     response.Item = Reborn::toWire(listing.item);
     response.iPrice = request->iPrice;
     response.iDyeColor = listing.dyeColor;
     sock->sendPacket(&response, REP_STALL_REGISTER_ITEM_SUCC, sizeof(response));
+    if (stall.open)
+        sendStallInfo(sock, player, stall, true);
 }
 
 static void stallUnregisterItem(CNSocket* sock, CNPacketData* data) {
@@ -2722,7 +2920,7 @@ static void stallUnregisterItem(CNSocket* sock, CNPacketData* data) {
         return;
     }
     auto found = stallsByPlayer.find(player->iID);
-    if (found == stallsByPlayer.end()) {
+    if (found == stallsByPlayer.end() || (found->second.open && !inMarketArea(player))) {
         sendStallError(sock, REP_STALL_UNREGISTER_ITEM_FAIL, 1);
         return;
     }
@@ -2736,54 +2934,73 @@ static void stallUnregisterItem(CNSocket* sock, CNPacketData* data) {
     sP_FE2CL_PC_STREETSTALL_REP_UNREGIST_ITEM_SUCC response = {};
     response.iItemListNum = request->iItemListNum;
     sock->sendPacket(&response, REP_STALL_UNREGISTER_ITEM_SUCC, sizeof(response));
+    if (found->second.open)
+        sendStallInfo(sock, player, found->second, true);
 }
 
 static void stallSaleStart(CNSocket* sock, CNPacketData* data) {
     auto* request = reinterpret_cast<sP_CL2FE_PC_STREETSTALL_REQ_SALE_START*>(data->buf);
     Player* player = PlayerManager::getPlayer(sock);
+    const int64_t now = static_cast<int64_t>(std::time(nullptr));
     if (player == nullptr || request->iStreetStallItemInvenSlotNum < 0
         || request->iStreetStallItemInvenSlotNum >= AINVEN_COUNT) {
-        sendStallError(sock, REP_STALL_SALE_START_FAIL, 1);
+        sendStallError(sock, REP_STALL_SALE_START_FAIL, 5);
         return;
     }
-    if (player->isTrading || !inMarketArea(player)) {
-        sendStallError(sock, REP_STALL_SALE_START_FAIL, player->isTrading ? 2 : 4);
+    if (player->isTrading) {
+        sendStallError(sock, REP_STALL_SALE_START_FAIL, 2);
+        return;
+    }
+    if (!inMarketArea(player)) {
+        sendStallError(sock, REP_STALL_SALE_START_FAIL, 4);
+        return;
+    }
+    auto found = stallsByPlayer.find(player->iID);
+    if (found == stallsByPlayer.end() || found->second.openerSlot != request->iStreetStallItemInvenSlotNum) {
+        sendStallError(sock, REP_STALL_SALE_START_FAIL, 5);
+        return;
+    }
+    if (found->second.open && found->second.expiresAt > now) {
+        sendStallError(sock, REP_STALL_SALE_START_FAIL, 3);
+        return;
+    }
+    if (found->second.listings.empty()) {
+        sendStallError(sock, REP_STALL_SALE_START_FAIL, 9);
         return;
     }
     Player stagedPlayer = *player;
     sItemBase& opener = stagedPlayer.Inven[request->iStreetStallItemInvenSlotNum];
     if (opener.iType != 7 || opener.iID != PLAYER_STORE_OPENER_ID || opener.iOpt <= 0
-        || Items::isExpired(opener, std::time(nullptr))
-        || RebornFeatures::isInventorySlotLocked(player,
-            request->iStreetStallItemInvenSlotNum)) {
-        sendStallError(sock, REP_STALL_SALE_START_FAIL, 2);
+        || Items::isExpired(opener, now)
+        || isSlotExplicitlyLockedOrBlocked(player, request->iStreetStallItemInvenSlotNum)) {
+        sendStallError(sock, REP_STALL_SALE_START_FAIL, 5);
         return;
-    }
-
-    auto found = stallsByPlayer.find(player->iID);
-    if (found == stallsByPlayer.end() || found->second.openerSlot != request->iStreetStallItemInvenSlotNum
-        || (found->second.open && found->second.expiresAt > std::time(nullptr))) {
-        sendStallError(sock, REP_STALL_SALE_START_FAIL, 3);
-        return;
-    }
-    StallState staged = found->second;
-    const int64_t now = std::time(nullptr);
-    for (const auto& entry : staged.listings) {
-        const StallListing& listing = entry.second;
-        if (!isValidStallItem(player, listing.inventorySlot, now)
-            || !containsStallItem(player->Inven[listing.inventorySlot], listing.item)) {
-            sendStallError(sock, REP_STALL_SALE_START_FAIL, 3);
-            return;
-        }
     }
 
     opener.iOpt--;
     if (opener.iOpt <= 0)
         opener = {};
+
+    StallState staged = found->second;
+    for (const auto& entry : staged.listings) {
+        const StallListing& listing = entry.second;
+        if (!isValidStallItem(&stagedPlayer, listing.inventorySlot, now)
+            || !containsStallItem(stagedPlayer.Inven[listing.inventorySlot], listing.item)) {
+            sendStallError(sock, REP_STALL_SALE_START_FAIL, 8);
+            return;
+        }
+    }
+
     staged.open = true;
+    staged.earnings = 0;
+    staged.soldItems.clear();
     staged.expiresAt = now + 12 * 60 * 60;
+    staged.standX = player->x;
+    staged.standY = player->y;
+    staged.standZ = player->z;
+    staged.standAngle = player->angle;
     if (!Database::updatePlayers({&stagedPlayer}, [&] { return writeStall(player->iID, staged); })) {
-        sendStallError(sock, REP_STALL_SALE_START_FAIL, 8);
+        sendStallError(sock, REP_STALL_SALE_START_FAIL, 10);
         return;
     }
     player->Inven[request->iStreetStallItemInvenSlotNum] = opener;
@@ -2794,7 +3011,7 @@ static void stallSaleStart(CNSocket* sock, CNPacketData* data) {
     response.OpenItem = Reborn::toWire(opener);
     response.ePCCharState = player->iPCState;
     sock->sendPacket(&response, REP_STALL_SALE_START_SUCC, sizeof(response));
-    sendStallInfo(sock, player, stall);
+    sendStallInfo(sock, player, stall, true);
     sendPlayerStats(sock, player);
     sendExtrasState(sock, player);
 }
@@ -2803,9 +3020,21 @@ static void stallCancel(CNSocket* sock, CNPacketData*) {
     Player* player = PlayerManager::getPlayer(sock);
     if (player == nullptr) return;
     auto found = stallsByPlayer.find(player->iID);
-    if (found == stallsByPlayer.end()) return;
+    if (found == stallsByPlayer.end()) {
+        sP_FE2CL_PC_STREETSTALL_REP_CANCEL_SUCC response = {};
+        response.iPCCharState = player->iPCState;
+        sock->sendPacket(&response, REP_STALL_CANCEL_SUCC, sizeof(response));
+        return;
+    }
+    const int64_t now = static_cast<int64_t>(std::time(nullptr));
     StallState staged = found->second;
+    const bool wasOpen = staged.open && staged.expiresAt > now;
     staged.open = false;
+    if (!wasOpen && staged.expiresAt <= now) {
+        // Canceling an unopened setup draft releases its staged slots immediately.
+        staged.openerSlot = -1;
+        staged.listings.clear();
+    }
     if (!Database::updatePlayers({}, [&] { return writeStall(player->iID, staged); })) {
         sendStallError(sock, REP_STALL_CANCEL_FAIL, 1);
         return;
@@ -2815,25 +3044,33 @@ static void stallCancel(CNSocket* sock, CNPacketData*) {
     sP_FE2CL_PC_STREETSTALL_REP_CANCEL_SUCC response = {};
     response.iPCCharState = player->iPCState;
     sock->sendPacket(&response, REP_STALL_CANCEL_SUCC, sizeof(response));
-    sendStallInfo(sock, player, stall);
-    sendPlayerStats(sock, player);
-    sendExtrasState(sock, player);
+    if (wasOpen) {
+        sendStallInfo(sock, player, stall, true);
+        sendPlayerStats(sock, player);
+        sendExtrasState(sock, player);
+    }
 }
 
 static void stallItemList(CNSocket* sock, CNPacketData* data) {
     auto* request = reinterpret_cast<sP_CL2FE_PC_STREETSTALL_REQ_ITEM_LIST*>(data->buf);
+    Player* viewer = PlayerManager::getPlayer(sock);
+    const int64_t now = static_cast<int64_t>(std::time(nullptr));
     auto found = stallsByPlayer.find(request->iStreetStallPC_ID);
-    if (found == stallsByPlayer.end() || !found->second.open
-        || found->second.expiresAt <= (int64_t)std::time(nullptr)) {
+    const bool isOwner = viewer != nullptr && viewer->iID == request->iStreetStallPC_ID;
+    const bool isUnexpired = found != stallsByPlayer.end() && found->second.expiresAt > now;
+    if (!isUnexpired || (!found->second.open && !isOwner)) {
         sendStallError(sock, REP_STALL_ITEM_LIST_FAIL, 1);
         return;
     }
+    const size_t activeCount = found->second.listings.size();
+    const size_t soldCount = isOwner ? found->second.soldItems.size() : 0;
+    const size_t totalCount = activeCount + soldCount;
     size_t size = sizeof(sP_FE2CL_PC_STREETSTALL_REP_ITEM_LIST)
-        + found->second.listings.size() * sizeof(Reborn::StreetStallItemInfo);
+        + totalCount * sizeof(Reborn::StreetStallItemInfo);
     std::vector<uint8_t> buffer(size, 0);
     auto* header = reinterpret_cast<sP_FE2CL_PC_STREETSTALL_REP_ITEM_LIST*>(buffer.data());
     header->iStreetStallPC_ID = request->iStreetStallPC_ID;
-    header->iItemListCount = (int)found->second.listings.size();
+    header->iItemListCount = static_cast<int>(totalCount);
     auto* output = reinterpret_cast<Reborn::StreetStallItemInfo*>(buffer.data() + sizeof(*header));
     int index = 0;
     for (const auto& entry : found->second.listings) {
@@ -2843,73 +3080,101 @@ static void stallItemList(CNSocket* sock, CNPacketData* data) {
         output[index].iDyeColor = entry.second.dyeColor;
         index++;
     }
+    if (isOwner) {
+        for (size_t sIdx = 0; sIdx < found->second.soldItems.size(); ++sIdx) {
+            const StallSoldEntry& sold = found->second.soldItems[sIdx];
+            output[index].iListNum = 100 + static_cast<int>(sIdx);
+            output[index].Item = Reborn::toWire(sold.item);
+            output[index].iPrice = sold.price;
+            output[index].iDyeColor = sold.dyeColor;
+            index++;
+        }
+    }
     sock->sendPacket(buffer.data(), REP_STALL_ITEM_LIST, buffer.size());
 }
 
 static void stallItemBuy(CNSocket* sock, CNPacketData* data) {
     auto* request = reinterpret_cast<sP_CL2FE_PC_STREETSTALL_REQ_ITEM_BUY*>(data->buf);
     Player* buyer = PlayerManager::getPlayer(sock);
-    const int64_t now = std::time(nullptr);
-    if (buyer == nullptr || buyer->isTrading || buyer->HP <= 0 || !inMarketArea(buyer)
-        || request->iStreetStallPC_ID <= 0
-        || request->iStreetStallPC_ID == buyer->iID
-        || request->iEmptyInvenSlotNum < 0
-        || request->iEmptyInvenSlotNum >= AINVEN_COUNT
-        || buyer->Inven[request->iEmptyInvenSlotNum].iID != 0) {
+    const int64_t now = static_cast<int64_t>(std::time(nullptr));
+    if (buyer == nullptr || buyer->HP <= 0) {
+        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 8);
+        return;
+    }
+    if (buyer->isTrading) {
         sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 1);
+        return;
+    }
+    if (request->iStreetStallPC_ID == buyer->iID) {
+        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 3);
+        return;
+    }
+    if (request->iStreetStallPC_ID <= 0) {
+        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 2);
+        return;
+    }
+    if (request->iEmptyInvenSlotNum < 0 || request->iEmptyInvenSlotNum >= AINVEN_COUNT
+        || isSlotExplicitlyLockedOrBlocked(buyer, request->iEmptyInvenSlotNum)
+        || buyer->Inven[request->iEmptyInvenSlotNum].iID != 0) {
+        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 7);
         return;
     }
 
     auto stallFound = stallsByPlayer.find(request->iStreetStallPC_ID);
     if (stallFound == stallsByPlayer.end() || !stallFound->second.open
         || stallFound->second.expiresAt <= now) {
-        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 1);
+        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 2);
         return;
     }
 
     auto listingFound = stallFound->second.listings.find(request->iItemListNum);
     if (listingFound == stallFound->second.listings.end()) {
-        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 2);
+        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 5);
         return;
     }
     StallListing listing = listingFound->second;
     if (listing.inventorySlot < 0 || listing.inventorySlot >= AINVEN_COUNT
         || listing.price <= 0 || listing.price > PC_CANDY_MAX
         || listing.item.iID <= 0 || listing.item.iType < 0 || listing.item.iOpt <= 0
-        || Items::isExpired(listing.item, now)
-        || buyer->money < listing.price) {
-        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 3);
+        || Items::isExpired(listing.item, now)) {
+        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 5);
+        return;
+    }
+    if (buyer->money < listing.price) {
+        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 6);
+        return;
+    }
+    if (!inMarketArea(buyer)) {
+        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 4);
         return;
     }
 
-    // Only touch the database after all request, stall, listing, destination,
-    // and buyer-funds checks that do not require the seller record have passed.
     CNSocket* sellerSock = PlayerManager::getSockFromID(request->iStreetStallPC_ID);
     Player offlineSeller = {};
     Player* seller = sellerSock == nullptr ? &offlineSeller : PlayerManager::getPlayer(sellerSock);
     if (sellerSock == nullptr)
         Database::getPlayer(&offlineSeller, request->iStreetStallPC_ID);
-    if (seller == nullptr || seller == buyer
-        || seller->iID != request->iStreetStallPC_ID || !inMarketArea(seller)
-        || seller->instanceID != buyer->instanceID
+    if (seller == nullptr || seller == buyer || seller->iID != request->iStreetStallPC_ID) {
+        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 2);
+        return;
+    }
+    if (!inMarketArea(seller) || seller->instanceID != buyer->instanceID
         || std::abs(int64_t(seller->x)-buyer->x) > 2500
         || std::abs(int64_t(seller->y)-buyer->y) > 2500
         || std::abs(int64_t(seller->z)-buyer->z) > 1500) {
-        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 1);
+        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 4);
         return;
     }
     if (!isValidStallItem(seller, listing.inventorySlot, now)
         || !containsStallItem(seller->Inven[listing.inventorySlot], listing.item)) {
-        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 3);
+        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 5);
         return;
     }
 
     const int64_t sellerBalance = static_cast<int64_t>(seller->money) + listing.price;
-    const int64_t newEarnings = static_cast<int64_t>(stallFound->second.earnings)
-        + listing.price;
-    if (sellerBalance > PC_CANDY_MAX
-        || newEarnings > std::numeric_limits<int32_t>::max()) {
-        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 4);
+    const int64_t newEarnings = static_cast<int64_t>(stallFound->second.earnings) + listing.price;
+    if (sellerBalance > PC_CANDY_MAX || newEarnings > std::numeric_limits<int32_t>::max()) {
+        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 8);
         return;
     }
 
@@ -2919,25 +3184,37 @@ static void stallItemBuy(CNSocket* sock, CNPacketData* data) {
     stagedSeller.money = static_cast<int32_t>(sellerBalance);
     stagedBuyer.Inven[request->iEmptyInvenSlotNum] = listing.item;
     sItemBase& remaining = stagedSeller.Inven[listing.inventorySlot];
-    remaining.iOpt -= listing.item.iOpt;
-    if (remaining.iOpt == 0)
+    Items::Item* soldMeta = Items::getItemData(listing.item.iID, listing.item.iType);
+    if (soldMeta != nullptr && soldMeta->stackSize > 1) {
+        remaining.iOpt -= listing.item.iOpt;
+        if (remaining.iOpt <= 0)
+            remaining = {};
+    } else {
         remaining = {};
+    }
     StallState stagedStall = stallFound->second;
     stagedStall.earnings = static_cast<int32_t>(newEarnings);
     stagedStall.listings.erase(request->iItemListNum);
-    const int buyerDyeSlot = AEQUIP_COUNT+request->iEmptyInvenSlotNum;
-    const int sellerDyeSlot = AEQUIP_COUNT+listing.inventorySlot;
+    stagedStall.soldItems.push_back({listing.item, listing.price, listing.dyeColor, now});
+    if (stagedStall.soldItems.size() > 32)
+        stagedStall.soldItems.erase(stagedStall.soldItems.begin());
+
+    const int buyerDyeSlot = AEQUIP_COUNT + request->iEmptyInvenSlotNum;
+    const int sellerDyeSlot = AEQUIP_COUNT + listing.inventorySlot;
     loadInventoryState(buyer->iID);
     loadInventoryState(seller->iID);
     const int dye = dyesByPlayer[seller->iID].count(sellerDyeSlot) ? dyesByPlayer[seller->iID][sellerDyeSlot] : 0;
+    const bool clearSellerDye = remaining.iID == 0;
     if (dye != listing.dyeColor || !Database::updatePlayers({&stagedBuyer, &stagedSeller}, [&] {
-        return writeStall(seller->iID, stagedStall)
-            && writeInts("DELETE FROM RebornItemDyes WHERE (PlayerID=? AND SlotNum=?) OR (PlayerID=? AND SlotNum=?);",
-                {buyer->iID, buyerDyeSlot, seller->iID, sellerDyeSlot})
-            && (dye == 0 || writeInts("INSERT INTO RebornItemDyes(PlayerID,SlotNum,Color) VALUES(?,?,?);",
-                {buyer->iID, buyerDyeSlot, dye}));
+        bool ok = writeStall(seller->iID, stagedStall)
+            && writeInts("DELETE FROM RebornItemDyes WHERE PlayerID=? AND SlotNum=?;", {buyer->iID, buyerDyeSlot});
+        if (ok && clearSellerDye)
+            ok = writeInts("DELETE FROM RebornItemDyes WHERE PlayerID=? AND SlotNum=?;", {seller->iID, sellerDyeSlot});
+        if (ok && dye != 0)
+            ok = writeInts("INSERT INTO RebornItemDyes(PlayerID,SlotNum,Color) VALUES(?,?,?);", {buyer->iID, buyerDyeSlot, dye});
+        return ok;
     })) {
-        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 5);
+        sendStallError(sock, REP_STALL_ITEM_BUY_FAIL, 8);
         return;
     }
 
@@ -2946,9 +3223,12 @@ static void stallItemBuy(CNSocket* sock, CNPacketData* data) {
     buyer->Inven[request->iEmptyInvenSlotNum] = stagedBuyer.Inven[request->iEmptyInvenSlotNum];
     seller->Inven[listing.inventorySlot] = remaining;
     stallFound->second = std::move(stagedStall);
-    dyesByPlayer[seller->iID].erase(sellerDyeSlot);
+    if (clearSellerDye)
+        dyesByPlayer[seller->iID].erase(sellerDyeSlot);
     dyesByPlayer[buyer->iID].erase(buyerDyeSlot);
-    if (dye != 0) dyesByPlayer[buyer->iID][buyerDyeSlot] = dye;
+    if (dye != 0)
+        dyesByPlayer[buyer->iID][buyerDyeSlot] = dye;
+
     Reborn::StreetStallBuySuccessBuyer buyerResponse = {};
     buyerResponse.iStreetStallPC_ID = seller->iID;
     buyerResponse.iPC_Candy = buyer->money;
@@ -2956,48 +3236,62 @@ static void stallItemBuy(CNSocket* sock, CNPacketData* data) {
     buyerResponse.PC_Item = Reborn::toWire(listing.item);
     buyerResponse.iItemListNum = request->iItemListNum;
     sock->sendPacket(&buyerResponse, REP_STALL_ITEM_BUY_SUCC_BUYER, sizeof(buyerResponse));
+
     Reborn::StreetStallBuySuccessSeller sellerResponse = {};
     sellerResponse.iBuyerPC_ID = buyer->iID;
     sellerResponse.iStreetStallPC_Candy = seller->money;
     sellerResponse.iStreetStallPC_ItemInvenSlotNum = listing.inventorySlot;
     sellerResponse.StreetStallPC_Item = Reborn::toWire(remaining);
     sellerResponse.iItemListNum = request->iItemListNum;
-    if (sellerSock != nullptr)
+    if (sellerSock != nullptr) {
         sellerSock->sendPacket(&sellerResponse, REP_STALL_ITEM_BUY_SUCC_SELLER, sizeof(sellerResponse));
+        sendDyeInfo(sellerSock, seller->iID);
+        sendStallInfo(sellerSock, seller, stallFound->second, true, 1);
+        Chat::sendServerMessage(sellerSock,
+            "[Store] Sold an item for " + std::to_string(listing.price)
+            + " Taros! (Collected: " + std::to_string(stallFound->second.earnings) + " Taros)");
+    } else {
+        sendStallInfo(sock, seller, stallFound->second, false, 0);
+    }
     sendDyeInfo(sock, buyer->iID);
-    if (sellerSock != nullptr) sendDyeInfo(sellerSock, seller->iID);
-    if (sellerSock != nullptr)
-        sendStallInfo(sellerSock, seller, stallFound->second);
 }
 
 static void stallPriceHint(CNSocket* sock, CNPacketData* data) {
     auto* request = reinterpret_cast<Reborn::StreetStallPriceHintRequest*>(data->buf);
+    const int reqEnchant = std::max(0, request->iEnchant);
+    Items::Item* itemData = Items::getItemData(request->iItemID, request->iItemType);
+    const bool stackable = itemData != nullptr && itemData->stackSize > 1;
     Reborn::StreetStallPriceHint response = {};
     response.iItemType = request->iItemType;
     response.iItemID = request->iItemID;
-    response.iItemOpt = request->iItemOpt;
+    response.iEnchant = reqEnchant;
     int samples = 0;
     int64_t total = 0;
-    int minimum = std::numeric_limits<int>::max();
     int maximum = 0;
-    const int64_t now = std::time(nullptr);
+    const int64_t now = static_cast<int64_t>(std::time(nullptr));
+    auto accumulate = [&](const sItemBase& item, int price) {
+        if (item.iType != request->iItemType || item.iID != request->iItemID || price <= 0)
+            return;
+        if (!stackable && stallEnchantStage(item) != reqEnchant)
+            return;
+        const int unitPrice = stackable ? std::max(1, price / std::max(1, item.iOpt)) : price;
+        samples++;
+        total += unitPrice;
+        maximum = std::max(maximum, unitPrice);
+    };
     for (const auto& stall : stallsByPlayer) {
-        if (!stall.second.open || stall.second.expiresAt <= now)
-            continue;
-        for (const auto& entry : stall.second.listings) {
-            if (entry.second.item.iType == request->iItemType
-                && entry.second.item.iID == request->iItemID
-                && entry.second.item.iOpt == request->iItemOpt) {
-                samples++;
-                total += entry.second.price;
-                minimum = std::min(minimum, entry.second.price);
-                maximum = std::max(maximum, entry.second.price);
-            }
+        if (stall.second.open && stall.second.expiresAt > now) {
+            for (const auto& entry : stall.second.listings)
+                accumulate(entry.second.item, entry.second.price);
+        }
+        for (const auto& sold : stall.second.soldItems) {
+            if (sold.soldAt == 0 || (now - sold.soldAt) <= 7 * 86400)
+                accumulate(sold.item, sold.price);
         }
     }
-    response.iLowPrice = samples == 0 ? 0 : minimum;
-    response.iAveragePrice = samples == 0 ? 0 : static_cast<int>(total / samples);
-    response.iHighPrice = maximum;
+    response.iUnitPrice = samples == 0 ? 0 : static_cast<int>(total / samples);
+    response.iSampleCount = samples;
+    response.iMaxPrice = maximum;
     sock->sendPacket(&response, REP_STALL_PRICE_HINT, sizeof(response));
 }
 
@@ -3111,9 +3405,11 @@ static void stunEscape(CNSocket* sock, CNPacketData* data) {
 }
 
 void RebornFeatures::sendStoreState(CNSocket* viewer, Player* player) {
-    if (player == nullptr) return;
+    if (viewer == nullptr || player == nullptr) return;
     auto found = stallsByPlayer.find(player->iID);
-    if (found != stallsByPlayer.end()) sendStallInfo(viewer, player, found->second, false);
+    const int64_t now = static_cast<int64_t>(std::time(nullptr));
+    if (found != stallsByPlayer.end() && found->second.open && found->second.expiresAt > now)
+        sendStallInfo(viewer, player, found->second, false, 1);
 }
 
 void RebornFeatures::sendDyeLook(CNSocket* viewer, Player* player) {
@@ -3126,6 +3422,29 @@ void RebornFeatures::sendDyeLook(CNSocket* viewer, Player* player) {
 
 void checkBuffExpiries(CNServer*, time_t) {
     const int64_t now = static_cast<int64_t>(std::time(nullptr));
+    // Auto-close any open Player Stores whose 12-hour timer has expired.
+    for (auto& entry : stallsByPlayer) {
+        if (!entry.second.open || entry.second.expiresAt > now)
+            continue;
+        StallState staged = entry.second;
+        staged.open = false;
+        staged.openerSlot = -1;
+        staged.listings.clear();
+        if (!Database::updatePlayers({}, [&] { return writeStall(entry.first, staged); }))
+            continue;
+        entry.second = std::move(staged);
+        CNSocket* ownerSock = PlayerManager::getSockFromID(entry.first);
+        if (ownerSock != nullptr) {
+            Player* owner = PlayerManager::getPlayer(ownerSock);
+            if (owner != nullptr) {
+                sendStallInfo(ownerSock, owner, entry.second, true, 1);
+                sendPlayerStats(ownerSock, owner);
+                sendExtrasState(ownerSock, owner);
+                Chat::sendServerMessage(ownerSock,
+                    "Your Player Store's 12-hour timer has expired and it is now closed.");
+            }
+        }
+    }
     for (auto& pair : PlayerManager::players) {
         CNSocket* sock = pair.first;
         Player* player = pair.second;
@@ -3334,30 +3653,84 @@ void RebornFeatures::refreshPlayerStats(CNSocket* sock, Player* player) {
 
 bool RebornFeatures::reopenPlayerStore(CNSocket* sock) {
     Player* player = PlayerManager::getPlayer(sock);
-    if (!player || player->isTrading) return false;
+    if (!player) return false;
+    if (player->isTrading) {
+        Chat::sendServerMessage(sock, "You can't reopen your Player Store while trading.");
+        return false;
+    }
     auto found = stallsByPlayer.find(player->iID);
     const int64_t now = static_cast<int64_t>(std::time(nullptr));
-    if (found == stallsByPlayer.end() || found->second.expiresAt <= now)
+    if (found == stallsByPlayer.end() || found->second.expiresAt <= now) {
+        Chat::sendServerMessage(sock, "You do not have an active Player Store to reopen.");
         return false;
+    }
+    if (found->second.open) {
+        sendStallInfo(sock, player, found->second, true, 1);
+        Chat::sendServerMessage(sock, "Your Player Store is already open! Click Manage My Store or type /mystore to edit it.");
+        return true;
+    }
+    if (!inMarketArea(player)) {
+        Chat::sendServerMessage(sock, "Move into a market area (Sector V Computress or Peach Creek Commons Eddy) to reopen your Player Store.");
+        return false;
+    }
+    if (hasNearbyOtherOpenStore(player, now)) {
+        Chat::sendServerMessage(sock, "There is another store too close to this spot.");
+        return false;
+    }
     StallState staged = found->second;
+    for (auto it = staged.listings.begin(); it != staged.listings.end(); ) {
+        const StallListing& l = it->second;
+        if (!isValidStallItem(player, l.inventorySlot, now)
+            || !containsStallItem(player->Inven[l.inventorySlot], l.item)) {
+            it = staged.listings.erase(it);
+        } else {
+            ++it;
+        }
+    }
+    if (staged.listings.empty()) {
+        Chat::sendServerMessage(sock, "Your previous store has no listed items remaining. Use a Player Store Opener to start a new store.");
+        return false;
+    }
     staged.open = true;
+    staged.standX = player->x;
+    staged.standY = player->y;
+    staged.standZ = player->z;
+    staged.standAngle = player->angle;
     if (!Database::updatePlayers({}, [&] { return writeStall(player->iID, staged); }))
         return false;
     found->second = std::move(staged);
-    sendStallInfo(sock, player, found->second, true);
+    sendStallInfo(sock, player, found->second, true, 1);
     sendPlayerStats(sock, player);
     sendExtrasState(sock, player);
     Chat::sendServerMessage(sock, "Reopened your active Player Store without consuming a new opener!");
     return true;
 }
 
+bool RebornFeatures::closePlayerStore(CNSocket* sock) {
+    Player* player = PlayerManager::getPlayer(sock);
+    if (!player) return false;
+    auto found = stallsByPlayer.find(player->iID);
+    const int64_t now = static_cast<int64_t>(std::time(nullptr));
+    if (found == stallsByPlayer.end() || !found->second.open || found->second.expiresAt <= now)
+        return false;
+    StallState staged = found->second;
+    staged.open = false;
+    if (!Database::updatePlayers({}, [&] { return writeStall(player->iID, staged); }))
+        return false;
+    found->second = std::move(staged);
+    sendStallInfo(sock, player, found->second, true, 1);
+    sendPlayerStats(sock, player);
+    sendExtrasState(sock, player);
+    Chat::sendServerMessage(sock, "Paused your Player Store. Type /reopenstore or click REOPEN MY STORE in a market area to resume it without another opener.");
+    return true;
+}
+
 bool RebornFeatures::isInventorySlotLocked(Player* player, int slot) {
     if (player == nullptr || slot < 0 || slot >= AINVEN_COUNT)
         return false;
-    if (slot >= 50 && slot >= 50 + extraBagSlots(player))
+    if (isSlotExplicitlyLockedOrBlocked(player, slot))
         return true;
-    loadInventoryState(player->iID);
-    return locksByPlayer[player->iID].count(slot + AEQUIP_COUNT) != 0;
+    return stallHoldsSlot(player->iID, slot);
 }
 
 void RebornFeatures::onPlayerDamage(Player* attacker, Player* target) {

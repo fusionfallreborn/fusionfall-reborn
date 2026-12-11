@@ -141,4 +141,39 @@ FFR_EXPORT uint32_t ffr_copy_bulk_spans(uint8_t* dst, uint32_t dstLen,
     return copied;
 }
 
+FFR_EXPORT uint64_t ffr_blob_hash64(const uint8_t* pathBytes, uint32_t pathLen) {
+    uint64_t h = 14695981039346656037ull;
+    if (!pathBytes) return h;
+    for (uint32_t i = 0u; i < pathLen; ++i) {
+        uint8_t c = pathBytes[i];
+        if (c == '\\') c = '/';
+        if (c >= 'A' && c <= 'Z') c = (uint8_t)(c + 32u);
+        h ^= (uint64_t)c;
+        h *= 1099511628211ull;
+    }
+    return h;
+}
+
+FFR_EXPORT int32_t ffr_blob_lookup(const uint8_t* dirEntries16, uint32_t entryCount,
+                                   const uint8_t* pathBytes, uint32_t pathLen) {
+    if (!dirEntries16 || !pathBytes || entryCount == 0u || pathLen == 0u) return -1;
+    const uint64_t target = ffr_blob_hash64(pathBytes, pathLen);
+    uint32_t lo = 0u;
+    uint32_t hi = entryCount;
+    while (lo < hi) {
+        const uint32_t mid = lo + ((hi - lo) >> 1);
+        const uint8_t* rec = dirEntries16 + (size_t)mid * 16u;
+        uint64_t key = 0ull;
+        ffr_memcpy(&key, rec, 8u);
+        if (key < target) lo = mid + 1u;
+        else hi = mid;
+    }
+    if (lo < entryCount) {
+        uint64_t key = 0ull;
+        ffr_memcpy(&key, dirEntries16 + (size_t)lo * 16u, 8u);
+        if (key == target) return (int32_t)lo;
+    }
+    return -1;
+}
+
 } // extern "C"

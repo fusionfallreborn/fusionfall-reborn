@@ -1355,8 +1355,12 @@ static void pathCommand(std::string full, std::vector<std::string>& args, CNSock
 }
 
 static void reopenStoreCommand(std::string full, std::vector<std::string>& args, CNSocket* sock) {
-    if (!RebornFeatures::reopenPlayerStore(sock))
-        Chat::sendServerMessage(sock, "You do not have an active Player Store to reopen.");
+    RebornFeatures::reopenPlayerStore(sock);
+}
+
+static void closeStoreCommand(std::string full, std::vector<std::string>& args, CNSocket* sock) {
+    if (!RebornFeatures::closePlayerStore(sock))
+        Chat::sendServerMessage(sock, "You do not have an open Player Store right now.");
 }
 
 static void registerCommand(std::string cmd, int requiredLevel, CommandHandler handlr, std::string help) {
@@ -1366,6 +1370,7 @@ static void registerCommand(std::string cmd, int requiredLevel, CommandHandler h
 void CustomCommands::init() {
     registerCommand("help", 100, helpCommand, "list all unlocked server-side commands");
     registerCommand("reopenstore", 100, reopenStoreCommand, "reopen your active Player Store without using another opener");
+    registerCommand("closestore", 100, closeStoreCommand, "pause your open Player Store so you can reopen it later");
     registerCommand("access", 100, accessCommand, "check or change access levels");
     registerCommand("instance", 30, instanceCommand, "print or change your current instance");
     registerCommand("mss", 30, mssCommand, "edit Monkey Skyway routes");

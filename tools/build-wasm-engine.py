@@ -50,6 +50,8 @@ EXPORTS = [
     "ffr_scratch_alloc",
     "ffr_scratch_reset",
     "ffr_copy_bulk_spans",
+    "ffr_blob_hash64",
+    "ffr_blob_lookup",
     # 2. SIMD128 math, skinning, frustum culling, raycast, & gauntlet cuffs
     "ffr_skin_update_batch",
     "ffr_frustum_cull_spheres",
@@ -71,6 +73,7 @@ EXPORTS = [
     "ffr_tex_mip_alpha_weighted",
     "ffr_tex_mip_box_u8",
     "ffr_tex_pack16",
+    "ffr_tex_alpha_to_sdf",
     # 6. SIMD128 mesh PackedBitVector unpack, destrip, smooth normals, shatter, & prop batch
     "ffr_pbv_unpack_u32",
     "ffr_pbv_unpack_f32",
@@ -188,6 +191,17 @@ EXPORTS = [
     "ffr_combat_recoil_step",
     "ffr_combat_knockdown_step",
     "ffr_combat_lerp_npcs_simd",
+    # 15. December Player Store shelf/bag/sold state machine (ffr_gameplay.cpp)
+    "ffr_stall_reset",
+    "ffr_stall_add_row",
+    "ffr_stall_remove_row",
+    "ffr_stall_add_sold",
+    "ffr_stall_is_sold_slot",
+    "ffr_stall_highest_shelf",
+    "ffr_stall_first_free_shelf",
+    "ffr_stall_bag_remaining",
+    "ffr_stall_row_count",
+    "ffr_stall_sold_count",
 ]
 
 

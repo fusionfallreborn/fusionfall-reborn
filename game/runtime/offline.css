@@ -724,7 +724,9 @@ body.ff-offline .hud .mi-user-click:hover {
 .dec-reopen-store-panel {
   left: 16px;
   bottom: 12px;
-  width: 148px;
+  width: auto;
+  min-width: 162px;
+  padding: 0 12px;
 }
 
 /* 7. Effect Color Customizer ("EFFECT COLOURS" / Flowing light) */

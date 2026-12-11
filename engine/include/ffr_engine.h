@@ -135,6 +135,9 @@ FFR_EXPORT void      ffr_scratch_reset(void);
 FFR_EXPORT uint32_t  ffr_copy_bulk_spans(uint8_t* dst, uint32_t dstLen,
                                          const uint8_t* src, uint32_t srcLen,
                                          const FfrBulkSpan* spans, uint32_t spanCount);
+FFR_EXPORT uint64_t  ffr_blob_hash64(const uint8_t* pathBytes, uint32_t pathLen);
+FFR_EXPORT int32_t   ffr_blob_lookup(const uint8_t* dirEntries16, uint32_t entryCount,
+                                     const uint8_t* pathBytes, uint32_t pathLen);
 
 /* ============================================================================
  * 2. SIMD128 Math, Skeletal Skinning, Frustum Culling & Cuff Solver (ffr_math_simd.cpp)
@@ -191,6 +194,8 @@ FFR_EXPORT int32_t   ffr_tex_dilate_alpha(uint8_t* rgba, uint32_t w, uint32_t h,
 FFR_EXPORT void      ffr_tex_mip_alpha_weighted(const uint8_t* src, uint32_t w, uint32_t h, uint8_t* dst);
 FFR_EXPORT void      ffr_tex_mip_box_u8(const uint8_t* src, uint32_t w, uint32_t h, uint8_t* dst);
 FFR_EXPORT void      ffr_tex_pack16(const uint8_t* rgba, uint32_t pixelCount, uint32_t opaque5551, uint16_t* dst16);
+FFR_EXPORT int32_t   ffr_tex_alpha_to_sdf(const uint8_t* srcRgba, uint32_t w, uint32_t h,
+                                          float spreadPx, uint8_t* dstRgba);
 
 /* ============================================================================
  * 6. SIMD128 Mesh Unpack, Destrip, Smooth Normals, Shatter & Prop Batch (ffr_mesh_simd.cpp)
@@ -447,6 +452,25 @@ FFR_EXPORT void      ffr_combat_lerp_npcs_simd(uint32_t count, float dt,
                                                float* curPos3, const float* dstPos3,
                                                float* curYaw1, const float* dstYaw1,
                                                const float* speed1);
+
+/* ============================================================================
+ * 15. December Player Store Shelf/Bag/Sold State Machine (ffr_gameplay.cpp)
+ * ============================================================================ */
+FFR_EXPORT void      ffr_stall_reset(int32_t mode, int32_t slotType, int32_t maxSlots);
+FFR_EXPORT int32_t   ffr_stall_add_row(int32_t listSlot, int32_t bagSlot,
+                                       int32_t itemType, int32_t itemId,
+                                       int32_t itemOpt, int32_t timeLimit,
+                                       int32_t price, int32_t dye);
+FFR_EXPORT int32_t   ffr_stall_remove_row(int32_t listSlot);
+FFR_EXPORT int32_t   ffr_stall_add_sold(int32_t listSlot, int32_t itemType,
+                                        int32_t itemId, int32_t itemOpt,
+                                        int32_t timeLimit, int32_t price, int32_t dye);
+FFR_EXPORT int32_t   ffr_stall_is_sold_slot(int32_t listSlot);
+FFR_EXPORT int32_t   ffr_stall_highest_shelf(void);
+FFR_EXPORT int32_t   ffr_stall_first_free_shelf(void);
+FFR_EXPORT int32_t   ffr_stall_bag_remaining(int32_t bagSlot, int32_t bagOpt, int32_t isStackable);
+FFR_EXPORT int32_t   ffr_stall_row_count(void);
+FFR_EXPORT int32_t   ffr_stall_sold_count(void);
 
 #ifdef __cplusplus
 }

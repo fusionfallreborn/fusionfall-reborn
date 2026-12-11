@@ -142,6 +142,18 @@ const CUSTOM_DUAL_GAUNTLETS = {
   734: { right: 'RedMechaGauntletR',     left: 'RedMechaGauntletL' },
 };
 
+// Authentic December StagPlaced melee/dual-hand SwordTrail configs for custom weapons & all 7 Gauntlets
+const CUSTOM_WEAPON_TRAILS = {
+  723: { on: true, tip: [0, 0.92, 0],  base: [0, 0.24, 0],  color: [1.0, 0.28, 0.22], bright: 2.1, width: 1.0, len: 24, arc: 1.4 },
+  724: { on: true, tip: [0.16, -0.18, 0], base: [-0.04, 0.08, 0], tipL: [-0.16, -0.18, 0], baseL: [0.04, 0.08, 0], color: [1.0, 0.72, 0.16], bright: 2.2, width: 1.0, len: 22, arc: 1.5 },
+  725: { on: true, tip: [0.16, -0.18, 0], base: [-0.04, 0.08, 0], tipL: [-0.16, -0.18, 0], baseL: [0.04, 0.08, 0], color: [1.0, 0.32, 0.18], bright: 2.3, width: 1.0, len: 22, arc: 1.5 },
+  728: { on: true, tip: [0.22, -0.16, 0], base: [0.02, 0.10, 0],  tipL: [-0.22, -0.16, 0], baseL: [-0.02, 0.10, 0], color: [0.24, 0.86, 1.0], bright: 2.5, width: 1.05, len: 24, arc: 1.5 },
+  729: { on: true, tip: [0.18, -0.18, 0], base: [-0.02, 0.08, 0], tipL: [-0.18, -0.18, 0], baseL: [0.02, 0.08, 0], color: [1.0, 0.44, 0.10], bright: 2.3, width: 1.05, len: 24, arc: 1.5 },
+  730: { on: true, tip: [0.18, -0.20, 0], base: [-0.02, 0.10, 0], tipL: [-0.18, -0.20, 0], baseL: [0.02, 0.10, 0], color: [0.74, 0.34, 1.0], bright: 2.5, width: 1.1, len: 26, arc: 1.6 },
+  733: { on: true, tip: [0.18, -0.18, 0], base: [-0.02, 0.08, 0], tipL: [-0.18, -0.18, 0], baseL: [0.02, 0.08, 0], color: [0.24, 0.74, 1.0], bright: 2.2, width: 1.0, len: 22, arc: 1.5 },
+  734: { on: true, tip: [0.18, -0.18, 0], base: [-0.02, 0.08, 0], tipL: [-0.18, -0.18, 0], baseL: [0.02, 0.08, 0], color: [0.36, 1.0, 0.56], bright: 2.2, width: 1.0, len: 22, arc: 1.5 },
+};
+
 export function isDecemberGauntlet(itemId) {
   return !!CUSTOM_DUAL_GAUNTLETS[itemId | 0];
 }
@@ -149,10 +161,14 @@ export function isDecemberGauntlet(itemId) {
 export function applyDecemberWeaponParts(itemId, gender, parts, dye, trail, reflect) {
   const id = itemId | 0;
   const g = gender === 2 ? 2 : 1;
+  const defTrail = CUSTOM_WEAPON_TRAILS[id] || null;
+  const mergedTrail = defTrail
+    ? (trail && typeof trail === 'object' ? Object.assign({}, defTrail, trail) : defTrail)
+    : trail;
   const mk = (label, bone, overlay) => {
     const p = { kind: 'attach', bone, label, mesh: { overlay, gender: g } };
     if (dye) p.dye = dye;
-    if (trail && label === 'weapon') p.trail = trail;
+    if (mergedTrail && label === 'weapon') p.trail = mergedTrail;
     if (reflect >= 4) p.reflect = reflect;
     return p;
   };

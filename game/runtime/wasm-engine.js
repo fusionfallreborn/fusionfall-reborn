@@ -69,9 +69,25 @@ class GpuTextAtlas {
     this.tex = tex;
     this.texHandle = handles.add(tex);
 
+    // Dedicated linear SDF texture populated by exact C++20 WASM EDT (ffr_tex_alpha_to_sdf)
+    // Rendered with Mode 2 (4-tap rotated-grid supersampled stem-darkened SDF + outline) & Mode 3 (analytical erf1 drop-shadow)!
+    const sdfTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, sdfTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    this.sdfTex = sdfTex;
+    this.sdfTexHandle = handles.add(sdfTex);
+    this.sdfCursorX = 2;
+    this.sdfCursorY = 2;
+    this.sdfRowH = 0;
+    this.sdfCache = new Map();
+
     this.canvas = typeof OffscreenCanvas !== 'undefined'
-      ? new OffscreenCanvas(1024, 128)
-      : Object.assign(document.createElement('canvas'), { width: 1024, height: 128 });
+      ? new OffscreenCanvas(1024, 160)
+      : Object.assign(document.createElement('canvas'), { width: 1024, height: 160 });
     this.ctx = this.canvas.getContext('2d', { willReadFrequently: true });
   }
 
@@ -80,6 +96,78 @@ class GpuTextAtlas {
     this.cursorY = 2;
     this.rowH = 0;
     this.cache.clear();
+  }
+
+  resetSdf() {
+    this.sdfCursorX = 2;
+    this.sdfCursorY = 2;
+    this.sdfRowH = 0;
+    this.sdfCache.clear();
+  }
+
+  getSdfRun(text, fontPx = 14, bold = false, dpr = 1, family = '"Segoe UI", "ChaletBook", sans-serif') {
+    if (!ready || !wasmExports?.ffr_tex_alpha_to_sdf) return null;
+    const scale = Math.max(1.5, Math.min(3, Math.round(dpr * 2) / 2));
+    const key = `sdf|${scale}|${bold ? 1 : 0}|${fontPx}|${family}|${text}`;
+    const existing = this.sdfCache.get(key);
+    if (existing) return existing;
+
+    const ctx = this.ctx;
+    const px = Math.max(12, Math.round(fontPx * scale));
+    const fontStr = `${bold ? '800 ' : '600 '}${px}px ${family}`;
+    ctx.font = fontStr;
+    const m = ctx.measureText(text);
+    const spread = Math.max(5, Math.min(10, Math.round(5 * scale)));
+    const pad = spread + 3;
+    const w = Math.min(this.width - 4, Math.max(8, Math.ceil(m.width) + pad * 2));
+    const h = Math.min(160, Math.max(px + pad * 2, Math.ceil(px * 1.38) + pad * 2));
+    if (w * h > 1024 * 192) return null;
+
+    if (this.sdfCursorX + w + 2 > this.width) {
+      this.sdfCursorX = 2;
+      this.sdfCursorY += this.sdfRowH + 2;
+      this.sdfRowH = 0;
+    }
+    if (this.sdfCursorY + h + 2 > this.height) {
+      this.resetSdf();
+    }
+
+    if (this.canvas.width < w) this.canvas.width = w;
+    if (this.canvas.height < h) this.canvas.height = h;
+    ctx.clearRect(0, 0, w, h);
+    ctx.font = fontStr;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(text, pad, h * 0.52);
+
+    const img = ctx.getImageData(0, 0, w, h);
+    const sdfBytes = alphaToSdfWasm(img.data, w, h, spread);
+    if (!sdfBytes) return null;
+
+    const gl = this.gl;
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, this.sdfTex);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, 0);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, this.sdfCursorX, this.sdfCursorY, w, h, gl.RGBA, gl.UNSIGNED_BYTE, sdfBytes);
+
+    const entry = {
+      isSdf: true,
+      texHandle: this.sdfTexHandle,
+      u0: this.sdfCursorX / this.width,
+      v0: this.sdfCursorY / this.height,
+      u1: (this.sdfCursorX + w) / this.width,
+      v1: (this.sdfCursorY + h) / this.height,
+      w: w / scale,
+      h: h / scale,
+      pad: pad / scale,
+    };
+    this.sdfCursorX += w + 2;
+    if (h > this.sdfRowH) this.sdfRowH = h;
+    this.sdfCache.set(key, entry);
+    return entry;
   }
 
   getRun(text, fontPx = 13, bold = false, dpr = 1, strokePx = 0, family = '"Segoe UI", "ChaletBook", sans-serif') {
@@ -153,6 +241,12 @@ class GpuTextAtlas {
       this.handles.remove(this.texHandle);
       this.tex = null;
       this.texHandle = 0;
+    }
+    if (this.sdfTex) {
+      try { this.gl.deleteTexture(this.sdfTex); } catch {}
+      this.handles.remove(this.sdfTexHandle);
+      this.sdfTex = null;
+      this.sdfTexHandle = 0;
     }
   }
 }
@@ -1176,9 +1270,22 @@ function drawGpuCombatLayer(camera, viewW, viewH, dpr, dt) {
     const fade = r > f.dur * 0.72 ? Math.max(0, 1 - (r - f.dur * 0.72) / (f.dur * 0.28)) : 1.0;
     const rgba = ((f.color >>> 8) << 8) | Math.round(fade * 255);
     const fontPx = Math.round((f.type === 7 ? 20 : 16) * Math.max(0.85, Math.min(2.2, critScale)));
-    const run = textAtlas.getRun(f.label, fontPx, true, dpr, 2.0, '"Jefferies", "ChaletBook", sans-serif');
-    wasmExports.ffr_ui_glyph(Math.round(sc.sx + ox - run.w * 0.5), Math.round(sc.sy + oy - run.h * 0.5),
-      run.w, run.h, run.u0, run.v0, run.u1, run.v1, rgba >>> 0, run.texHandle, 2);
+    const sdfRun = textAtlas.getSdfRun(f.label, fontPx, true, dpr, '"Jefferies", "ChaletBook", sans-serif');
+    if (sdfRun) {
+      const rx = Math.round(sc.sx + ox - sdfRun.w * 0.5);
+      const ry = Math.round(sc.sy + oy - sdfRun.h * 0.5);
+      const shA = Math.round(fade * 195);
+      const strokeA = Math.round(fade * 245);
+      // Mode 3 analytical erf1 Gaussian text drop-shadow + Mode 2 4-tap rotated-grid supersampled SDF text with vector stroke!
+      wasmExports.ffr_ui_sdf_glyph_ex(rx + 1.5, ry + 2.0, sdfRun.w, sdfRun.h,
+        sdfRun.u0, sdfRun.v0, sdfRun.u1, sdfRun.v1, shA >>> 0, 0, 0, 0, sdfRun.texHandle, 1.45);
+      wasmExports.ffr_ui_sdf_glyph_ex(rx, ry, sdfRun.w, sdfRun.h,
+        sdfRun.u0, sdfRun.v0, sdfRun.u1, sdfRun.v1, rgba >>> 0, (0x040B1400 | strokeA) >>> 0, 1.65, 0, sdfRun.texHandle, 0.0);
+    } else {
+      const run = textAtlas.getRun(f.label, fontPx, true, dpr, 2.0, '"Jefferies", "ChaletBook", sans-serif');
+      wasmExports.ffr_ui_glyph(Math.round(sc.sx + ox - run.w * 0.5), Math.round(sc.sy + oy - run.h * 0.5),
+        run.w, run.h, run.u0, run.v0, run.u1, run.v1, rgba >>> 0, run.texHandle, 2);
+    }
   }
 
   for (let i = gpuHitMarks.length - 1; i >= 0; i--) {
@@ -1247,7 +1354,22 @@ export function beginWasmFrame() {
 
 function drawGpuText(text, x, y, rgba, fontPx = 13, bold = false, dpr = 1, strokePx = 0) {
   if (!textAtlas || !text) return 0;
-  const run = textAtlas.getRun(String(text), fontPx, bold, dpr, strokePx);
+  const s = String(text);
+  const sdfRun = textAtlas.getSdfRun(s, fontPx, bold, dpr);
+  if (sdfRun) {
+    const a = (rgba & 0xFF) / 255;
+    const rx = Math.round(x - sdfRun.pad * 0.4);
+    const ry = Math.round(y - sdfRun.pad * 0.35);
+    const shA = Math.round(a * 170);
+    wasmExports.ffr_ui_sdf_glyph_ex(rx + 1.0, ry + 1.5, sdfRun.w, sdfRun.h,
+      sdfRun.u0, sdfRun.v0, sdfRun.u1, sdfRun.v1, shA >>> 0, 0, 0, 0, sdfRun.texHandle, 1.15);
+    wasmExports.ffr_ui_sdf_glyph_ex(rx, ry, sdfRun.w, sdfRun.h,
+      sdfRun.u0, sdfRun.v0, sdfRun.u1, sdfRun.v1, rgba >>> 0,
+      strokePx > 0 ? ((0x040B1400 | Math.round(a * 240)) >>> 0) : 0,
+      strokePx > 0 ? strokePx : 0, 0, sdfRun.texHandle, 0.0);
+    return Math.max(4, sdfRun.w - sdfRun.pad * 1.4);
+  }
+  const run = textAtlas.getRun(s, fontPx, bold, dpr, strokePx);
   wasmExports.ffr_ui_glyph(Math.round(x), Math.round(y), run.w, run.h, run.u0, run.v0, run.u1, run.v1,
     rgba >>> 0, run.texHandle, strokePx > 0 ? 2 : 0);
   return run.w;
@@ -1410,6 +1532,38 @@ const gpuUiModApi = {
     return () => customUiCallbacks.delete(fn);
   },
 };
+
+export function alphaToSdfWasm(srcRgba, w, h, spreadPx = 6.0) {
+  if (!ready || !wasmExports.ffr_tex_alpha_to_sdf || !srcRgba || w <= 0 || h <= 0) return null;
+  const bytes = w * h * 4;
+  if (bytes * 2 + 64 > wasmExports.ffr_scratch_size()) return null;
+  wasmExports.ffr_scratch_reset();
+  const srcPtr = wasmExports.ffr_scratch_alloc(bytes, 16);
+  const dstPtr = wasmExports.ffr_scratch_alloc(bytes, 16);
+  if (!srcPtr || !dstPtr) return null;
+  syncHeapViews();
+  heapU8.set(srcRgba.subarray(0, bytes), srcPtr);
+  const ok = wasmExports.ffr_tex_alpha_to_sdf(srcPtr, w >>> 0, h >>> 0, spreadPx, dstPtr);
+  if (!ok) return null;
+  const out = new Uint8Array(bytes);
+  out.set(heapU8.subarray(dstPtr, dstPtr + bytes));
+  return out;
+}
+
+export function blobLookupWasm(dirU8, entryCount, keyStr) {
+  if (!ready || !wasmExports.ffr_blob_lookup || !dirU8 || !entryCount || !keyStr) return -1;
+  const keyBytes = new TextEncoder().encode(keyStr);
+  const need = dirU8.byteLength + keyBytes.byteLength + 64;
+  if (need > wasmExports.ffr_scratch_size()) return -1;
+  wasmExports.ffr_scratch_reset();
+  const dPtr = wasmExports.ffr_scratch_alloc(dirU8.byteLength, 16);
+  const kPtr = wasmExports.ffr_scratch_alloc(keyBytes.byteLength, 16);
+  if (!dPtr || !kPtr) return -1;
+  syncHeapViews();
+  heapU8.set(dirU8, dPtr);
+  heapU8.set(keyBytes, kPtr);
+  return wasmExports.ffr_blob_lookup(dPtr, entryCount >>> 0, kPtr, keyBytes.byteLength >>> 0);
+}
 
 export function mipAlphaCoverageWasm(srcRgba, w, h, cutoff = 128) {
   if (!ready || !wasmExports.ffr_tex_mip_alpha_coverage || !srcRgba) return null;
@@ -2034,6 +2188,64 @@ export function combatLerpNpcsWasm(count, dt, curPos3, dstPos3, curYaw1, dstYaw1
   return true;
 }
 
+// ============================================================================
+// 15. December Player Store Shelf/Bag/Sold State Machine (stall-state WASM)
+// ============================================================================
+export function stallResetWasm(mode, slotType, maxSlots = 5) {
+  if (!ready || !wasmExports.ffr_stall_reset) return false;
+  wasmExports.ffr_stall_reset(mode | 0, slotType | 0, maxSlots | 0);
+  return true;
+}
+
+export function stallAddRowWasm(listSlot, bagSlot, itemType, itemId, itemOpt, timeLimit, price, dye) {
+  if (!ready || !wasmExports.ffr_stall_add_row) return false;
+  return wasmExports.ffr_stall_add_row(
+    listSlot | 0, bagSlot | 0, itemType | 0, itemId | 0,
+    itemOpt | 0, timeLimit | 0, price | 0, dye | 0
+  ) !== 0;
+}
+
+export function stallRemoveRowWasm(listSlot) {
+  if (!ready || !wasmExports.ffr_stall_remove_row) return false;
+  return wasmExports.ffr_stall_remove_row(listSlot | 0) !== 0;
+}
+
+export function stallAddSoldWasm(listSlot, itemType, itemId, itemOpt, timeLimit, price, dye) {
+  if (!ready || !wasmExports.ffr_stall_add_sold) return 0;
+  return wasmExports.ffr_stall_add_sold(
+    listSlot | 0, itemType | 0, itemId | 0, itemOpt | 0,
+    timeLimit | 0, price | 0, dye | 0
+  ) | 0;
+}
+
+export function stallIsSoldSlotWasm(listSlot) {
+  if (!ready || !wasmExports.ffr_stall_is_sold_slot) return (listSlot | 0) >= 100;
+  return wasmExports.ffr_stall_is_sold_slot(listSlot | 0) !== 0;
+}
+
+export function stallHighestShelfWasm() {
+  if (!ready || !wasmExports.ffr_stall_highest_shelf) return 0;
+  return wasmExports.ffr_stall_highest_shelf() | 0;
+}
+
+export function stallFirstFreeShelfWasm() {
+  if (!ready || !wasmExports.ffr_stall_first_free_shelf) return -1;
+  return wasmExports.ffr_stall_first_free_shelf() | 0;
+}
+
+export function stallBagRemainingWasm(bagSlot, bagOpt, isStackable) {
+  if (!ready || !wasmExports.ffr_stall_bag_remaining) return bagOpt | 0;
+  return wasmExports.ffr_stall_bag_remaining(bagSlot | 0, bagOpt | 0, isStackable ? 1 : 0) | 0;
+}
+
+export function stallCountsWasm() {
+  if (!ready || !wasmExports.ffr_stall_row_count) return { rows: 0, sold: 0 };
+  return {
+    rows: wasmExports.ffr_stall_row_count() | 0,
+    sold: wasmExports.ffr_stall_sold_count() | 0,
+  };
+}
+
 if (typeof window !== 'undefined') {
   window.FFWasm = {
     init: initWasmEngine,
@@ -2054,6 +2266,8 @@ if (typeof window !== 'undefined') {
     dilateAlpha: dilateAlphaWasm,
     alphaWeightedMipmaps: alphaWeightedMipmapsWasm,
     mipAlphaCoverage: mipAlphaCoverageWasm,
+    alphaToSdf: alphaToSdfWasm,
+    blobLookup: blobLookupWasm,
     unpackInts: unpackIntsWasm,
     unpackFloats: unpackFloatsWasm,
     unpackNormals: unpackNormalsWasm,
@@ -2138,6 +2352,17 @@ if (typeof window !== 'undefined') {
       recoilStep: combatRecoilStepWasm,
       knockdownStep: combatKnockdownStepWasm,
       lerpNpcs: combatLerpNpcsWasm,
+    },
+    stall: {
+      reset: stallResetWasm,
+      addRow: stallAddRowWasm,
+      removeRow: stallRemoveRowWasm,
+      addSold: stallAddSoldWasm,
+      isSoldSlot: stallIsSoldSlotWasm,
+      highestShelf: stallHighestShelfWasm,
+      firstFreeShelf: stallFirstFreeShelfWasm,
+      bagRemaining: stallBagRemainingWasm,
+      counts: stallCountsWasm,
     },
     setGpuCombatUi(on) {
       gpuCombatUiEnabled = !!on;

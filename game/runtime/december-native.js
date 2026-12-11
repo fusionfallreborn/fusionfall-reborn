@@ -4,11 +4,47 @@ import { copyBulkSpansWasm } from './wasm-engine.js';
 const base = new URL('../december/', import.meta.url);
 const decoder = new TextDecoder('ascii');
 const hex = bytes => Array.from(bytes, n => n.toString(16).padStart(2, '0')).join('');
-const CORE_BUNDLES = new Set(['TableData.resourceFile', 'Effects.resourceFile']);
+const CORE_BUNDLES = new Set(['TableData.resourceFile', 'Effects.resourceFile', 'FFREffect.resourceFile']);
 // Always preserve September's full-resolution (256x256) character textures over December's downsized (128x128) web pack
 const PRESERVE_HIGHRES_SEPTEMBER = new Set(['CharTexture.resourceFile']);
 let cataloguePromise = null;
 const failedBundles = new Set();
+
+// Content-addressed FFP1 pack LRU deduplication cache (48 MiB budget) + concurrent fetch coalescing.
+// Multiple FFG1 graphs share the exact same .ffp chunk hashes; each pack is fetched once and reused in RAM.
+const FFP_CACHE_MAX_BYTES = 48 * 1024 * 1024;
+const packCache = new Map();
+const packInFlight = new Map();
+let packCacheBytes = 0;
+let packCacheHits = 0;
+let packCacheMisses = 0;
+
+function cachePackBytes(key, bytes) {
+  if (!bytes || bytes.byteLength > FFP_CACHE_MAX_BYTES / 2) return;
+  if (packCache.has(key)) {
+    const old = packCache.get(key);
+    packCacheBytes -= old.byteLength;
+    packCache.delete(key);
+  }
+  while (packCacheBytes + bytes.byteLength > FFP_CACHE_MAX_BYTES && packCache.size > 0) {
+    const oldestKey = packCache.keys().next().value;
+    const oldest = packCache.get(oldestKey);
+    packCacheBytes -= oldest.byteLength;
+    packCache.delete(oldestKey);
+  }
+  packCache.set(key, bytes);
+  packCacheBytes += bytes.byteLength;
+}
+
+export function getDecemberNativeStats() {
+  return {
+    cachedPacks: packCache.size,
+    cachedBytes: packCacheBytes,
+    packHits: packCacheHits,
+    packMisses: packCacheMisses,
+    coreBundles: Array.from(CORE_BUNDLES),
+  };
+}
 
 function normalizePath(p) {
   return String(p || '').replace(/\\/g, '/').replace(/^\/+/, '');
@@ -41,15 +77,38 @@ export async function isDecemberBundleAvailable(name) {
     return false;
   }
   if (CORE_BUNDLES.has(name)) return true;
-  const catalogue = await loadCatalogueSet();
-  if (!catalogue) return false;
-  return catalogue.has(normalizePath(entry.graph));
+  // Non-core graphs are only mounted when explicitly listed as complete in native-index.js
+  // and confirmed present in game/december/Game/Reborn/store without triggering missing-file 404s.
+  return false;
 }
 
 async function localBytes(path) {
-  const response = await fetch(new URL(path, base));
-  if (!response.ok) throw Error('Missing December resource ' + path);
-  return new Uint8Array(await response.arrayBuffer());
+  const key = normalizePath(path);
+  const isPack = key.endsWith('.ffp');
+  if (isPack && packCache.has(key)) {
+    packCacheHits++;
+    const hit = packCache.get(key);
+    packCache.delete(key);
+    packCache.set(key, hit);
+    return hit;
+  }
+  if (isPack && packInFlight.has(key)) {
+    packCacheHits++;
+    return packInFlight.get(key);
+  }
+  const job = fetch(new URL(path, base)).then(async response => {
+    if (!response.ok) throw Error('Missing December resource ' + path);
+    const arr = new Uint8Array(await response.arrayBuffer());
+    if (isPack) {
+      packCacheMisses++;
+      cachePackBytes(key, arr);
+    }
+    return arr;
+  }).finally(() => {
+    if (isPack) packInFlight.delete(key);
+  });
+  if (isPack) packInFlight.set(key, job);
+  return job;
 }
 
 // HEAD and META retain the Unity serialized-file header and type/object tables.
@@ -122,4 +181,10 @@ export async function readDecemberBundle(name, onProgress) {
     failedBundles.add(name);
     return null; // The ordinary September bundle path handles incomplete local installations.
   }
+}
+
+if (typeof window !== 'undefined') {
+  window.FFDecember = Object.assign(window.FFDecember || {}, {
+    getNativePackStats: getDecemberNativeStats,
+  });
 }

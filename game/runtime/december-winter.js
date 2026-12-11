@@ -1,4 +1,4 @@
-import {snowCover, iceSurface, propCover} from '../december/winter-shaders.js';
+import {snowCover, iceSurface, propCover, snowPrintDecalShader} from '../december/winter-shaders.js';
 import {
   iceAtWasm,
   setWasmIceConfig,
@@ -7,7 +7,8 @@ import {
   stepSnowfallWasm,
   stepFootprintsWasm,
 } from './wasm-engine.js';
-export {iceSurface, propCover};
+import { buildSnowCapMesh } from './december-vfx.js';
+export {iceSurface, propCover, buildSnowCapMesh};
 
 // Keep the captured drift and slope calculations. Sample only the fine tint
 // at a smaller world scale so a noise texel does not span a quarter metre.
@@ -43,6 +44,35 @@ export function isTutorialZonePos(gx, gz) {
 
 let snowAudioCtx = null;
 const snowCrunchBuffers = new WeakMap();
+const snowWavBuffers = new WeakMap();
+const snowWavPending = new WeakSet();
+let snowWavRawBytes = null;
+let snowWavFetchStarted = false;
+let lastSnowWavIdx = -1;
+
+function prefetchSnowStepWavs() {
+  if (snowWavFetchStarted || typeof fetch !== 'function') return;
+  snowWavFetchStarted = true;
+  const urls = [1, 2, 3, 4].map(n => new URL(`../december/audio/snowstep0${n}.wav`, import.meta.url).href);
+  Promise.all(urls.map(u => fetch(u).then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null)))
+    .then(list => {
+      const ok = list.filter(b => b && b.byteLength > 44);
+      if (ok.length) snowWavRawBytes = ok;
+    })
+    .catch(() => {});
+}
+prefetchSnowStepWavs();
+
+function ensureDecodedSnowWavs(ctx) {
+  if (!ctx || !snowWavRawBytes || snowWavBuffers.has(ctx) || snowWavPending.has(ctx)) return;
+  snowWavPending.add(ctx);
+  Promise.all(snowWavRawBytes.map(ab => ctx.decodeAudioData(ab.slice(0)).catch(() => null)))
+    .then(decoded => {
+      const valid = decoded.filter(Boolean);
+      if (valid.length) snowWavBuffers.set(ctx, valid);
+    })
+    .catch(() => {});
+}
 
 function getSnowCrunchPool(ctx) {
   let pool = snowCrunchBuffers.get(ctx);
@@ -101,6 +131,25 @@ function playSnowStep(world) {
     }
     if (ctx.state !== 'running') return;
 
+    ensureDecodedSnowWavs(ctx);
+    const wavPool = snowWavBuffers.get(ctx);
+    const dest = (mapAudio && mapAudio._bus && mapAudio._busCtx === ctx) ? mapAudio._bus : ctx.destination;
+
+    if (wavPool && wavPool.length > 0) {
+      let pick = (Math.random() * wavPool.length) | 0;
+      if (wavPool.length > 1 && pick === lastSnowWavIdx) pick = (pick + 1) % wavPool.length;
+      lastSnowWavIdx = pick;
+      const src = ctx.createBufferSource();
+      src.buffer = wavPool[pick];
+      src.playbackRate.value = 0.94 + Math.random() * 0.12;
+      const gain = ctx.createGain();
+      gain.gain.value = Math.min(1, sfxVol) * 0.72;
+      src.connect(gain);
+      gain.connect(dest);
+      src.start();
+      return;
+    }
+
     const pool = getSnowCrunchPool(ctx);
     const src = ctx.createBufferSource();
     src.buffer = pool[(Math.random() * pool.length) | 0];
@@ -111,7 +160,6 @@ function playSnowStep(world) {
     filt.Q.value = 1.2;
     const gain = ctx.createGain();
     gain.gain.value = Math.min(1, sfxVol) * 0.75;
-    const dest = (mapAudio && mapAudio._bus && mapAudio._busCtx === ctx) ? mapAudio._bus : ctx.destination;
     src.connect(filt);
     filt.connect(gain);
     gain.connect(dest);
@@ -301,8 +349,10 @@ const propTopCover = [
   'float ffTopNoise = texture2D( ffSnowNoise, vFfWorld.xz * 0.035 ).r;',
   'float ffTopCov = smoothstep( ffSnowLow, ffSnowHigh, ffTopN.y + ( ffTopNoise - 0.5 ) * 0.14 ) * ffSnow;',
   'if ( ffTopCov > 0.0 ) {',
+  '  vec3 ffTopBroad = texture2D( ffMap, vFfUv, ffMipBias + 3.0 ).rgb;',
+  '  float ffTopDet = clamp( ffLum( texel.rgb ) / max( ffLum( ffTopBroad ), 0.02 ), 0.4, 1.8 );',
   '  float ffTopGrain = texture2D( ffSnowNoise, vFfWorld.xz * 0.07 ).g;',
-  '  vec3 ffTopCol = ffSnowColor * mix( 0.94, 1.03, ffTopGrain );',
+  '  vec3 ffTopCol = ffSnowColor * mix( 0.94, 1.03, ffTopGrain ) * mix( 0.86, 1.04, smoothstep( 0.6, 1.4, ffTopDet ) );',
   '  albedo = mix( albedo, ffTopCol, ffTopCov * 0.88 );',
   '}',
 ].join('\n');
@@ -358,9 +408,120 @@ export function winterProp(material, geometry, ranges, T) {
   return clone;
 }
 
+// Sculpted December ffSnowPrints boot-tread ground decal pool (ball + heel + medial arch + tread lugs + rim)
+const SNOW_PRINT_VERT = `varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+}`;
+const MAX_SNOW_PRINTS = 28;
+const SNOW_PRINT_LIFE = 14.0;
+const snowPrintPool = [];
+let snowPrintGeo = null;
+let snowPrintGroup = null;
+
+function disposeSnowPrints() {
+  for (const rec of snowPrintPool) {
+    rec.mesh.removeFromParent();
+    rec.mat.dispose();
+  }
+  snowPrintPool.length = 0;
+  if (snowPrintGroup) { snowPrintGroup.removeFromParent(); snowPrintGroup = null; }
+  if (snowPrintGeo) { snowPrintGeo.dispose(); snowPrintGeo = null; }
+}
+
+export function spawnSnowPrintDecal(world, T, x, y, z, yaw, side) {
+  if (!world?.scene || !T) return null;
+  if (!snowPrintGeo) {
+    snowPrintGeo = new T.PlaneGeometry(0.24, 0.38);
+    snowPrintGeo.rotateX(-Math.PI * 0.5);
+  }
+  if (!snowPrintGroup) {
+    snowPrintGroup = new T.Group();
+    snowPrintGroup.name = 'ffSnowPrints';
+    world.scene.add(snowPrintGroup);
+  } else if (snowPrintGroup.parent !== world.scene) {
+    world.scene.add(snowPrintGroup);
+  }
+
+  // Estimate local terrain normal from 4-point height sample so prints hug slopes cleanly
+  let nx = 0, ny = 1, nz = 0;
+  if (world.map && typeof world.map.sampleHeight === 'function') {
+    const e = 0.16;
+    const gx = -x, gz = z;
+    const hL = world.map.sampleHeight(gx - e, gz);
+    const hR = world.map.sampleHeight(gx + e, gz);
+    const hD = world.map.sampleHeight(gx, gz - e);
+    const hU = world.map.sampleHeight(gx, gz + e);
+    if (hL != null && hR != null && hD != null && hU != null) {
+      // Three.js +X = -gx, so dH/dx_three = (hL - hR) / (2*e), dH/dz = (hU - hD) / (2*e)
+      const dhdx = (hL - hR) / (2 * e);
+      const dhdz = (hU - hD) / (2 * e);
+      const len = Math.hypot(-dhdx, 1, -dhdz) || 1;
+      nx = -dhdx / len; ny = 1 / len; nz = -dhdz / len;
+    }
+  }
+
+  let rec = null;
+  if (snowPrintPool.length >= MAX_SNOW_PRINTS) {
+    rec = snowPrintPool.shift();
+  } else {
+    const mat = new T.ShaderMaterial({
+      vertexShader: SNOW_PRINT_VERT,
+      fragmentShader: snowPrintDecalShader,
+      uniforms: {
+        uFade: { value: 1.0 },
+        uSide: { value: side < 0 ? -1.0 : 1.0 },
+        uSnowColor: { value: new T.Vector3(0.86, 0.92, 0.98) },
+        uShadowTint: { value: new T.Vector3(0.46, 0.57, 0.72) },
+      },
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2,
+    });
+    const mesh = new T.Mesh(snowPrintGeo, mat);
+    mesh.name = 'ffSnowPrint';
+    mesh.renderOrder = 2;
+    mesh.frustumCulled = false;
+    snowPrintGroup.add(mesh);
+    rec = { mesh, mat, age: 0 };
+  }
+
+  rec.age = 0;
+  rec.mat.uniforms.uFade.value = 1.0;
+  rec.mat.uniforms.uSide.value = side < 0 ? -1.0 : 1.0;
+  rec.mesh.visible = true;
+  rec.mesh.position.set(x, y + 0.022, z);
+  const up = new T.Vector3(0, 1, 0);
+  const nrm = new T.Vector3(nx, ny, nz);
+  const qSlope = new T.Quaternion().setFromUnitVectors(up, nrm);
+  const qYaw = new T.Quaternion().setFromAxisAngle(up, yaw);
+  rec.mesh.quaternion.multiplyQuaternions(qSlope, qYaw);
+  snowPrintPool.push(rec);
+  return rec.mesh;
+}
+
+function tickSnowPrintDecals(dt, allowHere) {
+  if (snowPrintGroup) snowPrintGroup.visible = !!allowHere;
+  for (let i = snowPrintPool.length - 1; i >= 0; i--) {
+    const rec = snowPrintPool[i];
+    rec.age += dt;
+    if (rec.age >= SNOW_PRINT_LIFE) {
+      rec.mesh.visible = false;
+      rec.mat.uniforms.uFade.value = 0;
+      continue;
+    }
+    const rem = 1.0 - rec.age / SNOW_PRINT_LIFE;
+    rec.mat.uniforms.uFade.value = Math.min(1.0, rem * 2.2) * (allowHere ? 1.0 : 0.0);
+  }
+}
+
 export function winterTick(world, dt, T) {
   if (world !== previousWorld) {
     if (flakes) { flakes.removeFromParent(); flakes.geometry.dispose(); flakes.material.dispose(); flakes = null; }
+    disposeSnowPrints();
     previousWorld = world; lastX = lastZ = undefined; prints.fill(0);
   }
   const p = world.player?.position;
@@ -370,6 +531,7 @@ export function winterTick(world, dt, T) {
   const allowHere = winterEnabled && ground != null && !isTutorialZonePos(gx, gz);
   syncSnowUniforms(allowHere ? 0.94 : 0.0);
   if (flakes) flakes.visible = allowHere;
+  tickSnowPrintDecals(Math.min(dt || 0, 0.1), allowHere);
   if (!allowHere) { lastX = lastZ = undefined; return; }
   if (!flakes) {
     const geo = new T.BufferGeometry();
@@ -395,13 +557,21 @@ export function winterTick(world, dt, T) {
   if (!Number.isFinite(distance) || distance > 8 || Math.abs(p.y - ground) > .55) { lastX = p.x; lastZ = p.z; return; }
   if (distance < .62) return;
   const dx = (p.x - lastX) / distance, dz = (p.z - lastZ) / distance;
-  const side = (step % 2 ? .11 : -.11);
+  const sideSign = (step % 2 ? 1 : -1);
+  const side = sideSign * 0.12;
   const off = (step++ % 12) * 4;
-  prints[off] = p.x + side * dz;
-  prints[off + 1] = p.z - side * dx;
-  prints[off + 2] = Math.atan2(dx, dz);
+  const px = p.x + side * dz;
+  const pz = p.z - side * dx;
+  const yaw = Math.atan2(dx, dz);
+  prints[off] = px;
+  prints[off + 1] = pz;
+  prints[off + 2] = yaw;
   prints[off + 3] = 1;
-  if (!world.vehicle?.active) playSnowStep(world);
+  if (!world.vehicle?.active) {
+    const py = world.map.sampleHeight(-px, pz);
+    spawnSnowPrintDecal(world, T, px, py != null ? py : ground, pz, yaw, sideSign);
+    playSnowStep(world);
+  }
   lastX = p.x; lastZ = p.z;
 }
 
@@ -415,10 +585,19 @@ if (typeof window !== 'undefined') {
       const nextAmt = (winterEnabled && !inTut) ? 0.94 : 0.0;
       syncSnowUniforms(nextAmt);
       if (flakes) flakes.visible = nextAmt > 0.01;
+      if (snowPrintGroup) snowPrintGroup.visible = nextAmt > 0.01;
       return winterEnabled;
     },
     isWinterSnowEnabled: () => winterEnabled,
     isFutureGamePos,
     playSnowFootstep,
+    spawnSnowPrint(x, y, z, yaw = 0, side = 1) {
+      const w = window.FFClient?.world;
+      const T = window.FFClient?.engine?.THREE;
+      return spawnSnowPrintDecal(w, T, x, y, z, yaw, side);
+    },
+    snowPrintCount: () => snowPrintPool.filter(r => r.mesh.visible && r.mat.uniforms.uFade.value > 0.01).length,
+    snowAudioLoaded: () => !!(snowWavRawBytes && snowWavRawBytes.length === 4),
+    buildSnowCapMesh,
   });
 }

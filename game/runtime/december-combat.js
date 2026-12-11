@@ -13,6 +13,12 @@
 //      * 724 Megas Boxer / 729 Magma / 725 Plasma Core / 733 Cyber / 734 Mecha: ambient energy sparks
 //  - Video-matched Elemental Impact VFX + Pink Spinning Halo Ring with 4 Five-Pointed Cartoon Dizzy Stars!
 
+import {
+  spawnSpinVfx,
+  spawnProceduralBurst,
+  resolveDecemberWeaponEffects,
+} from './december-vfx.js';
+
 export const spin = { knock: 5.4, time: 1.4, twist: [0.4, 0.6, 0.8], twistTime: 0.36, stop: 0.05 };
 export const catchShot = { pitch: 16, twist: 7, roll: 6 };
 
@@ -577,6 +583,20 @@ export function spawnGauntletImpactVfx(world, npc, weaponId, isCrit) {
     kind: 'burst', world, group, ring, ringMat, ringGeo, burst, burstMat, burstGeo, spikes,
     age: 0, maxAge: isCrit ? 0.58 : 0.36, scaleMax: isCrit ? 3.6 : 2.2,
   });
+
+  // Trigger December's custom effectprops.json hit effect (e.g. 14301/14302 for Singularity Smashers)
+  const wFx = resolveDecemberWeaponEffects(weaponId | 0, !!(world.battery || world.weaponBoost));
+  if (wFx && wFx.hit > 0 && world.bullets?.fx?.spawn) {
+    world.bullets.fx.spawn(wFx.hit, center.x, center.y, center.z, { scale: isCrit ? 1.25 : 1.0 });
+  }
+  // On 3rd-hit haymaker slam or crit, fire December's 4-layer spin vortex + dual procedural spark burst!
+  if (isCrit) {
+    spawnSpinVfx(THREE, world.scene, center, { color: spec.primary, duration: 0.52, radius: 1.05 });
+    spawnProceduralBurst(THREE, world.scene, center, { kind: 'spark', count: 18, color: spec.primary, speed: 4.8 });
+    spawnProceduralBurst(THREE, world.scene, center, { kind: 'smoke', count: 10, color: spec.secondary, speed: 2.2 });
+  } else {
+    spawnProceduralBurst(THREE, world.scene, center, { kind: 'spark', count: 8, color: spec.primary, speed: 3.4 });
+  }
 
   if (isCrit && npc.hp > 0) attachDizzyStars(world, npc);
 }

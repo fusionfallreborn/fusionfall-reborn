@@ -27,6 +27,7 @@ namespace RebornFeatures {
     void refreshPlayerStats(CNSocket* sock, Player* player);
     int titleHealthRegenBonus(Player* player);
     bool reopenPlayerStore(CNSocket* sock);
+    bool closePlayerStore(CNSocket* sock);
     bool isInventorySlotLocked(Player* player, int slot);
     bool canAttackPlayer(Player* attacker, Player* target);
     bool allowsBuddyWarp(Player* player);

@@ -840,4 +840,106 @@ FFR_EXPORT void ffr_tex_pack16(const uint8_t* rgba, uint32_t pixelCount,
     }
 }
 
+/* Exact 2-pass Felzenszwalb-Huttenlocher O(W*H) 1D parabolic lower-envelope EDT for crisp GPU SDF glyphs */
+static constexpr uint32_t kSdfMaxDim    = 1024u;
+static constexpr uint32_t kSdfMaxPixels = 1024u * 192u;
+static constexpr float    kSdfInf       = 1e12f;
+
+static float    g_sdfOutD[kSdfMaxPixels];
+static float    g_sdfInD[kSdfMaxPixels];
+static float    g_sdfF[kSdfMaxDim];
+static float    g_sdfZ[kSdfMaxDim + 1u];
+static int32_t  g_sdfV[kSdfMaxDim];
+
+static void edt_1d(const float* f, uint32_t n, float* dst, uint32_t dstStride) {
+    int32_t k = 0;
+    g_sdfV[0] = 0;
+    g_sdfZ[0] = -kSdfInf;
+    g_sdfZ[1] =  kSdfInf;
+    for (uint32_t q = 1u; q < n; ++q) {
+        const float fq = f[q];
+        const float qf = (float)q;
+        float s = 0.0f;
+        while (true) {
+            const int32_t vk = g_sdfV[k];
+            const float vkf = (float)vk;
+            s = ((fq + qf * qf) - (f[vk] + vkf * vkf)) / (2.0f * (qf - vkf));
+            if (s <= g_sdfZ[k]) {
+                --k;
+                if (k < 0) { k = 0; break; }
+            } else {
+                break;
+            }
+        }
+        ++k;
+        g_sdfV[k] = (int32_t)q;
+        g_sdfZ[k] = s;
+        g_sdfZ[k + 1] = kSdfInf;
+    }
+    k = 0;
+    for (uint32_t q = 0u; q < n; ++q) {
+        const float qf = (float)q;
+        while (g_sdfZ[k + 1] < qf) ++k;
+        const float d = qf - (float)g_sdfV[k];
+        dst[(size_t)q * dstStride] = d * d + f[g_sdfV[k]];
+    }
+}
+
+static void edt_2d(float* grid, uint32_t w, uint32_t h) {
+    for (uint32_t x = 0u; x < w; ++x) {
+        for (uint32_t y = 0u; y < h; ++y) g_sdfF[y] = grid[(size_t)y * w + x];
+        edt_1d(g_sdfF, h, grid + x, w);
+    }
+    for (uint32_t y = 0u; y < h; ++y) {
+        float* row = grid + (size_t)y * w;
+        for (uint32_t x = 0u; x < w; ++x) g_sdfF[x] = row[x];
+        edt_1d(g_sdfF, w, row, 1u);
+    }
+}
+
+FFR_EXPORT int32_t ffr_tex_alpha_to_sdf(const uint8_t* srcRgba, uint32_t w, uint32_t h,
+                                        float spreadPx, uint8_t* dstRgba) {
+    if (!srcRgba || !dstRgba || w == 0u || h == 0u) return 0;
+    if (w > kSdfMaxDim || h > kSdfMaxDim || (uint64_t)w * (uint64_t)h > (uint64_t)kSdfMaxPixels) return 0;
+    const uint32_t n = w * h;
+    const float spread = (spreadPx > 0.5f) ? spreadPx : 6.0f;
+    const float invSpread = 0.5f / spread;
+
+    for (uint32_t i = 0u; i < n; ++i) {
+        const float a = (float)srcRgba[(size_t)i * 4u + 3u] * (1.0f / 255.0f);
+        if (a >= 1.0f) {
+            g_sdfOutD[i] = 0.0f;
+            g_sdfInD[i]  = kSdfInf;
+        } else if (a <= 0.0f) {
+            g_sdfOutD[i] = kSdfInf;
+            g_sdfInD[i]  = 0.0f;
+        } else {
+            /* Subpixel antialiased edge offset for smooth vector-grade SDF contours */
+            const float dOut = (a < 0.5f) ? (0.5f - a) : 0.0f;
+            const float dIn  = (a > 0.5f) ? (a - 0.5f) : 0.0f;
+            g_sdfOutD[i] = (a < 0.5f) ? (dOut * dOut) : 0.0f;
+            g_sdfInD[i]  = (a > 0.5f) ? (dIn * dIn)   : 0.0f;
+        }
+    }
+
+    edt_2d(g_sdfOutD, w, h);
+    edt_2d(g_sdfInD, w, h);
+
+    for (uint32_t i = 0u; i < n; ++i) {
+        const float dOut = (g_sdfOutD[i] < kSdfInf * 0.5f) ? ffr_sqrtf(g_sdfOutD[i]) : spread;
+        const float dIn  = (g_sdfInD[i]  < kSdfInf * 0.5f) ? ffr_sqrtf(g_sdfInD[i])  : spread;
+        const float signedDist = dIn - dOut; /* > 0 inside glyph, < 0 outside glyph */
+        float norm = 0.5f + signedDist * invSpread;
+        if (norm < 0.0f) norm = 0.0f;
+        if (norm > 1.0f) norm = 1.0f;
+        const uint8_t v = (uint8_t)(norm * 255.0f + 0.5f);
+        uint8_t* p = dstRgba + (size_t)i * 4u;
+        p[0] = v;
+        p[1] = v;
+        p[2] = v;
+        p[3] = 255u;
+    }
+    return 1;
+}
+
 } // extern "C"

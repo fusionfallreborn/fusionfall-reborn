@@ -665,7 +665,7 @@ struct StreetStallSetTitleRequest {
 struct StreetStallPriceHintRequest {
     int32_t iItemType;
     int32_t iItemID;
-    int32_t iItemOpt;
+    int32_t iEnchant;
 };
 
 struct StreetStallInfo {
@@ -682,10 +682,10 @@ struct StreetStallInfo {
 struct StreetStallPriceHint {
     int32_t iItemType;
     int32_t iItemID;
-    int32_t iItemOpt;
-    int32_t iLowPrice;
-    int32_t iAveragePrice;
-    int32_t iHighPrice;
+    int32_t iEnchant;
+    int32_t iUnitPrice;
+    int32_t iSampleCount;
+    int32_t iMaxPrice;
 };
 
 struct StreetStallItemInfo {

@@ -22,6 +22,8 @@ import {
   dilateAlphaWasm,
   alphaWeightedMipmapsWasm,
   mipAlphaCoverageWasm,
+  alphaToSdfWasm,
+  blobLookupWasm,
   unpackIntsWasm,
   unpackFloatsWasm,
   unpackNormalsWasm,
@@ -81,6 +83,15 @@ import {
   quickSlotAllowedWasm,
   calcMaxHpWasm,
   combatHitFeelStepWasm,
+  stallResetWasm,
+  stallAddRowWasm,
+  stallRemoveRowWasm,
+  stallAddSoldWasm,
+  stallIsSoldSlotWasm,
+  stallHighestShelfWasm,
+  stallFirstFreeShelfWasm,
+  stallBagRemainingWasm,
+  stallCountsWasm,
   combatRecoilStepWasm,
   combatKnockdownStepWasm,
   combatLerpNpcsWasm,
@@ -709,4 +720,64 @@ test('C++20 World hover picker, Mission/Quest rules, Inventory rules & Combat Hi
   const curY = new Float32Array([0, 0]), dstY = new Float32Array([1.5, 1.5]), spd = new Float32Array([5, 5]);
   assert.equal(combatLerpNpcsWasm(2, 0.1, curP, dstP, curY, dstY, spd), true);
   assert.ok(curP[0] > 0.4 && curY[0] > 0.3);
+});
+
+test('C++20 Exact EDT SDF Generator (ffr_tex_alpha_to_sdf) & Packed Icon Blob (FFIB1) FNV-1a Lookup', () => {
+  // 1. Test exact 2-pass Felzenszwalb-Huttenlocher EDT on a 16x16 filled square glyph
+  const w = 16, h = 16;
+  const rgba = new Uint8Array(w * h * 4);
+  for (let y = 5; y <= 10; y++) {
+    for (let x = 5; x <= 10; x++) {
+      const i = (y * w + x) * 4;
+      rgba[i] = rgba[i + 1] = rgba[i + 2] = rgba[i + 3] = 255;
+    }
+  }
+  const sdf = alphaToSdfWasm(rgba, w, h, 6.0);
+  assert.ok(sdf && sdf.length === w * h * 4);
+  const centerVal = sdf[(7 * w + 7) * 4];
+  const cornerVal = sdf[0];
+  assert.ok(centerVal > 160, `Interior SDF must be > 160, got ${centerVal}`);
+  assert.ok(cornerVal < 40, `Exterior corner SDF must be < 40, got ${cornerVal}`);
+
+  // 2. Verify real packed-icons.ffib binary blob lookup via C++20 ffr_blob_lookup
+  const repoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const blobPath = path.join(repoDir, 'game', 'december', 'packed-icons.ffib');
+  assert.ok(fs.existsSync(blobPath), 'packed-icons.ffib must exist');
+  const raw = new Uint8Array(fs.readFileSync(blobPath));
+  const dv = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+  assert.equal(String.fromCharCode(raw[0], raw[1], raw[2], raw[3]), 'FFIB');
+  assert.equal(dv.getUint32(4, true), 1);
+  const count = dv.getUint32(8, true);
+  assert.ok(count >= 120, `Expected >=120 packed icons/textures, got ${count}`);
+  const dir = raw.subarray(16, 16 + count * 16);
+  const hitFx = blobLookupWasm(dir, count, 'overlays/custom/textures/sweeper-scissors.png');
+  const hitCur = blobLookupWasm(dir, count, 'december/cursor/normal.png');
+  const hitMiss = blobLookupWasm(dir, count, 'does/not/exist.png');
+  assert.ok(hitFx >= 0, 'Must find sweeper-scissors.png in FFIB1 via WASM');
+  assert.ok(hitCur >= 0, 'Must find december/cursor/normal.png in FFIB1 via WASM');
+  assert.equal(hitMiss, -1, 'Unknown path must return -1');
+});
+
+test('December Player Store WASM state machine (stall-state) parity', () => {
+  assert.equal(stallResetWasm(0, 17, 5), true);
+  assert.equal(stallFirstFreeShelfWasm(), 0);
+  assert.equal(stallHighestShelfWasm(), 0);
+  assert.equal(stallAddRowWasm(0, 3, 0, 730, 9, 0, 250000, 0), true);
+  assert.equal(stallAddRowWasm(2, 5, 7, 190, 4, 0, 40000, 0), true);
+  assert.equal(stallFirstFreeShelfWasm(), 1);
+  assert.equal(stallHighestShelfWasm(), 3);
+  // Non-stackable weapon in bag slot 3 is fully staged -> 0 remaining
+  assert.equal(stallBagRemainingWasm(3, 9, false), 0);
+  // Stackable potion in bag slot 5 (10 in bag, 4 staged) -> 6 remaining
+  assert.equal(stallBagRemainingWasm(5, 10, true), 6);
+  // Unstaged bag slot 8 -> unchanged
+  assert.equal(stallBagRemainingWasm(8, 12, true), 12);
+  // Sold slot threshold parity (listSlot >= 100)
+  assert.equal(stallIsSoldSlotWasm(4), false);
+  assert.equal(stallIsSoldSlotWasm(100), true);
+  assert.equal(stallAddSoldWasm(100, 0, 730, 9, 0, 250000, 0), 1);
+  assert.deepEqual(stallCountsWasm(), { rows: 2, sold: 1 });
+  assert.equal(stallRemoveRowWasm(0), true);
+  assert.equal(stallFirstFreeShelfWasm(), 0);
+  assert.deepEqual(stallCountsWasm(), { rows: 1, sold: 1 });
 });

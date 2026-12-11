@@ -364,3 +364,35 @@ void main() {
   vec3 col = mix( treadCol, rimCol, clamp( rim / max( depth + rim, 1e-4 ), 0.0, 1.0 ) );
   gl_FragColor = vec4( col, alpha );
 }`;
+
+// 8b9e632beac6f0e1b71d14b31458403dc81ffd04f4b026c6c9584596307e4a30 (shader-314.glsl)
+// December FF_W7 weapon flowing-light reflection shader (weapon_lightninggauntlets & enchanted weapons).
+export const weaponFlowW7Pars = `#ifdef FF_W7
+uniform sampler2D ffW7a;
+uniform sampler2D ffW7b;
+uniform vec4 ffW7c;
+#endif`;
+
+export const weaponFlowW7Apply = `#ifdef FF_W7
+  if ( ffW7c.x > 0.0 ) {
+    vec4 wRef = texture2D( ffW7b, vFfUv );
+    vec2 wUv = reflect( -V, N ).xy + fract( vec2( ffToonTime * ffW7c.y ) ) + ( wRef.ba - 0.5 ) * ( 2.0 * ffW7c.z );
+    vec3 wLit = texture2D( ffW7a, wUv ).rgb;
+    vec3 wHue = ( texel.rgb + vec3( 0.02 ) ) / ( max( texel.r, max( texel.g, texel.b ) ) + 0.02 );
+    col += texel.a * ffW7c.x * ( wRef.r * ffW7c.w ) * wLit * mix( wHue, vec3( 1.0 ), wRef.g );
+  }
+#endif`;
+
+// Build 7 WASM 0x121a5e: December boss/mob lane telegraph vertex shader with DEPTH_LIFT = 0.3
+// view-ray pull to eliminate terrain z-fighting at grazing angles.
+export const bossLaneTelegraphVert = `varying vec2 vUv;
+void main() {
+  vUv = uv;
+  vec4 mv = modelViewMatrix * vec4( position, 1.0 );
+  float d = max( length( mv.xyz ), 0.001 );
+  vec3 up = normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz );
+  const float DEPTH_LIFT = 0.3;
+  float pull = min( DEPTH_LIFT / max( abs( dot( mv.xyz / d, up ) ), 0.2 ), d * 0.5 );
+  mv.xyz *= ( d - pull ) / d;
+  gl_Position = projectionMatrix * mv;
+}`;

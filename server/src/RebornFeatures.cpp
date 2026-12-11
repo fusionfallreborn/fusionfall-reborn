@@ -532,6 +532,7 @@ int activeEventForPlayer(int playerId) {
 }
 
 int currentWeekStart();
+void sendPlayerStats(CNSocket* sock, Player* player);
 
 int offerPeriodKey(int limitType) {
     if (limitType == 1) return utcDayNow();
@@ -638,8 +639,25 @@ int computePlayerGearScore(Player* player) {
     return score;
 }
 
+void ensureMedalsLoadedLocked(int playerId) {
+    if (playerId <= 0 || loadedMedals.count(playerId) || db == nullptr) return;
+    auto& earned = earnedMedals[playerId];
+    sqlite3_stmt* s = nullptr;
+    if (sqlite3_prepare_v2(db, "SELECT MedalID,EarnedAt FROM DecemberMedals WHERE PlayerID=?", -1, &s, nullptr) != SQLITE_OK)
+        return;
+    sqlite3_bind_int(s, 1, playerId);
+    while (sqlite3_step(s) == SQLITE_ROW) {
+        int mid = sqlite3_column_int(s, 0);
+        int64_t ts = sqlite3_column_int64(s, 1);
+        earned[mid] = ts > 0 ? ts : 1;
+    }
+    sqlite3_finalize(s);
+    loadedMedals.insert(playerId);
+}
+
 int computeSpecialTitleMaskLocked(Player* player, const DecemberExtrasState& ex) {
     if (!player) return 0;
+    ensureMedalsLoadedLocked(player->iID);
     int mask = 0;
     int totalKills = 0, completedEvents = 0;
     sqlite3_stmt* q = nullptr;
@@ -739,19 +757,8 @@ bool isAllowedSpecialTitle(Player* player, int titleId) {
 // Each rule has an original sprite ID, book section, counter and offline target.
 // Persists real EarnedAt Unix timestamp in DecemberMedals and evaluates real UTC clock windows (850 Night Owl, 1050 Early Bird)!
 bool updateMedals(Player* p,const DecemberProgress& progress) {
+    ensureMedalsLoadedLocked(p->iID);
     auto& earned=earnedMedals[p->iID];
-    if (!loadedMedals.count(p->iID)) {
-        sqlite3_stmt* s=nullptr;
-        if (sqlite3_prepare_v2(db,"SELECT MedalID,EarnedAt FROM DecemberMedals WHERE PlayerID=?",-1,&s,nullptr)!=SQLITE_OK) return false;
-        sqlite3_bind_int(s,1,p->iID);
-        while(sqlite3_step(s)==SQLITE_ROW) {
-            int mid = sqlite3_column_int(s,0);
-            int64_t ts = sqlite3_column_int64(s,1);
-            earned[mid] = ts > 0 ? ts : 1;
-        }
-        sqlite3_finalize(s);
-        loadedMedals.insert(p->iID);
-    }
     int metrics[]={progress.total[0],progress.total[1],progress.total[2],progress.completed,p->level,0,0,static_cast<int>(collectionsByPlayer[p->iID].size())};
     for(const auto& n:p->Nanos) if(n.iID>0) ++metrics[5];
     metrics[6] = computePlayerGearScore(p);
@@ -793,6 +800,7 @@ void decemberState(CNSocket* sock, Activity activity = Activity::none, int selec
     DecemberProgress s;
     std::vector<int32_t> medalPacket;
     bool titleChanged = false;
+    bool newMedal = false;
     {
         std::lock_guard<std::mutex> lock(dbCrit);
         sqlite3_stmt* query = nullptr;
@@ -837,7 +845,7 @@ void decemberState(CNSocket* sock, Activity activity = Activity::none, int selec
         }
         if (extrasChanged) writeExtrasLocked(player->iID, ex);
 
-        bool newMedal=updateMedals(player,s);
+        newMedal=updateMedals(player,s);
         const auto& medals=earnedMedals[player->iID];
         if (newMedal || activity==Activity::none) {
             for (const auto& rule:medalRules) {
@@ -868,6 +876,8 @@ void decemberState(CNSocket* sock, Activity activity = Activity::none, int selec
         s.current[0],s.current[1],s.current[2],s.total[0],s.total[1],s.total[2],s.completed,s.title,0};
     sock->sendPacket(snapshot, DECEMBER_STATE, sizeof(snapshot));
     if (!medalPacket.empty()) sock->sendPacket(medalPacket.data(),0x3100D302,medalPacket.size()*sizeof(int32_t));
+    if (newMedal || titleChanged || activity == Activity::none)
+        sendPlayerStats(sock, player);
     sendExtrasState(sock, player);
 }
 
@@ -2273,6 +2283,7 @@ void RebornFeatures::loadTables(const nlohmann::json& xdt) {
 }
 
 std::array<int, 4> RebornFeatures::statBonuses(Player* player) {
+    if (!player) return {};
     loadState(player->iID);
     loadInventoryState(player->iID);
     std::array<int, 4> bonuses = {};
@@ -2301,13 +2312,14 @@ std::array<int, 4> RebornFeatures::statBonuses(Player* player) {
     DecemberExtrasState ex = loadExtrasCopy(player->iID);
     if (ex.blossomUntil > static_cast<int64_t>(std::time(nullptr)))
         bonuses[2] += 10;
-    // Real TOTAL TITLE BONUS stat application (Point Damage + Defense from owned medals & special titles!)
+    // Real TOTAL TITLE BONUS stat application (passive across all owned medals & special titles, 1:1 with december-medals.js)
     {
         std::lock_guard<std::mutex> lock(dbCrit);
+        ensureMedalsLoadedLocked(player->iID);
         auto mIt = earnedMedals.find(player->iID);
         if (mIt != earnedMedals.end()) {
-            if (mIt->second.count(211)) bonuses[0] += 2; // Point Damage +2
-            if (mIt->second.count(530)) bonuses[2] += 3; // Defense +3
+            if (mIt->second.count(211)) bonuses[0] += 2; // Nano Specialist: Point Damage +2
+            if (mIt->second.count(530)) bonuses[2] += 3; // Academy Graduate: Defense +3
         }
         if (ex.unspokenUnlocked) bonuses[2] += 5;        // Unspoken Person: Defense +5
     }
@@ -2318,12 +2330,12 @@ int RebornFeatures::titleHealthRegenBonus(Player* player) {
     if (!player) return 0;
     int bonus = 0;
     std::lock_guard<std::mutex> lock(dbCrit);
+    ensureMedalsLoadedLocked(player->iID);
     auto mIt = earnedMedals.find(player->iID);
     if (mIt != earnedMedals.end()) {
-        if (mIt->second.count(10))  bonus += 5;
-        if (mIt->second.count(403)) bonus += 5;
-        if (mIt->second.count(200)) bonus += 3;
-        if (mIt->second.count(850)) bonus += 4;
+        if (mIt->second.count(10))  bonus += 5; // Defender: Health Regen +5
+        if (mIt->second.count(200)) bonus += 3; // Nano Scout: Health Regen +3
+        if (mIt->second.count(403)) bonus += 5; // Everyone's Buddy: Health Regen +5
     }
     if (player->level >= 4) bonus += 2; // 2001 DexLabs Explorer: Health Regen +2
     return bonus;
@@ -3960,7 +3972,7 @@ bool RebornFeatures::handleGeneralItemUse(CNSocket* sock, CNPacketData* data, in
         response.iSlotNum = request->iSlotNum;
         response.RemainItem = Reborn::toWire(item);
         sock->sendPacket(&response, P_FE2CL_REP_PC_ITEM_USE_SUCC, sizeof(response));
-        if (itemId == BLOSSOM_ENERGY_ID)
+        if (itemId == BLOSSOM_ENERGY_ID || itemId == TITLE_UNSPOKEN_PERSON_ID)
             sendPlayerStats(sock, player);
         sendExtrasState(sock, player);
         Chat::sendServerMessage(sock, msg);

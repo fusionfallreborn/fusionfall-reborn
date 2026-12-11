@@ -83,6 +83,9 @@ const explicitTitles = {
   490:  'Event Star',
   530:  'Academy Graduate',
   610:  'Hoverboarder',
+  621:  'Hovercar Driver I',
+  622:  'Hovercar Driver II',
+  623:  'Hovercar Driver III',
   670:  'Double Shifter',
   680:  'Gem Seeker',
   780:  'Trail Walker',
@@ -102,26 +105,26 @@ const explicitTitles = {
   2007: 'Unspoken Person',
 };
 
-// Passive stat bonuses displayed in Image 12 ("TOTAL TITLE BONUS" + green right-hand row text)
+// Passive stat bonuses displayed in Image 12 ("TOTAL TITLE BONUS" + green right-hand row text).
+// Kept 1:1 with server/src/RebornFeatures.cpp statBonuses() & titleHealthRegenBonus().
+// Confirmed no-bonus titles from the December MY TITLES screenshot (61 Lair Raider,
+// 151 Past Helper, 670 Double Shifter, 850 Night Owl, 1021 Jet Cruiser, 1050 Early Bird)
+// intentionally carry no bonus.
 const TITLE_BONUSES = {
-  10:   { stat: 'Health Regen',     val: 5,  unit: '' },
-  403:  { stat: 'Health Regen',     val: 5,  unit: '' },
-  610:  { stat: 'Hoverboard Speed', val: 5,  unit: '%' },
-  1021: { stat: 'Vehicle Speed',    val: 1,  unit: '%' },
-  200:  { stat: 'Health Regen',     val: 3,  unit: '' },
-  211:  { stat: 'Point Damage',     val: 2,  unit: '' },
-  260:  { stat: 'Hoverboard Speed', val: 2,  unit: '%' },
-  310:  { stat: 'Vehicle Speed',    val: 2,  unit: '%' },
-  530:  { stat: 'Defense',          val: 3,  unit: '' },
-  670:  { stat: 'Hoverboard Speed', val: 3,  unit: '%' },
-  850:  { stat: 'Health Regen',     val: 4,  unit: '' },
-  1050: { stat: 'Vehicle Speed',    val: 1,  unit: '%' },
-  1081: { stat: 'Vehicle Speed',    val: 1,  unit: '%' },
-  1082: { stat: 'Vehicle Speed',    val: 2,  unit: '%' },
-  1083: { stat: 'Vehicle Speed',    val: 3,  unit: '%' },
-  2001: { stat: 'Health Regen',     val: 2,  unit: '' },
-  2003: { stat: 'Hoverboard Speed', val: 2,  unit: '%' },
-  2007: { stat: 'Defense',          val: 5,  unit: '' },
+  10:   { stat: 'Health Regen',     val: 5, unit: '' },
+  200:  { stat: 'Health Regen',     val: 3, unit: '' },
+  403:  { stat: 'Health Regen',     val: 5, unit: '' },
+  2001: { stat: 'Health Regen',     val: 2, unit: '' },
+  211:  { stat: 'Point Damage',     val: 2, unit: '' },
+  530:  { stat: 'Defense',          val: 3, unit: '' },
+  2007: { stat: 'Defense',          val: 5, unit: '' },
+  260:  { stat: 'Hoverboard Speed', val: 2, unit: '%' },
+  610:  { stat: 'Hoverboard Speed', val: 5, unit: '%' },
+  2003: { stat: 'Hoverboard Speed', val: 2, unit: '%' },
+  310:  { stat: 'Vehicle Speed',    val: 2, unit: '%' },
+  621:  { stat: 'Vehicle Speed',    val: 1, unit: '%' },
+  622:  { stat: 'Vehicle Speed',    val: 2, unit: '%' },
+  623:  { stat: 'Vehicle Speed',    val: 3, unit: '%' },
 };
 
 // Special/Hidden custom goal flavor lines matching Image 9
@@ -167,6 +170,7 @@ const tierSuffixes = ['', 'I', 'II', 'III'];
 let medals = [], filter = 'All', chosen = 0, titleSort = 'RARITY', selectedTitleView = 0;
 let earnedInit = false, prevEarned = new Set();
 const earnedDates = new Map();
+const earnedTimestamps = new Map();
 const assetRoot = new URL('../', import.meta.url).href;
 let tooltipEl = null;
 
@@ -406,8 +410,10 @@ export function setMedals(packet) {
     if (isEarned) {
       if (earned >= 1000000000) {
         earnedDates.set(id, new Date(earned * 1000).toISOString().slice(0, 10));
-      } else if (!earnedDates.has(id)) {
-        earnedDates.set(id, today);
+        earnedTimestamps.set(id, earned);
+      } else {
+        if (!earnedDates.has(id)) earnedDates.set(id, today);
+        if (!earnedTimestamps.has(id)) earnedTimestamps.set(id, Math.floor(Date.now() / 1000));
       }
     }
     result.push({ id, group, metric, target, earned: isEarned, tier: id % 10, hidden: HIDDEN_IDS.has(id) });
@@ -454,6 +460,7 @@ export function getTitleBonusSummary(specialMask = 0) {
 export function resetMedals() {
   medals = []; chosen = 0; filter = 'All'; titleSort = 'RARITY'; selectedTitleView = 0;
   earnedInit = false; prevEarned = new Set();
+  earnedDates.clear(); earnedTimestamps.clear();
   hideTooltip();
 }
 
@@ -682,7 +689,8 @@ export function drawTitles(parent, selected, equip, back, playerName = 'Hero', h
     catalog.push({
       id: sp.id, label: sp.label, desc: sp.desc,
       earned: unlocked, tier: sp.tier, rank: sp.tier === 3 ? 4 : 3,
-      css: sp.css, date: today, bonus, order: 10000 + sp.id,
+      css: sp.css, date: today, earnedAt: unlocked ? Math.floor(Date.now() / 1000) : 0,
+      bonus, order: 10000 + sp.id,
     });
   }
   for (let i = 0; i < medals.length; i++) {
@@ -694,13 +702,14 @@ export function drawTitles(parent, selected, equip, back, playerName = 'Hero', h
       id: m.id, label, desc: 'Grants you ' + label + ' title.',
       earned: m.earned, tier: m.tier, rank: st?.rank || 1,
       css: st?.cssColor || '#72ebff', date: earnedDates.get(m.id) || today,
+      earnedAt: m.earned ? (earnedTimestamps.get(m.id) || 0) : 0,
       bonus, order: i,
     });
   }
 
   const owned = catalog.filter(x => x.earned);
   const locked = catalog.filter(x => !x.earned);
-  if (!selectedTitleView || !catalog.some(x => x.id === selectedTitleView)) {
+  if (!selectedTitleView || !catalog.some(x => x.id === selectedTitleView && x.earned)) {
     selectedTitleView = selected || owned[0]?.id || 0;
   }
 
@@ -732,6 +741,7 @@ export function drawTitles(parent, selected, equip, back, playerName = 'Hero', h
   const bonusHdr = el('h4', 'TOTAL TITLE BONUS'); bonusHdr.className = 'dec-ice-bar';
   const bonusTable = el('div'); bonusTable.className = 'dec-bonus-table';
 
+  const bonusOrder = ['Health Regen|', 'Point Damage|', 'Defense|', 'Vehicle Speed|%', 'Hoverboard Speed|%'];
   const totals = new Map();
   for (const it of owned) {
     if (!it.bonus) continue;
@@ -743,14 +753,22 @@ export function drawTitles(parent, selected, equip, back, playerName = 'Hero', h
     row.append(el('span', 'Health Regen'), el('b', '+0'));
     bonusTable.append(row);
   } else {
-    for (const [key, val] of totals.entries()) {
+    const keys = [...totals.keys()].sort((a, b) => {
+      const ia = bonusOrder.indexOf(a);
+      const ib = bonusOrder.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    for (const key of keys) {
+      const val = totals.get(key);
       const [stat, unit] = key.split('|');
       const row = el('div'); row.className = 'dec-bonus-row';
       row.append(el('span', stat), el('b', '+' + val + unit));
       bonusTable.append(row);
     }
   }
-  bonusPanel.append(bonusHdr, bonusTable);
+  const bonusNote = el('div', 'Passive bonuses stack from all owned titles. Show on Name is cosmetic.');
+  bonusNote.className = 'dec-bonus-note';
+  bonusPanel.append(bonusHdr, bonusTable, bonusNote);
 
   const selPanel = el('div'); selPanel.className = 'dec-selected-panel';
   const selHdr = el('h4', 'SELECTED TITLE'); selHdr.className = 'dec-ice-bar';
@@ -773,6 +791,11 @@ export function drawTitles(parent, selected, equip, back, playerName = 'Hero', h
     top.append(nm, actBtn);
     const sub = el('p', cur ? cur.desc : 'Earn achievements in the Medal Book to unlock player titles.');
     selBody.append(top, sub);
+    if (cur && cur.bonus) {
+      const bLine = el('div', 'Passive bonus: +' + cur.bonus.val + cur.bonus.unit + ' ' + cur.bonus.stat + (cur.earned ? ' (active)' : ' (when owned)'));
+      bLine.className = 'dec-selected-bonus';
+      selBody.append(bLine);
+    }
   }
 
   function renderList() {
@@ -781,26 +804,24 @@ export function drawTitles(parent, selected, equip, back, playerName = 'Hero', h
       if (a.id === selected) return -1;
       if (b.id === selected) return 1;
       if (titleSort === 'A-Z') return a.label.localeCompare(b.label);
-      if (titleSort === 'NEWEST') return b.order - a.order;
+      if (titleSort === 'NEWEST') return (b.earnedAt - a.earnedAt) || (b.order - a.order);
       return (b.rank - a.rank) || a.label.localeCompare(b.label);
     });
-    const combined = [...sortedOwned, ...locked];
-    for (const item of combined) {
+    const appendRow = (item) => {
       const isEq = item.id === selected;
       const isSel = item.id === selectedTitleView;
       const b = button('', () => {
         selectedTitleView = item.id;
+        for (const r of list.querySelectorAll('.dec-title-item.selected')) r.classList.remove('selected');
+        b.classList.add('selected');
         renderSelectedCard();
-        if (item.earned && !isEq) {
-          equip(item.id);
-        } else {
-          for (const r of list.children) r.classList.remove('selected');
-          b.classList.add('selected');
-        }
       });
+      b.ondblclick = () => {
+        if (!item.earned) return;
+        selectedTitleView = item.id;
+        equip(isEq ? 0 : item.id);
+      };
       b.className = 'dec-title-item' + (item.earned ? ' owned' : ' locked') + (isEq ? ' active' : '') + (isSel ? ' selected' : '');
-      // Exact accessible button name required by tools/december-visual-test.py:
-      // "Defender Equip", "Defender Equipped", "Event Champion Locked", "Nano Specialist Equip"
       b.setAttribute('aria-label', item.label + ' ' + (isEq ? 'Equipped' : item.earned ? 'Equip' : 'Locked'));
       b.disabled = !item.earned;
 
@@ -819,6 +840,13 @@ export function drawTitles(parent, selected, equip, back, playerName = 'Hero', h
         b.append(bEl);
       }
       list.append(b);
+    };
+    for (const item of sortedOwned) appendRow(item);
+    if (locked.length) {
+      const div = el('div', 'LOCKED TITLES (' + locked.length + ')');
+      div.className = 'dec-titles-divider';
+      list.append(div);
+      for (const item of locked) appendRow(item);
     }
   }
 

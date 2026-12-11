@@ -79,8 +79,17 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
             page.screenshot(path=out/'december3-achievements.png')
             panel.locator('.dec-book-side').get_by_role('button',name='Titles',exact=False).click()
             assert panel.get_by_role('button',name='Event Champion Locked').is_disabled()
+            # Single-click selects title into SELECTED TITLE without auto-equipping nameplate
             panel.get_by_role('button',name='Defender Equip',exact=True).click()
+            panel.get_by_role('button',name='SHOW ON NAME',exact=True).wait_for()
+            with sqlite3.connect(g.db) as db:
+                assert db.execute('SELECT Title FROM DecemberActivities WHERE PlayerID=?',(g.player_id,)).fetchone()==(0,)
+            # Clicking SHOW ON NAME equips it on the overhead nameplate and persists in SQLite
+            panel.get_by_role('button',name='SHOW ON NAME',exact=True).click()
             panel.get_by_role('button',name='Defender Equipped',exact=True).wait_for()
+            panel.get_by_role('button',name='HIDE FROM NAME',exact=True).wait_for()
+            # Record baseline pointDamage before Nano Specialist (+2 Point Damage) unlocks
+            base_pd = page.evaluate('window.FFDecember.getExtras().pointDamage')
             page.screenshot(path=out/'december3-titles.png')
             with sqlite3.connect(g.db) as db:
                 assert db.execute('SELECT Title,HourKills,HourPowers,HourMissions FROM DecemberActivities WHERE PlayerID=?',(g.player_id,)).fetchone()==(10,0,0,0)
@@ -115,6 +124,10 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
             page.get_by_role('button',name='Open Activities').click()
             panel.get_by_role('button',name='My Titles').click()
             panel.get_by_role('button',name='Nano Specialist Equip',exact=True).wait_for()
+            # Live stat sync check: Nano Specialist (+2 Point Damage) applies immediately without relog
+            panel.locator('.dec-bonus-table').get_by_text('Point Damage',exact=True).wait_for()
+            new_pd = page.evaluate('window.FFDecember.getExtras().pointDamage')
+            assert new_pd == base_pd + 2, f'Expected live Point Damage +2 ({base_pd} -> {base_pd+2}), got {new_pd}'
             with sqlite3.connect(g.db) as db:
                 assert db.execute('SELECT Powers,Completed FROM DecemberActivities WHERE PlayerID=?',(g.player_id,)).fetchone()==(3,int(bool(goals[1])))
             panel.get_by_role('button',name='Close',exact=True).click()

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.6.1">
+  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.6.2">
     <img src="docs/screenshots/hero-banner-v2.jpg" alt="FusionFall Reborn offline WebAssembly SIMD128 and WebGL2 singleplayer banner showing studio 3D renders of Frankie Nano 42, Singularity Smashers, Blue Electric Gauntlets, and Plasma Core Gauntlets" width="100%">
   </a>
 </p>
@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.6.1">
-    <img src="https://img.shields.io/badge/Download-Windows%20v1.6.1%20(Latest)-4cc71e?style=for-the-badge" alt="Download Windows v1.6.1 Latest">
+  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.6.2">
+    <img src="https://img.shields.io/badge/Download-Windows%20v1.6.2%20(Latest)-4cc71e?style=for-the-badge" alt="Download Windows v1.6.2 Latest">
   </a>
   <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases">
     <img src="https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20Linux%20Server-0f86cf?style=for-the-badge" alt="Windows x64 and Linux Server">
@@ -47,7 +47,7 @@
 
 Looking to **download FusionFall**, **play FusionFall offline**, or run an **open-source OpenFusion / OpenFusionFall** server without configuring a database, web host, or account server? Everything runs locally on `127.0.0.1`.
 
-1. Open the **[v1.6.1 Release Page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.6.1)** and download **`FusionFall-Reborn-December-v1.6.1-win64.zip`**.
+1. Open the **[v1.6.2 Release Page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.6.2)** and download **`FusionFall-Reborn-December-v1.6.2-win64.zip`**.
 2. Extract the entire ZIP to a normal writable folder such as `C:\Games\FusionFall-Reborn\` (avoid `Program Files` so your saves stay portable next to the `.exe`).
 3. Double-click **`FusionFall Reborn.exe`**, wait 2-3 seconds for the three green status lights, and click **PLAY NOW**.
    - On the login screen, click **CREATE A NEW ACCOUNT** and pick any username (4+ characters) and password (8+ characters). Progress saves locally inside `saves\save.db` with bcrypt password hashing.
@@ -380,7 +380,7 @@ python -B tools/rebuild-client-bundle.py --verify
 - **[Protocol Changes](docs/PROTOCOL-CHANGES.md):** Clean packet additions on top of OpenFusion (`char-select` reorder, costume dye sync, Player Stores, December extras, etc.).
 - **[Parity Matrix](docs/UNITY-PARITY-MATRIX.md)** & **[Patch Notes](PARITY-AND-PATCHES.md):** Unity Reborn comparison and every applied bug-fix group.
 - **[Security Guide](SECURITY.md):** Threat model, loopback isolation, hardening & password hashing.
-- **[Changelog](CHANGELOG.md):** Full release history (`v1.6.1`, `v1.6.0`, `v1.5.0`, `v1.4.2`, `v1.4.1`, `v1.4.0`, `v1.3.0`, `v1.2.1`, `v1.2.0`, `v1.1.2`, `v1.1.1`, `v1.1.0`, `v1.0.1`, `v1.0.0`).
+- **[Changelog](CHANGELOG.md):** Full release history (`v1.6.2`, `v1.6.1`, `v1.6.0`, `v1.5.0`, `v1.4.2`, `v1.4.1`, `v1.4.0`, `v1.3.0`, `v1.2.1`, `v1.2.0`, `v1.1.2`, `v1.1.1`, `v1.1.0`, `v1.0.1`, `v1.0.0`).
 
 </details>
 

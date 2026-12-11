@@ -4593,7 +4593,7 @@
       "group": "76-december-v120-parity",
       "count": 1,
       "old": "return this.vehicle&&(e=this.vehicle.runSpeed(e)),Math.max(0,e-iNt(this.character))",
-      "new": "if(this.vehicle){e=this.vehicle.runSpeed(e);if(this.vehicle.active){let _tb=window.FFDecember&&window.FFDecember.getTitleBonusTotals&&window.FFDecember.getTitleBonusTotals();if(_tb){let _pct=_tb.hoverboardPct||_tb.vehiclePct||0;if(_pct>0)e*=(1+_pct/100)}}}return Math.max(0,e-iNt(this.character))"
+      "new": "if(this.vehicle){e=this.vehicle.runSpeed(e);if(this.vehicle.active){let _tb=window.FFDecember&&window.FFDecember.getTitleBonusTotals&&window.FFDecember.getTitleBonusTotals();if(_tb){let _pct=(_tb.vehiclePct||0)+(this.vehicle.kind===1?(_tb.hoverboardPct||0):0);if(_pct>0)e*=(1+_pct/100)}}}return Math.max(0,e-iNt(this.character))"
     },
     {
       "group": "76-december-v120-parity",
@@ -5459,5 +5459,5 @@
     }
   ],
   "total_ops": 892,
-  "output_sha256": "872737c35fda1e5f56705ae9901b501d029733ef035430771ffd8f57eb62b1dd"
+  "output_sha256": "aca42903c25f76ff003f7714942efb8c99bdc84156538c4967b032f9a9a349e5"
 }

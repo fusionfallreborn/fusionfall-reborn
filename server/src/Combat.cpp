@@ -1099,10 +1099,8 @@ static void playerTick(CNServer *serv, time_t currTime) {
         // heal
         if (currTime - lastHealTime >= 4000 && !plr->healingArea && !plr->inCombat && plr->HP < plr->getMaxHP()) {
             if (currTime - lastHealTime - plr->healCooldown >= 4000) {
-                plr->HP += plr->getMaxHP() / 5;
-                if (plr->HP > plr->getMaxHP())
-                    plr->HP = plr->getMaxHP();
-                transmit = true;
+                if (plr->heal(sock, std::max(1, plr->getMaxHP() / 5)) > 0)
+                    transmit = true;
             } else
                 plr->healCooldown -= 4000;
         }

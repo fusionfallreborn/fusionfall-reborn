@@ -1593,6 +1593,7 @@ void Missions::updateFusionMatter(CNSocket* sock) {
     response.iLevel = plr->level;
 
     sock->sendPacket((void*)&response, P_FE2CL_REP_PC_CHANGE_LEVEL_SUCC, sizeof(sP_FE2CL_REP_PC_CHANGE_LEVEL_SUCC));
+    RebornFeatures::refreshPlayerStats(sock, plr);
 #endif
 
     // play the beam animation for other players

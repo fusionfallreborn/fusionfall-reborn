@@ -347,6 +347,7 @@ static void levelCommand(std::string full, std::vector<std::string>& args, CNSoc
 
     sock->sendPacket(resp, P_FE2CL_REP_PC_CHANGE_LEVEL);
     PlayerManager::sendToViewable(sock, resp, P_FE2CL_REP_PC_CHANGE_LEVEL);
+    RebornFeatures::refreshPlayerStats(sock, plr);
 }
 
 static void mssCommand(std::string full, std::vector<std::string>& args, CNSocket* sock) {

@@ -1,5 +1,14 @@
 # Changelog
 
+## [v1.6.2] - Player Titles Stat Bonuses, Regen, Vehicle Speed & MY TITLES Polish
+
+### Fixed
+- **Out-of-Combat Health Regeneration (`server/src/Combat.cpp`):** Routed passive out-of-combat regeneration through `Player::heal()` so passive Health Regen title bonuses (`Defender`, `Nano Scout`, `Everyone's Buddy`, `DexLabs Explorer`) and `healthRegenMultiplier()` apply to normal out-of-combat ticks as well as healing areas.
+- **Hoverboard vs. Vehicle Speed Math (`game/play/reborn-client.js`, `tools/patches/clean-patches.json`):** Fixed `runSpeed()` so Hoverboards (`kind === 1`) stack both `Vehicle Speed` and `Hoverboard Speed`, while scooters, hovercars, and drones (`kind === 2, 3, 4`) receive `Vehicle Speed` only instead of being clobbered by `Hoverboard Speed`.
+- **Login Stat Loading & Live Title Stat Sync (`server/src/RebornFeatures.cpp`, `server/src/Missions.cpp`, `server/src/CustomCommands.cpp`):** Added `ensureMedalsLoadedLocked()` so persisted SQLite medals apply on the first login stat pass; synced `REP_PLAYER_STATS` and `DECEMBER_EXTRAS_STATE` immediately on medal unlock, `Title - Unspoken Person` use (`+5 Defense`), and level-up without requiring a relog.
+- **1:1 Client/Server Title Bonus Table (`game/runtime/december-medals.js`, `server/src/RebornFeatures.cpp`):** Removed unintended bonuses from December no-bonus titles (`Double Shifter`, `Night Owl`, `Jet Cruiser`, `Early Bird`) and mapped `+1% / +2% / +3% Vehicle Speed` to earnable `Hovercar Driver I-III` medals (`621-623`).
+- **`MY TITLES` Selection vs. Nameplate Display (`game/runtime/december-medals.js`, `game/runtime/december-activities.css`):** Single-clicking a title row now previews it in `SELECTED TITLE` without auto-changing your overhead nameplate; clicking **`SHOW ON NAME`** / **`HIDE FROM NAME`** (or double-clicking) equips or hides it. Added real registration-date sorting for `SORT: NEWEST`, passive bonus clarity in `TOTAL TITLE BONUS` / `SELECTED TITLE`, and a `LOCKED TITLES` separator.
+
 ## [v1.6.1] - Timed Events & December Modal Viewport Auto-Fit Fix
 
 ### Fixed

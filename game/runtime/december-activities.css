@@ -1269,6 +1269,26 @@ body.ff-offline .hud > .act > * {
 }
 .dec-bonus-row:nth-child(even) { background: rgba(8, 36, 68, 0.55); }
 .dec-bonus-row b { color: #56f07e; font-weight: 500; }
+.dec-bonus-note {
+  padding: 6px 10px 8px;
+  border-top: 1px solid rgba(42, 188, 224, 0.22);
+  font-size: 11px;
+  line-height: 1.3;
+  color: #82b5cf;
+}
+.dec-titles-divider {
+  margin: 8px 0 3px;
+  padding: 3px 6px;
+  border-bottom: 1px solid rgba(42, 188, 224, 0.28);
+  font: 400 9.5px var(--font-display, 'Jefferies', sans-serif);
+  letter-spacing: 0.06em;
+  color: #7eb2cc;
+}
+.dec-selected-bonus {
+  font-size: 12px;
+  font-weight: 500;
+  color: #56f07e;
+}
 
 .dec-selected-body {
   padding: 11px 12px 13px;

@@ -1,5 +1,34 @@
 # Changelog
 
+## [v1.6.0] - 15-Module C++20/WASM Core, Direct S3TC VRAM Compression, Authentic GPU World HUD & Native FFRGui Polish
+
+### Added
+- **All 15 Authoritative C++20 WebAssembly Game Modules (`engine/src/ffr_data_modules.cpp`, `game/engine/ffr-core.wasm`):** Expanded `ffr-core.wasm` (`145,930 B` / `142.5 KiB`, `190` exported functions, `45` HAL imports) to include all 15 game-logic modules (`itemfit`, item/NPC/Nano/Monster Card catalogs, enchant/dismantle/collection rules, inventory rules, zone/warp/cutscene tables, missions, combat, and Player Stores), running the exact same C++20 core in both Web and Native Windows x64 OpenGL 3.3 builds (`3.65x` geometric mean speedup across 12 SIMD128 hot loops, up to `18.38x`).
+- **Direct GPU S3TC Texture Compression (`tools/patches/clean-patches.json`, `game/runtime/wasm-engine.js`):** Uploads opaque Unity DXT1 textures directly to GPU memory as WebGL2 `CompressedTexture` with zero CPU decode, saving `125-181 MB` of VRAM per zone while keeping alpha-dilated cutouts crisp for foliage and hair.
+- **Pixel-Exact Zero-DOM GPU World HUD (`game/runtime/wasm-engine.js`, `tools/patches/clean-patches.json`):** Renders overhead Player Store signs, chat bubbles (`free`, `menu`, `barker`), and target/NPC/skill reticles directly on the WebGL2 canvas using FusionFall's native 9-slice bubble art (`fbubble`, `mbubble`, `bbubble`), pointed tails, `JefferiesPX10` nearest-filtered pixel text, and reticle sprites with zero per-frame DOM reflows.
+- **Authentic Native `FFRGui` UI Across Custom Panels (`game/runtime/offline.css`, `game/runtime/december-hud-plus.js`, `game/runtime/wasm-engine.js`):** Switched custom modals, buttons, checkboxes, close buttons, sliders, GPU toasts, and the `F3` telemetry bar to FusionFall's native `FFRGui` artwork (`set_back`, `setting_back2`, `set_check`/`set_check2`, `close_normal`/`close_over`, `bt_n`/`bt_h`, `sl_n`/`sl_h`, `setting_progressbar`).
+- **Engine & Visual Polish Panel (`F10`) (`game/runtime/wasm-engine.js`):** Live in-game toggle panel for GPU World HUD, Direct S3TC VRAM Upload, 3D Spatial Audio (HRTF), Winter Snow & Ice, Soft Grass & Vegetation, Toon Ink Outlines & Creases, Stylized Cel Rim Light, Foliage Wind Sway, GPU Combat Numbers, and Live WASM Telemetry (`F3`) with live diagnostics.
+- **Persistent IndexedDB Vault, 3D Spatial Audio (HRTF) & Lossless WebP Icon Blob (`game/runtime/december-vault.js`, `tools/build-icon-blob.py`):** Persists audio clips, FFP1 packs, and the packed icon blob in IndexedDB (`100%` warm-boot cache hits), adds camera-synced HRTF 3D spatial audio, and encodes all `123` custom icons as lossless WebP (`packed-icons.ffib`, `-38.6%` smaller).
+
+### Fixed & Polished
+- **Reload Crash Fix (`game/runtime/session-resume.js`):** Fixed a session-resume crash when reloading the browser mid-session.
+- **Expanded `itemfit.json` (`148` WASM Rules):** Added sleeve-cuff, hat, and weapon trail fit rules across `91` entries loaded directly into WASM memory.
+
+## [v1.5.0] - Rebuilt December Player Stores, Full December Combat VFX, Weapon Trails & Snowstep Audio
+
+### Added
+- **Rebuilt December Player Stores (`STREETSTALL`) (`server/src/PlayerManager.cpp`, `server/src/StoreManager.cpp`, `game/runtime/december-stores.js`, `tools/patches/clean-patches.json`):**
+  - Full support for listing enchanted (`+1` to `+10`), Croc-Pot combined, and custom-dyed gear with every upgrade and dye preserved on purchase.
+  - Clicking a Player Store Opener while your store is open opens management mode instead of blocking; added `MANAGE MY STORE` / `REOPEN MY STORE` button and `/mystore` / `/closestore` commands usable even with 0 openers remaining.
+  - Renders your own live overhead store sign and remaining `[11h 59m]` timer, supports live sign renaming and adding items to open shelves without closing, keeps persistent `Sold Items` history and total Taros collected, plays instant sale alerts/SFX, matches exact enchant/per-unit market Price Hints, locks listed bag slots against accidental edits, and auto-expires after 12 hours.
+- **Full December Combat Effects, Weapon Trails & Winter Audio (`game/runtime/december-vfx.js`, `game/runtime/december-winter.js`, `game/december/audio/`):**
+  - Ported December weapon trails, dual-hand gauntlet SwordTrails, flowing `FF_W7` weapon enchant glow (`+1..+10`), combat impact flashes, shatter pieces, spin attack bursts, speed wind streaks, boss lane orbs and acid pools, Blossom orb cloud, and dual-channel Effect Colours (`All effects` + `Flowing light`).
+  - Added real crunching snow footstep sounds (`snowstep01..04.wav`), sculpted slope-aligned boot footprints, and flickering winter streetlamps.
+- **Packed Icon Blob & Analytical SDF/MSDF GPU UI (`tools/build-icon-blob.py`, `game/runtime/wasm-engine.js`):** Bundled custom icons into `packed-icons.ffib` to cut small HTTP requests and upgraded GPU UI rendering.
+
+### Fixed
+- **Slow-Load Defeat Fix:** Fixed a race where players with a slower initial zone load could falsely show the defeat screen despite full HP.
+
 ## [v1.4.2] - December Player Health Bar & Complete UI/HUD Polish
 
 ### Added

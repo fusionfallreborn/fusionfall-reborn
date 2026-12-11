@@ -673,6 +673,40 @@ FFR_EXPORT void ffr_ui_hit_marker(float cx, float cy, float radiusPx, float tick
               0.0f, 0.0f, 1.0f, 1.0f, rgba, 0u, rad, rad, rad, rad, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, g_whiteTex);
 }
 
+FFR_EXPORT void ffr_ui_reticle(float cx, float cy, float halfW, float halfH,
+                               float armLen, float thick, uint32_t rgba) {
+    const float t = thick > 1.0f ? thick : 2.0f;
+    const float l = armLen > 4.0f ? armLen : 10.0f;
+    const float r = t * 0.45f;
+    const float x0 = cx - halfW, x1 = cx + halfW;
+    const float y0 = cy - halfH, y1 = cy + halfH;
+    // 4 crisp SDF L-corner brackets (8 batched quads, 0 extra draw calls)
+    ffr_ui_rect(x0,     y0,     l, t, r, r, r, r, rgba, 0.0f, 0u);
+    ffr_ui_rect(x0,     y0,     t, l, r, r, r, r, rgba, 0.0f, 0u);
+    ffr_ui_rect(x1 - l, y0,     l, t, r, r, r, r, rgba, 0.0f, 0u);
+    ffr_ui_rect(x1 - t, y0,     t, l, r, r, r, r, rgba, 0.0f, 0u);
+    ffr_ui_rect(x0,     y1 - t, l, t, r, r, r, r, rgba, 0.0f, 0u);
+    ffr_ui_rect(x0,     y1 - l, t, l, r, r, r, r, rgba, 0.0f, 0u);
+    ffr_ui_rect(x1 - l, y1 - t, l, t, r, r, r, r, rgba, 0.0f, 0u);
+    ffr_ui_rect(x1 - t, y1 - l, t, l, r, r, r, r, rgba, 0.0f, 0u);
+}
+
+FFR_EXPORT void ffr_ui_bubble_tail(float cx, float topY, float w, float h,
+                                   uint32_t fillRgba, uint32_t borderRgba) {
+    // Crisp stepped SDF pointer tail under speech bubbles / store signs
+    const int steps = 5;
+    const float stepH = (h > 2.0f ? h : 8.0f) / (float)steps;
+    for (int i = 0; i < steps; ++i) {
+        const float frac = 1.0f - ((float)i / (float)steps);
+        const float sw = (w > 4.0f ? w : 10.0f) * frac;
+        const float y  = topY + (float)i * stepH;
+        if ((borderRgba & 0xFFu) > 0u) {
+            ffr_ui_rect(cx - sw * 0.5f - 1.0f, y, sw + 2.0f, stepH + 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, borderRgba, 0.0f, 0u);
+        }
+        ffr_ui_rect(cx - sw * 0.5f, y, sw, stepH + 0.6f, 0.8f, 0.8f, 0.8f, 0.8f, fillRgba, 0.0f, 0u);
+    }
+}
+
 FFR_EXPORT uint32_t ffr_ui_flush(void) {
     g_ffrStats.uiQuadsLastFrame = g_quadCount;
     g_ffrStats.uiDrawsLastFrame = 0u;

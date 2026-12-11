@@ -272,6 +272,10 @@ FFR_EXPORT void      ffr_ui_sdf_glyph(float x, float y, float w, float h,
                                       int32_t texHandle, float shadowSigma);
 FFR_EXPORT void      ffr_ui_hit_marker(float cx, float cy, float radiusPx, float tickLenPx,
                                        float thicknessPx, uint32_t rgba, float ringRadiusPx, uint32_t ringRgba);
+FFR_EXPORT void      ffr_ui_reticle(float cx, float cy, float halfW, float halfH,
+                                    float armLen, float thick, uint32_t rgba);
+FFR_EXPORT void      ffr_ui_bubble_tail(float cx, float topY, float w, float h,
+                                        uint32_t fillRgba, uint32_t borderRgba);
 FFR_EXPORT void      ffr_ui_set_color_matrix(const float* mat16, const float* off4, int32_t enabled);
 FFR_EXPORT void      ffr_ui_sprite_clamped(float x, float y, float w, float h,
                                            float u0, float v0, float u1, float v1,
@@ -471,6 +475,71 @@ FFR_EXPORT int32_t   ffr_stall_first_free_shelf(void);
 FFR_EXPORT int32_t   ffr_stall_bag_remaining(int32_t bagSlot, int32_t bagOpt, int32_t isStackable);
 FFR_EXPORT int32_t   ffr_stall_row_count(void);
 FFR_EXPORT int32_t   ffr_stall_sold_count(void);
+
+/* ============================================================================
+ * 16. Authoritative December Client Logic Modules (ffr_data_modules.cpp)
+ * ============================================================================ */
+FFR_EXPORT void      ffr_itemfit_reset(void);
+FFR_EXPORT int32_t   ffr_itemfit_put(int32_t itemType, int32_t itemId, int32_t gender,
+                                     float posX, float posY, float posZ,
+                                     float rotX, float rotY, float rotZ,
+                                     float scale, float cuffRad, float hatRad, uint32_t flags);
+FFR_EXPORT int32_t   ffr_itemfit_get(int32_t itemType, int32_t itemId, int32_t gender, float* out10);
+FFR_EXPORT uint32_t  ffr_itemfit_count(void);
+FFR_EXPORT void      ffr_item_catalog_reset(void);
+FFR_EXPORT int32_t   ffr_item_catalog_put(int32_t itemType, int32_t itemId,
+                                          int32_t reqLv, int32_t rarity, int32_t stackSize,
+                                          int32_t buyPrice, int32_t sellPrice,
+                                          int32_t pointDmg, int32_t groupDmg, int32_t defense,
+                                          uint32_t flags);
+FFR_EXPORT int32_t   ffr_item_catalog_get(int32_t itemType, int32_t itemId, int32_t* out9);
+FFR_EXPORT uint32_t  ffr_item_catalog_count(void);
+FFR_EXPORT void      ffr_npc_catalog_reset(void);
+FFR_EXPORT int32_t   ffr_npc_catalog_put(int32_t npcType, int32_t level, int32_t maxHp,
+                                         int32_t sightRange, int32_t walkSpeed, int32_t runSpeed,
+                                         int32_t team, uint32_t flags);
+FFR_EXPORT int32_t   ffr_npc_catalog_get(int32_t npcType, int32_t* out7);
+FFR_EXPORT uint32_t  ffr_npc_catalog_count(void);
+FFR_EXPORT void      ffr_nano_catalog_reset(void);
+FFR_EXPORT int32_t   ffr_nano_catalog_put(int32_t nanoId, int32_t style,
+                                          int32_t tune0, int32_t tune1, int32_t tune2,
+                                          int32_t skill0, int32_t skill1, int32_t skill2,
+                                          uint32_t flags);
+FFR_EXPORT int32_t   ffr_nano_catalog_get(int32_t nanoId, int32_t* out8);
+FFR_EXPORT uint32_t  ffr_nano_catalog_count(void);
+FFR_EXPORT int32_t   ffr_enchant_eval(int32_t currentStage, int32_t itemLv, int32_t rarity,
+                                      int32_t useProtect, int32_t useBoost, int32_t* out5);
+FFR_EXPORT int32_t   ffr_dismantle_eval(int32_t itemType, int32_t itemLv, int32_t rarity,
+                                        int32_t enchantStage, int32_t* out4);
+FFR_EXPORT void      ffr_collection_reset(void);
+FFR_EXPORT int32_t   ffr_collection_add_set(int32_t setId, int32_t itemCount,
+                                            int32_t bonusPt, int32_t bonusGrp,
+                                            int32_t bonusDef, int32_t bonusHp);
+FFR_EXPORT int32_t   ffr_collection_set_progress(int32_t setId, int32_t ownedCount);
+FFR_EXPORT void      ffr_collection_totals(int32_t* out5);
+FFR_EXPORT void      ffr_cards_reset(void);
+FFR_EXPORT int32_t   ffr_cards_put(int32_t cardId, int32_t killsReq, int32_t killsCur,
+                                   int32_t unlocked, int32_t bonusPt, int32_t bonusGrp,
+                                   int32_t bonusDef, int32_t bonusHp);
+FFR_EXPORT void      ffr_cards_totals(int32_t* out6);
+FFR_EXPORT void      ffr_inv_reset(int32_t extraSlots);
+FFR_EXPORT int32_t   ffr_inv_is_bag_slot_open(int32_t slot);
+FFR_EXPORT void      ffr_inv_set_lock_mask(uint64_t lockMask, uint64_t storeMask);
+FFR_EXPORT int32_t   ffr_inv_is_slot_locked(int32_t slot);
+FFR_EXPORT int32_t   ffr_inv_first_free_slot(uint64_t occupiedMask);
+FFR_EXPORT void      ffr_zone_reset(void);
+FFR_EXPORT int32_t   ffr_zone_put(int32_t zoneId, float minX, float minZ, float maxX, float maxZ,
+                                  int32_t minLv, int32_t maxLv, uint32_t flags);
+FFR_EXPORT int32_t   ffr_zone_resolve(float x, float z, int32_t* out4);
+FFR_EXPORT void      ffr_transport_reset(void);
+FFR_EXPORT int32_t   ffr_transport_put(int32_t routeId, int32_t kind, int32_t srcLoc, int32_t dstLoc,
+                                       int32_t cost, int32_t reqLv, uint32_t flags);
+FFR_EXPORT int32_t   ffr_transport_can_use(int32_t routeId, int32_t playerLv,
+                                           int32_t playerTaros, uint64_t unlockedMask);
+FFR_EXPORT void      ffr_cutscene_reset(void);
+FFR_EXPORT void      ffr_cutscene_begin(int32_t sceneId, float durationSec);
+FFR_EXPORT int32_t   ffr_cutscene_step(float dt);
+FFR_EXPORT int32_t   ffr_modules_summary(uint32_t* outMask);
 
 #ifdef __cplusplus
 }

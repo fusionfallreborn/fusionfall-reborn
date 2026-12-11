@@ -652,27 +652,29 @@ body.ff-offline .hud .mi-user-click:hover {
   position: fixed;
   z-index: 10045;
   margin: 0;
-  width: 168px;
-  padding: 6px;
-  border-radius: 9px;
-  border: 1.5px solid #4be8ff;
-  background: linear-gradient(180deg, #0b4173 0%, #062547 65%, #041934 100%);
-  box-shadow: 0 12px 30px rgba(0, 8, 22, 0.92), 0 0 14px rgba(56, 228, 255, 0.42);
+  width: 174px;
+  padding: 2px;
+  border: 10px solid transparent;
+  border-image-source: var(--ff-ui-set-back);
+  border-image-slice: 10 10 10 10 fill;
+  border-radius: 0;
+  background: rgba(4, 22, 42, 0.94);
+  box-shadow: 0 12px 30px rgba(0, 8, 22, 0.92);
   color: #e8fbff;
-  font: 400 12px/1.3 var(--font-body, 'Segoe UI', system-ui, sans-serif);
+  font: 400 12px/1.3 var(--font-body, 'ChaletBook', 'Segoe UI', sans-serif);
 }
 .dec-tm-hdr {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  padding: 3px 6px 6px;
+  padding: 2px 4px 5px;
   margin-bottom: 4px;
   border-bottom: 1px solid rgba(72, 214, 248, 0.35);
 }
 .dec-tm-hdr strong {
   color: #ffffff;
-  font-size: 12px;
+  font: 400 10.5px var(--font-display, 'Jefferies', sans-serif);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -681,45 +683,46 @@ body.ff-offline .hud .mi-user-click:hover {
 .dec-tm-btn {
   display: block;
   width: 100%;
-  padding: 6px 8px;
+  height: 26px;
+  padding: 0 6px;
   margin-top: 3px;
-  border-radius: 5px;
-  border: 1px solid rgba(56, 198, 232, 0.45);
-  background: linear-gradient(180deg, #104b7e 0%, #083055 100%);
-  color: #e4faff;
-  font: 500 11.5px/1.15 var(--font-body, 'Segoe UI', system-ui, sans-serif);
-  text-align: left;
+  border: 7px solid transparent;
+  border-image-source: var(--ff-ui-bt-n);
+  border-image-slice: 7 7 7 7 fill;
+  border-radius: 0;
+  background: transparent;
+  color: #ffffff;
+  font: 400 10px/1 var(--font-display, 'Jefferies', sans-serif);
+  text-align: center;
   cursor: pointer;
 }
 .dec-tm-btn:hover {
-  border-color: #8cf8ff;
-  background: linear-gradient(180deg, #1f7ab8 0%, #0f4e82 100%);
-  color: #ffffff;
+  border-image-source: var(--ff-ui-bt-h);
+  color: rgb(0, 25, 72);
 }
 
-/* 6. REOPEN MY STORE Button (Menu Drawer + Player Store Panel) */
+/* 6. REOPEN / MANAGE MY STORE Button (Authentic FusionFall bt_n / bt_h 9-slice) */
 .dec-reopen-store {
   position: absolute;
   z-index: 6;
-  height: 28px;
-  padding: 0 10px;
-  border-radius: 6px;
-  border: 1.5px solid #66ff9e;
-  background: linear-gradient(180deg, #167a44 0%, #0a4a2a 60%, #07381f 100%);
-  color: #ecfff4;
+  height: 29px;
+  padding: 0 8px;
+  border: 7px solid transparent;
+  border-image-source: var(--ff-ui-bt-n);
+  border-image-slice: 7 7 7 7 fill;
+  border-radius: 0;
+  background: transparent;
+  color: #ffffff;
   font: 400 9.5px/1 var(--font-display, 'Jefferies', system-ui, sans-serif);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-  box-shadow: inset 0 1px 0 rgba(190, 255, 214, 0.45), 0 0 10px rgba(66, 255, 138, 0.35);
   cursor: pointer;
   pointer-events: auto;
   white-space: nowrap;
 }
 .dec-reopen-store:hover {
-  border-color: #a8ffca;
-  background: linear-gradient(180deg, #1fa05a 0%, #0e6338 100%);
-  box-shadow: 0 0 14px rgba(102, 255, 162, 0.7);
+  border-image-source: var(--ff-ui-bt-h);
+  color: rgb(0, 25, 72);
 }
 .dec-reopen-store-panel {
   left: 16px;
@@ -757,24 +760,26 @@ body.ff-offline .hud .mi-user-click:hover {
   position: fixed;
   z-index: 9050;
   margin: 0;
-  left: calc(50% - 156px);
-  top: calc(50% - 200px);
-  width: 312px;
-  padding: 0 6px 6px;
-  border-radius: 10px;
-  border: 2px solid #4be8ff;
-  background: linear-gradient(180deg, #0b3c6c 0%, #07284c 14%, #051c38 100%);
-  color: #e8fcff;
-  font: 400 12.5px/1.38 var(--font-body, 'Segoe UI', system-ui, sans-serif);
-  box-shadow: inset 0 1px 0 rgba(176, 248, 255, 0.5), 0 14px 36px rgba(0, 10, 26, 0.92), 0 0 16px rgba(58, 226, 246, 0.38);
+  left: calc(50% - 166px);
+  top: calc(50% - 210px);
+  width: 332px;
+  padding: 0;
+  border: 10px solid transparent;
+  border-image-source: var(--ff-ui-set-back);
+  border-image-slice: 10 10 10 10 fill;
+  border-radius: 0;
+  background: rgba(5, 24, 46, 0.95);
+  color: rgb(216, 255, 255);
+  font: 400 12px/1.35 var(--font-body, 'ChaletBook', 'Segoe UI', sans-serif);
+  box-shadow: 0 14px 36px rgba(0, 8, 22, 0.9);
 }
 .dec-effdye-hdr {
   position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 32px;
-  padding: 2px 30px 0 6px;
+  height: 26px;
+  padding: 0 30px 4px 4px;
 }
 .dec-effdye-hdr strong {
   font: 400 11.5px var(--font-display, 'Jefferies', sans-serif);
@@ -784,39 +789,39 @@ body.ff-offline .hud .mi-user-click:hover {
 }
 .dec-effdye-sub {
   font-size: 10.5px;
-  color: #7eeeff;
-  opacity: 0.9;
+  color: rgb(0, 217, 230);
 }
 .dec-effdye-close {
   position: absolute;
   right: -2px;
-  top: 3px;
+  top: -1px;
   width: 24px;
   height: 24px;
   border: 0;
   padding: 0;
-  background: var(--dec-close) center/contain no-repeat;
+  background: var(--ff-ui-close-n, var(--dec-close)) center/contain no-repeat;
   cursor: pointer;
 }
-.dec-effdye-close:hover { background-image: var(--dec-closeover); }
+.dec-effdye-close:hover { background-image: var(--ff-ui-close-h, var(--dec-closeover)); }
 .dec-effdye-body {
-  padding: 9px 10px 10px;
-  border-radius: 6px;
-  border: 1px solid #22b8dc;
-  background: #051c38;
+  padding: 4px 4px 4px;
+  border: 10px solid transparent;
+  border-image-source: var(--ff-ui-set-back2);
+  border-image-slice: 10 10 10 10 fill;
+  border-radius: 0;
+  background: transparent;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 .dec-effdye-toggle {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: 600;
-  color: #dffaff;
+  font-weight: 400;
+  color: rgb(216, 255, 255);
   cursor: pointer;
 }
-.dec-effdye-toggle input { width: 15px; height: 15px; accent-color: #3ce4fa; cursor: pointer; }
 .dec-effdye-preview {
   height: 12px;
   border-radius: 6px;
@@ -902,30 +907,29 @@ body.ff-offline .hud .mi-user-click:hover {
   color: #7eeeff;
   font-size: 11px;
 }
-.dec-effdye-slider-row { display: flex; flex-direction: column; gap: 4px; }
+.dec-effdye-slider-row { display: flex; flex-direction: column; gap: 5px; }
 .dec-effdye-slider-head { display: flex; justify-content: space-between; font-size: 11.5px; color: #b6dff4; }
 .dec-effdye-slider-head b { color: #ffd44a; }
-.dec-effdye-slider { width: 100%; accent-color: #46e6ff; cursor: pointer; }
+.dec-effdye-slider { width: 100%; }
 .dec-effdye-foot { display: flex; justify-content: space-between; gap: 8px; padding-top: 2px; }
 .dec-effdye-reset,
 .dec-effdye-done {
   flex: 1;
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: 1.5px solid #3ce2f8;
-  background: linear-gradient(180deg, #14598c 0%, #09355c 100%);
+  height: 28px;
+  padding: 0 8px;
+  border: 7px solid transparent;
+  border-image-source: var(--ff-ui-bt-n);
+  border-image-slice: 7 7 7 7 fill;
+  border-radius: 0;
+  background: transparent;
   color: #ffffff;
   font: 400 10px/1 var(--font-display, 'Jefferies', sans-serif);
   cursor: pointer;
 }
-.dec-effdye-reset {
-  border-color: #367896;
-  background: linear-gradient(180deg, #1a3a52 0%, #0c2234 100%);
-  color: #b4dce8;
-}
+.dec-effdye-reset:hover,
 .dec-effdye-done:hover {
-  background: linear-gradient(180deg, #2486c6 0%, #10558c 100%);
-  box-shadow: 0 0 10px rgba(72, 232, 255, 0.55);
+  border-image-source: var(--ff-ui-bt-h);
+  color: rgb(0, 25, 72);
 }
 
 /* 8. Per-Item Notes inside ItemPopup */
@@ -1483,12 +1487,14 @@ body.ff-offline .hud > .mi .mi-portrait-wait-ring {
   top: 78px;
   width: 293px;
   height: 474px;
-  padding: 12px;
-  border-radius: 7px;
-  border: 1.5px solid #3ce2f8;
-  background: linear-gradient(180deg, #082d54 0%, #041936 100%);
+  padding: 4px;
+  border: 10px solid transparent;
+  border-image-source: var(--ff-ui-set-back2);
+  border-image-slice: 10 10 10 10 fill;
+  border-radius: 0;
+  background: rgba(4, 24, 50, 0.94);
   color: #e6fbff;
-  font: 400 12px/1.35 var(--font-body, 'Segoe UI', system-ui, sans-serif);
+  font: 400 12px/1.35 var(--font-body, 'ChaletBook', 'Segoe UI', sans-serif);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1512,13 +1518,20 @@ body.ff-offline .hud > .mi .mi-portrait-wait-ring {
   font-weight: 500;
 }
 .dec-dye-eff-reset {
-  padding: 4px 10px;
-  border-radius: 5px;
-  border: 1px solid #3ce2f8;
-  background: #0d4570;
-  color: #e8fcff;
+  height: 24px;
+  padding: 0 8px;
+  border: 7px solid transparent;
+  border-image-source: var(--ff-ui-bt-n);
+  border-image-slice: 7 7 7 7 fill;
+  border-radius: 0;
+  background: transparent;
+  color: #ffffff;
   font: 400 9px/1 var(--font-display, 'Jefferies', sans-serif);
   cursor: pointer;
+}
+.dec-dye-eff-reset:hover {
+  border-image-source: var(--ff-ui-bt-h);
+  color: rgb(0, 25, 72);
 }
 .dec-dye-eff-swatches {
   display: grid;
@@ -1586,4 +1599,214 @@ body.ff-offline .hud > .mi .mi-portrait-wait-ring {
   border-radius: 5px;
   margin-bottom: 8px;
   border: 1px solid rgba(90, 224, 255, 0.45);
+}
+
+/* Authentic FusionFall Native Checkbox & Slider Art (set_check / set_check2 / sl_n / sl_h) */
+.dec-eng-toggle input[type="checkbox"],
+.dec-effdye-toggle input[type="checkbox"],
+.dec-effdye-channels input[type="checkbox"],
+.dec-dye-eff-chk input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: var(--ff-ui-chk-off, linear-gradient(180deg, #0b3a66, #041d38));
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.dec-eng-toggle input[type="checkbox"]:checked,
+.dec-effdye-toggle input[type="checkbox"]:checked,
+.dec-effdye-channels input[type="checkbox"]:checked,
+.dec-dye-eff-chk input[type="checkbox"]:checked {
+  background-image: var(--ff-ui-chk-on, linear-gradient(180deg, #54f0ff, #1da4cc));
+}
+.dec-effdye-slider,
+.dec-dye-eff-int input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 2px;
+  background: rgb(15, 26, 41);
+  border: 1px solid #2b7b9e;
+  cursor: pointer;
+}
+.dec-effdye-slider::-webkit-slider-thumb,
+.dec-dye-eff-int input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 18px;
+  border: 0;
+  background: var(--ff-ui-sl-n, #46e6ff) center / contain no-repeat;
+  cursor: pointer;
+}
+.dec-effdye-slider:hover::-webkit-slider-thumb,
+.dec-dye-eff-int input[type="range"]:hover::-webkit-slider-thumb {
+  background-image: var(--ff-ui-sl-h, var(--ff-ui-sl-n, #8cf8ff));
+}
+
+.dec-reopen-store,
+.dec-engine-menu-btn,
+.dec-effdye-reset,
+.dec-effdye-done,
+.dec-tm-btn,
+.dec-dye-eff-reset {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.dec-tm-btn {
+  display: flex;
+}
+
+/* 17. Engine & Visual Polish Modal (Authentic FusionFall set_back / setting_back2 / close_normal / set_check) */
+.dec-engine-menu-btn {
+  position: absolute;
+  left: 8px;
+  height: 30px;
+  padding: 0 10px;
+  border: 7px solid transparent;
+  border-image-source: var(--ff-ui-bt-n);
+  border-image-slice: 7 7 7 7 fill;
+  background: transparent;
+  color: #ffffff;
+  font: 400 9.5px/1 var(--font-display, 'Jefferies', sans-serif);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  z-index: 20;
+  white-space: nowrap;
+}
+.dec-engine-menu-btn:hover {
+  border-image-source: var(--ff-ui-bt-h);
+  color: rgb(0, 25, 72);
+}
+.dec-eng-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  width: 476px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 28px);
+  border: 10px solid transparent;
+  border-image-source: var(--ff-ui-set-back);
+  border-image-slice: 10 10 10 10 fill;
+  border-radius: 0;
+  background: rgba(5, 24, 46, 0.94);
+  color: rgb(216, 255, 255);
+  box-shadow: 0 14px 36px rgba(0, 6, 18, 0.85);
+  font: 400 12px/1.35 var(--font-body, 'ChaletBook', 'Segoe UI', sans-serif);
+  z-index: 9500;
+  overflow: visible;
+}
+.dec-eng-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 30px 6px 4px;
+  border-bottom: 1px solid rgba(72, 224, 255, 0.35);
+}
+.dec-eng-title {
+  font: 400 12px/1.15 var(--font-display, 'Jefferies', sans-serif);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+.dec-eng-close {
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  background: var(--ff-ui-close-n, var(--dec-close)) center / contain no-repeat;
+  cursor: pointer;
+}
+.dec-eng-close:hover {
+  background-image: var(--ff-ui-close-h, var(--dec-closeover));
+}
+.dec-eng-body {
+  padding: 8px 2px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+}
+.dec-eng-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+  padding: 4px 6px;
+  border: 10px solid transparent;
+  border-image-source: var(--ff-ui-set-back2);
+  border-image-slice: 10 10 10 10 fill;
+}
+.dec-eng-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+}
+.dec-eng-toggle:hover span {
+  color: #ffffff;
+}
+.dec-eng-toggle span {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: rgb(196, 244, 255);
+}
+.dec-eng-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 10px;
+  padding: 2px 4px;
+  border: 10px solid transparent;
+  border-image-source: var(--ff-ui-set-back2);
+  border-image-slice: 10 10 10 10 fill;
+}
+.dec-eng-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.dec-eng-stat b {
+  font: 400 9px/1.15 var(--font-display, 'Jefferies', sans-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgb(0, 217, 230);
+}
+.dec-eng-stat i {
+  font-style: normal;
+  font-size: 11.5px;
+  color: #eefbff;
+}
+.dec-eng-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px;
+  font-size: 11px;
+  color: rgb(146, 214, 235);
 }

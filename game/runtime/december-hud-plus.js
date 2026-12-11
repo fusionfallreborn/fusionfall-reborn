@@ -121,6 +121,42 @@ const DEFAULT_EFFECT_STATE = {
   rainbow: false,
 };
 
+const FF_NATIVE_UI_TEX = {
+  '--ff-ui-set-back':  'FFRGui/Main/set_back.png',
+  '--ff-ui-set-back2': 'FFRGui/Main/setting_back2.png',
+  '--ff-ui-menu-box':  'FFRGui/Common/menu_box.png',
+  '--ff-ui-bt-n':      'FFRGui/Common/bt_n.png',
+  '--ff-ui-bt-h':      'FFRGui/Common/bt_h.png',
+  '--ff-ui-close-n':   'FFRGui/Main/close_normal.png',
+  '--ff-ui-close-h':   'FFRGui/Main/close_over.png',
+  '--ff-ui-chk-off':   'FFRGui/Main/set_check.png',
+  '--ff-ui-chk-on':    'FFRGui/Main/set_check2.png',
+  '--ff-ui-sl-n':      'FFRGui/Common/sl_n.png',
+  '--ff-ui-sl-h':      'FFRGui/Common/sl_h.png',
+};
+
+let nativeUiHydrated = false;
+function hydrateFusionFallUiCssVars() {
+  if (nativeUiHydrated || typeof window === 'undefined' || typeof document === 'undefined') return;
+  const F = window.FFClient?.Textures;
+  if (!F || typeof F.load !== 'function') return;
+  nativeUiHydrated = true;
+  const paths = Object.values(FF_NATIVE_UI_TEX);
+  const applyUrls = () => {
+    const root = document.documentElement.style;
+    for (const [cssVar, path] of Object.entries(FF_NATIVE_UI_TEX)) {
+      const u = F.url(path);
+      if (u) root.setProperty(cssVar, `url("${u}")`);
+    }
+    const cn = F.url('FFRGui/Main/close_normal.png');
+    const co = F.url('FFRGui/Main/close_over.png');
+    if (cn) root.setProperty('--dec-close', `url("${cn}")`);
+    if (co) root.setProperty('--dec-closeover', `url("${co}")`);
+  };
+  applyUrls();
+  F.load(paths).then(applyUrls).catch(() => {});
+}
+
 // Cached static table data for tooltips (loaded lazily once)
 let nanoXdtCache = null;
 let nanoXdtPromise = null;
@@ -2162,6 +2198,11 @@ export function attachDecemberHudPlus(world) {
     if (e.key === 'Escape') {
       closeTargetMenu();
       closeEffectColors();
+      closeEnginePolish();
+    } else if (e.key === 'F10') {
+      e.preventDefault();
+      if (engineDialogEl?.isConnected) closeEnginePolish();
+      else openEnginePolish();
     }
   }, { signal: sig });
 
@@ -2237,10 +2278,242 @@ export function attachDecemberHudPlus(world) {
     syncStoreButton();
   }
 
+  // --------------------------------------------------------------------------
+  // 7b. Engine & Visual Polish Live Controls Modal (F8 + Menu Drawer Button)
+  // --------------------------------------------------------------------------
+  let engineDialogEl = null;
+  let enginePollId = 0;
+  let menuEngineBtn = null;
+
+  function applySoftVegetationLive(on) {
+    try { world.map?.grass?.setSoft?.(!!on); } catch {}
+    try {
+      const root = world.map?.root;
+      if (root && typeof root.traverse === 'function') {
+        root.traverse(obj => {
+          if (obj?.userData?.ffGrassSoft) obj.visible = !!on;
+        });
+      }
+    } catch {}
+    try { localStorage.setItem('ffr_soft_veg', on ? '1' : '0'); } catch {}
+  }
+
+  function closeEnginePolish() {
+    if (enginePollId) { clearInterval(enginePollId); enginePollId = 0; }
+    if (engineDialogEl) {
+      try { engineDialogEl.close?.(); } catch {}
+      engineDialogEl.remove();
+      engineDialogEl = null;
+    }
+  }
+
+  function openEnginePolish() {
+    if (engineDialogEl?.isConnected) {
+      closeEnginePolish();
+      return;
+    }
+    playUiSound('Open_Screen');
+    const dlg = el('dialog', 'dec-eng-dialog');
+    dlg.setAttribute('aria-label', 'Engine and Visual Polish');
+
+    const head = el('div', 'dec-eng-head');
+    head.append(el('div', 'dec-eng-title', 'ENGINE & VISUAL POLISH'));
+    const closeBtn = el('button', 'dec-eng-close', '');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'Close Engine and Visual Polish');
+    closeBtn.onclick = e => { e.stopPropagation(); closeEnginePolish(); };
+    head.append(closeBtn);
+
+    const body = el('div', 'dec-eng-body');
+    const grid = el('div', 'dec-eng-grid');
+
+    const toon = window.FFClient?.Toon || null;
+    const wasm = window.FFWasm || null;
+    const vault = window.FFVault || null;
+    const winter = window.FFWinter || null;
+
+    const controls = [
+      {
+        label: 'GPU World HUD (Zero-DOM)',
+        tip: 'Render Store Signs, Chat Bubbles, and Target Reticles directly on the WebGL2 SDF GPU canvas.',
+        get: () => wasm?.isGpuWorldHudEnabled?.() !== false,
+        set: on => wasm?.setGpuWorldHud?.(on),
+      },
+      {
+        label: 'Direct S3TC VRAM Upload',
+        tip: 'Upload opaque DXT1 textures directly to GPU memory (8x less VRAM, applies on new loads).',
+        get: () => wasm?.getVramCompressionStats?.().compressedEnabled !== false,
+        set: on => wasm?.setS3tcCompressionEnabled?.(on),
+      },
+      {
+        label: '3D Spatial Audio (HRTF)',
+        tip: 'Position footsteps and ambient effects in 3D space synced to the active camera.',
+        get: () => vault?.isSpatialAudioEnabled?.() !== false,
+        set: on => vault?.setSpatialAudioEnabled?.(on),
+      },
+      {
+        label: 'Winter Snow & Ice',
+        tip: 'Toggle December snow cover, walkable glacier ice, snowfall, and snow footprints.',
+        get: () => winter?.isWinterSnowEnabled?.() !== false,
+        set: on => winter?.setWinterSnow?.(on),
+      },
+      {
+        label: 'Soft Grass & Vegetation',
+        tip: 'Toggle instanced stylized wind-swept grass blades.',
+        get: () => world.map?.grass?.soft?.() !== false,
+        set: on => applySoftVegetationLive(on),
+      },
+      {
+        label: 'Toon Ink Outlines & Creases',
+        tip: 'Toggle cel-shaded inverted-hull outlines and interior crease ink lines.',
+        get: () => toon?.outlineEnabled?.() !== false,
+        set: on => {
+          toon?.setOutline?.(on);
+          try { toon?.configure?.('avatar', { creaseIntensity: on ? 0.55 : 0 }); } catch {}
+        },
+      },
+      {
+        label: 'Stylized Cel Rim Light',
+        tip: 'Toggle directional rim highlight on avatars and NPCs.',
+        get: () => toon?.rimLightOn?.() !== false,
+        set: on => toon?.setRimLight?.(on),
+      },
+      {
+        label: 'Foliage Wind Sway',
+        tip: 'Toggle GPU vertex wind sway on trees and bushes.',
+        get: () => toon?.propWindOn?.() !== false,
+        set: on => toon?.setPropWind?.(on),
+      },
+      {
+        label: 'WASM Telemetry Pill (F3)',
+        tip: 'Show live FPS, 1% Low, P95 frame pacing, VRAM saved, and WASM module counters.',
+        get: () => !!wasm?.isHudOverlayEnabled?.(),
+        set: on => wasm?.setHudOverlay?.(on),
+      },
+      {
+        label: 'GPU Combat Numbers',
+        tip: 'Render floating damage numbers and hit markers on the GPU SDF canvas.',
+        get: () => wasm?.isGpuCombatUiEnabled?.() !== false,
+        set: on => wasm?.setGpuCombatUi?.(on),
+      },
+    ];
+
+    for (const c of controls) {
+      const lbl = el('label', 'dec-eng-toggle');
+      lbl.title = c.tip;
+      const sp = el('span', '', c.label);
+      const inp = document.createElement('input');
+      inp.type = 'checkbox';
+      try { inp.checked = !!c.get(); } catch { inp.checked = true; }
+      inp.onchange = () => {
+        try { c.set(inp.checked); } catch {}
+        refreshStats();
+      };
+      lbl.append(sp, inp);
+      grid.append(lbl);
+    }
+
+    const statsBox = el('div', 'dec-eng-stats');
+    const statEls = {};
+    const statDefs = [
+      ['wasm', 'C++20 WASM Core'],
+      ['vram', 'GPU S3TC VRAM'],
+      ['whud', 'Zero-DOM GPU World HUD'],
+      ['blob', 'Packed Icon Blob (FFIB1)'],
+      ['vault', 'IndexedDB Vault & Audio'],
+      ['fits', 'WASM ItemFit Table'],
+    ];
+    for (const [k, label] of statDefs) {
+      const box = el('div', 'dec-eng-stat');
+      const b = el('b', '', label);
+      const val = el('i', '', 'Loading...');
+      box.append(b, val);
+      statsBox.append(box);
+      statEls[k] = val;
+    }
+
+    function refreshStats() {
+      const st = window.FFWasm?.getStats?.() || null;
+      const mods = window.FFWasm?.modules?.summary?.() || { count: 0 };
+      const vram = window.FFWasm?.getVramCompressionStats?.() || null;
+      const whud = window.FFWasm?.getWorldHudStats?.() || null;
+      const blob = window.FFIconBlob?.stats?.() || null;
+      const vst = window.FFVault?.getStats?.() || null;
+      const fitCnt = window.FFWasm?.modules?.itemFit?.count?.() || 0;
+
+      if (st) {
+        const fps = st.fpsSmooth > 0 ? st.fpsSmooth.toFixed(0) : '--';
+        const low = st.fps1PctLow > 0 ? st.fps1PctLow.toFixed(0) : '--';
+        const p95 = st.frameMsP95 > 0 ? st.frameMsP95.toFixed(1) : '--';
+        statEls.wasm.textContent = `${st.simdEnabled ? 'SIMD128' : 'Scalar'} | ${mods.count}/15 mods | ${fps} FPS (1%L ${low}, P95 ${p95}ms)`;
+      } else {
+        statEls.wasm.textContent = 'Initializing...';
+      }
+      if (vram) {
+        const mb = (vram.vramSavedBytes / (1024 * 1024)).toFixed(1);
+        statEls.vram.textContent = `${vram.s3tcSupported ? 'S3TC ON' : 'Fallback'} | ${vram.compressedTexCount} GPU tex | -${mb} MB saved`;
+      }
+      if (whud) {
+        statEls.whud.textContent = `${whud.enabled ? 'GPU Canvas' : 'DOM'} | Signs ${whud.signsLastFrame} | Bub ${whud.bubblesLastFrame} | Ret ${whud.reticlesLastFrame}`;
+      }
+      if (blob) {
+        const kb = Math.round((blob.bytes || 0) / 1024);
+        statEls.blob.textContent = `${blob.webpEntries || 0}/${blob.entries || 0} WebP (${kb} KB) | ${blob.vaultHit ? 'IDB HIT' : 'NET'} | ${blob.hits} hits`;
+      }
+      if (vst) {
+        statEls.vault.textContent = `${vst.idbReady ? 'IDB Ready' : 'Init'} | Aud ${vst.audioHits}h/${vst.audioStores}w | HRTF ${vst.spatialEnabled ? 'ON' : 'OFF'}`;
+      }
+      statEls.fits.textContent = `${fitCnt} cuff/hat/weapon rules in WASM`;
+    }
+
+    const foot = el('div', 'dec-eng-foot');
+    foot.append(el('span', '', 'Shortcut: F10 (Engine Panel) | F3 (Live WASM Telemetry)'));
+    body.append(grid, statsBox, foot);
+    dlg.append(head, body);
+
+    for (const ev of ['pointerdown', 'pointerup', 'click', 'keydown']) {
+      dlg.addEventListener(ev, e => e.stopPropagation());
+    }
+    document.body.append(dlg);
+    try { dlg.show(); } catch { dlg.setAttribute('open', ''); }
+    engineDialogEl = dlg;
+    refreshStats();
+    enginePollId = setInterval(() => {
+      if (!engineDialogEl?.isConnected) return closeEnginePolish();
+      refreshStats();
+    }, 500);
+  }
+
+  function mountMenuEngineButton() {
+    const nm = world.nanoMenu;
+    if (!nm?.menu || menuEngineBtn?.isConnected) return;
+    const btn = el('button', 'dec-engine-menu-btn', 'ENGINE & POLISH');
+    btn.type = 'button';
+    btn.title = 'Open Engine & Visual Polish settings (F10)';
+    const baseTop = nm.toggle?.el?.style?.top
+      ? parseFloat(nm.toggle.el.style.top)
+      : (nm.boxRect ? (nm.boxRect.y + nm.boxRect.h + 8) : 520);
+    btn.style.left = 'auto';
+    btn.style.right = '52px';
+    btn.style.top = (baseTop + 37) + 'px';
+    btn.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); }, { signal: sig });
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      e.preventDefault();
+      openEnginePolish();
+    }, { signal: sig });
+    nm.menu.append(btn);
+    menuEngineBtn = btn;
+  }
+
+  hydrateFusionFallUiCssVars();
   mountMenuReopenStore();
+  mountMenuEngineButton();
   addCleanup(() => {
+    closeEnginePolish();
     if (menuStoreBtn) { menuStoreBtn.remove(); menuStoreBtn = null; }
     if (panelStoreBtn) { panelStoreBtn.remove(); panelStoreBtn = null; }
+    if (menuEngineBtn) { menuEngineBtn.remove(); menuEngineBtn = null; }
   });
 
   // --------------------------------------------------------------------------
@@ -2406,6 +2679,7 @@ export function attachDecemberHudPlus(world) {
     if (attachedWorld !== world) return;
     tryPatchInventory();
     mountMenuReopenStore();
+    mountMenuEngineButton();
     mountStorePanelReopenBtn();
     syncStoreButton();
     syncBuffBarTooltips();
@@ -2426,6 +2700,8 @@ export function attachDecemberHudPlus(world) {
     syncStoreButton,
     openEffectColors,
     closeEffectColors,
+    openEnginePolish,
+    closeEnginePolish,
     getEffectColors,
     setEffectColors,
     getItemNote,
@@ -2451,6 +2727,8 @@ export function attachDecemberHudPlus(world) {
     manageMyStore: () => manageMyStore(world),
     openEffectColors,
     closeEffectColors,
+    openEnginePolish,
+    closeEnginePolish,
     getEffectColors,
     setEffectColors,
     getItemNote,

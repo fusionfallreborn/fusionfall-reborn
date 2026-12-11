@@ -255,7 +255,9 @@ export const FFSession = {
     const m = this.live(), c = this.cred();
     if (!m || !c || !c.p || this.booted) return false;
     this.booted = true; this.booting = true;
-    const {backend, Re} = this.c(), be = backend();
+    const {backend, Re} = this.c();
+    const be = typeof backend === 'function' ? backend() : (backend || (typeof window !== 'undefined' ? window.FFClient?.backend : null));
+    if (!be) { this.booting = false; return false; }
     this.log('boot', {id: m.id, sinceLiveMs: now() - m.live});
     Re && Re.begin('Resuming…');
     try {

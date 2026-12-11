@@ -8,6 +8,7 @@ import {
   stepFootprintsWasm,
 } from './wasm-engine.js';
 import { buildSnowCapMesh } from './december-vfx.js';
+import { audioVaultGet, audioVaultPut, syncAudioListener, playSpatialBuffer } from './december-vault.js';
 export {iceSurface, propCover, buildSnowCapMesh};
 
 // Keep the captured drift and slope calculations. Sample only the fine tint
@@ -53,8 +54,19 @@ let lastSnowWavIdx = -1;
 function prefetchSnowStepWavs() {
   if (snowWavFetchStarted || typeof fetch !== 'function') return;
   snowWavFetchStarted = true;
-  const urls = [1, 2, 3, 4].map(n => new URL(`../december/audio/snowstep0${n}.wav`, import.meta.url).href);
-  Promise.all(urls.map(u => fetch(u).then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null)))
+  const items = [1, 2, 3, 4].map(n => ({
+    key: `snowstep0${n}.wav`,
+    url: new URL(`../december/audio/snowstep0${n}.wav`, import.meta.url).href,
+  }));
+  Promise.all(items.map(async item => {
+    const cached = await audioVaultGet(item.key);
+    if (cached && cached.byteLength > 44) return cached.buffer.slice(cached.byteOffset, cached.byteOffset + cached.byteLength);
+    const resp = await fetch(item.url).catch(() => null);
+    if (!resp || !resp.ok) return null;
+    const ab = await resp.arrayBuffer();
+    if (ab && ab.byteLength > 44) audioVaultPut(item.key, new Uint8Array(ab));
+    return ab;
+  }))
     .then(list => {
       const ok = list.filter(b => b && b.byteLength > 44);
       if (ok.length) snowWavRawBytes = ok;
@@ -139,9 +151,14 @@ function playSnowStep(world) {
       let pick = (Math.random() * wavPool.length) | 0;
       if (wavPool.length > 1 && pick === lastSnowWavIdx) pick = (pick + 1) % wavPool.length;
       lastSnowWavIdx = pick;
+      if (world?.camera) syncAudioListener(world.camera, ctx);
+      const rate = 0.94 + Math.random() * 0.12;
+      if (playSpatialBuffer(ctx, wavPool[pick], Math.min(1, sfxVol) * 0.72, world?.player?.position || null, dest, rate)) {
+        return;
+      }
       const src = ctx.createBufferSource();
       src.buffer = wavPool[pick];
-      src.playbackRate.value = 0.94 + Math.random() * 0.12;
+      src.playbackRate.value = rate;
       const gain = ctx.createGain();
       gain.gain.value = Math.min(1, sfxVol) * 0.72;
       src.connect(gain);

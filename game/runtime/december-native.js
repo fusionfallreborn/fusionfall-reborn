@@ -1,5 +1,6 @@
 import { bundles } from '../december/native-index.js';
 import { copyBulkSpansWasm } from './wasm-engine.js';
+import { packVaultGet, packVaultPut } from './december-vault.js';
 
 const base = new URL('../december/', import.meta.url);
 const decoder = new TextDecoder('ascii');
@@ -96,15 +97,25 @@ async function localBytes(path) {
     packCacheHits++;
     return packInFlight.get(key);
   }
-  const job = fetch(new URL(path, base)).then(async response => {
+  const job = (async () => {
+    if (isPack) {
+      const vaulted = await packVaultGet('ffp:' + key);
+      if (vaulted && vaulted.byteLength > 0) {
+        packCacheHits++;
+        cachePackBytes(key, vaulted);
+        return vaulted;
+      }
+    }
+    const response = await fetch(new URL(path, base));
     if (!response.ok) throw Error('Missing December resource ' + path);
     const arr = new Uint8Array(await response.arrayBuffer());
     if (isPack) {
       packCacheMisses++;
       cachePackBytes(key, arr);
+      packVaultPut('ffp:' + key, arr);
     }
     return arr;
-  }).finally(() => {
+  })().finally(() => {
     if (isPack) packInFlight.delete(key);
   });
   if (isPack) packInFlight.set(key, job);

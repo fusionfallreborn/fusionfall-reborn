@@ -6,8 +6,10 @@
 //   - Unknown paths fall through cleanly to standard `fetch` / asset loading
 
 import { blobLookupWasm } from './wasm-engine.js';
+import { packVaultGet, packVaultPut } from './december-vault.js';
 
 const BLOB_URL = new URL('../december/packed-icons.ffib', import.meta.url).href;
+const BLOB_VAULT_KEY = 'ffib:packed-icons-v2-webp';
 const GAME_ROOT_URL = new URL('../', import.meta.url).href;
 const MIME_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 
@@ -25,6 +27,8 @@ const stats = {
   loaded: false,
   bytes: 0,
   entries: 0,
+  webpEntries: 0,
+  vaultHit: false,
   hits: 0,
   wasmLookups: 0,
   jsLookups: 0,
@@ -122,30 +126,53 @@ export function getPackedIconObjectUrl(relPath) {
   return url;
 }
 
+function mountBlobBuffer(buf, fromVault) {
+  if (!buf || buf.byteLength < 16) return false;
+  const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (bytes[0] !== 0x46 || bytes[1] !== 0x46 || bytes[2] !== 0x49 || bytes[3] !== 0x42) return false;
+  const ver = view.getUint32(4, true);
+  const cnt = view.getUint32(8, true);
+  if (ver !== 1 || cnt === 0 || 16 + cnt * 16 > bytes.byteLength) return false;
+  blobBytes = bytes;
+  dirBytes = bytes.subarray(16, 16 + cnt * 16);
+  dirView = new DataView(bytes.buffer, bytes.byteOffset + 16, cnt * 16);
+  entryCount = cnt;
+  let webpCount = 0;
+  for (let i = 0; i < cnt; i++) {
+    const packed = dirView.getUint32(i * 16 + 12, true);
+    if (((packed >>> 29) & 0x7) === 2) webpCount++;
+  }
+  stats.loaded = true;
+  stats.bytes = bytes.byteLength;
+  stats.entries = cnt;
+  stats.webpEntries = webpCount;
+  stats.vaultHit = !!fromVault;
+  return true;
+}
+
 export function initPackedIconBlob() {
   if (loadPromise) return loadPromise;
   const fetcher = origFetch || (typeof fetch === 'function' ? fetch.bind(globalThis) : null);
   if (!fetcher) return Promise.resolve(false);
-  loadPromise = fetcher(BLOB_URL)
-    .then(r => (r.ok ? r.arrayBuffer() : null))
-    .then(buf => {
-      if (!buf || buf.byteLength < 16) return false;
-      const bytes = new Uint8Array(buf);
-      const view = new DataView(buf);
-      if (bytes[0] !== 0x46 || bytes[1] !== 0x46 || bytes[2] !== 0x49 || bytes[3] !== 0x42) return false;
-      const ver = view.getUint32(4, true);
-      const cnt = view.getUint32(8, true);
-      if (ver !== 1 || cnt === 0 || 16 + cnt * 16 > buf.byteLength) return false;
-      blobBytes = bytes;
-      dirBytes = bytes.subarray(16, 16 + cnt * 16);
-      dirView = new DataView(buf, 16, cnt * 16);
-      entryCount = cnt;
-      stats.loaded = true;
-      stats.bytes = buf.byteLength;
-      stats.entries = cnt;
+  loadPromise = (async () => {
+    try {
+      const cached = await packVaultGet(BLOB_VAULT_KEY);
+      if (cached && mountBlobBuffer(cached, true)) {
+        return true;
+      }
+    } catch {}
+    try {
+      const r = await fetcher(BLOB_URL);
+      if (!r || !r.ok) return false;
+      const buf = await r.arrayBuffer();
+      if (!mountBlobBuffer(buf, false)) return false;
+      packVaultPut(BLOB_VAULT_KEY, new Uint8Array(buf)).catch(() => {});
       return true;
-    })
-    .catch(() => false);
+    } catch {
+      return false;
+    }
+  })();
   return loadPromise;
 }
 

@@ -85,6 +85,21 @@ class GpuTextAtlas {
     this.sdfRowH = 0;
     this.sdfCache = new Map();
 
+    // Dedicated NEAREST-filtered atlas for pixel-exact FusionFall bitmap fonts (JefferiesPX10)
+    const pixelTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, pixelTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    this.pixelTex = pixelTex;
+    this.pixelTexHandle = handles.add(pixelTex);
+    this.pxCursorX = 2;
+    this.pxCursorY = 2;
+    this.pxRowH = 0;
+    this.pxCache = new Map();
+
     this.canvas = typeof OffscreenCanvas !== 'undefined'
       ? new OffscreenCanvas(1024, 160)
       : Object.assign(document.createElement('canvas'), { width: 1024, height: 160 });
@@ -179,7 +194,7 @@ class GpuTextAtlas {
 
     const ctx = this.ctx;
     const px = Math.max(8, Math.round(fontPx * scale));
-    const fontStr = `${bold ? '800 ' : '500 '}${px}px ${family}`;
+    const fontStr = `${bold ? '800 ' : '400 '}${px}px ${family}`;
     ctx.font = fontStr;
     const m = ctx.measureText(text);
     const pad = Math.ceil((3 + sp) * scale);
@@ -228,6 +243,7 @@ class GpuTextAtlas {
       v1: (this.cursorY + h) / this.height,
       w: w / scale,
       h: h / scale,
+      padX: pad / scale,
     };
     this.cursorX += w + 2;
     if (h > this.rowH) this.rowH = h;
@@ -235,7 +251,88 @@ class GpuTextAtlas {
     return entry;
   }
 
+  resetPixel() {
+    this.pxCursorX = 2;
+    this.pxCursorY = 2;
+    this.pxRowH = 0;
+    this.pxCache.clear();
+  }
+
+  getPixelRun(text, fontPx = 10, dpr = 1, family = '"Jefferies", sans-serif') {
+    const clean = String(text || '').replace(/\s+/g, ' ');
+    if (!clean) return null;
+    const scale = Math.max(1, Math.min(3, Math.round(dpr)));
+    const key = `px|${scale}|${fontPx}|${family}|${clean}`;
+    const existing = this.pxCache.get(key);
+    if (existing) return existing;
+
+    const ctx = this.ctx;
+    const px = Math.max(8, Math.round(fontPx * scale));
+    const fontStr = `400 ${px}px ${family}`;
+    ctx.font = fontStr;
+    const m = ctx.measureText(clean);
+    const asc = Math.ceil(m.fontBoundingBoxAscent || px * 0.8);
+    const desc = Math.ceil(m.fontBoundingBoxDescent || px * 0.2);
+    const padX = 2 * scale;
+    const padY = 1 * scale;
+    const w = Math.min(this.width - 4, Math.max(4, Math.ceil(m.width) + padX * 2));
+    const h = Math.min(160, Math.max(px + padY * 2, asc + desc + padY * 2));
+
+    if (this.pxCursorX + w + 2 > this.width) {
+      this.pxCursorX = 2;
+      this.pxCursorY += this.pxRowH + 2;
+      this.pxRowH = 0;
+    }
+    if (this.pxCursorY + h + 2 > this.height) {
+      this.resetPixel();
+    }
+
+    if (this.canvas.width < w) this.canvas.width = w;
+    if (this.canvas.height < h) this.canvas.height = h;
+    ctx.clearRect(0, 0, w, h);
+    ctx.font = fontStr;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    // Draw dark-on-light (#000) so Windows DirectWrite does NOT apply light-on-dark stem thickening;
+    // Mode 0 alphaMask=1 samples ONLY texture alpha (c.a) and applies vCol tint cleanly!
+    ctx.fillStyle = '#000000';
+    ctx.fillText(clean, padX, padY + asc);
+
+    const img = ctx.getImageData(0, 0, w, h);
+    const gl = this.gl;
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, this.pixelTex);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, 0);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, this.pxCursorX, this.pxCursorY, w, h, gl.RGBA, gl.UNSIGNED_BYTE, img.data);
+
+    const entry = {
+      texHandle: this.pixelTexHandle,
+      u0: this.pxCursorX / this.width,
+      v0: this.pxCursorY / this.height,
+      u1: (this.pxCursorX + w) / this.width,
+      v1: (this.pxCursorY + h) / this.height,
+      w: w / scale,
+      h: h / scale,
+      padX: padX / scale,
+      padY: padY / scale,
+      ascent: asc / scale,
+      descent: desc / scale,
+    };
+    this.pxCursorX += w + 2;
+    if (h > this.pxRowH) this.pxRowH = h;
+    this.pxCache.set(key, entry);
+    return entry;
+  }
+
   dispose() {
+    if (this.pixelTex) {
+      try { this.gl.deleteTexture(this.pixelTex); } catch {}
+      this.handles.remove(this.pixelTexHandle);
+      this.pixelTex = null;
+      this.pixelTexHandle = 0;
+    }
     if (this.tex) {
       try { this.gl.deleteTexture(this.tex); } catch {}
       this.handles.remove(this.texHandle);
@@ -262,6 +359,7 @@ let heapU32 = null;
 let heapI32 = null;
 let glCtx = null;
 let textAtlas = null;
+let spriteCache = null;
 let uiInitialized = false;
 let postInitialized = false;
 let uiTreeHasNodes = false;
@@ -270,7 +368,31 @@ let initPromise = null;
 let ready = false;
 let hudTelemetryEnabled = false;
 let gpuCombatUiEnabled = true;
+let gpuWorldHudEnabled = true;
+try {
+  if (typeof localStorage !== 'undefined') {
+    const wh = localStorage.getItem('ffr_gpu_world_hud');
+    if (wh === '0') gpuWorldHudEnabled = false;
+  }
+} catch {}
 let frameStarted = false;
+
+const gpuWorldSigns = [];
+const gpuWorldBubbles = [];
+const gpuWorldReticles = [];
+const worldHudStats = { signsLastFrame: 0, bubblesLastFrame: 0, reticlesLastFrame: 0, totalFramesDrawn: 0 };
+const vramStats = {
+  s3tcSupported: false,
+  compressedEnabled: true,
+  compressedTexCount: 0,
+  uncompressedTexCount: 0,
+  vramSavedBytes: 0,
+};
+try {
+  if (typeof localStorage !== 'undefined' && localStorage.getItem('ffr_s3tc_vram') === '0') {
+    vramStats.compressedEnabled = false;
+  }
+} catch {}
 
 const customUiCallbacks = new Set();
 const activeToasts = [];
@@ -535,6 +657,9 @@ export async function initWasmEngine(wasmBytesOverride = null) {
       wasmExports.ffr_init();
       ready = true;
       if (glCtx && !uiInitialized) ensureGpuUiAttached();
+      if (typeof window !== 'undefined' && window.__ffItemFits) {
+        try { wasmDataModules.itemFit.loadMap(window.__ffItemFits); } catch {}
+      }
       return wasmExports;
     } catch (err) {
       console.warn('[FFWasm] Falling back to JS paths:', err?.message || err);
@@ -562,6 +687,7 @@ function ensureGpuUiAttached() {
   const ok = wasmExports.ffr_ui_init();
   if (ok) {
     textAtlas = new GpuTextAtlas(glCtx, handles, 1024, 512);
+    spriteCache = new GpuSpriteCache(glCtx, handles);
     uiInitialized = true;
   }
   return uiInitialized;
@@ -576,10 +702,14 @@ export function attachWasmRenderer(renderer) {
       try { wasmExports.ffr_ui_dispose(); } catch {}
     }
     if (textAtlas) { textAtlas.dispose(); textAtlas = null; }
+    if (spriteCache) { spriteCache.dispose(); spriteCache = null; }
     handles.clear();
     uiInitialized = false;
   }
   glCtx = ctx;
+  try {
+    vramStats.s3tcSupported = !!glCtx.getExtension('WEBGL_compressed_texture_s3tc');
+  } catch {}
   if (ready) return ensureGpuUiAttached();
   return true;
 }
@@ -1308,6 +1438,429 @@ function drawGpuCombatLayer(camera, viewW, viewH, dpr, dt) {
 }
 
 // ============================================================================
+// 8b. Zero-DOM GPU World-Space HUD Using Authentic FusionFall 9-Slice & Sprite Art
+// ============================================================================
+const FF_BUBBLE_ART = {
+  free: {
+    box: 'FFRGui/Main/fbubble.png',
+    slice: [7, 7, 6, 7],
+    tail: 'FFRGui/Main/fb_009.png',
+    tailCrop: { x: 1, y: 1, w: 5, h: 21, texW: 8, texH: 24 },
+  },
+  menu: {
+    box: 'FFRGui/Main/mbubble.png',
+    slice: [7, 8, 7, 7],
+    tail: 'FFRGui/Main/mb_009.png',
+    tailCrop: { x: 1, y: 1, w: 5, h: 21, texW: 8, texH: 24 },
+  },
+  barker: {
+    box: 'FFRGui/Main/bbubble.png',
+    slice: [7, 7, 6, 7],
+    tail: 'FFRGui/Main/bb_009.png',
+    tailCrop: { x: 1, y: 1, w: 5, h: 21, texW: 8, texH: 24 },
+  },
+};
+const FF_BUBBLE_OVERHANG = { left: 4, right: 4, top: 0, bottom: 2 };
+const FF_BUBBLE_TAIL = { w: 5, h: 20, dx: -4 };
+const FF_BUBBLE_PAD = 10;
+const FF_WORLD_HUD_TEXTURES = [
+  'FFRGui/Main/fbubble.png', 'FFRGui/Main/fb_009.png',
+  'FFRGui/Main/mbubble.png', 'FFRGui/Main/mb_009.png',
+  'FFRGui/Main/bbubble.png', 'FFRGui/Main/bb_009.png',
+  'FFRGui/Main/target_icon1a.png', 'FFRGui/Main/target_icon1b.png',
+  'FFRGui/Main/target_icon2.png', 'FFRGui/Main/target_n.png',
+  'FFRGui/Main/set_back.png', 'FFRGui/Main/setting_back2.png',
+  'FFRGui/Main/MessageArea.png',
+  'FFRGui/Main/setting_progressbar.png', 'FFRGui/Main/setting_progressbar_img.png',
+];
+
+class GpuSpriteCache {
+  constructor(gl, handlesTable) {
+    this.gl = gl;
+    this.handles = handlesTable;
+    this.map = new Map();
+    this.prewarmed = false;
+  }
+
+  prewarm() {
+    if (this.prewarmed) return;
+    const F = typeof window !== 'undefined' ? window.FFClient?.Textures : null;
+    if (!F || typeof F.load !== 'function') return;
+    this.prewarmed = true;
+    try {
+      F.load(FF_WORLD_HUD_TEXTURES).then(() => {
+        for (let i = 0; i < FF_WORLD_HUD_TEXTURES.length; i++) {
+          try { F.image(FF_WORLD_HUD_TEXTURES[i]); } catch {}
+        }
+      }).catch(() => {});
+    } catch {}
+  }
+
+  get(texPath) {
+    if (!texPath) return null;
+    const cached = this.map.get(texPath);
+    if (cached) return cached;
+    const F = typeof window !== 'undefined' ? window.FFClient?.Textures : null;
+    if (!F || typeof F.imageNow !== 'function') return null;
+    const img = F.imageNow(texPath);
+    if (!img || !img.complete || !(img.naturalWidth > 0) || !(img.naturalHeight > 0)) return null;
+
+    const gl = this.gl;
+    const tex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, 0);
+
+    const pad = typeof F.pad === 'function' ? (F.pad(texPath) || [0, 0, 0, 0]) : [0, 0, 0, 0];
+    const rec = {
+      tex,
+      texHandle: this.handles.add(tex),
+      w: img.naturalWidth,
+      h: img.naturalHeight,
+      pad,
+    };
+    this.map.set(texPath, rec);
+    return rec;
+  }
+
+  dispose() {
+    for (const rec of this.map.values()) {
+      try { this.gl.deleteTexture(rec.tex); } catch {}
+      this.handles.remove(rec.texHandle);
+    }
+    this.map.clear();
+  }
+}
+
+function fitSlicesGpu(a, b, size) {
+  const n = Math.max(0, size - 1);
+  if (a + b <= n || a + b <= 0) return [a, b];
+  const s = n / (a + b);
+  return [Math.floor(a * s), Math.floor(b * s)];
+}
+
+function drawGpu9Slice(sp, x, y, w, h, slice4, scale, rgba) {
+  if (!sp || !wasmExports.ffr_ui_sprite || w <= 0 || h <= 0) return;
+  const slL = slice4[0] || 0;
+  const slR = slice4[1] || 0;
+  const slT = slice4[2] || 0;
+  const slB = slice4[3] || 0;
+  const pad = sp.pad || [0, 0, 0, 0];
+  const [srcL, srcR] = fitSlicesGpu(slL + pad[0], slR + pad[1], sp.w);
+  const [srcT, srcB] = fitSlicesGpu(slT + pad[2], slB + pad[3], sp.h);
+
+  const u = [0, srcL / sp.w, (sp.w - srcR) / sp.w, 1];
+  const v = [0, srcT / sp.h, (sp.h - srcB) / sp.h, 1];
+  const hx = 0.5 / sp.w;
+  const hy = 0.5 / sp.h;
+
+  const dL = Math.min(slL * scale, w * 0.5);
+  const dR = Math.min(slR * scale, w * 0.5);
+  const dT = Math.min(slT * scale, h * 0.5);
+  const dB = Math.min(slB * scale, h * 0.5);
+  const xs = [x, x + dL, x + w - dR, x + w];
+  const ys = [y, y + dT, y + h - dB, y + h];
+  const exact1x = Math.abs(scale - 1) < 0.001;
+  const useClamped = typeof wasmExports.ffr_ui_sprite_clamped === 'function';
+
+  for (let row = 0; row < 3; row++) {
+    const qh = ys[row + 1] - ys[row];
+    if (qh <= 0.05) continue;
+    const v0 = v[row], v1 = v[row + 1];
+    const cV0 = Math.min(v1, v0 + hy);
+    const cV1 = Math.max(v0, v1 - hy);
+    for (let col = 0; col < 3; col++) {
+      const qw = xs[col + 1] - xs[col];
+      if (qw <= 0.05) continue;
+      const u0 = u[col], u1 = u[col + 1];
+      const cU0 = Math.min(u1, u0 + hx);
+      const cU1 = Math.max(u0, u1 - hx);
+      const snap = (exact1x && col !== 1 && row !== 1) ? 1 : 0;
+      if (useClamped) {
+        wasmExports.ffr_ui_sprite_clamped(
+          xs[col], ys[row], qw, qh,
+          u0, v0, u1, v1,
+          cU0, cV0, cU1, cV1,
+          rgba >>> 0, sp.texHandle, snap, 0, 0
+        );
+      } else {
+        wasmExports.ffr_ui_sprite(
+          xs[col], ys[row], qw, qh,
+          u0, v0, u1, v1,
+          rgba >>> 0, sp.texHandle, snap, 0
+        );
+      }
+    }
+  }
+}
+
+export function isGpuWorldArtReady(texPath) {
+  if (!ready || !uiInitialized || !gpuWorldHudEnabled || !spriteCache) return false;
+  spriteCache.prewarm();
+  return !!spriteCache.get(texPath);
+}
+
+export function submitGpuStoreSign(text, sx, sy, isMine = false, metrics = null) {
+  if (!ready || !uiInitialized || !gpuWorldHudEnabled || !text || !spriteCache) return false;
+  spriteCache.prewarm();
+  const art = FF_BUBBLE_ART.menu;
+  if (!spriteCache.get(art.box) || !spriteCache.get(art.tail)) return false;
+  gpuWorldSigns.push({
+    text: String(text),
+    sx: +sx,
+    sy: +sy,
+    isMine: !!isMine,
+    w: metrics?.w || 0,
+    h: metrics?.h || 0,
+    lines: Array.isArray(metrics?.lines) ? metrics.lines : null,
+    fontPx: metrics?.fontPx || 10,
+    lineH: metrics?.lineH || 13.71,
+    fontFamily: metrics?.fontFamily || '"Jefferies", sans-serif',
+    topOff: metrics?.topOff || 0,
+  });
+  return true;
+}
+
+export function submitGpuBubble(text, styleKind, sx, sy, scale, opacity, showTail = true, metrics = null) {
+  if (!ready || !uiInitialized || !gpuWorldHudEnabled || !spriteCache) return false;
+  spriteCache.prewarm();
+  const styleKey = FF_BUBBLE_ART[styleKind] ? styleKind : 'free';
+  const art = FF_BUBBLE_ART[styleKey];
+  if (!spriteCache.get(art.box) || (showTail && !spriteCache.get(art.tail))) return false;
+  gpuWorldBubbles.push({
+    text: String(text || ''),
+    style: styleKey,
+    sx: +sx,
+    sy: +sy,
+    scale: Math.max(0.35, Math.min(1.2, +scale || 1)),
+    opacity: Math.max(0, Math.min(1, +opacity)),
+    showTail: !!showTail,
+    w: metrics?.w || 0,
+    h: metrics?.h || 0,
+    lines: Array.isArray(metrics?.lines) ? metrics.lines : null,
+    fontPx: metrics?.fontPx || 10,
+    lineH: metrics?.lineH || 13.71,
+    fontFamily: metrics?.fontFamily || '"Jefferies", sans-serif',
+    topOff: metrics?.topOff || 0,
+  });
+  return true;
+}
+
+export function submitGpuTargetReticle(wx, wy, wz, halfW = 28, halfH = 34, rgba = 0x5CF0FFFF) {
+  if (!ready || !uiInitialized || !gpuWorldHudEnabled) return false;
+  gpuWorldReticles.push({ mode: 'world', wx: +wx, wy: +wy, wz: +wz, halfW: +halfW, halfH: +halfH, rgba: rgba >>> 0, alpha: 1.0 });
+  return true;
+}
+
+export function submitGpuScreenReticle(iconName, sx, sy, spec, brightnessAlpha = 1.0) {
+  if (!ready || !uiInitialized || !gpuWorldHudEnabled || !spriteCache) return false;
+  spriteCache.prewarm();
+  const texPath = 'FFRGui/Main/' + iconName + '.png';
+  if (!spriteCache.get(texPath)) return false;
+  gpuWorldReticles.push({
+    mode: 'sprite',
+    texPath,
+    sx: +sx,
+    sy: +sy,
+    fullW: spec?.full?.[0] || 44,
+    fullH: spec?.full?.[1] || 44,
+    padX: spec?.pad?.[0] || 0,
+    padY: spec?.pad?.[1] || 0,
+    sizeW: spec?.size?.[0] || 42,
+    sizeH: spec?.size?.[1] || 41,
+    alpha: Math.max(0.1, Math.min(1, +brightnessAlpha || 1)),
+  });
+  return true;
+}
+
+export function getWorldHudStats() {
+  return Object.assign({ enabled: gpuWorldHudEnabled }, worldHudStats);
+}
+
+export function setGpuWorldHud(on) {
+  gpuWorldHudEnabled = !!on;
+  try { localStorage.setItem('ffr_gpu_world_hud', gpuWorldHudEnabled ? '1' : '0'); } catch {}
+  return gpuWorldHudEnabled;
+}
+
+export function isGpuWorldHudEnabled() {
+  return gpuWorldHudEnabled;
+}
+
+function drawAuthenticGpuBubble(b, dpr) {
+  if (!spriteCache || !textAtlas || b.opacity <= 0.01) return;
+  const art = FF_BUBBLE_ART[b.style] || FF_BUBBLE_ART.free;
+  const boxSp = spriteCache.get(art.box);
+  if (!boxSp) return;
+  const tailSp = b.showTail ? spriteCache.get(art.tail) : null;
+
+  const sc = b.scale || 1;
+  const fontPx = b.fontPx || 10;
+  const lineH = b.lineH || 13.71;
+  const family = b.fontFamily || '"Jefferies", sans-serif';
+  const lines = b.lines && b.lines.length ? b.lines : [b.text];
+  const baseW = b.w > 0 ? b.w : Math.max(100, Math.min(300, b.text.length * 7 + FF_BUBBLE_PAD * 2));
+  const baseH = b.h > 0 ? b.h : (lines.length * lineH + FF_BUBBLE_PAD * 2);
+
+  // Match CSS `.bub` / `.sts-sign`: left = sx - w/2, top = sy - h, scaled from center
+  const baseX = Math.round(b.sx - baseW * 0.5);
+  const baseY = Math.round(b.sy - baseH);
+  const cx = baseX + baseW * 0.5;
+  const cy = baseY + baseH * 0.5;
+  const boxX = cx + (baseX - cx) * sc;
+  const boxY = cy + (baseY - cy) * sc;
+  const boxW = baseW * sc;
+  const boxH = baseH * sc;
+
+  const a = Math.max(0, Math.min(255, Math.round(b.opacity * 255)));
+  const whiteTint = (0xFFFFFF00 | a) >>> 0;
+  const textCol = (0x00000000 | a) >>> 0;
+
+  // 1. Authentic FusionFall 9-slice bubble box (fbubble.png / mbubble.png / bbubble.png)
+  drawGpu9Slice(
+    boxSp,
+    boxX - FF_BUBBLE_OVERHANG.left * sc,
+    boxY - FF_BUBBLE_OVERHANG.top * sc,
+    boxW + (FF_BUBBLE_OVERHANG.left + FF_BUBBLE_OVERHANG.right) * sc,
+    boxH + (FF_BUBBLE_OVERHANG.top + FF_BUBBLE_OVERHANG.bottom) * sc,
+    art.slice,
+    sc,
+    whiteTint
+  );
+
+  // 2. Authentic FusionFall pointed comic tail (fb_009.png / mb_009.png / bb_009.png)
+  if (b.showTail && tailSp && wasmExports.ffr_ui_sprite) {
+    const tc = art.tailCrop;
+    const u0 = tc.x / tailSp.w;
+    const v0 = tc.y / tailSp.h;
+    const u1 = (tc.x + tc.w) / tailSp.w;
+    const v1 = (tc.y + tc.h) / tailSp.h;
+    const hx = 0.5 / tailSp.w;
+    const hy = 0.5 / tailSp.h;
+    const tx = Math.round(boxX + (baseW * 0.5 + FF_BUBBLE_TAIL.dx) * sc);
+    const ty = Math.round(boxY + baseH * sc);
+    const snap = Math.abs(sc - 1) < 0.001 ? 1 : 0;
+    if (typeof wasmExports.ffr_ui_sprite_clamped === 'function') {
+      wasmExports.ffr_ui_sprite_clamped(
+        tx, ty, FF_BUBBLE_TAIL.w * sc, FF_BUBBLE_TAIL.h * sc,
+        u0, v0, u1, v1,
+        u0 + hx, v0 + hy, u1 - hx, v1 - hy,
+        whiteTint, tailSp.texHandle, snap, 0, 0
+      );
+    } else {
+      wasmExports.ffr_ui_sprite(
+        tx, ty, FF_BUBBLE_TAIL.w * sc, FF_BUBBLE_TAIL.h * sc,
+        u0, v0, u1, v1,
+        whiteTint, tailSp.texHandle, snap, 0
+      );
+    }
+  }
+
+  // 3. Pixel-exact flat-black FusionFall JefferiesPX10 text (NEAREST filtered, CSS line-box aligned!)
+  const textLeft = boxX + FF_BUBBLE_PAD * sc;
+  const textTop = boxY + (FF_BUBBLE_PAD + (b.topOff || 0)) * sc;
+  const snapTxt = Math.abs(sc - 1) < 0.001 ? 1 : 0;
+  for (let k = 0; k < lines.length; k++) {
+    const ln = lines[k];
+    if (!ln) continue;
+    const run = textAtlas.getPixelRun(ln, fontPx, dpr, family);
+    if (!run) continue;
+    const halfLead = (lineH - (run.ascent + run.descent)) * 0.5;
+    const rx = Math.round(textLeft - run.padX * sc);
+    const ry = Math.round(textTop + (k * lineH + halfLead - run.padY) * sc);
+    wasmExports.ffr_ui_sprite(rx, ry, run.w * sc, run.h * sc,
+      run.u0, run.v0, run.u1, run.v1, textCol, run.texHandle, snapTxt, 1);
+  }
+}
+
+function drawGpuWorldHudLayer(camera, viewW, viewH, dpr, now) {
+  if (spriteCache) spriteCache.prewarm();
+
+  // 1. Authentic FusionFall Target Reticle Sprites (target_icon1a/1b/2/n.png - Zero DOM .ret-icon!)
+  for (let i = 0; i < gpuWorldReticles.length; i++) {
+    const r = gpuWorldReticles[i];
+    if (r.mode === 'sprite' && spriteCache && wasmExports.ffr_ui_sprite) {
+      const sp = spriteCache.get(r.texPath);
+      if (!sp) continue;
+      const g = r.alpha ?? 1;
+      const a = Math.max(0, Math.min(255, Math.round(g * 255)));
+      const u0 = r.padX / sp.w;
+      const v0 = r.padY / sp.h;
+      const u1 = (r.padX + r.sizeW) / sp.w;
+      const v1 = (r.padY + r.sizeH) / sp.h;
+      const x = Math.round(r.sx - r.sizeW * 0.5);
+      const y = Math.round(r.sy - r.sizeH * 0.5);
+      wasmExports.ffr_ui_set_fx(g, 0);
+      wasmExports.ffr_ui_sprite(x, y, r.sizeW, r.sizeH, u0, v0, u1, v1, (0xFFFFFF00 | a) >>> 0, sp.texHandle, 0, 0);
+      wasmExports.ffr_ui_set_fx(1, 0);
+    } else if (r.mode === 'world' && camera && wasmExports.ffr_ui_reticle) {
+      const sc = projectWorldToScreen(camera, r.wx, r.wy, r.wz, viewW, viewH);
+      if (!sc) continue;
+      const pulse = 1.0 + 0.08 * Math.sin(now * 0.008);
+      wasmExports.ffr_ui_reticle(sc.sx, sc.sy, r.halfW * pulse, r.halfH * pulse, 11, 2.2, r.rgba);
+    }
+  }
+
+  // 2. Authentic FusionFall Store Signs (mbubble.png + mb_009.png - Zero DOM .sts reflows!)
+  for (let i = 0; i < gpuWorldSigns.length; i++) {
+    const s = gpuWorldSigns[i];
+    drawAuthenticGpuBubble({
+      text: s.text,
+      style: 'menu',
+      sx: s.sx,
+      sy: s.sy,
+      scale: 1,
+      opacity: 1,
+      showTail: true,
+      w: s.w,
+      h: s.h,
+      lines: s.lines,
+      fontPx: s.fontPx,
+      lineH: s.lineH,
+      fontFamily: s.fontFamily,
+      topOff: s.topOff,
+    }, dpr);
+  }
+
+  // 3. Authentic FusionFall Chat Bubbles (fbubble/mbubble/bbubble + fb/mb/bb_009 - Zero DOM .bub reflows!)
+  for (let i = 0; i < gpuWorldBubbles.length; i++) {
+    drawAuthenticGpuBubble(gpuWorldBubbles[i], dpr);
+  }
+}
+
+export function recordCompressedTextureUpload(savedBytes) {
+  vramStats.compressedTexCount++;
+  vramStats.vramSavedBytes += Math.max(0, savedBytes | 0);
+}
+
+export function recordUncompressedTextureUpload() {
+  vramStats.uncompressedTexCount++;
+}
+
+export function setS3tcCompressionEnabled(on) {
+  vramStats.compressedEnabled = !!on;
+  try { localStorage.setItem('ffr_s3tc_vram', vramStats.compressedEnabled ? '1' : '0'); } catch {}
+  return vramStats.compressedEnabled;
+}
+
+export function getVramCompressionStats() {
+  if (glCtx && !vramStats.s3tcSupported) {
+    try {
+      vramStats.s3tcSupported = !!glCtx.getExtension('WEBGL_compressed_texture_s3tc');
+    } catch {}
+  }
+  return Object.assign({}, vramStats);
+}
+
+// ============================================================================
 // 9. Telemetry & Single-Canvas 9-Mode Analytical GPU UI Compositor
 // ============================================================================
 export function getWasmStats() {
@@ -1378,30 +1931,59 @@ function drawGpuText(text, x, y, rgba, fontPx = 13, bold = false, dpr = 1, strok
 function drawTelemetryPill(viewW, dpr) {
   const st = getWasmStats();
   if (!st) return;
-  const w = 412;
-  const h = 58;
-  const x = 12;
-  const y = 86;
-  wasmExports.ffr_ui_box_shadow(x, y, w, h, 10, 0, 4, 1, 9, 0x000000A8, 0);
-  wasmExports.ffr_ui_rect(x, y, w, h, 10, 10, 10, 10, 0x051A28E6, 1.5, 0x39D6FFCC);
-  wasmExports.ffr_ui_box_shadow(x, y, w, h, 10, 0, 1, 0, 5, 0x63F2CE30, 1);
-
-  const fpsRatio = Math.max(0.05, Math.min(1, st.fpsSmooth / 60));
-  wasmExports.ffr_ui_rect(x + 10, y + 44, (w - 20), 6, 3, 3, 3, 3, 0x020C14DD, 0, 0);
-  wasmExports.ffr_ui_rect(x + 10, y + 44, (w - 20) * fpsRatio, 6, 3, 3, 3, 3, 0x1FA7C4EE, 0, 0);
-  wasmExports.ffr_ui_stripes(x + 10, y + 44, (w - 20) * fpsRatio, 6, 3, 0.7854, 12, 6, 0x63F2CE88);
-
+  if (spriteCache) spriteCache.prewarm();
   const fpsTxt = st.fpsSmooth > 0 ? st.fpsSmooth.toFixed(0) : '--';
   const lowTxt = st.fps1PctLow > 0 ? st.fps1PctLow.toFixed(0) : '--';
   const p95Txt = st.frameMsP95 > 0 ? st.frameMsP95.toFixed(1) : '--';
   const pktCnt = wasmExports.ffr_net_packets_decoded ? wasmExports.ffr_net_packets_decoded() : 0;
-  const line1 = `WASM ${st.simdEnabled ? 'SIMD128' : 'SCALAR'} v1.4 | ${fpsTxt} FPS (1%L ${lowTxt} | P95 ${p95Txt}ms | H33 ${st.hitches33ms})`;
-  const line2 = `BONES ${st.skinBonesLastFrame} | PKT ${pktCnt} | TEX ${st.texDecodesTotal} | MESH ${st.meshUnpacksTotal} | UI ${st.uiQuadsLastFrame}q`;
-  drawGpuText(line1, x + 12, y + 6, 0xE6FFFFFF, 11, true, dpr);
-  drawGpuText(line2, x + 12, y + 23, 0x8DE8FFFF, 10, false, dpr);
+  const modCnt = wasmExports.ffr_modules_summary ? wasmExports.ffr_modules_summary(0) : 15;
+  const savedMb = (vramStats.vramSavedBytes / (1024 * 1024)).toFixed(1);
+  const line1 = `WASM ${st.simdEnabled ? 'SIMD128' : 'SCALAR'} ${modCnt}/15 | ${fpsTxt} FPS (1%L ${lowTxt} | P95 ${p95Txt}ms)`;
+  const line2 = `VRAM -${savedMb}MB (${vramStats.compressedTexCount} S3TC) | PKT ${pktCnt} | UI ${st.uiQuadsLastFrame}q`;
+  const run1 = textAtlas?.getRun(line1, 9, false, dpr, 0, '"Jefferies", sans-serif');
+  const run2 = textAtlas?.getRun(line2, 11, false, dpr, 0, '"ChaletBook", "Segoe UI", sans-serif');
+  const w = Math.min(viewW - 24, Math.max(368, Math.ceil(Math.max(run1?.w || 0, run2?.w || 0)) + 26));
+  const h = 62;
+  const x = 12;
+  const y = 116;
+  const frameSp = spriteCache?.get('FFRGui/Main/set_back.png');
+  const innerSp = spriteCache?.get('FFRGui/Main/setting_back2.png');
+  const progBg = spriteCache?.get('FFRGui/Main/setting_progressbar.png');
+  const progFill = spriteCache?.get('FFRGui/Main/setting_progressbar_img.png');
+
+  if (frameSp) {
+    drawGpu9Slice(frameSp, x, y, w, h, [10, 10, 10, 10], 1, 0xFFFFFFF2);
+    if (innerSp) drawGpu9Slice(innerSp, x + 6, y + 6, w - 12, h - 12, [10, 10, 10, 10], 1, 0xFFFFFFEA);
+  } else {
+    wasmExports.ffr_ui_box_shadow(x, y, w, h, 4, 0, 3, 1, 7, 0x000000A8, 0);
+    wasmExports.ffr_ui_rect(x, y, w, h, 4, 4, 4, 4, 0x051E34E8, 1.5, 0x39D6FFCC);
+  }
+
+  const fpsRatio = Math.max(0.05, Math.min(1, st.fpsSmooth / 60));
+  const barX = x + 12, barY = y + 46, barW = w - 24, barH = 7;
+  if (progBg && progFill) {
+    drawGpu9Slice(progBg, barX, barY, barW, barH, [3, 3, 2, 2], 1, 0xFFFFFFFF);
+    wasmExports.ffr_ui_sprite(barX + 1, barY + 1, Math.max(4, (barW - 2) * fpsRatio), barH - 2,
+      0, 0, fpsRatio, 1, 0xFFFFFFFF, progFill.texHandle, 0, 0);
+  } else {
+    wasmExports.ffr_ui_rect(barX, barY, barW, barH, 2, 2, 2, 2, 0x020C14DD, 0, 0);
+    wasmExports.ffr_ui_rect(barX, barY, barW * fpsRatio, barH, 2, 2, 2, 2, 0x2BD8F5EE, 0, 0);
+  }
+
+  if (run1) {
+    wasmExports.ffr_ui_glyph(x + 12, y + 9, run1.w, run1.h, run1.u0, run1.v0, run1.u1, run1.v1, 0xD8FFFFFF, run1.texHandle, 0);
+  }
+  if (run2) {
+    wasmExports.ffr_ui_glyph(x + 12, y + 25, run2.w, run2.h, run2.u0, run2.v0, run2.u1, run2.v1, 0x8DE8FFFF, run2.texHandle, 0);
+  }
 }
 
 function drawActiveToasts(viewW, dpr, now) {
+  if (spriteCache) spriteCache.prewarm();
+  const frameSp = spriteCache?.get('FFRGui/Main/set_back.png');
+  const innerSp = spriteCache?.get('FFRGui/Main/setting_back2.png');
+  const progBg = spriteCache?.get('FFRGui/Main/setting_progressbar.png');
+  const progFill = spriteCache?.get('FFRGui/Main/setting_progressbar_img.png');
   let y = 78;
   for (let i = activeToasts.length - 1; i >= 0; i--) {
     const t = activeToasts[i];
@@ -1413,23 +1995,38 @@ function drawActiveToasts(viewW, dpr, now) {
     const fadeIn = Math.max(0.35, Math.min(1, age / 140));
     const fadeOut = Math.min(1, (t.duration - age) / 260);
     const alpha = Math.round(Math.min(fadeIn, fadeOut) * 255);
-    const titleRun = textAtlas ? textAtlas.getRun(t.title, 13, true, dpr) : { w: 260, h: 20 };
-    const subRun = (textAtlas && t.subtitle) ? textAtlas.getRun(t.subtitle, 11, false, dpr) : null;
-    const w = Math.min(viewW - 32, Math.max(324, Math.ceil(Math.max(titleRun.w, subRun ? subRun.w : 0)) + 28));
-    const h = t.subtitle ? 58 : 40;
+    const titleRun = textAtlas ? textAtlas.getRun(String(t.title).toUpperCase(), 11, false, dpr, 0, '"Jefferies", sans-serif') : { w: 260, h: 18 };
+    const subRun = (textAtlas && t.subtitle) ? textAtlas.getRun(t.subtitle, 12, false, dpr, 0, '"ChaletBook", "Segoe UI", sans-serif') : null;
+    const w = Math.min(viewW - 32, Math.max(332, Math.ceil(Math.max(titleRun.w, subRun ? subRun.w : 0)) + 34));
+    const h = t.subtitle ? 62 : 42;
     const x = Math.round((viewW - w) * 0.5);
-    const bgA = Math.round(alpha * 0.92);
+    const whiteA = (0xFFFFFF00 | alpha) >>> 0;
     const accent = ((t.accent >>> 8) << 8) | alpha;
 
-    wasmExports.ffr_ui_box_shadow(x, y, w, h, 10, 0, 5, 1, 10, 0x00000000 | Math.round(alpha * 0.55), 0);
-    wasmExports.ffr_ui_rect(x, y, w, h, 10, 10, 10, 10, 0x061B2A00 | bgA, 1.5, accent);
-    const rem = Math.max(0, 1 - age / t.duration);
-    wasmExports.ffr_ui_rect(x + 10, y + h - 8, (w - 20) * rem, 4, 2, 2, 2, 2, accent, 0, 0);
-    wasmExports.ffr_ui_stripes(x + 10, y + h - 8, (w - 20) * rem, 4, 2, 0.7854, 12, 6, 0xFFFFFF55);
+    if (frameSp) {
+      drawGpu9Slice(frameSp, x, y, w, h, [10, 10, 10, 10], 1, whiteA);
+      if (innerSp) drawGpu9Slice(innerSp, x + 6, y + 6, w - 12, h - 12, [10, 10, 10, 10], 1, (0xFFFFFF00 | Math.round(alpha * 0.94)) >>> 0);
+    } else {
+      wasmExports.ffr_ui_box_shadow(x, y, w, h, 4, 0, 4, 1, 8, (0x00000000 | Math.round(alpha * 0.55)) >>> 0, 0);
+      wasmExports.ffr_ui_rect(x, y, w, h, 4, 4, 4, 4, (0x061E3400 | Math.round(alpha * 0.94)) >>> 0, 1.5, accent);
+    }
+    const rem = Math.max(0.02, 1 - age / t.duration);
+    const barX = x + 12, barY = y + h - 12, barW = w - 24, barH = 5;
+    if (progBg && progFill) {
+      drawGpu9Slice(progBg, barX, barY, barW, barH, [3, 3, 2, 2], 1, whiteA);
+      wasmExports.ffr_ui_sprite(barX + 1, barY + 1, Math.max(3, (barW - 2) * rem), barH - 2,
+        0, 0, rem, 1, accent, progFill.texHandle, 0, 0);
+    } else {
+      wasmExports.ffr_ui_rect(barX, barY, barW * rem, barH, 2, 2, 2, 2, accent, 0, 0);
+    }
 
-    drawGpuText(t.title, x + 12, y + 6, 0xFFFFFF00 | alpha, 13, true, dpr);
-    if (t.subtitle) {
-      drawGpuText(t.subtitle, x + 12, y + 26, 0xA8ECFF00 | alpha, 11, false, dpr);
+    if (titleRun && titleRun.texHandle) {
+      wasmExports.ffr_ui_glyph(x + 12, y + 9, titleRun.w, titleRun.h, titleRun.u0, titleRun.v0, titleRun.u1, titleRun.v1,
+        accent, titleRun.texHandle, 0);
+    }
+    if (subRun && subRun.texHandle) {
+      wasmExports.ffr_ui_glyph(x + 12, y + 27, subRun.w, subRun.h, subRun.u0, subRun.v0, subRun.u1, subRun.v1,
+        (0xD8F8FF00 | alpha) >>> 0, subRun.texHandle, 0);
     }
     y += h + 10;
   }
@@ -1446,7 +2043,8 @@ export function renderWasmGpuUi(renderer, camera = null) {
   if (!frameStarted) beginWasmFrame();
 
   const hasWork = hudTelemetryEnabled || activeToasts.length > 0 || customUiCallbacks.size > 0
-    || gpuFloats.length > 0 || gpuHitMarks.length > 0 || uiTreeHasNodes;
+    || gpuFloats.length > 0 || gpuHitMarks.length > 0 || uiTreeHasNodes
+    || gpuWorldSigns.length > 0 || gpuWorldBubbles.length > 0 || gpuWorldReticles.length > 0;
   if (!hasWork) {
     wasmExports.ffr_frame_end(now);
     frameStarted = false;
@@ -1459,6 +2057,16 @@ export function renderWasmGpuUi(renderer, camera = null) {
   const viewH = Math.max(1, canvas.height / dpr);
 
   wasmExports.ffr_ui_begin(viewW, viewH, dpr);
+  if (gpuWorldSigns.length > 0 || gpuWorldBubbles.length > 0 || gpuWorldReticles.length > 0) {
+    worldHudStats.signsLastFrame = gpuWorldSigns.length;
+    worldHudStats.bubblesLastFrame = gpuWorldBubbles.length;
+    worldHudStats.reticlesLastFrame = gpuWorldReticles.length;
+    worldHudStats.totalFramesDrawn++;
+    drawGpuWorldHudLayer(camera, viewW, viewH, dpr, now);
+    gpuWorldSigns.length = 0;
+    gpuWorldBubbles.length = 0;
+    gpuWorldReticles.length = 0;
+  }
   if (gpuFloats.length > 0 || gpuHitMarks.length > 0) {
     drawGpuCombatLayer(camera, viewW, viewH, dpr, dt);
   }
@@ -2246,6 +2854,229 @@ export function stallCountsWasm() {
   };
 }
 
+// ============================================================================
+// 16. All 15 December Authoritative Client Logic Modules (ffr_data_modules.cpp)
+// ============================================================================
+export const wasmDataModules = {
+  summary() {
+    if (!ready || !wasmExports.ffr_modules_summary) return { count: 0, mask: 0 };
+    wasmExports.ffr_scratch_reset();
+    const mp = wasmExports.ffr_scratch_alloc(4, 4);
+    const count = wasmExports.ffr_modules_summary(mp) | 0;
+    syncHeapViews();
+    return { count, mask: heapU32[mp >> 2] >>> 0 };
+  },
+  itemFit: {
+    reset() { if (ready && wasmExports.ffr_itemfit_reset) wasmExports.ffr_itemfit_reset(); },
+    put(type, id, gender, pos = [0, 0, 0], rot = [0, 0, 0], scale = 1, cuffRad = 0, hatRad = 0, flags = 0) {
+      if (!ready || !wasmExports.ffr_itemfit_put) return false;
+      return wasmExports.ffr_itemfit_put(
+        type | 0, id | 0, gender | 0,
+        +pos[0] || 0, +pos[1] || 0, +pos[2] || 0,
+        +rot[0] || 0, +rot[1] || 0, +rot[2] || 0,
+        +scale || 1, +cuffRad || 0, +hatRad || 0, flags >>> 0
+      ) !== 0;
+    },
+    get(type, id, gender = 0) {
+      if (!ready || !wasmExports.ffr_itemfit_get) return null;
+      wasmExports.ffr_scratch_reset();
+      const op = wasmExports.ffr_scratch_alloc(40, 16);
+      if (!wasmExports.ffr_itemfit_get(type | 0, id | 0, gender | 0, op)) return null;
+      syncHeapViews();
+      const f = op >> 2;
+      return {
+        pos: [heapF32[f], heapF32[f + 1], heapF32[f + 2]],
+        rot: [heapF32[f + 3], heapF32[f + 4], heapF32[f + 5]],
+        scale: heapF32[f + 6],
+        cuffRad: heapF32[f + 7],
+        hatRad: heapF32[f + 8],
+        flags: heapF32[f + 9] >>> 0,
+      };
+    },
+    count() { return ready && wasmExports.ffr_itemfit_count ? wasmExports.ffr_itemfit_count() >>> 0 : 0; },
+    loadMap(fitMap) {
+      if (!ready || !fitMap || typeof fitMap !== 'object') return 0;
+      wasmDataModules.itemFit.reset();
+      let n = 0;
+      for (const key in fitMap) {
+        if (key[0] === '_') continue;
+        const sep = key.indexOf(':');
+        if (sep < 1) continue;
+        const type = parseInt(key.slice(0, sep), 10) | 0;
+        const id = parseInt(key.slice(sep + 1), 10) | 0;
+        const rec = fitMap[key];
+        if (!rec || typeof rec !== 'object') continue;
+        const cuffRad = +(rec.cuffRad ?? rec.cuff ?? 0) || 0;
+        const hatRad = +(rec.hatRad ?? rec.hat ?? 0) || 0;
+        const flags = (rec.trail ? 1 : 0) | (cuffRad > 0 ? 2 : 0) | (hatRad > 0 ? 4 : 0);
+        if (rec.m) {
+          wasmDataModules.itemFit.put(type, id, 1, rec.m.pos || [0, 0, 0], rec.m.rot || [0, 0, 0], rec.m.scale ?? 1, cuffRad, hatRad, flags);
+          n++;
+        }
+        if (rec.f) {
+          wasmDataModules.itemFit.put(type, id, 2, rec.f.pos || [0, 0, 0], rec.f.rot || [0, 0, 0], rec.f.scale ?? 1, cuffRad, hatRad, flags);
+          n++;
+        }
+        if (!rec.m && !rec.f && (rec.trail || cuffRad > 0 || hatRad > 0)) {
+          wasmDataModules.itemFit.put(type, id, 0, [0, 0, 0], [0, 0, 0], 1, cuffRad, hatRad, flags);
+          n++;
+        }
+      }
+      return n;
+    },
+  },
+  itemCatalog: {
+    reset() { if (ready && wasmExports.ffr_item_catalog_reset) wasmExports.ffr_item_catalog_reset(); },
+    put(type, id, reqLv, rarity, stackSize, buyPrice, sellPrice, pointDmg, groupDmg, defense, flags = 0) {
+      if (!ready || !wasmExports.ffr_item_catalog_put) return false;
+      return wasmExports.ffr_item_catalog_put(
+        type | 0, id | 0, reqLv | 0, rarity | 0, stackSize | 0,
+        buyPrice | 0, sellPrice | 0, pointDmg | 0, groupDmg | 0, defense | 0, flags >>> 0
+      ) !== 0;
+    },
+    get(type, id) {
+      if (!ready || !wasmExports.ffr_item_catalog_get) return null;
+      wasmExports.ffr_scratch_reset();
+      const op = wasmExports.ffr_scratch_alloc(36, 16);
+      if (!wasmExports.ffr_item_catalog_get(type | 0, id | 0, op)) return null;
+      syncHeapViews();
+      const i = op >> 2;
+      return {
+        reqLv: heapI32[i], rarity: heapI32[i + 1], stackSize: heapI32[i + 2],
+        buyPrice: heapI32[i + 3], sellPrice: heapI32[i + 4],
+        pointDmg: heapI32[i + 5], groupDmg: heapI32[i + 6], defense: heapI32[i + 7],
+        flags: heapI32[i + 8] >>> 0,
+      };
+    },
+    count() { return ready && wasmExports.ffr_item_catalog_count ? wasmExports.ffr_item_catalog_count() >>> 0 : 0; },
+  },
+  npcCatalog: {
+    reset() { if (ready && wasmExports.ffr_npc_catalog_reset) wasmExports.ffr_npc_catalog_reset(); },
+    put(npcType, level, maxHp, sightRange, walkSpeed, runSpeed, team, flags = 0) {
+      if (!ready || !wasmExports.ffr_npc_catalog_put) return false;
+      return wasmExports.ffr_npc_catalog_put(npcType | 0, level | 0, maxHp | 0, sightRange | 0, walkSpeed | 0, runSpeed | 0, team | 0, flags >>> 0) !== 0;
+    },
+    get(npcType) {
+      if (!ready || !wasmExports.ffr_npc_catalog_get) return null;
+      wasmExports.ffr_scratch_reset();
+      const op = wasmExports.ffr_scratch_alloc(28, 16);
+      if (!wasmExports.ffr_npc_catalog_get(npcType | 0, op)) return null;
+      syncHeapViews();
+      const i = op >> 2;
+      return { level: heapI32[i], maxHp: heapI32[i + 1], sightRange: heapI32[i + 2], walkSpeed: heapI32[i + 3], runSpeed: heapI32[i + 4], team: heapI32[i + 5], flags: heapI32[i + 6] >>> 0 };
+    },
+    count() { return ready && wasmExports.ffr_npc_catalog_count ? wasmExports.ffr_npc_catalog_count() >>> 0 : 0; },
+  },
+  nanoCatalog: {
+    reset() { if (ready && wasmExports.ffr_nano_catalog_reset) wasmExports.ffr_nano_catalog_reset(); },
+    put(nanoId, style, tunes = [0, 0, 0], skills = [0, 0, 0], flags = 0) {
+      if (!ready || !wasmExports.ffr_nano_catalog_put) return false;
+      return wasmExports.ffr_nano_catalog_put(nanoId | 0, style | 0, tunes[0] | 0, tunes[1] | 0, tunes[2] | 0, skills[0] | 0, skills[1] | 0, skills[2] | 0, flags >>> 0) !== 0;
+    },
+    get(nanoId) {
+      if (!ready || !wasmExports.ffr_nano_catalog_get) return null;
+      wasmExports.ffr_scratch_reset();
+      const op = wasmExports.ffr_scratch_alloc(32, 16);
+      if (!wasmExports.ffr_nano_catalog_get(nanoId | 0, op)) return null;
+      syncHeapViews();
+      const i = op >> 2;
+      return { style: heapI32[i], tunes: [heapI32[i + 1], heapI32[i + 2], heapI32[i + 3]], skills: [heapI32[i + 4], heapI32[i + 5], heapI32[i + 6]], flags: heapI32[i + 7] >>> 0 };
+    },
+    count() { return ready && wasmExports.ffr_nano_catalog_count ? wasmExports.ffr_nano_catalog_count() >>> 0 : 0; },
+  },
+  enchant: {
+    eval(currentStage, itemLv, rarity, useProtect = false, useBoost = false) {
+      if (!ready || !wasmExports.ffr_enchant_eval) return null;
+      wasmExports.ffr_scratch_reset();
+      const op = wasmExports.ffr_scratch_alloc(20, 16);
+      if (!wasmExports.ffr_enchant_eval(currentStage | 0, itemLv | 0, rarity | 0, useProtect ? 1 : 0, useBoost ? 1 : 0, op)) return null;
+      syncHeapViews();
+      const i = op >> 2;
+      return { nextStage: heapI32[i], successPct: heapI32[i + 1], breakRiskPct: heapI32[i + 2], taroCost: heapI32[i + 3], ratingMult: heapI32[i + 4] / 1000 };
+    },
+  },
+  dismantle: {
+    eval(itemType, itemLv, rarity, enchantStage = 0) {
+      if (!ready || !wasmExports.ffr_dismantle_eval) return null;
+      wasmExports.ffr_scratch_reset();
+      const op = wasmExports.ffr_scratch_alloc(16, 16);
+      wasmExports.ffr_dismantle_eval(itemType | 0, itemLv | 0, rarity | 0, enchantStage | 0, op);
+      syncHeapViews();
+      const i = op >> 2;
+      return { eligible: heapI32[i] !== 0, minShards: heapI32[i + 1], maxShards: heapI32[i + 2], bonusTaro: heapI32[i + 3] };
+    },
+  },
+  collection: {
+    reset() { if (ready && wasmExports.ffr_collection_reset) wasmExports.ffr_collection_reset(); },
+    addSet(setId, itemCount, bonusPt, bonusGrp, bonusDef, bonusHp) {
+      return ready && wasmExports.ffr_collection_add_set ? wasmExports.ffr_collection_add_set(setId | 0, itemCount | 0, bonusPt | 0, bonusGrp | 0, bonusDef | 0, bonusHp | 0) !== 0 : false;
+    },
+    setProgress(setId, ownedCount) {
+      return ready && wasmExports.ffr_collection_set_progress ? wasmExports.ffr_collection_set_progress(setId | 0, ownedCount | 0) !== 0 : false;
+    },
+    totals() {
+      if (!ready || !wasmExports.ffr_collection_totals) return { completedSets: 0, point: 0, group: 0, defense: 0, hp: 0 };
+      wasmExports.ffr_scratch_reset();
+      const op = wasmExports.ffr_scratch_alloc(20, 16);
+      wasmExports.ffr_collection_totals(op);
+      syncHeapViews();
+      const i = op >> 2;
+      return { completedSets: heapI32[i], point: heapI32[i + 1], group: heapI32[i + 2], defense: heapI32[i + 3], hp: heapI32[i + 4] };
+    },
+  },
+  cards: {
+    reset() { if (ready && wasmExports.ffr_cards_reset) wasmExports.ffr_cards_reset(); },
+    put(cardId, killsReq, killsCur, unlocked, bonusPt, bonusGrp, bonusDef, bonusHp) {
+      return ready && wasmExports.ffr_cards_put ? wasmExports.ffr_cards_put(cardId | 0, killsReq | 0, killsCur | 0, unlocked ? 1 : 0, bonusPt | 0, bonusGrp | 0, bonusDef | 0, bonusHp | 0) !== 0 : false;
+    },
+    totals() {
+      if (!ready || !wasmExports.ffr_cards_totals) return { total: 0, unlocked: 0, point: 0, group: 0, defense: 0, hp: 0 };
+      wasmExports.ffr_scratch_reset();
+      const op = wasmExports.ffr_scratch_alloc(24, 16);
+      wasmExports.ffr_cards_totals(op);
+      syncHeapViews();
+      const i = op >> 2;
+      return { total: heapI32[i], unlocked: heapI32[i + 1], point: heapI32[i + 2], group: heapI32[i + 3], defense: heapI32[i + 4], hp: heapI32[i + 5] };
+    },
+  },
+  inventory: {
+    reset(extraSlots = 0) { if (ready && wasmExports.ffr_inv_reset) wasmExports.ffr_inv_reset(extraSlots | 0); },
+    isBagSlotOpen(slot) { return ready && wasmExports.ffr_inv_is_bag_slot_open ? wasmExports.ffr_inv_is_bag_slot_open(slot | 0) !== 0 : (slot >= 0 && slot < 50); },
+    setLockMask(lockMaskBigInt, storeMaskBigInt = 0n) { if (ready && wasmExports.ffr_inv_set_lock_mask) wasmExports.ffr_inv_set_lock_mask(BigInt(lockMaskBigInt), BigInt(storeMaskBigInt)); },
+    isSlotLocked(slot) { return ready && wasmExports.ffr_inv_is_slot_locked ? wasmExports.ffr_inv_is_slot_locked(slot | 0) !== 0 : false; },
+    firstFreeSlot(occupiedMaskBigInt) { return ready && wasmExports.ffr_inv_first_free_slot ? wasmExports.ffr_inv_first_free_slot(BigInt(occupiedMaskBigInt)) | 0 : -1; },
+  },
+  zones: {
+    reset() { if (ready && wasmExports.ffr_zone_reset) wasmExports.ffr_zone_reset(); },
+    put(zoneId, minX, minZ, maxX, maxZ, minLv, maxLv, flags = 0) {
+      return ready && wasmExports.ffr_zone_put ? wasmExports.ffr_zone_put(zoneId | 0, +minX, +minZ, +maxX, +maxZ, minLv | 0, maxLv | 0, flags >>> 0) !== 0 : false;
+    },
+    resolve(x, z) {
+      if (!ready || !wasmExports.ffr_zone_resolve) return null;
+      wasmExports.ffr_scratch_reset();
+      const op = wasmExports.ffr_scratch_alloc(16, 16);
+      if (!wasmExports.ffr_zone_resolve(+x, +z, op)) return null;
+      syncHeapViews();
+      const i = op >> 2;
+      return { zoneId: heapI32[i], minLv: heapI32[i + 1], maxLv: heapI32[i + 2], flags: heapI32[i + 3] >>> 0 };
+    },
+  },
+  transport: {
+    reset() { if (ready && wasmExports.ffr_transport_reset) wasmExports.ffr_transport_reset(); },
+    put(routeId, kind, srcLoc, dstLoc, cost, reqLv, flags = 0) {
+      return ready && wasmExports.ffr_transport_put ? wasmExports.ffr_transport_put(routeId | 0, kind | 0, srcLoc | 0, dstLoc | 0, cost | 0, reqLv | 0, flags >>> 0) !== 0 : false;
+    },
+    canUse(routeId, playerLv, playerTaros, unlockedMask = 0n) {
+      return ready && wasmExports.ffr_transport_can_use ? wasmExports.ffr_transport_can_use(routeId | 0, playerLv | 0, playerTaros | 0, BigInt(unlockedMask)) | 0 : -1;
+    },
+  },
+  cutscene: {
+    reset() { if (ready && wasmExports.ffr_cutscene_reset) wasmExports.ffr_cutscene_reset(); },
+    begin(sceneId, durationSec) { if (ready && wasmExports.ffr_cutscene_begin) wasmExports.ffr_cutscene_begin(sceneId | 0, +durationSec); },
+    step(dt) { return ready && wasmExports.ffr_cutscene_step ? wasmExports.ffr_cutscene_step(+dt) | 0 : -1; },
+  },
+};
+
 if (typeof window !== 'undefined') {
   window.FFWasm = {
     init: initWasmEngine,
@@ -2364,6 +3195,19 @@ if (typeof window !== 'undefined') {
       bagRemaining: stallBagRemainingWasm,
       counts: stallCountsWasm,
     },
+    modules: wasmDataModules,
+    submitGpuStoreSign,
+    submitGpuBubble,
+    submitGpuTargetReticle,
+    submitGpuScreenReticle,
+    isGpuWorldArtReady,
+    getWorldHudStats,
+    setGpuWorldHud,
+    isGpuWorldHudEnabled,
+    recordCompressedTextureUpload,
+    recordUncompressedTextureUpload,
+    setS3tcCompressionEnabled,
+    getVramCompressionStats,
     setGpuCombatUi(on) {
       gpuCombatUiEnabled = !!on;
       try { localStorage.setItem('ffr_gpu_combat_ui', gpuCombatUiEnabled ? '1' : '0'); } catch {}

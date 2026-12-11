@@ -92,6 +92,10 @@ import {
   stallFirstFreeShelfWasm,
   stallBagRemainingWasm,
   stallCountsWasm,
+  wasmDataModules,
+  submitGpuStoreSign,
+  submitGpuBubble,
+  submitGpuTargetReticle,
   combatRecoilStepWasm,
   combatKnockdownStepWasm,
   combatLerpNpcsWasm,
@@ -780,4 +784,80 @@ test('December Player Store WASM state machine (stall-state) parity', () => {
   assert.equal(stallRemoveRowWasm(0), true);
   assert.equal(stallFirstFreeShelfWasm(), 0);
   assert.deepEqual(stallCountsWasm(), { rows: 1, sold: 1 });
+});
+
+test('All 15 December C++20 WASM game-logic modules (ffr_data_modules.cpp) pass end-to-end', () => {
+  const sum = wasmDataModules.summary();
+  assert.equal(sum.count, 15, 'All 15 December WASM logic modules must be active');
+  assert.equal(sum.mask, 0x7FFF);
+
+  // 1. avatar-recipe / itemfit
+  wasmDataModules.itemFit.reset();
+  assert.equal(wasmDataModules.itemFit.put(0, 730, 1, [0.02, -0.01, 0.04], [0, 0, 0], 1.05, 0.085, 0, 3), true);
+  const fit = wasmDataModules.itemFit.get(0, 730, 1);
+  assert.ok(fit && Math.abs(fit.scale - 1.05) < 1e-4 && Math.abs(fit.cuffRad - 0.085) < 1e-4 && fit.flags === 3);
+  assert.equal(wasmDataModules.itemFit.count(), 1);
+
+  // 2. item-data, 3. npc-data, 4. nano-data
+  wasmDataModules.itemCatalog.reset();
+  assert.equal(wasmDataModules.itemCatalog.put(0, 730, 36, 5, 1, 0, 5000, 180, 140, 0, 1), true);
+  const it = wasmDataModules.itemCatalog.get(0, 730);
+  assert.ok(it && it.reqLv === 36 && it.rarity === 5 && it.pointDmg === 180);
+
+  wasmDataModules.npcCatalog.reset();
+  assert.equal(wasmDataModules.npcCatalog.put(11, 20, 4200, 900, 320, 560, 2, 1), true);
+  const npc = wasmDataModules.npcCatalog.get(11);
+  assert.ok(npc && npc.level === 20 && npc.maxHp === 4200);
+
+  wasmDataModules.nanoCatalog.reset();
+  assert.equal(wasmDataModules.nanoCatalog.put(42, 0, [1011, 1012, 1013], [45, 72, 18], 1), true);
+  const nano = wasmDataModules.nanoCatalog.get(42);
+  assert.ok(nano && nano.tunes[0] === 1011 && nano.skills[2] === 18);
+
+  // 5. enchant & 6. dismantle
+  const enc = wasmDataModules.enchant.eval(7, 36, 4, true, true);
+  assert.ok(enc && enc.nextStage === 8 && enc.successPct === 55 && enc.breakRiskPct === 0 && enc.ratingMult > 1.8);
+  const dis = wasmDataModules.dismantle.eval(0, 36, 4, 8);
+  assert.ok(dis && dis.eligible === true && dis.minShards >= 10 && dis.bonusTaro > 0);
+  assert.equal(wasmDataModules.dismantle.eval(7, 1, 1, 0).eligible, false);
+
+  // 7. collection & 8. monstercard-data
+  wasmDataModules.collection.reset();
+  wasmDataModules.collection.addSet(1, 3, 4, 3, 5, 60);
+  wasmDataModules.collection.setProgress(1, 3);
+  assert.deepEqual(wasmDataModules.collection.totals(), { completedSets: 1, point: 4, group: 3, defense: 5, hp: 60 });
+
+  wasmDataModules.cards.reset();
+  wasmDataModules.cards.put(1, 50, 50, true, 2, 1, 3, 25);
+  wasmDataModules.cards.put(2, 50, 12, false, 2, 1, 3, 25);
+  assert.deepEqual(wasmDataModules.cards.totals(), { total: 2, unlocked: 1, point: 2, group: 1, defense: 3, hp: 25 });
+
+  // 9. inventory (60-slot bag capacity + lock/store masks)
+  wasmDataModules.inventory.reset(10);
+  assert.equal(wasmDataModules.inventory.isBagSlotOpen(59), true);
+  assert.equal(wasmDataModules.inventory.isBagSlotOpen(60), false);
+  wasmDataModules.inventory.setLockMask(1n << 2n, 1n << 5n);
+  assert.equal(wasmDataModules.inventory.isSlotLocked(2), true);
+  assert.equal(wasmDataModules.inventory.isSlotLocked(5), true);
+  assert.equal(wasmDataModules.inventory.isSlotLocked(6), false);
+  assert.equal(wasmDataModules.inventory.firstFreeSlot(0b1011n), 2);
+
+  // 10. worldname & zonelevels, 11. transport-data & warp-data, 12. cutscene-data
+  wasmDataModules.zones.reset();
+  wasmDataModules.zones.put(10, 3000, 2600, 3400, 3000, 1, 8, 1);
+  wasmDataModules.zones.put(11, 3120, 2700, 3220, 2820, 4, 6, 3);
+  const z = wasmDataModules.zones.resolve(3171, 2759);
+  assert.ok(z && z.zoneId === 11 && z.minLv === 4 && z.maxLv === 6, 'Must pick tightest enclosing sub-zone');
+
+  wasmDataModules.transport.reset();
+  wasmDataModules.transport.put(7, 1, 1, 4, 500, 8, 1);
+  assert.equal(wasmDataModules.transport.canUse(7, 10, 1000, 0n), -2, 'Destination locked');
+  assert.equal(wasmDataModules.transport.canUse(7, 4, 1000, 1n << 4n), -3, 'Level too low');
+  assert.equal(wasmDataModules.transport.canUse(7, 10, 200, 1n << 4n), -4, 'Not enough Taros');
+  assert.equal(wasmDataModules.transport.canUse(7, 10, 1000, 1n << 4n), 1, 'Route eligible');
+
+  wasmDataModules.cutscene.reset();
+  wasmDataModules.cutscene.begin(99, 2.0);
+  assert.equal(wasmDataModules.cutscene.step(0.5), 250);
+  assert.equal(wasmDataModules.cutscene.step(2.0), -1);
 });

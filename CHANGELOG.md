@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.6.1] - Timed Events & December Modal Viewport Auto-Fit Fix
+
+### Fixed
+- **Timed Events & Points Exchange Viewport Fit (`game/runtime/december-activities.css`, `game/runtime/december-activities.js`):**
+  - Removed the `max-height: 88vh` frame clamp that caused the inner Timed Events schedule section (`19:00` / `22:00` rows and bottom legend) to break past the bottom cyan window border and clip off-screen on `1280x740` and smaller viewports.
+  - Tightened vertical spacing across Timed Events and Points Exchange so both fit cleanly at `1.00x` scale down to `1024x620` (`600px` and `569px` tall).
+  - Centered `#dec-panel[open]` cleanly on the viewport and added proportional `fitPanelToViewport()` scaling on open, tab switch, and window resize across Timed Events, Points Exchange, Achievements, My Titles, and DexLabs Leaderboard.
+
 ## [v1.6.0] - 15-Module C++20/WASM Core, Direct S3TC VRAM Compression, Authentic GPU World HUD & Native FFRGui Polish
 
 ### Added

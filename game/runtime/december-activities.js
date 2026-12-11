@@ -1337,13 +1337,24 @@ function renderPointsExchange(spendablePoints, nowDate) {
   body.append(foot);
 }
 
+function fitPanelToViewport() {
+  if (!panel || !panel.open) return;
+  const natW = panel.offsetWidth;
+  const natH = panel.offsetHeight;
+  if (!natW || !natH) return;
+  const maxW = Math.max(300, window.innerWidth - 20);
+  const maxH = Math.max(300, window.innerHeight - 20);
+  const scale = Math.min(1, maxW / natW, maxH / natH);
+  panel.style.setProperty('--dec-panel-scale', scale < 0.998 ? scale.toFixed(4) : '1');
+}
+
 function render() {
   if (!launcher) return;
   const selected = state?.[14] || 0;
   if (titleBadge) titleBadge.textContent = titleOf(selected);
   if (!panel.open) return;
   const next = tab === 'Leaderboard' ? 'ranking' : tab === 'Achievements' ? 'book' : tab === 'My Titles' ? 'titles' : 'events';
-  if (next === 'ranking' && panel.dataset.view === next && body.children.length) return;
+  if (next === 'ranking' && panel.dataset.view === next && body.children.length) { fitPanelToViewport(); return; }
   const savedScroll = panel.dataset.view === next ? body.querySelector('.dec-book-grid')?.scrollTop : 0;
   if (panel.dataset.view === 'ranking') clearRanking();
   hideTooltip();
@@ -1359,7 +1370,7 @@ function render() {
   body.replaceChildren();
   timer = null;
   utcClockEl = null;
-  if (!state) { body.append(element('p', 'Waiting for local shard...')); return; }
+  if (!state) { body.append(element('p', 'Waiting for local shard...')); fitPanelToViewport(); return; }
 
   const completedPoints = state[13] | 0;
   const pName = activeWorld?.character?.name || activeWorld?.session?.playerName || 'Hero';
@@ -1368,7 +1379,7 @@ function render() {
     prewarmShopArt();
     renderTimedEvents(completedPoints);
   } else if (next === 'book') {
-    if (inspectId && !inspectMedals) { body.append(element('p', 'Loading medals...')); return; }
+    if (inspectId && !inspectMedals) { body.append(element('p', 'Loading medals...')); fitPanelToViewport(); return; }
     drawMedals(body, () => openDecemberView('My Titles'), render, inspectId ? inspectMedals : null, selected, request, pName);
     if (savedScroll) body.querySelector('.dec-book-grid').scrollTop = savedScroll;
   } else if (next === 'titles') {
@@ -1377,6 +1388,8 @@ function render() {
   } else {
     drawRanking(body, () => panel.close(), activeWorld);
   }
+  fitPanelToViewport();
+  requestAnimationFrame(fitPanelToViewport);
 }
 
 export function renderInlineInspectMedals(container, targetPlayerId, targetName = 'Hero') {
@@ -1465,7 +1478,8 @@ function init() {
 
   body = element('section');
   panel.append(header, body);
-  panel.addEventListener('close', () => { clearRanking(); hideTooltip(); closeExchangeItemPopup(); panel.dataset.view = ''; });
+  panel.addEventListener('close', () => { clearRanking(); hideTooltip(); closeExchangeItemPopup(); panel.dataset.view = ''; panel.style.removeProperty('--dec-panel-scale'); });
+  window.addEventListener('resize', fitPanelToViewport);
   for (const ev of ['keydown', 'keyup', 'pointerdown', 'pointerup', 'wheel']) {
     panel.addEventListener(ev, e => e.stopPropagation());
   }

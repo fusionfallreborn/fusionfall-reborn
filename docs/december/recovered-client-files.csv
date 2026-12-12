@@ -5959,3 +5959,110 @@ December-otherbuilds-wrapped-resources.zip,wrapped-native-store/fec2f0aaeb060263
 December-otherbuilds-wrapped-resources.zip,wrapped-native-store/ff3309b6dd9db151212a7955c83b617f69829304e08815b791f9ef166a678b01/134b8fc396ea28f6.ffp,Original wrapped native resource file,73508,3f10325f
 December-otherbuilds-wrapped-resources.zip,wrapped-native-store/ff81af12fc466d6ad350e12e879a267a4e84986dc88bfb0905d8fa4c17a44d77/0075-asset.ffp,Original wrapped native resource file,72423,3f23720d
 December-otherbuilds-wrapped-resources.zip,wrapped-native-store/ff9fe510f2a500852576d0c5e7bc562f12c756cad05712ec43ec42f757c51952/5d8eb0a13df84ef0.ffp,Original wrapped native resource file,19280,321aab81
+December-bleak-spirit-recovered-assets.zip,FILE_MANIFEST.json,"Reference, index or documentation: FILE_MANIFEST",20312,c208e166
+December-bleak-spirit-recovered-assets.zip,README.md,"Reference, index or documentation: README",3445,8142fb76
+December-bleak-spirit-recovered-assets.zip,SHA256SUMS.txt,"Reference, index or documentation: SHA256SUMS",13103,fd59354a
+December-bleak-spirit-recovered-assets.zip,companion-textures/README.md,Texture metadata or index: README.md,4078,319d718a
+December-bleak-spirit-recovered-assets.zip,companion-textures/TEXTURE_INDEX.csv,Texture metadata or index: TEXTURE_INDEX.csv,4222,b7c8583e
+December-bleak-spirit-recovered-assets.zip,companion-textures/TEXTURE_INDEX.json,Texture metadata or index: TEXTURE_INDEX.json,15075,ee7a563e
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_5a762b04d26813fd6d23/9_ToonRamp9.Texture2D.bin,Raw serialized Unity Texture2D object bytes: 9_ToonRamp9.Texture2D.bin,2376,505bc07f
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_5a762b04d26813fd6d23/9_ToonRamp9.dds,Lossless reconstructed DDS texture with captured mips: 9_ToonRamp9.dds,2429,4859130a
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_5a762b04d26813fd6d23/9_ToonRamp9.image-data.bin,Raw captured texture pixel/DXT1 payload bytes: 9_ToonRamp9.image-data.bin,2301,8af41af1
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_5a762b04d26813fd6d23/9_ToonRamp9.json,Texture metadata or index: 9_ToonRamp9.json,2808,27ef7674
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_5a762b04d26813fd6d23/9_ToonRamp9.png,Decoded PNG texture (top mip): 9_ToonRamp9.png,102,1df1a813
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_638e0f78dd496d14a839/1000004_FFRAvatar_Texture_f_face_007_a.Texture2D.bin,Raw serialized Unity Texture2D object bytes: 1000004_FFRAvatar_Texture_f_face_007_a.Texture2D.bin,262232,ed8d2d02
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_638e0f78dd496d14a839/1000004_FFRAvatar_Texture_f_face_007_a.dds,Lossless reconstructed DDS texture with captured mips: 1000004_FFRAvatar_Texture_f_face_007_a.dds,262272,a11c33be
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_638e0f78dd496d14a839/1000004_FFRAvatar_Texture_f_face_007_a.image-data.bin,Raw captured texture pixel/DXT1 payload bytes: 1000004_FFRAvatar_Texture_f_face_007_a.image-data.bin,262144,a1bc89a6
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_638e0f78dd496d14a839/1000004_FFRAvatar_Texture_f_face_007_a.json,Texture metadata or index: 1000004_FFRAvatar_Texture_f_face_007_a.json,2141,abc0c0a0
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_638e0f78dd496d14a839/1000004_FFRAvatar_Texture_f_face_007_a.png,Decoded PNG texture (top mip): 1000004_FFRAvatar_Texture_f_face_007_a.png,8160,4851713a
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_638e0f78dd496d14a839/1000005_FFRAvatar_Texture_f_face_007_b.Texture2D.bin,Raw serialized Unity Texture2D object bytes: 1000005_FFRAvatar_Texture_f_face_007_b.Texture2D.bin,262232,af4bb800
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_638e0f78dd496d14a839/1000005_FFRAvatar_Texture_f_face_007_b.dds,Lossless reconstructed DDS texture with captured mips: 1000005_FFRAvatar_Texture_f_face_007_b.dds,262272,3626fb6c
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_638e0f78dd496d14a839/1000005_FFRAvatar_Texture_f_face_007_b.image-data.bin,Raw captured texture pixel/DXT1 payload bytes: 1000005_FFRAvatar_Texture_f_face_007_b.image-data.bin,262144,36864174
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_638e0f78dd496d14a839/1000005_FFRAvatar_Texture_f_face_007_b.json,Texture metadata or index: 1000005_FFRAvatar_Texture_f_face_007_b.json,2141,60a286d0
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_638e0f78dd496d14a839/1000005_FFRAvatar_Texture_f_face_007_b.png,Decoded PNG texture (top mip): 1000005_FFRAvatar_Texture_f_face_007_b.png,3109,6e6503c9
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/100_f_skin.Texture2D.bin,Raw serialized Unity Texture2D object bytes: 100_f_skin.Texture2D.bin,8260,c5441239
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/100_f_skin.dds,Lossless reconstructed DDS texture with captured mips: 100_f_skin.dds,8320,8721184a
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/100_f_skin.image-data.bin,Raw captured texture pixel/DXT1 payload bytes: 100_f_skin.image-data.bin,8192,ea4dd646
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/100_f_skin.json,Texture metadata or index: 100_f_skin.json,1971,96e17533
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/100_f_skin.png,Decoded PNG texture (top mip): 100_f_skin.png,4079,dcb621e2
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/1608_f_shoes_shyabangset.Texture2D.bin,Raw serialized Unity Texture2D object bytes: 1608_f_shoes_shyabangset.Texture2D.bin,32848,521da257
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/1608_f_shoes_shyabangset.dds,Lossless reconstructed DDS texture with captured mips: 1608_f_shoes_shyabangset.dds,32896,3a777d46
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/1608_f_shoes_shyabangset.image-data.bin,Raw captured texture pixel/DXT1 payload bytes: 1608_f_shoes_shyabangset.image-data.bin,32768,3ff4e2b2
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/1608_f_shoes_shyabangset.json,Texture metadata or index: 1608_f_shoes_shyabangset.json,2090,d856017c
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/1608_f_shoes_shyabangset.png,Decoded PNG texture (top mip): 1608_f_shoes_shyabangset.png,28732,1246df6c
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/763_m_pants_unisexpants.Texture2D.bin,Raw serialized Unity Texture2D object bytes: 763_m_pants_unisexpants.Texture2D.bin,32848,7f6df965
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/763_m_pants_unisexpants.dds,Lossless reconstructed DDS texture with captured mips: 763_m_pants_unisexpants.dds,32896,b23dc595
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/763_m_pants_unisexpants.image-data.bin,Raw captured texture pixel/DXT1 payload bytes: 763_m_pants_unisexpants.image-data.bin,32768,b7be5a61
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/763_m_pants_unisexpants.json,Texture metadata or index: 763_m_pants_unisexpants.json,2082,86fdbeb0
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/763_m_pants_unisexpants.png,Decoded PNG texture (top mip): 763_m_pants_unisexpants.png,36302,b3f0166c
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/793_f_shoes_shyabangset_a.Texture2D.bin,Raw serialized Unity Texture2D object bytes: 793_f_shoes_shyabangset_a.Texture2D.bin,32852,365e3ef7
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/793_f_shoes_shyabangset_a.dds,Lossless reconstructed DDS texture with captured mips: 793_f_shoes_shyabangset_a.dds,32896,2af55b17
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/793_f_shoes_shyabangset_a.image-data.bin,Raw captured texture pixel/DXT1 payload bytes: 793_f_shoes_shyabangset_a.image-data.bin,32768,2f76c4e3
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/793_f_shoes_shyabangset_a.json,Texture metadata or index: 793_f_shoes_shyabangset_a.json,2099,b2da69a5
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_874513f3927c5fb116c9/793_f_shoes_shyabangset_a.png,Decoded PNG texture (top mip): 793_f_shoes_shyabangset_a.png,26348,c6bb1bff
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_fa35521b1b1764b04de5/1000385_shirt_bleakspirit.Texture2D.bin,Raw serialized Unity Texture2D object bytes: 1000385_shirt_bleakspirit.Texture2D.bin,11016,2f5f0cc0
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_fa35521b1b1764b04de5/1000385_shirt_bleakspirit.dds,Lossless reconstructed DDS texture with captured mips: 1000385_shirt_bleakspirit.dds,11064,fc3a584e
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_fa35521b1b1764b04de5/1000385_shirt_bleakspirit.image-data.bin,Raw captured texture pixel/DXT1 payload bytes: 1000385_shirt_bleakspirit.image-data.bin,10936,4a6d5d92
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_fa35521b1b1764b04de5/1000385_shirt_bleakspirit.json,Texture metadata or index: 1000385_shirt_bleakspirit.json,2863,d88826e3
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_fa35521b1b1764b04de5/1000385_shirt_bleakspirit.png,Decoded PNG texture (top mip): 1000385_shirt_bleakspirit.png,5220,c8ed1572
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_fa35521b1b1764b04de5/1000386_pants_bleakspirit.Texture2D.bin,Raw serialized Unity Texture2D object bytes: 1000386_pants_bleakspirit.Texture2D.bin,11016,2fad1804
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_fa35521b1b1764b04de5/1000386_pants_bleakspirit.dds,Lossless reconstructed DDS texture with captured mips: 1000386_pants_bleakspirit.dds,11064,1aa89cd2
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_fa35521b1b1764b04de5/1000386_pants_bleakspirit.image-data.bin,Raw captured texture pixel/DXT1 payload bytes: 1000386_pants_bleakspirit.image-data.bin,10936,acff990e
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_fa35521b1b1764b04de5/1000386_pants_bleakspirit.json,Texture metadata or index: 1000386_pants_bleakspirit.json,2863,2532f30c
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_fa35521b1b1764b04de5/1000386_pants_bleakspirit.png,Decoded PNG texture (top mip): 1000386_pants_bleakspirit.png,6639,a28a7b3d
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_fa35521b1b1764b04de5/1603_ToonRamp9.Texture2D.bin,Raw serialized Unity Texture2D object bytes: 1603_ToonRamp9.Texture2D.bin,840,ae7d0312
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_fa35521b1b1764b04de5/1603_ToonRamp9.dds,Lossless reconstructed DDS texture with captured mips: 1603_ToonRamp9.dds,893,0994aa6c
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_fa35521b1b1764b04de5/1603_ToonRamp9.image-data.bin,Raw captured texture pixel/DXT1 payload bytes: 1603_ToonRamp9.image-data.bin,765,49d961ed
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_fa35521b1b1764b04de5/1603_ToonRamp9.json,Texture metadata or index: 1603_ToonRamp9.json,2705,5add1e1a
+December-bleak-spirit-recovered-assets.zip,companion-textures/package_fa35521b1b1764b04de5/1603_ToonRamp9.png,Decoded PNG texture (top mip): 1603_ToonRamp9.png,88,9cfc0f8f
+December-bleak-spirit-recovered-assets.zip,container-inventory/README.md,Decoded container inventory or audit report: README.md,5751,01ea5027
+December-bleak-spirit-recovered-assets.zip,container-inventory/all_unity_objects.csv,Decoded container inventory or audit report: all_unity_objects.csv,404186,eed5bb2f
+December-bleak-spirit-recovered-assets.zip,container-inventory/all_unity_objects.json,Decoded container inventory or audit report: all_unity_objects.json,1050935,d1105e9b
+December-bleak-spirit-recovered-assets.zip,container-inventory/animation_inventory.csv,Decoded container inventory or audit report: animation_inventory.csv,1534,68b5daa1
+December-bleak-spirit-recovered-assets.zip,container-inventory/asset_summary.json,Decoded container inventory or audit report: asset_summary.json,4721,9d8dcae9
+December-bleak-spirit-recovered-assets.zip,container-inventory/audit_portability.py,Offline container inventory/audit script: audit_portability.py,4736,d7f5a3fd
+December-bleak-spirit-recovered-assets.zip,container-inventory/build_inventory.py,Offline container inventory/audit script: build_inventory.py,8298,d7d5cae4
+December-bleak-spirit-recovered-assets.zip,container-inventory/inventory_files_sha256.json,Decoded container inventory or audit report: inventory_files_sha256.json,1759,b332c25b
+December-bleak-spirit-recovered-assets.zip,container-inventory/logical_container_entries.csv,Decoded container inventory or audit report: logical_container_entries.csv,11464,822d5416
+December-bleak-spirit-recovered-assets.zip,container-inventory/logical_container_entries.json,Decoded container inventory or audit report: logical_container_entries.json,48185,79866969
+December-bleak-spirit-recovered-assets.zip,container-inventory/mesh_inventory.csv,Decoded container inventory or audit report: mesh_inventory.csv,29310,ec2d861c
+December-bleak-spirit-recovered-assets.zip,container-inventory/model_roots.json,Decoded container inventory or audit report: model_roots.json,146551,831d7575
+December-bleak-spirit-recovered-assets.zip,container-inventory/portability_audit.json,Decoded container inventory or audit report: portability_audit.json,3923,0889cb3c
+December-bleak-spirit-recovered-assets.zip,decoded-assets/5a762b04d26813fd6d23.assets,Decoded Unity v6 serialized container: 5a762b04d26813fd6d23.assets,955810,e3392652
+December-bleak-spirit-recovered-assets.zip,decoded-assets/638e0f78dd496d14a839.assets,Decoded Unity v6 serialized container: 638e0f78dd496d14a839.assets,1053544,88b8687a
+December-bleak-spirit-recovered-assets.zip,decoded-assets/874513f3927c5fb116c9.assets,Decoded Unity v6 serialized container: 874513f3927c5fb116c9.assets,109337,228f3b49
+December-bleak-spirit-recovered-assets.zip,decoded-assets/fa35521b1b1764b04de5.assets,Decoded Unity v6 serialized container: fa35521b1b1764b04de5.assets,387611,fea4da13
+December-bleak-spirit-recovered-assets.zip,models/female/bleak_spirit_jacket_female.glb,Exported 3D model (glTF 2.0 binary): bleak_spirit_jacket_female,83856,1adc908b
+December-bleak-spirit-recovered-assets.zip,models/female/bleak_spirit_jacket_female.mtl,Exported 3D model material library: bleak_spirit_jacket_female,224,594c8874
+December-bleak-spirit-recovered-assets.zip,models/female/bleak_spirit_jacket_female.obj,Exported 3D model (Wavefront OBJ): bleak_spirit_jacket_female,281987,7d8e74c3
+December-bleak-spirit-recovered-assets.zip,models/female/bleak_spirit_jacket_female.preview.png,Software-rendered model preview image: bleak_spirit_jacket_female.preview.png,153968,2ed6f2b8
+December-bleak-spirit-recovered-assets.zip,models/female/bleak_spirit_jacket_female_manifest.json,Model export manifest & metadata: bleak_spirit_jacket_female_manifest,1370,9ccc62fc
+December-bleak-spirit-recovered-assets.zip,models/female/bleak_spirit_jacket_female_source_skinning.json,"Preserved source bone weights, bind matrices & rig hierarchy: bleak_spirit_jacket_female_source_skinning",800425,a29427bf
+December-bleak-spirit-recovered-assets.zip,models/female/f_skin.png,Model texture (PNG): f_skin.png,4079,dcb621e2
+December-bleak-spirit-recovered-assets.zip,models/female/shirt_bleakspirit.png,Model texture (PNG): shirt_bleakspirit.png,5220,c8ed1572
+December-bleak-spirit-recovered-assets.zip,models/male/bleak_spirit_jacket_male.glb,Exported 3D model (glTF 2.0 binary): bleak_spirit_jacket_male,79612,68996841
+December-bleak-spirit-recovered-assets.zip,models/male/bleak_spirit_jacket_male.mtl,Exported 3D model material library: bleak_spirit_jacket_male,206,d73c5e00
+December-bleak-spirit-recovered-assets.zip,models/male/bleak_spirit_jacket_male.obj,Exported 3D model (Wavefront OBJ): bleak_spirit_jacket_male,280870,02c02456
+December-bleak-spirit-recovered-assets.zip,models/male/bleak_spirit_jacket_male.preview.png,Software-rendered model preview image: bleak_spirit_jacket_male.preview.png,163756,8251d264
+December-bleak-spirit-recovered-assets.zip,models/male/bleak_spirit_jacket_male_manifest.json,Model export manifest & metadata: bleak_spirit_jacket_male_manifest,1332,dfdb94bb
+December-bleak-spirit-recovered-assets.zip,models/male/bleak_spirit_jacket_male_source_skinning.json,"Preserved source bone weights, bind matrices & rig hierarchy: bleak_spirit_jacket_male_source_skinning",798406,b762a75e
+December-bleak-spirit-recovered-assets.zip,models/male/shirt_bleakspirit.png,Model texture (PNG): shirt_bleakspirit.png,5220,c8ed1572
+December-bleak-spirit-recovered-assets.zip,textures/f_skin.dds,Lossless reconstructed DDS texture with captured mips: f_skin.dds,8320,8721184a
+December-bleak-spirit-recovered-assets.zip,textures/f_skin.png,Decoded PNG texture (top mip): f_skin.png,4079,dcb621e2
+December-bleak-spirit-recovered-assets.zip,textures/shirt_bleakspirit.dds,Lossless reconstructed DDS texture with captured mips: shirt_bleakspirit.dds,11064,fc3a584e
+December-bleak-spirit-recovered-assets.zip,textures/shirt_bleakspirit.png,Decoded PNG texture (top mip): shirt_bleakspirit.png,5220,c8ed1572
+December-bleak-spirit-recovered-assets.zip,textures/source/f_skin.Texture2D.bin,Raw serialized Unity Texture2D object bytes: f_skin.Texture2D.bin,8260,c5441239
+December-bleak-spirit-recovered-assets.zip,textures/source/f_skin.Texture2D.json,Texture metadata or index: f_skin.Texture2D.json,653,1476ec40
+December-bleak-spirit-recovered-assets.zip,textures/source/shirt_bleakspirit.Texture2D.bin,Raw serialized Unity Texture2D object bytes: shirt_bleakspirit.Texture2D.bin,11016,2f5f0cc0
+December-bleak-spirit-recovered-assets.zip,textures/source/shirt_bleakspirit.Texture2D.json,Texture metadata or index: shirt_bleakspirit.Texture2D.json,670,f27bed6c
+December-bleak-spirit-recovered-assets.zip,tools/README.md,Offline tool documentation or manifest: README.md,805,3f1b79af
+December-bleak-spirit-recovered-assets.zip,tools/TOOLS_VALIDATION.json,Offline tool documentation or manifest: TOOLS_VALIDATION.json,4502,ae0d815c
+December-bleak-spirit-recovered-assets.zip,tools/export_all_textures.py,Portable offline inspection/rebuild script: export_all_textures.py,10563,c169ca8c
+December-bleak-spirit-recovered-assets.zip,tools/export_jackets.py,Portable offline inspection/rebuild script: export_jackets.py,9766,48a06729
+December-bleak-spirit-recovered-assets.zip,tools/extract_textures.py,Portable offline inspection/rebuild script: extract_textures.py,3754,d7d2277e
+December-bleak-spirit-recovered-assets.zip,tools/handoff_assets.py,Portable offline inspection/rebuild script: handoff_assets.py,2408,55fb96ce
+December-bleak-spirit-recovered-assets.zip,tools/inspect_assets.py,Portable offline inspection/rebuild script: inspect_assets.py,4024,cc613b75
+December-bleak-spirit-recovered-assets.zip,tools/rebuild_from_decoded.py,Portable offline inspection/rebuild script: rebuild_from_decoded.py,5775,10e836bb
+December-bleak-spirit-recovered-assets.zip,tools/requirements.txt,Offline tool documentation or manifest: requirements.txt,113,2008819e
+December-bleak-spirit-recovered-assets.zip,tools/unity_legacy.py,Portable offline inspection/rebuild script: unity_legacy.py,3865,2bc231bb
+December-bleak-spirit-recovered-assets.zip,tools/verify_glb.py,Portable offline inspection/rebuild script: verify_glb.py,4538,77fdbe7e

@@ -1,4 +1,4 @@
-# Licensing & Asset Separation
+# License
 
 ## Server, Gateway, Scripts, Runtime Helpers & Tools (MIT License)
 
@@ -29,12 +29,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Vendored Third-Party Libraries (`server/vendor/`)
+## Vendored Open-Source Libraries (`server/vendor/`)
 
 - **SQLite** (`vendor/sqlite/`): Public domain.
 - **bcrypt / crypt_blowfish** (`vendor/bcrypt/`): Public domain / open-source license per original headers.
 - **nlohmann/json**, **INIReader**, **mingw-std-threads**: Retain their respective MIT / BSD licenses inside `server/vendor/`.
-
-## Original Game Client & Assets (`game/bundles/`, `game/engine/`, `game/client/`, `game/play/reborn-client.js`)
-
-Third-party FusionFall game art, 3D models, textures, audio, fonts, table data, and third-party client components belong to their respective copyright holders (Cartoon Network / Warner Bros. Discovery, Grigon Entertainment, and original FusionFall Reborn contributors) and are **not** covered by the MIT License above. They are included here strictly for non-commercial archival, preservation, and self-hosted private-server use.

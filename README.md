@@ -205,7 +205,6 @@ python -B tools/rebuild-client-bundle.py --verify
 
 ---
 
-## Licensing & Attribution
+## License
 
 - **Open-Source Code (MIT):** The C++17 OpenFusion server fork (`server/src/`), Electron launcher & Node gateway (`launcher/`), Python loopback gateway (`gateway/`), build/launch scripts (`scripts/`), runtime helper modules (`game/runtime/`), project-owned December client code, and verification tools (`tools/`) are licensed under the **MIT License**. See [LICENSE.md](LICENSE.md).
-- **Original Game Assets:** Original *Cartoon Network Universe: FusionFall* art, 3D models, textures, audio, fonts, and table data belong to their respective copyright holders (Cartoon Network / Warner Bros. Discovery, Grigon Entertainment, and original FusionFall Reborn contributors) and are **not** covered by the MIT License. Provided strictly for non-commercial archival, preservation, and private local singleplayer play.

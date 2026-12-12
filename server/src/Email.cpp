@@ -417,6 +417,7 @@ static void emailSend(CNSocket* sock, CNPacketData* data) {
 
     sock->sendPacket(&resp, P_FE2CL_REP_PC_SEND_EMAIL_SUCC, sizeof(resp));
     RebornFeatures::notifyItemDyes(sock, plr);
+    RebornFeatures::onEmailSent(sock);
 
     std::string logEmail = "[Email] " + PlayerManager::getPlayerName(plr, true) + " (to " + PlayerManager::getPlayerName(&otherPlr, true) + "): <" + email.SubjectLine + ">\n" + email.MsgBody;
     std::cout << logEmail << std::endl;

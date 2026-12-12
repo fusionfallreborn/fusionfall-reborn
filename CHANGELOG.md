@@ -1,5 +1,26 @@
 # Changelog
 
+## [v1.7.1] - December Medal Book Placement, 66 Live Metrics & Overlay Alignment Fixes
+
+### Added
+- **66 Live Server-Side Achievement Metrics (`server/src/RebornFeatures.cpp`, `server/src/Items.hpp`, `server/src/TableData.cpp`, `server/tdata/december-medals.json`):**
+  - Added a persisted `DecemberCounters` SQLite table and real-time hooks across combat, movement, transport, vehicles, racing, Player Stores, trading, vendors, crafting, dyeing, crates, email, chat, emotes, buddies, groups, and 7 weapon mastery classes (Sword, Gauntlet, Hammer, Pistol, Rifle, Rocket/Shattergun, Thrown).
+  - Evaluates all 66 metrics safely on unlock, 60-second online checkpoints, and disconnect without blocking gameplay.
+
+### Changed
+- **Full 247-Medal December Book Alignment (`game/runtime/december-medals.js`, `server/tdata/december-medals.json`):**
+  - Realigned all 247 medals across all 14 categories (`COMBAT`, `EXPLORATION`, `STORY`, `MISSIONS`, `NANOS & LEVELS`, `GEAR`, `FASHION & STYLE`, `RACES`, `VEHICLES`, `ECONOMY`, `SOCIAL`, `EVENTS & TIME`, `WEAPON MASTERY`, `SECRETS`) to match real December Medal Book order and icon families.
+  - Corrected Medal Point scoring to exact December values (`Bronze = 10`, `Silver = 25`, `Gold = 50`, `Special/Hidden = 25`).
+  - Replaced all remaining generic fallback labels with 247 unique, accurate medal titles and goals.
+  - Restored `Hovercar Driver I-III` (`1081-1083`) into `VEHICLES` in place of unused boomerang sprites (`971-973`) and mapped `+1% / +2% / +3% Vehicle Speed` directly onto `1081-1083`.
+
+### Fixed
+- **Off-Sync Medal Grid Stamp & Tooltip/Burst Positioning (`game/runtime/december-medals.js`):**
+  - Removed the off-sync `MEDAL EARNED` and `HIDDEN MEDAL` grid-cell hover stamp overlays from Medal Book cells while preserving authentic unlock stamps on unlock toast popups.
+  - Added `viewportToHost()` coordinate conversion to fix the CSS `transform` containing-block offset on `#dec-panel[open]`, aligning Medal Book hover tooltips and 28-frame MKFX celebration bursts dead-center over hovered and unlocked medal icons.
+- **UTC Clock & Story Medal Rules (`server/src/RebornFeatures.cpp`, `server/tdata/december-medals.json`):**
+  - Fixed `Early Bird` (`06:00-08:00 UTC`) to evaluate on medal `670` (instead of `1050`) alongside `Night Owl` (`850`, `03:00-04:00 UTC`), and guarded Past-era story checks with `(level >= 4 || mentor > 0)` so Lv 1 spawns never prematurely unlock `Time Traveler`.
+
 ## [v1.7.0] - In-Game Patch Notes Viewer, 4th Orbital Minimap Button & Staggered Orbital Animation
 
 ### Added

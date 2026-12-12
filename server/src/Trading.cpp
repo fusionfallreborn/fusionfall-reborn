@@ -290,6 +290,7 @@ void sendTradeSuccess(CNSocket* sock, const TradeIdentity& identity, int32_t mon
     std::memcpy(response.Item, incoming, sizeof(response.Item));
     std::memcpy(response.ItemStay, outgoing, sizeof(response.ItemStay));
     sock->sendPacket(response, P_FE2CL_REP_PC_TRADE_CONFIRM_SUCC);
+    RebornFeatures::onTradeCompleted(sock);
 }
 
 void sendItemRegisterFail(CNSocket* sock, Player* actor, Player* other) {

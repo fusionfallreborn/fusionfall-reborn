@@ -1,5 +1,6 @@
 #include "PlayerMovement.hpp"
 #include "DemoTravel.hpp"
+#include "RebornFeatures.hpp"
 
 #include "servers/CNShardServer.hpp"
 
@@ -250,7 +251,9 @@ static void movePlayer(CNSocket* sock, CNPacketData* data) {
         || !validatePosition(sock, plr, moveData->iX, moveData->iY, moveData->iZ,
             MovementProfile::NORMAL))
         return;
+    const int prevX = plr->x, prevY = plr->y;
     PlayerManager::updatePlayerPosition(sock, moveData->iX, moveData->iY, moveData->iZ, plr->instanceID, moveData->iAngle);
+    RebornFeatures::onPlayerMoved(sock, prevX, prevY, moveData->iX, moveData->iY, moveData->iZ);
 
     uint64_t tm = getTime();
 
@@ -331,6 +334,7 @@ static void jumpPlayer(CNSocket* sock, CNPacketData* data) {
             MovementProfile::AIRBORNE))
         return;
     PlayerManager::updatePlayerPosition(sock, jumpData->iX, jumpData->iY, jumpData->iZ, plr->instanceID, jumpData->iAngle);
+    RebornFeatures::onPlayerJump(sock);
 
     uint64_t tm = getTime();
 

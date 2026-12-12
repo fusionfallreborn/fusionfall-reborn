@@ -17,6 +17,7 @@
 #include <fstream>
 #include <sstream>
 #include <cmath>
+#include <cctype>
 #include <iterator>
 
 using namespace TableData;
@@ -194,6 +195,9 @@ static void loadXDT(json& xdtData) {
                 continue; // there is no type 8, of course
 
             itemSet = xdtData[setNames[i]]["m_pItemData"];
+            const json* weaponStrs = (i == 0 && xdtData[setNames[i]].contains("m_pItemStringData")
+                && xdtData[setNames[i]]["m_pItemStringData"].is_array())
+                ? &xdtData[setNames[i]]["m_pItemStringData"] : nullptr;
             for (json::iterator _item = itemSet.begin(); _item != itemSet.end(); _item++) {
                 auto item = _item.value();
                 int itemID = item["m_iItemNumber"];
@@ -217,6 +221,52 @@ static void loadXDT(json& xdtData) {
                     itemData.health = item.value("m_iHealthRat", 0);
                     itemData.gender = item["m_iReqSex"];
                     itemData.weaponType = item["m_iEquipType"];
+                    if (i == 0) {
+                        const int targetNum = item.value("m_iTargetNumber", 0);
+                        std::string lname;
+                        if (weaponStrs != nullptr) {
+                            const int nameIdx = item.value("m_iItemName", -1);
+                            if (nameIdx >= 0 && static_cast<size_t>(nameIdx) < weaponStrs->size()) {
+                                lname = (*weaponStrs)[nameIdx].value("m_strName", std::string());
+                                for (char& ch : lname)
+                                    ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+                            }
+                        }
+                        const int wt = itemData.weaponType;
+                        if (wt == WPN_EQUIP_TYPE_OH_THROW || wt == WPN_EQUIP_TYPE_DH_THROW)
+                            itemData.weaponMasteryClass = 6; // Thrown / Grenade
+                        else if (wt == WPN_EQUIP_TYPE_DH_ROCKET)
+                            itemData.weaponMasteryClass = 5; // Rocket / Shattergun
+                        else if (wt == WPN_EQUIP_TYPE_OH_PISTOL || wt == WPN_EQUIP_TYPE_DH_DPISTOL)
+                            itemData.weaponMasteryClass = 3; // Pistol
+                        else if (wt == WPN_EQUIP_TYPE_OH_RIPLE || wt == WPN_EQUIP_TYPE_DH_RIPLE) {
+                            if (targetNum >= 2 || lname.find("shatter") != std::string::npos
+                                || lname.find("shotgun") != std::string::npos || lname.find("rocket") != std::string::npos
+                                || lname.find("bazooka") != std::string::npos)
+                                itemData.weaponMasteryClass = 5; // Shattergun / Rocket
+                            else
+                                itemData.weaponMasteryClass = 4; // Rifle
+                        } else if (wt == WPN_EQUIP_TYPE_NONE)
+                            itemData.weaponMasteryClass = 1; // Unarmed / Gauntlets
+                        else if (wt == WPN_EQUIP_TYPE_OH_CLUB || wt == WPN_EQUIP_TYPE_DH_CLUB)
+                            itemData.weaponMasteryClass = 2; // Hammer / Club
+                        else {
+                            if (lname.find("gauntlet") != std::string::npos || lname.find("glove") != std::string::npos
+                                || lname.find("fist") != std::string::npos || lname.find("claw") != std::string::npos
+                                || lname.find("knuckle") != std::string::npos || lname.find("smasher") != std::string::npos
+                                || lname.find("mitt") != std::string::npos || lname.find("punch") != std::string::npos)
+                                itemData.weaponMasteryClass = 1; // Gauntlets / Claws
+                            else if (lname.find("hammer") != std::string::npos || lname.find("club") != std::string::npos
+                                || lname.find("bat") != std::string::npos || lname.find("slugger") != std::string::npos
+                                || lname.find("mace") != std::string::npos || lname.find("mallet") != std::string::npos
+                                || lname.find("axe") != std::string::npos || lname.find("wrench") != std::string::npos
+                                || lname.find("paddle") != std::string::npos || lname.find("staff") != std::string::npos
+                                || lname.find("sign") != std::string::npos || lname.find("pole") != std::string::npos)
+                                itemData.weaponMasteryClass = 2; // Hammer / Club
+                            else
+                                itemData.weaponMasteryClass = 0; // Sword / Blade
+                        }
+                    }
                 }
                 else {
                     itemData.rarity = 1;

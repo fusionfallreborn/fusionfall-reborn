@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.7.0">
+  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.7.1">
     <img src="docs/screenshots/hero-banner-v2.jpg" alt="FusionFall Reborn offline WebAssembly SIMD128 and WebGL2 singleplayer banner showing studio 3D renders of Frankie Nano 42, Singularity Smashers, Blue Electric Gauntlets, and Plasma Core Gauntlets" width="100%">
   </a>
 </p>
@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.7.0">
-    <img src="https://img.shields.io/badge/Download-Windows%20v1.7.0%20(Latest)-4cc71e?style=for-the-badge" alt="Download Windows v1.7.0 Latest">
+  <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.7.1">
+    <img src="https://img.shields.io/badge/Download-Windows%20v1.7.1%20(Latest)-4cc71e?style=for-the-badge" alt="Download Windows v1.7.1 Latest">
   </a>
   <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases">
     <img src="https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20Linux%20Server-0f86cf?style=for-the-badge" alt="Windows x64 and Linux Server">
@@ -47,7 +47,7 @@
 
 Looking to **download FusionFall**, **play FusionFall offline**, or run an **open-source OpenFusion / OpenFusionFall** server without configuring a database, web host, or account server? Everything runs locally on `127.0.0.1`.
 
-1. Open the **[v1.7.0 Release Page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.7.0)** and download **`FusionFall-Reborn-December-v1.7.0-win64.zip`**.
+1. Open the **[v1.7.1 Release Page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.7.1)** and download **`FusionFall-Reborn-December-v1.7.1-win64.zip`**.
 2. Extract the entire ZIP to a normal writable folder such as `C:\Games\FusionFall-Reborn\` (avoid `Program Files` so your saves stay portable next to the `.exe`).
 3. Double-click **`FusionFall Reborn.exe`**, wait 2-3 seconds for the three green status lights, and click **PLAY NOW**.
    - On the login screen, click **CREATE A NEW ACCOUNT** and pick any username (4+ characters) and password (8+ characters). Progress saves locally inside `saves\save.db` with bcrypt password hashing.
@@ -110,7 +110,7 @@ All images below are real in-game WebAssembly/WebGL2 captures and 3D renders tak
 
 This project combines the **September Reborn WebGL2 foundation**, our **clean-room C++20 WebAssembly (SIMD128) engine upgrade**, and the **December content expansion** into one offline release while preserving classic FusionFall's original look and high-resolution textures.
 
-| Category | Added in September Reborn Base | Added in December & WASM Expansion (v1.7.0) |
+| Category | Added in September Reborn Base | Added in December & WASM Expansion (v1.7.1) |
 | :--- | :--- | :--- |
 | **WebAssembly & Engine** | Full Unity-to-WebGL2/JavaScript port (Three.js r184), HQ desktop toon shader (`ffTexHQ`), `TOON OUTLINE` toggle, multi-threaded WASM LZMA worker, mobile/tablet touch UI. | **15-module C++20/WASM SIMD128 core** (`142.5 KiB` `ffr-core.wasm`, `3.65x` avg speedup across 12 hot loops, up to `18.38x`), **Direct GPU S3TC VRAM upload** (`-125` to `-181 MB` VRAM/zone), **pixel-exact Zero-DOM GPU World HUD** (chat bubbles, store signs, reticles), Direct HAL Bloom/Lens-Flare post-FX, zero-GC binary packet codec, **Persistent IndexedDB Vault** (`100%` warm-reload hits), **3D Spatial Audio (HRTF)**, lossless WebP packed icon blob (`128` icons), and a **Native Win64 OpenGL 3.3 target** while keeping high-res September textures. |
 | **HUD, Controls & Authentic UI** | Classic FusionFall HUD layout, incremental paper-doll swaps (`swapPart`), character-select slot reordering, Costume Dye enter-view sync. | **In-game `PATCH NOTES` viewer** (`/patchnotes`, `/updates`) with archive sidebar, category filters, likes, view counts, unread badges, **4-icon orbital minimap** (authentic staggered Hermite dodge animation), **authentic native `FFRGui` artwork** across every custom modal/button/toast, **`F10` Engine & Visual Polish** panel + **`F3` live WASM telemetry**, taller **December Player Health Bar** (`cur / max` numbers + 9 segment ticks), **10 retina December hardware cursors**, clickable Quick Slots & Nano Wheel, **Quickslot Vehicles**, dual-channel **`EFFECT COLOURS`** tab in Costume Dye + `HIDE WEAPON` preview, loading tips & world-streaming bar, per-item `NOTE` badges, and clickable Target Player context menu. |
@@ -381,7 +381,7 @@ python -B tools/rebuild-client-bundle.py --verify
 - **[Protocol Changes](docs/PROTOCOL-CHANGES.md):** Clean packet additions on top of OpenFusion (`char-select` reorder, costume dye sync, Player Stores, December extras, etc.).
 - **[Parity Matrix](docs/UNITY-PARITY-MATRIX.md)** & **[Patch Notes](PARITY-AND-PATCHES.md):** Unity Reborn comparison and every applied bug-fix group.
 - **[Security Guide](SECURITY.md):** Threat model, loopback isolation, hardening & password hashing.
-- **[Changelog](CHANGELOG.md):** Full release history (`v1.7.0`, `v1.6.2`, `v1.6.1`, `v1.6.0`, `v1.5.0`, `v1.4.2`, `v1.4.1`, `v1.4.0`, `v1.3.0`, `v1.2.1`, `v1.2.0`, `v1.1.2`, `v1.1.1`, `v1.1.0`, `v1.0.1`, `v1.0.0`).
+- **[Changelog](CHANGELOG.md):** Full release history (`v1.7.1`, `v1.7.0`, `v1.6.2`, `v1.6.1`, `v1.6.0`, `v1.5.0`, `v1.4.2`, `v1.4.1`, `v1.4.0`, `v1.3.0`, `v1.2.1`, `v1.2.0`, `v1.1.2`, `v1.1.1`, `v1.1.0`, `v1.0.1`, `v1.0.0`).
 
 </details>
 

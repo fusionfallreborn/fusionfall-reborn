@@ -89,9 +89,14 @@ int Player::getCompositeCondition() {
 }
 
 int Player::takeDamage(EntityRef src, int amt) {
+    const bool wasAlive = HP > 0;
     int dmg = amt;
     if(HP - dmg < 0) dmg = HP;
     HP -= dmg;
+    if (wasAlive && HP <= 0) {
+        if (CNSocket* selfSock = PlayerManager::getSockFromID(iID))
+            RebornFeatures::onPlayerKnockout(selfSock);
+    }
 
     return dmg;
 }
@@ -475,6 +480,8 @@ static void pcAttackNpcs(CNSocket *sock, CNPacketData *data) {
         damage.first = mob->takeDamage(sock, damage.first);
         if (damage.first > 0)
             RebornFeatures::onMobDamaged(sock, mob, damage.first);
+        if (damage.second == 2)
+            RebornFeatures::onCritHit(sock);
 
         respdata[i].eCT = 4;
         respdata[i].iID = mob->id;
@@ -1065,6 +1072,8 @@ static void projectileHit(CNSocket* sock, CNPacketData* data) {
         damage.first = mob->takeDamage(sock, damage.first);
         if (damage.first > 0)
             RebornFeatures::onMobDamaged(sock, mob, damage.first);
+        if (damage.second == 2)
+            RebornFeatures::onCritHit(sock);
 
         respdata[i].iID = mob->id;
         respdata[i].iDamage = damage.first;

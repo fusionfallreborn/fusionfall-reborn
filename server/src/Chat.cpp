@@ -1,4 +1,5 @@
 #include "Chat.hpp"
+#include "RebornFeatures.hpp"
 
 #include "servers/CNShardServer.hpp"
 #include "servers/Monitor.hpp"
@@ -94,6 +95,7 @@ static void chatHandler(CNSocket* sock, CNPacketData* data) {
 
     // send to visible players
     PlayerManager::sendToViewable(sock, &resp, P_FE2CL_REP_SEND_FREECHAT_MESSAGE_SUCC, sizeof(resp));
+    RebornFeatures::onChatMessage(sock);
 }
 
 static void menuChatHandler(CNSocket* sock, CNPacketData* data) {
@@ -117,6 +119,7 @@ static void menuChatHandler(CNSocket* sock, CNPacketData* data) {
 
     // send to visible players
     PlayerManager::sendToViewable(sock, resp, P_FE2CL_REP_SEND_MENUCHAT_MESSAGE_SUCC);
+    RebornFeatures::onChatMessage(sock);
 }
 
 static void emoteHandler(CNSocket* sock, CNPacketData* data) {
@@ -131,6 +134,7 @@ static void emoteHandler(CNSocket* sock, CNPacketData* data) {
 
     // send to visible players (players within render distance)
     PlayerManager::sendToViewable(sock, resp, P_FE2CL_REP_PC_AVATAR_EMOTES_CHAT);
+    RebornFeatures::onEmoteUsed(sock);
 }
 
 void Chat::sendServerMessage(CNSocket* sock, std::string msg) {

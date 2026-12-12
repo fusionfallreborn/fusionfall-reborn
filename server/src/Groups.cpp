@@ -1,4 +1,5 @@
 #include "Groups.hpp"
+#include "RebornFeatures.hpp"
 
 #include "servers/CNShardServer.hpp"
 
@@ -145,6 +146,7 @@ void Groups::addToGroup(Group* group, EntityRef member) {
     if (member.kind == EntityKind::PLAYER) {
         Player* plr = PlayerManager::getPlayer(member.sock);
         plr->group = group;
+        RebornFeatures::onGroupJoined(member.sock);
     }
     else if (member.kind == EntityKind::COMBAT_NPC) {
         CombatNPC* npc = (CombatNPC*)member.getEntity();

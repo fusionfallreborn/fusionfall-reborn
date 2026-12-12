@@ -89,6 +89,7 @@ namespace Items {
         int stackSize, level, rarity;
         int pointDamage, groupDamage, fireRate, defense, gender, health;
         int weaponType;
+        int weaponMasteryClass; // 0=sword, 1=gauntlet, 2=hammer, 3=pistol, 4=rifle, 5=rocket/shatter, 6=thrown
         int generalType, linkSkill;
         // TODO: implement more as needed
     };

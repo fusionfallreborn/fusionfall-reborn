@@ -133,6 +133,7 @@ void Buddies::sendBuddyList(CNSocket* sock) {
     }
 
     sock->sendPacket((void*)respbuf, P_FE2CL_REP_PC_BUDDYLIST_INFO_SUCC, resplen);
+    RebornFeatures::onMedalProgressChanged(sock);
 }
 
 // Buddy request

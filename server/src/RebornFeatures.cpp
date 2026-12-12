@@ -22,6 +22,7 @@
 #include <map>
 #include <set>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 #include <cstring>
 #include <iostream>
@@ -469,6 +470,283 @@ std::unordered_map<int,DecemberExtrasState> extrasByPlayer;
 std::unordered_map<int,int> trackedEventByPlayer;
 std::unordered_map<int,int> lastBuffMaskByPlayer;
 
+constexpr int METRIC_COUNT = 66;
+enum MedalMetricId : int32_t {
+    M_KILLS           = 0,
+    M_NANO_POWERS     = 1,
+    M_MISSIONS        = 2,
+    M_EVENTS          = 3,
+    M_LEVEL           = 4,
+    M_NANOS           = 5,
+    M_GEAR_SCORE      = 6,
+    M_COLLECTION      = 7,
+    M_BOSS_KILLS      = 8,
+    M_CRIT_HITS       = 9,
+    M_LAIR_ENTRIES    = 10,
+    M_DUEL_OR_BOSS    = 11,
+    M_GROUP_KILLS     = 12,
+    M_WARP_PINS       = 13,
+    M_TRANSPORT_RIDES = 14,
+    M_IZ_VISITS       = 15,
+    M_FOOT_DIST       = 16,
+    M_SECTORS         = 17,
+    M_STORY_FUTURE    = 18,
+    M_STORY_PAST      = 19,
+    M_STORY_DOUBLE    = 20,
+    M_DAILY_TASKS     = 21,
+    M_CARDS           = 22,
+    M_COLL_SHIRTS     = 23,
+    M_COLL_OUTFITS    = 24,
+    M_COLL_WEAPONS    = 25,
+    M_COLL_HEAD       = 26,
+    M_ITEMS_DYED      = 27,
+    M_ITEMS_CRAFTED   = 28,
+    M_RACES_FINISHED  = 29,
+    M_RACE_PODS       = 30,
+    M_RACE_GOLD       = 31,
+    M_RACE_FAST       = 32,
+    M_VEHICLES_OWNED  = 33,
+    M_VEHICLE_RIDES   = 34,
+    M_VEHICLE_DIST    = 35,
+    M_TRADES          = 36,
+    M_STORE_SALES     = 37,
+    M_TAROS           = 38,
+    M_VENDOR_BUYS     = 39,
+    M_FUSION_MATTER   = 40,
+    M_BUDDIES         = 41,
+    M_SOCIAL_GROUPS   = 42,
+    M_CHAT_MSGS       = 43,
+    M_EMAILS_SENT     = 44,
+    M_GIFTS_CLAIMED   = 45,
+    M_PLAYTIME_MINS   = 46,
+    M_ATTENDANCE_DAYS = 47,
+    M_WPN_SWORD       = 48,
+    M_WPN_GAUNTLET    = 49,
+    M_WPN_HAMMER      = 50,
+    M_WPN_PISTOL      = 51,
+    M_WPN_RIFLE       = 52,
+    M_WPN_ROCKET      = 53,
+    M_WPN_THROWN      = 54,
+    M_RARE_GEAR       = 55,
+    M_ENCHANTED_GEAR  = 56,
+    M_BAG_ITEMS       = 57,
+    M_JUMPS           = 58,
+    M_EMOTES          = 59,
+    M_KNOCKOUTS       = 60,
+    M_WATER_SWIM      = 61,
+    M_UTC_EARLY_BIRD  = 62,
+    M_UTC_NIGHT_OWL   = 63,
+    M_HOVER_MINUTES   = 64,
+    M_DEALS           = 65
+};
+
+struct MedalCounterCache {
+    bool loaded = false;
+    std::unordered_map<int32_t, int32_t> vals;
+    std::unordered_set<int32_t> dirty;
+    double footDistRem = 0.0;
+    double vehDistRem = 0.0;
+    std::unordered_set<uint64_t> sessionSectors;
+};
+std::unordered_map<int, MedalCounterCache> medalCountersByPlayer;
+
+void loadState(int playerId);
+void loadInventoryState(int playerId);
+
+int popcount64(uint64_t bits) {
+    int count = 0;
+    while (bits != 0) {
+        bits &= (bits - 1);
+        ++count;
+    }
+    return count;
+}
+
+int countCompletedQuestBits(const Player* player) {
+    if (!player) return 0;
+    int count = 0;
+    for (int i = 0; i < 16; ++i)
+        count += popcount64(static_cast<uint64_t>(player->aQuestFlag[i]));
+    return count;
+}
+
+int countRareEquipped(const Player* player) {
+    if (!player) return 0;
+    int count = 0;
+    for (int i = 0; i <= 6; ++i) {
+        const sItemBase& eq = player->Equip[i];
+        if (eq.iID <= 0) continue;
+        const Items::Item* item = Items::getItemData(eq.iID, eq.iType);
+        if (item && item->rarity >= 2) ++count;
+    }
+    return count;
+}
+
+int countEnchantedEquipped(const Player* player) {
+    if (!player) return 0;
+    int count = 0;
+    for (int i = 0; i <= 6; ++i) {
+        const sItemBase& eq = player->Equip[i];
+        if (eq.iID <= 0) continue;
+        if ((eq.iOpt & 0xFFFF) > 1) ++count;
+    }
+    return count;
+}
+
+int countBagAndBankItems(const Player* player) {
+    if (!player) return 0;
+    int count = 0;
+    for (int i = 0; i < AINVEN_COUNT; ++i)
+        if (player->Inven[i].iID > 0) ++count;
+    for (int i = 0; i < ABANK_COUNT; ++i)
+        if (player->Bank[i].iID > 0) ++count;
+    return count;
+}
+
+int countCollectionByMask(int playerId, uint32_t typeMask) {
+    auto it = collectionsByPlayer.find(playerId);
+    if (it == collectionsByPlayer.end()) return 0;
+    int count = 0;
+    const int64_t now = static_cast<int64_t>(std::time(nullptr));
+    for (const auto& item : it->second) {
+        if (item.iTimeLimit != 0 && item.iTimeLimit <= now) continue;
+        if (item.iType >= 0 && item.iType < 32 && ((typeMask & (1u << item.iType)) != 0))
+            ++count;
+    }
+    return count;
+}
+
+int countOwnedVehicles(const Player* player) {
+    if (!player) return 0;
+    std::unordered_set<int32_t> ids;
+    if (EQUIP_SLOT_VEHICLE < AEQUIP_COUNT && player->Equip[EQUIP_SLOT_VEHICLE].iType == 10
+        && player->Equip[EQUIP_SLOT_VEHICLE].iID > 0)
+        ids.insert(player->Equip[EQUIP_SLOT_VEHICLE].iID);
+    for (int i = 0; i < AINVEN_COUNT; ++i)
+        if (player->Inven[i].iType == 10 && player->Inven[i].iID > 0)
+            ids.insert(player->Inven[i].iID);
+    for (int i = 0; i < ABANK_COUNT; ++i)
+        if (player->Bank[i].iType == 10 && player->Bank[i].iID > 0)
+            ids.insert(player->Bank[i].iID);
+    const int collVeh = countCollectionByMask(player->iID, 1u << 10);
+    return std::max<int>(static_cast<int>(ids.size()), collVeh);
+}
+
+int countBuddies(const Player* player) {
+    if (!player) return 0;
+    int count = 0;
+    for (int i = 0; i < 50; ++i)
+        if (player->buddyIDs[i] != 0 && !player->isBuddyBlocked[i]) ++count;
+    return count;
+}
+
+int countWarpAndSkywayPins(const Player* player) {
+    if (!player) return 0;
+    int count = popcount64(static_cast<uint32_t>(player->iWarpLocationFlag));
+    count += popcount64(static_cast<uint64_t>(player->aSkywayLocationFlag[0]));
+    count += popcount64(static_cast<uint64_t>(player->aSkywayLocationFlag[1]));
+    return count;
+}
+
+int countUnlockedCards(int playerId) {
+    auto it = cardsByPlayer.find(playerId);
+    if (it == cardsByPlayer.end()) return 0;
+    int count = 0;
+    for (const auto& kv : it->second)
+        if (kv.second.unlocked) ++count;
+    return count;
+}
+
+int countAttendanceClaimedLocked(int playerId) {
+    if (db == nullptr) return 0;
+    sqlite3_stmt* q = nullptr;
+    int mask = 0;
+    if (sqlite3_prepare_v2(db, "SELECT ClaimMask FROM RebornAttendance WHERE PlayerID=?;", -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_int(q, 1, playerId);
+        if (sqlite3_step(q) == SQLITE_ROW) mask = sqlite3_column_int(q, 0);
+        sqlite3_finalize(q);
+    }
+    return popcount64(static_cast<uint32_t>(mask));
+}
+
+int countOnlineMinutesLocked(int playerId) {
+    if (db == nullptr) return 0;
+    sqlite3_stmt* q = nullptr;
+    int secs = 0;
+    if (sqlite3_prepare_v2(db, "SELECT Seconds FROM DecemberOnline WHERE PlayerID=?;", -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_int(q, 1, playerId);
+        if (sqlite3_step(q) == SQLITE_ROW) secs = sqlite3_column_int(q, 0);
+        sqlite3_finalize(q);
+    }
+    return std::max(0, secs / 60);
+}
+
+MedalCounterCache& ensureCountersLoadedLocked(int playerId) {
+    MedalCounterCache& cache = medalCountersByPlayer[playerId];
+    if (cache.loaded || db == nullptr || playerId <= 0) return cache;
+    sqlite3_stmt* q = nullptr;
+    if (sqlite3_prepare_v2(db, "SELECT MetricID, Val FROM DecemberCounters WHERE PlayerID=?;", -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_int(q, 1, playerId);
+        while (sqlite3_step(q) == SQLITE_ROW) {
+            const int32_t mid = sqlite3_column_int(q, 0);
+            const int32_t val = sqlite3_column_int(q, 1);
+            if (mid >= 0 && mid < METRIC_COUNT && val > 0)
+                cache.vals[mid] = val;
+        }
+        sqlite3_finalize(q);
+    }
+    cache.loaded = true;
+    return cache;
+}
+
+int32_t getCounterVal(const MedalCounterCache& cache, int32_t metricId) {
+    auto it = cache.vals.find(metricId);
+    return it != cache.vals.end() ? it->second : 0;
+}
+
+void addCounterVal(MedalCounterCache& cache, int32_t metricId, int32_t delta) {
+    if (delta <= 0) return;
+    const int64_t cur = getCounterVal(cache, metricId);
+    const int64_t next = std::min<int64_t>(INT32_MAX, cur + delta);
+    if (next != cur) {
+        cache.vals[metricId] = static_cast<int32_t>(next);
+        cache.dirty.insert(metricId);
+    }
+}
+
+void raiseCounterVal(MedalCounterCache& cache, int32_t metricId, int32_t val) {
+    if (val <= 0) return;
+    if (val > getCounterVal(cache, metricId)) {
+        cache.vals[metricId] = val;
+        cache.dirty.insert(metricId);
+    }
+}
+
+void flushCountersLocked(int playerId) {
+    auto it = medalCountersByPlayer.find(playerId);
+    if (it == medalCountersByPlayer.end() || it->second.dirty.empty() || db == nullptr) return;
+    sqlite3_stmt* q = nullptr;
+    if (sqlite3_prepare_v2(db,
+            "INSERT INTO DecemberCounters(PlayerID, MetricID, Val) VALUES(?, ?, ?) "
+            "ON CONFLICT(PlayerID, MetricID) DO UPDATE SET Val=MAX(Val, excluded.Val);",
+            -1, &q, nullptr) != SQLITE_OK)
+        return;
+    bool ok = true;
+    for (int32_t mid : it->second.dirty) {
+        sqlite3_reset(q);
+        sqlite3_clear_bindings(q);
+        sqlite3_bind_int(q, 1, playerId);
+        sqlite3_bind_int(q, 2, mid);
+        sqlite3_bind_int(q, 3, getCounterVal(it->second, mid));
+        if (sqlite3_step(q) != SQLITE_DONE) {
+            ok = false;
+            break;
+        }
+    }
+    sqlite3_finalize(q);
+    if (ok) it->second.dirty.clear();
+}
+
 // Exact 5-slot/day UTC Weekly Schedule matching all 7 official Timed Events screenshots!
 static constexpr int TIMED_SCHEDULE_HOURS[5] = { 1, 12, 16, 19, 22 };
 static constexpr int TIMED_WEEKLY_GRID[7][5] = {
@@ -754,14 +1032,52 @@ bool isAllowedSpecialTitle(Player* player, int titleId) {
     return (mask & (1 << bit)) != 0;
 }
 
-// Each rule has an original sprite ID, book section, counter and offline target.
-// Persists real EarnedAt Unix timestamp in DecemberMedals and evaluates real UTC clock windows (850 Night Owl, 1050 Early Bird)!
-bool updateMedals(Player* p,const DecemberProgress& progress) {
+// Each rule has an original sprite ID, book section, metric (0..65) and target.
+// Persists real EarnedAt Unix timestamp in DecemberMedals and evaluates all 66 metrics
+// plus real UTC clock windows (670 Early Bird 06:00-08:00 UTC, 850 Night Owl 03:00-04:00 UTC).
+// Caller MUST hold dbCrit and have pre-loaded loadState / loadInventoryState.
+bool updateMedals(Player* p, const DecemberProgress& progress, bool flushDirtyCounters = true) {
     ensureMedalsLoadedLocked(p->iID);
-    auto& earned=earnedMedals[p->iID];
-    int metrics[]={progress.total[0],progress.total[1],progress.total[2],progress.completed,p->level,0,0,static_cast<int>(collectionsByPlayer[p->iID].size())};
-    for(const auto& n:p->Nanos) if(n.iID>0) ++metrics[5];
-    metrics[6] = computePlayerGearScore(p);
+    auto& earned = earnedMedals[p->iID];
+    MedalCounterCache& counters = ensureCountersLoadedLocked(p->iID);
+
+    int ownedNanos = 0;
+    for (const auto& n : p->Nanos) if (n.iID > 0) ++ownedNanos;
+    const int gearScore = computePlayerGearScore(p);
+    const int questBits = countCompletedQuestBits(p);
+    const int effectiveMissions = std::max(progress.total[2], questBits);
+    const int collections = static_cast<int>(collectionsByPlayer[p->iID].size());
+    const int collShirts  = countCollectionByMask(p->iID, 1u << 1);
+    const int collOutfits = countCollectionByMask(p->iID, (1u << 2) | (1u << 3) | (1u << 6));
+    const int collWeapons = countCollectionByMask(p->iID, 1u << 0);
+    const int collHead    = countCollectionByMask(p->iID, (1u << 4) | (1u << 5));
+    const int unlockedCards = countUnlockedCards(p->iID);
+    const int attendance = countAttendanceClaimedLocked(p->iID);
+    const int onlineMins = countOnlineMinutesLocked(p->iID);
+    const int dyedNow = static_cast<int>(dyesByPlayer[p->iID].size());
+    const int rareGear = countRareEquipped(p);
+    const int enchGear = countEnchantedEquipped(p);
+    const int bagItems = countBagAndBankItems(p);
+    const int vehicles = countOwnedVehicles(p);
+    const int buddies = countBuddies(p);
+    const int warpPins = countWarpAndSkywayPins(p);
+
+    if (p->money > getCounterVal(counters, M_TAROS))
+        raiseCounterVal(counters, M_TAROS, p->money);
+    if (p->fusionmatter > getCounterVal(counters, M_FUSION_MATTER))
+        raiseCounterVal(counters, M_FUSION_MATTER, p->fusionmatter);
+    if (dyedNow > getCounterVal(counters, M_ITEMS_DYED))
+        raiseCounterVal(counters, M_ITEMS_DYED, dyedNow);
+    if (onlineMins > getCounterVal(counters, M_PLAYTIME_MINS))
+        raiseCounterVal(counters, M_PLAYTIME_MINS, onlineMins);
+
+    const bool inPast = (p->level >= 4) || (p->mentor > 0);
+    const bool inFutureOrStarted = (p->level >= 2) || (effectiveMissions >= 1) || inPast;
+    const bool doubleShifted = inPast && (effectiveMissions >= 3 || p->mentor > 0 || p->level >= 6);
+
+    const int trades = getCounterVal(counters, M_TRADES);
+    const int storeSales = getCounterVal(counters, M_STORE_SALES);
+    const int socialGroups = std::max(getCounterVal(counters, M_SOCIAL_GROUPS), p->group != nullptr ? 1 : 0);
 
     const std::time_t nowTs = std::time(nullptr);
     std::tm utc = {};
@@ -770,19 +1086,89 @@ bool updateMedals(Player* p,const DecemberProgress& progress) {
 #else
     gmtime_r(&nowTs, &utc);
 #endif
-    bool changed=false;
-    for(const auto& rule:medalRules) {
-        if(earned.count(rule[0])) continue;
-        bool pass = false;
-        if (rule[0] == 850) pass = (utc.tm_hour == 3);                         // Night Owl: 03:00-04:00 UTC
-        else if (rule[0] == 1050) pass = (utc.tm_hour >= 6 && utc.tm_hour < 8); // Early Bird: 06:00-08:00 UTC
-        else pass = (metrics[rule[2]] >= rule[3]);
+
+    std::array<int32_t, METRIC_COUNT> metrics = {};
+    metrics[M_KILLS]           = progress.total[0];
+    metrics[M_NANO_POWERS]     = progress.total[1];
+    metrics[M_MISSIONS]        = effectiveMissions;
+    metrics[M_EVENTS]          = progress.completed;
+    metrics[M_LEVEL]           = p->level;
+    metrics[M_NANOS]           = ownedNanos;
+    metrics[M_GEAR_SCORE]      = gearScore;
+    metrics[M_COLLECTION]      = collections;
+    metrics[M_BOSS_KILLS]      = getCounterVal(counters, M_BOSS_KILLS);
+    metrics[M_CRIT_HITS]       = getCounterVal(counters, M_CRIT_HITS);
+    metrics[M_LAIR_ENTRIES]    = getCounterVal(counters, M_LAIR_ENTRIES);
+    metrics[M_DUEL_OR_BOSS]    = getCounterVal(counters, M_DUEL_OR_BOSS);
+    metrics[M_GROUP_KILLS]     = getCounterVal(counters, M_GROUP_KILLS);
+    metrics[M_WARP_PINS]       = warpPins;
+    metrics[M_TRANSPORT_RIDES] = getCounterVal(counters, M_TRANSPORT_RIDES);
+    metrics[M_IZ_VISITS]       = getCounterVal(counters, M_IZ_VISITS);
+    metrics[M_FOOT_DIST]       = getCounterVal(counters, M_FOOT_DIST);
+    metrics[M_SECTORS]         = getCounterVal(counters, M_SECTORS);
+    metrics[M_STORY_FUTURE]    = inFutureOrStarted ? 1 : 0;
+    metrics[M_STORY_PAST]      = inPast ? 1 : 0;
+    metrics[M_STORY_DOUBLE]    = doubleShifted ? 1 : 0;
+    metrics[M_DAILY_TASKS]     = progress.completed + attendance;
+    metrics[M_CARDS]           = unlockedCards;
+    metrics[M_COLL_SHIRTS]     = collShirts;
+    metrics[M_COLL_OUTFITS]    = collOutfits;
+    metrics[M_COLL_WEAPONS]    = collWeapons;
+    metrics[M_COLL_HEAD]       = collHead;
+    metrics[M_ITEMS_DYED]      = std::max(dyedNow, getCounterVal(counters, M_ITEMS_DYED));
+    metrics[M_ITEMS_CRAFTED]   = getCounterVal(counters, M_ITEMS_CRAFTED);
+    metrics[M_RACES_FINISHED]  = getCounterVal(counters, M_RACES_FINISHED);
+    metrics[M_RACE_PODS]       = getCounterVal(counters, M_RACE_PODS);
+    metrics[M_RACE_GOLD]       = getCounterVal(counters, M_RACE_GOLD);
+    metrics[M_RACE_FAST]       = getCounterVal(counters, M_RACE_FAST);
+    metrics[M_VEHICLES_OWNED]  = std::max(vehicles, getCounterVal(counters, M_VEHICLE_RIDES) > 0 ? 1 : 0);
+    metrics[M_VEHICLE_RIDES]   = getCounterVal(counters, M_VEHICLE_RIDES);
+    metrics[M_VEHICLE_DIST]    = getCounterVal(counters, M_VEHICLE_DIST);
+    metrics[M_TRADES]          = trades;
+    metrics[M_STORE_SALES]     = storeSales;
+    metrics[M_TAROS]           = std::max(p->money, getCounterVal(counters, M_TAROS));
+    metrics[M_VENDOR_BUYS]     = getCounterVal(counters, M_VENDOR_BUYS);
+    metrics[M_FUSION_MATTER]   = std::max(p->fusionmatter, getCounterVal(counters, M_FUSION_MATTER));
+    metrics[M_BUDDIES]         = buddies;
+    metrics[M_SOCIAL_GROUPS]   = socialGroups;
+    metrics[M_CHAT_MSGS]       = getCounterVal(counters, M_CHAT_MSGS);
+    metrics[M_EMAILS_SENT]     = getCounterVal(counters, M_EMAILS_SENT);
+    metrics[M_GIFTS_CLAIMED]   = getCounterVal(counters, M_GIFTS_CLAIMED) + attendance;
+    metrics[M_PLAYTIME_MINS]   = std::max(onlineMins, getCounterVal(counters, M_PLAYTIME_MINS));
+    metrics[M_ATTENDANCE_DAYS] = attendance;
+    metrics[M_WPN_SWORD]       = getCounterVal(counters, M_WPN_SWORD);
+    metrics[M_WPN_GAUNTLET]    = getCounterVal(counters, M_WPN_GAUNTLET);
+    metrics[M_WPN_HAMMER]      = getCounterVal(counters, M_WPN_HAMMER);
+    metrics[M_WPN_PISTOL]      = getCounterVal(counters, M_WPN_PISTOL);
+    metrics[M_WPN_RIFLE]       = getCounterVal(counters, M_WPN_RIFLE);
+    metrics[M_WPN_ROCKET]      = getCounterVal(counters, M_WPN_ROCKET);
+    metrics[M_WPN_THROWN]      = getCounterVal(counters, M_WPN_THROWN);
+    metrics[M_RARE_GEAR]       = rareGear;
+    metrics[M_ENCHANTED_GEAR]  = enchGear;
+    metrics[M_BAG_ITEMS]       = bagItems;
+    metrics[M_JUMPS]           = getCounterVal(counters, M_JUMPS);
+    metrics[M_EMOTES]          = getCounterVal(counters, M_EMOTES);
+    metrics[M_KNOCKOUTS]       = getCounterVal(counters, M_KNOCKOUTS);
+    metrics[M_WATER_SWIM]      = getCounterVal(counters, M_WATER_SWIM);
+    metrics[M_UTC_EARLY_BIRD]  = (utc.tm_hour >= 6 && utc.tm_hour < 8) ? 1 : 0;
+    metrics[M_UTC_NIGHT_OWL]   = (utc.tm_hour == 3) ? 1 : 0;
+    metrics[M_HOVER_MINUTES]   = getCounterVal(counters, M_HOVER_MINUTES);
+    metrics[M_DEALS]           = trades + storeSales;
+
+    bool changed = false;
+    for (const auto& rule : medalRules) {
+        if (earned.count(rule[0])) continue;
+        bool pass = (rule[2] >= 0 && rule[2] < METRIC_COUNT && metrics[rule[2]] >= rule[3]);
+        if (!pass && rule[0] == 670) pass = (utc.tm_hour >= 6 && utc.tm_hour < 8); // Early Bird: 06:00-08:00 UTC
+        if (!pass && rule[0] == 850) pass = (utc.tm_hour == 3);                    // Night Owl: 03:00-04:00 UTC
         if (!pass) continue;
-        if(writeInts("INSERT OR IGNORE INTO DecemberMedals(PlayerID,MedalID,EarnedAt) VALUES(?,?,?)",{p->iID,rule[0],static_cast<int64_t>(nowTs)})) {
+        if (writeInts("INSERT OR IGNORE INTO DecemberMedals(PlayerID,MedalID,EarnedAt) VALUES(?,?,?)", {p->iID, rule[0], static_cast<int64_t>(nowTs)})) {
             earned[rule[0]] = static_cast<int64_t>(nowTs);
-            changed=true;
+            changed = true;
         }
     }
+    if (flushDirtyCounters || changed)
+        flushCountersLocked(p->iID);
     return changed;
 }
 
@@ -790,9 +1176,11 @@ bool meetsGoals(const DecemberProgress& s, const int* goal) {
     return s.current[0] >= goal[0] && s.current[1] >= goal[1] && s.current[2] >= goal[2];
 }
 
-void decemberState(CNSocket* sock, Activity activity = Activity::none, int selection = -1) {
+void decemberState(CNSocket* sock, Activity activity = Activity::none, int selection = -1, bool deferDbIfNoMedal = false) {
     Player* player = PlayerManager::getPlayer(sock);
     if (!player) return;
+    loadState(player->iID);
+    loadInventoryState(player->iID);
     const auto now = std::time(nullptr);
     const int hour = static_cast<int>(now / 3600);
     const int index = currentScheduledEventIndex();
@@ -845,11 +1233,11 @@ void decemberState(CNSocket* sock, Activity activity = Activity::none, int selec
         }
         if (extrasChanged) writeExtrasLocked(player->iID, ex);
 
-        newMedal=updateMedals(player,s);
-        const auto& medals=earnedMedals[player->iID];
-        if (newMedal || activity==Activity::none) {
-            for (const auto& rule:medalRules) {
-                medalPacket.insert(medalPacket.end(),rule.begin(),rule.end());
+        newMedal = updateMedals(player, s, !deferDbIfNoMedal);
+        const auto& medals = earnedMedals[player->iID];
+        if (newMedal || (!deferDbIfNoMedal && activity == Activity::none)) {
+            for (const auto& rule : medalRules) {
+                medalPacket.insert(medalPacket.end(), rule.begin(), rule.end());
                 auto mit = medals.find(rule[0]);
                 int32_t tsVal = 0;
                 if (mit != medals.end()) {
@@ -858,7 +1246,7 @@ void decemberState(CNSocket* sock, Activity activity = Activity::none, int selec
                 medalPacket.push_back(tsVal);
             }
         }
-        if ((selection==0 || medals.count(selection) || isAllowedSpecialTitle(player, selection)) && selection != s.title) {
+        if ((selection == 0 || medals.count(selection) || isAllowedSpecialTitle(player, selection)) && selection != s.title) {
             s.title = selection;
             changed = true;
             titleChanged = true;
@@ -867,6 +1255,8 @@ void decemberState(CNSocket* sock, Activity activity = Activity::none, int selec
             {player->iID,hour,s.total[0],s.total[1],s.total[2],s.current[0],s.current[1],s.current[2],s.completed,s.title})) return;
         activeTitleByPlayer[player->iID] = s.title;
     }
+    if (deferDbIfNoMedal && !newMedal && !titleChanged && activity == Activity::none)
+        return;
     if (titleChanged) {
         int32_t tpkt[2] = { player->iID, s.title };
         sock->sendPacket(tpkt, DECEMBER_TITLE_STATE, sizeof(tpkt));
@@ -879,6 +1269,18 @@ void decemberState(CNSocket* sock, Activity activity = Activity::none, int selec
     if (newMedal || titleChanged || activity == Activity::none)
         sendPlayerStats(sock, player);
     sendExtrasState(sock, player);
+}
+
+void bumpMedalMetric(CNSocket* sock, int32_t metricId, int32_t delta, bool batched = false) {
+    if (!sock || delta <= 0) return;
+    Player* player = PlayerManager::getPlayer(sock);
+    if (!player) return;
+    {
+        std::lock_guard<std::mutex> lock(dbCrit);
+        MedalCounterCache& cache = ensureCountersLoadedLocked(player->iID);
+        addCounterVal(cache, metricId, delta);
+    }
+    decemberState(sock, Activity::none, -1, batched);
 }
 
 void decemberAction(CNSocket* sock, CNPacketData* data) {
@@ -1321,6 +1723,7 @@ bool claimAttendance(CNSocket* sock, Player* player, AttendanceState& state, int
     state = next;
     for (int slot : slots)
         sendInventoryReward(sock, player, slot);
+    bumpMedalMetric(sock, M_GIFTS_CLAIMED, granted, false);
     return true;
 }
 
@@ -1396,7 +1799,22 @@ void checkpointRankTime(Player* player) {
         {player->iID,seconds})) it->second = now;
 }
 void checkpointOnline(CNServer*, time_t) {
-    for (const auto& entry : PlayerManager::players) checkpointRankTime(entry.second);
+    for (const auto& entry : PlayerManager::players) {
+        CNSocket* sock = entry.first;
+        Player* plr = entry.second;
+        if (!plr) continue;
+        checkpointRankTime(plr);
+        if (!sock || !plr->initialLoadDone) continue;
+        {
+            std::lock_guard<std::mutex> lock(dbCrit);
+            MedalCounterCache& cache = ensureCountersLoadedLocked(plr->iID);
+            addCounterVal(cache, M_PLAYTIME_MINS, 1);
+            if ((plr->iPCState & 8) != 0)
+                addCounterVal(cache, M_HOVER_MINUTES, 1);
+        }
+        // Flush dirty batched counters and evaluate playtime + UTC clock windows (670 Early Bird, 850 Night Owl)
+        decemberState(sock, Activity::none, -1, false);
+    }
 }
 Player* rankingTarget(int id, Player& offline) {
     Player* online=PlayerManager::getPlayerFromID(id);
@@ -1535,6 +1953,7 @@ void collectionRegister(CNSocket* sock, CNPacketData* data) {
     sock->sendPacket(&response, REP_COLLECTION_REGISTER, sizeof(response));
     sendDyeInfo(sock, player->iID);
     sendPlayerStats(sock, player);
+    decemberState(sock, Activity::none, -1, true);
 }
 
 void collectionUnregister(CNSocket* sock, CNPacketData* data) {
@@ -1847,6 +2266,7 @@ void unlockCard(CNSocket* sock, CNPacketData* data) {
     Reborn::MonsterCardUnlockRequest reply = {cardId};
     sock->sendPacket(&reply, REP_CARD_UNLOCK, sizeof(reply));
     sendPlayerStats(sock, player);
+    decemberState(sock, Activity::none, -1, true);
 }
 
 void pvpInvite(CNSocket* sock, CNPacketData* data) {
@@ -1895,6 +2315,10 @@ void endPvp(Player* a, Player* b, int winner) {
         bSock->sendPacket(&packet, REP_PVP_END, sizeof(packet));
     activePvp.erase(a->iID);
     activePvp.erase(b->iID);
+    if (winner == a->iID && aSock != nullptr)
+        bumpMedalMetric(aSock, M_DUEL_OR_BOSS, 1, false);
+    else if (winner == b->iID && bSock != nullptr)
+        bumpMedalMetric(bSock, M_DUEL_OR_BOSS, 1, false);
 }
 
 void restoreLostNanoMission(CNSocket* sock, Player* player) {
@@ -1953,6 +2377,7 @@ void itemDye(CNSocket* sock, CNPacketData* data) {
     sendDyeInfo(sock, player->iID);
     if (request->eSlotType == (int)Items::SlotType::EQUIP)
         sendDyeState(sock, player);
+    bumpMedalMetric(sock, M_ITEMS_DYED, 1, false);
     std::cout << "[REBORN][DYE] player=" << player->iID << " slot=" << target
         << " color=" << request->iColor << std::endl;
 }
@@ -2218,6 +2643,7 @@ void dismantleItems(CNSocket* sock, CNPacketData* data) {
     for (int slot : clearedDyes) dyesByPlayer[player->iID].erase(slot);
     sock->sendPacket(&response, REP_DISMANTLE_SUCC, sizeof(response));
     if (!clearedDyes.empty()) sendDyeInfo(sock, player->iID);
+    bumpMedalMetric(sock, M_ITEMS_CRAFTED, 1, false);
 }
 
 }
@@ -2345,6 +2771,7 @@ void RebornFeatures::openDatabase() {
     std::lock_guard<std::mutex> lock(dbCrit);
     const char* sql =
         "CREATE TABLE IF NOT EXISTS DecemberMedals(PlayerID INTEGER REFERENCES Players(PlayerID) ON DELETE CASCADE,MedalID INTEGER NOT NULL,PRIMARY KEY(PlayerID,MedalID));"
+        "CREATE TABLE IF NOT EXISTS DecemberCounters(PlayerID INTEGER NOT NULL,MetricID INTEGER NOT NULL,Val INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(PlayerID,MetricID));"
         "CREATE TABLE IF NOT EXISTS DecemberOnline(PlayerID INTEGER PRIMARY KEY REFERENCES Players(PlayerID) ON DELETE CASCADE,Seconds INTEGER NOT NULL);"
         "CREATE TABLE IF NOT EXISTS DecemberActivities(PlayerID INTEGER PRIMARY KEY REFERENCES Players(PlayerID) ON DELETE CASCADE,Hour INTEGER NOT NULL,Kills INTEGER NOT NULL,Powers INTEGER NOT NULL,Missions INTEGER NOT NULL,HourKills INTEGER NOT NULL,HourPowers INTEGER NOT NULL,HourMissions INTEGER NOT NULL,Completed INTEGER NOT NULL,Title INTEGER NOT NULL);"
         "CREATE TABLE IF NOT EXISTS DecemberExtras(PlayerID INTEGER PRIMARY KEY REFERENCES Players(PlayerID) ON DELETE CASCADE,Points INTEGER NOT NULL DEFAULT 0,SeededCompleted INTEGER NOT NULL DEFAULT 0,TodayDay INTEGER NOT NULL DEFAULT 0,DoneToday INTEGER NOT NULL DEFAULT 0,EventHour INTEGER NOT NULL DEFAULT -1,EventJoined INTEGER NOT NULL DEFAULT 0,EventDone INTEGER NOT NULL DEFAULT 0,EventProg INTEGER NOT NULL DEFAULT 0,ExtraBagSlots INTEGER NOT NULL DEFAULT 0,BlossomUntil INTEGER NOT NULL DEFAULT 0,UnspokenUnlocked INTEGER NOT NULL DEFAULT 0);"
@@ -3266,6 +3693,9 @@ static void stallItemBuy(CNSocket* sock, CNPacketData* data) {
         sendStallInfo(sock, seller, stallFound->second, false, 0);
     }
     sendDyeInfo(sock, buyer->iID);
+    bumpMedalMetric(sock, M_STORE_SALES, 1, false);
+    if (sellerSock != nullptr)
+        bumpMedalMetric(sellerSock, M_STORE_SALES, 1, false);
 }
 
 static void stallPriceHint(CNSocket* sock, CNPacketData* data) {
@@ -3598,6 +4028,29 @@ void RebornFeatures::onMobKilled(CNSocket* sock, Mob* mob) {
                 advanceTimedEvent(sock, killer, 5, 1, false);
             }
         }
+        // Track boss kills, group kills, and exact 7 Weapon Mastery classes
+        {
+            std::lock_guard<std::mutex> lock(dbCrit);
+            MedalCounterCache& cache = ensureCountersLoadedLocked(killer->iID);
+            if (killer->group != nullptr)
+                addCounterVal(cache, M_GROUP_KILLS, 1);
+            if (mob != nullptr) {
+                const int mobMaxHp = mob->getMaxHP();
+                const bool isBoss = (mobMaxHp >= 1500) || (killer->instanceID != INSTANCE_OVERWORLD && mobMaxHp >= 600);
+                if (isBoss) {
+                    addCounterVal(cache, M_BOSS_KILLS, 1);
+                    addCounterVal(cache, M_DUEL_OR_BOSS, 1);
+                }
+            }
+            int wclass = 1; // Unarmed / fists defaults to Gauntlets class
+            if (killer->Equip[EQUIP_SLOT_HAND].iID > 0) {
+                const Items::Item* w = Items::getItemData(
+                    killer->Equip[EQUIP_SLOT_HAND].iID, killer->Equip[EQUIP_SLOT_HAND].iType);
+                if (w != nullptr && w->weaponMasteryClass >= 0 && w->weaponMasteryClass <= 6)
+                    wclass = w->weaponMasteryClass;
+            }
+            addCounterVal(cache, M_WPN_SWORD + wclass, 1);
+        }
     }
     decemberState(sock, Activity::defeat);
     auto found = npcToCard.find(mob->type);
@@ -3649,18 +4102,147 @@ void RebornFeatures::onMobDamaged(CNSocket* sock, Mob* mob, int damage) {
     }
 }
 
-void RebornFeatures::onRaceCompleted(CNSocket* sock, Player* player, int podsCollected, int maxPods) {
+void RebornFeatures::onRaceCompleted(CNSocket* sock, Player* player, int podsCollected, int maxPods, bool topRank, bool fastRun) {
     if (!sock || !player) return;
     if (activeEventForPlayer(player->iID) == 6 && maxPods > 0 && podsCollected * 2 >= maxPods) {
         // Overdrive Sprint: finishing an IZ race with >=50% pods completes the event!
         advanceTimedEvent(sock, player, 6, 1, false);
     }
+    {
+        std::lock_guard<std::mutex> lock(dbCrit);
+        MedalCounterCache& cache = ensureCountersLoadedLocked(player->iID);
+        addCounterVal(cache, M_RACES_FINISHED, 1);
+        if (podsCollected > 0) addCounterVal(cache, M_RACE_PODS, podsCollected);
+        if (topRank) addCounterVal(cache, M_RACE_GOLD, 1);
+        if (fastRun) addCounterVal(cache, M_RACE_FAST, 1);
+        addCounterVal(cache, M_IZ_VISITS, 1);
+    }
+    decemberState(sock, Activity::none, -1, false);
+}
+
+void RebornFeatures::onCritHit(CNSocket* sock) {
+    bumpMedalMetric(sock, M_CRIT_HITS, 1, true);
+}
+
+void RebornFeatures::onPlayerKnockout(CNSocket* sock) {
+    bumpMedalMetric(sock, M_KNOCKOUTS, 1, false);
+}
+
+void RebornFeatures::onLairEntered(CNSocket* sock) {
+    if (!sock) return;
+    Player* player = PlayerManager::getPlayer(sock);
+    if (!player) return;
+    {
+        std::lock_guard<std::mutex> lock(dbCrit);
+        MedalCounterCache& cache = ensureCountersLoadedLocked(player->iID);
+        addCounterVal(cache, M_LAIR_ENTRIES, 1);
+        addCounterVal(cache, M_IZ_VISITS, 1);
+    }
+    decemberState(sock, Activity::none, -1, false);
+}
+
+void RebornFeatures::onTransportRide(CNSocket* sock) {
+    bumpMedalMetric(sock, M_TRANSPORT_RIDES, 1, false);
+}
+
+void RebornFeatures::onVehicleMounted(CNSocket* sock) {
+    bumpMedalMetric(sock, M_VEHICLE_RIDES, 1, false);
+}
+
+void RebornFeatures::onTradeCompleted(CNSocket* sock) {
+    bumpMedalMetric(sock, M_TRADES, 1, false);
+}
+
+void RebornFeatures::onVendorBuy(CNSocket* sock) {
+    bumpMedalMetric(sock, M_VENDOR_BUYS, 1, false);
+}
+
+void RebornFeatures::onGroupJoined(CNSocket* sock) {
+    bumpMedalMetric(sock, M_SOCIAL_GROUPS, 1, false);
+}
+
+void RebornFeatures::onChatMessage(CNSocket* sock) {
+    bumpMedalMetric(sock, M_CHAT_MSGS, 1, true);
+}
+
+void RebornFeatures::onEmoteUsed(CNSocket* sock) {
+    bumpMedalMetric(sock, M_EMOTES, 1, true);
+}
+
+void RebornFeatures::onEmailSent(CNSocket* sock) {
+    bumpMedalMetric(sock, M_EMAILS_SENT, 1, false);
+}
+
+void RebornFeatures::onItemCrafted(CNSocket* sock) {
+    bumpMedalMetric(sock, M_ITEMS_CRAFTED, 1, false);
+}
+
+void RebornFeatures::onCrateOpened(CNSocket* sock) {
+    bumpMedalMetric(sock, M_GIFTS_CLAIMED, 1, false);
+}
+
+void RebornFeatures::onPlayerJump(CNSocket* sock) {
+    bumpMedalMetric(sock, M_JUMPS, 1, true);
+}
+
+void RebornFeatures::onPlayerMoved(CNSocket* sock, int oldX, int oldY, int newX, int newY, int newZ) {
+    if (!sock) return;
+    Player* player = PlayerManager::getPlayer(sock);
+    if (!player) return;
+    const double dx = static_cast<double>(newX) - static_cast<double>(oldX);
+    const double dy = static_cast<double>(newY) - static_cast<double>(oldY);
+    const double step = std::sqrt(dx * dx + dy * dy);
+    bool bumped = false;
+    {
+        std::lock_guard<std::mutex> lock(dbCrit);
+        MedalCounterCache& cache = ensureCountersLoadedLocked(player->iID);
+        if (step > 1.0 && step < 12000.0) {
+            if ((player->iPCState & 8) != 0) {
+                cache.vehDistRem += step;
+                if (cache.vehDistRem >= 10000.0) {
+                    const int units = static_cast<int>(cache.vehDistRem / 10000.0);
+                    cache.vehDistRem -= units * 10000.0;
+                    addCounterVal(cache, M_VEHICLE_DIST, units);
+                    bumped = true;
+                }
+            } else {
+                cache.footDistRem += step;
+                if (cache.footDistRem >= 10000.0) {
+                    const int units = static_cast<int>(cache.footDistRem / 10000.0);
+                    cache.footDistRem -= units * 10000.0;
+                    addCounterVal(cache, M_FOOT_DIST, units);
+                    bumped = true;
+                }
+            }
+        }
+        const uint64_t sx = static_cast<uint32_t>(newX / 16000);
+        const uint64_t sy = static_cast<uint32_t>(newY / 16000);
+        const uint64_t sectorKey = (sx << 32) | sy;
+        if (cache.sessionSectors.insert(sectorKey).second) {
+            if (static_cast<int32_t>(cache.sessionSectors.size()) > getCounterVal(cache, M_SECTORS)) {
+                addCounterVal(cache, M_SECTORS, 1);
+                bumped = true;
+            }
+        }
+        if (getCounterVal(cache, M_WATER_SWIM) == 0 && ((player->iPCState & 2) != 0
+            || (player->instanceID == INSTANCE_OVERWORLD && newZ < -7800 && newZ > -10500))) {
+            addCounterVal(cache, M_WATER_SWIM, 1);
+            bumped = true;
+        }
+    }
+    if (bumped)
+        decemberState(sock, Activity::none, -1, true);
+}
+
+void RebornFeatures::onMedalProgressChanged(CNSocket* sock) {
+    decemberState(sock, Activity::none, -1, true);
 }
 
 void RebornFeatures::refreshPlayerStats(CNSocket* sock, Player* player) {
     if (!sock || !player) return;
     sendPlayerStats(sock, player);
     sendExtrasState(sock, player);
+    decemberState(sock, Activity::none, -1, true);
 }
 
 bool RebornFeatures::reopenPlayerStore(CNSocket* sock) {
@@ -3775,6 +4357,7 @@ int RebornFeatures::unlockAllCards(CNSocket* sock) {
     cardsByPlayer[player->iID] = next;
     sendCardInfo(sock, player->iID, REP_CARD_INFO);
     sendPlayerStats(sock, player);
+    decemberState(sock, Activity::none, -1, false);
     return unlocked;
 }
 
@@ -4286,6 +4869,11 @@ void RebornFeatures::notifyItemDyes(CNSocket* sock, Player* player) {
 
 void RebornFeatures::onDisconnect(Player* player) {
     checkpointRankTime(player);
+    {
+        std::lock_guard<std::mutex> lock(dbCrit);
+        flushCountersLocked(player->iID);
+        medalCountersByPlayer.erase(player->iID);
+    }
     rankSession.erase(player->iID);
     loadedMedals.erase(player->iID);
     earnedMedals.erase(player->iID);

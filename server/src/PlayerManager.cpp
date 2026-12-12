@@ -200,6 +200,8 @@ void PlayerManager::sendPlayerTo(CNSocket* sock, int X, int Y, int Z, uint64_t I
     sock->sendPacket(pkt2, P_FE2CL_REP_PC_GOTO_SUCC);
 
     updatePlayerPositionForWarp(sock, X, Y, Z, I);
+    if (I != INSTANCE_OVERWORLD && I != fromInstance)
+        RebornFeatures::onLairEntered(sock);
 
     // post-warp: check if the source instance has no more players in it and delete it if so
     Chunking::destroyInstanceIfEmpty(fromInstance);
@@ -840,6 +842,7 @@ static void enterPlayerVehicle(CNSocket* sock, CNPacketData* data) {
         response2.iPC_ID = plr->iID;
         response2.iState = plr->iPCState;
         sendToViewable(sock, response2, P_FE2CL_PC_STATE_CHANGE);
+        RebornFeatures::onVehicleMounted(sock);
 
     } else {
         INITSTRUCT(sP_FE2CL_PC_VEHICLE_ON_FAIL, response);

@@ -2,6 +2,27 @@
   "version": 1,
   "updates": [
     {
+      "id": "v1.7.1",
+      "version": "v1.7.1",
+      "month": "DECEMBER 2026",
+      "sidebarLabel": "DEC 11 - V1.7.1",
+      "title": "V1.7.1 MEDAL BOOK UPDATE",
+      "subtitle": "Friday, December 11 - Medal Placement, 66 Live Metrics & Overlay Fixes",
+      "dateCode": "2026.12.11",
+      "new": [
+        "Wired 66 live server-side gameplay metrics into the Achievement Book so every medal tracks real progress across bosses, crits, fusion lairs, duels, group kills, warp pins, transport rides, foot and vehicle distance, sectors, races, vehicles, trades, Player Store sales, buddies, chat, emotes, emails, crates, dyeing, crafting, 7 weapon mastery classes, playtime, and UTC clock windows."
+      ],
+      "changes": [
+        "Realigned all 247 medals across all 14 categories to match real December Medal Book placement, exact point values (Bronze 10, Silver 25, Gold 50, Special/Hidden 25), and unique titles and goals with zero placeholder fallbacks.",
+        "Restored Hovercar Driver I-III (1081-1083) into VEHICLES in place of unused boomerang sprites and mapped their +1%/+2%/+3% Vehicle Speed bonuses directly onto those medals."
+      ],
+      "fixes": [
+        "Removed the off-sync MEDAL EARNED and HIDDEN MEDAL grid hover stamp overlays from Medal Book cells (keeping unlock stamps exclusively on unlock toast notifications).",
+        "Fixed a CSS transform containing-block offset so Medal Book hover tooltips and 28-frame MKFX celebration bursts align dead-center over hovered and unlocked icons.",
+        "Fixed UTC clock medal IDs so Early Bird (06:00-08:00 UTC) evaluates on medal 670 and Night Owl (03:00-04:00 UTC) evaluates on medal 850, and fixed Lv 1 spawn coordinates from prematurely unlocking Time Traveler."
+      ]
+    },
+    {
       "id": "v1.7.0",
       "version": "v1.7.0",
       "month": "DECEMBER 2026",

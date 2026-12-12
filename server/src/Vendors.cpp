@@ -236,6 +236,7 @@ static void vendorBuy(CNSocket* sock, CNPacketData* data) {
     response.iInvenSlotNum = slot;
     response.Item = Reborn::toWire(result);
     sock->sendPacket(&response, P_FE2CL_REP_PC_VENDOR_ITEM_BUY_SUCC, sizeof(response));
+    RebornFeatures::onVendorBuy(sock);
     changed.erase(slot);
     for (int changedSlot : changed) {
         Reborn::ItemUseSuccess update = {};
@@ -693,6 +694,7 @@ static void vendorCombineItems(CNSocket* sock, CNPacketData* data) {
 
     Reborn::ItemCombinationSuccess wireResp = Reborn::toWire(resp);
     sock->sendPacket(&wireResp, P_FE2CL_REP_PC_ITEM_COMBINATION_SUCC, sizeof(wireResp));
+    RebornFeatures::onItemCrafted(sock);
 }
 
 void Vendors::init() {

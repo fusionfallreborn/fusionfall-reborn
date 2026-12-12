@@ -1,5 +1,6 @@
 #include "Transport.hpp"
 #include "DemoTravel.hpp"
+#include "RebornFeatures.hpp"
 
 #include "servers/CNShardServer.hpp"
 
@@ -185,6 +186,7 @@ static void transportWarpHandler(CNSocket* sock, CNPacketData* data) {
         response.iY = destination->second.y;
         response.iZ = destination->second.z;
         sock->sendPacket(response, P_FE2CL_REP_PC_WARP_USE_TRANSPORTATION_SUCC);
+        RebornFeatures::onTransportRide(sock);
         PlayerManager::updatePlayerPositionForWarp(sock, response.iX, response.iY,
             response.iZ, INSTANCE_OVERWORLD);
         return;
@@ -278,6 +280,7 @@ static void transportWarpHandler(CNSocket* sock, CNPacketData* data) {
     resp.iY = (target == nullptr) ? plr->y : target->y;
     resp.iZ = (target == nullptr) ? plr->z : target->z;
     sock->sendPacket(resp, P_FE2CL_REP_PC_WARP_USE_TRANSPORTATION_SUCC);
+    RebornFeatures::onTransportRide(sock);
 
     if (target == nullptr)
         return;

@@ -156,6 +156,7 @@ static void nanoCapsuleHandler(CNSocket* sock, int slot, sItemBase *chest) {
 
     // transmit chest opening acknowledgement packet
     sock->sendPacket(resp, P_FE2CL_REP_ITEM_CHEST_OPEN_SUCC);
+    RebornFeatures::onCrateOpened(sock);
 
     // check if player doesn't already have this nano
     if (plr->Nanos[nanoId].iID != 0) {
@@ -1008,6 +1009,7 @@ static void chestOpenHandler(CNSocket *sock, CNPacketData *data) {
 
     // transmit chest opening acknowledgement packet
     sock->sendPacket(resp, P_FE2CL_REP_ITEM_CHEST_OPEN_SUCC);
+    RebornFeatures::onCrateOpened(sock);
 }
 
 // TODO: use this in cleaned up Items
@@ -1634,6 +1636,7 @@ static void itemEnchantHandler(CNSocket* sock, CNPacketData* data) {
     resp.iCandy = plr->money;
     resp.iSuccessFlag = success ? 1 : 0;
     sock->sendPacket(&resp, P_FE2CL_REP_PC_ITEM_ENCHANT_SUCC, sizeof(resp));
+    RebornFeatures::onItemCrafted(sock);
     if (success)
         Missions::itemEnchanted(sock);
     std::cout << "[REBORN][ENCHANT] player=" << plr->iID << " item=" << target.iID

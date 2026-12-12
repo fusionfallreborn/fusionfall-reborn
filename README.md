@@ -1,58 +1,59 @@
 <p align="center">
   <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.7.1">
-    <img src="docs/screenshots/hero-banner-v2.jpg" alt="FusionFall Reborn offline WebAssembly SIMD128 and WebGL2 singleplayer banner showing studio 3D renders of Frankie Nano 42, Singularity Smashers, Blue Electric Gauntlets, and Plasma Core Gauntlets" width="100%">
+    <img src="docs/screenshots/hero-banner-v2.jpg" alt="Download FusionFall Reborn and play FusionFall free in browser or offline on Windows with WebAssembly SIMD128 and WebGL2 — showcasing Frankie Nano 42, Singularity Smashers, Blue Electric Gauntlets, and Plasma Core Gauntlets" width="100%">
   </a>
 </p>
 
-<h1 align="center">FusionFall Reborn (Offline Singleplayer &amp; Open-Source Server)</h1>
+<h1 align="center">FusionFall Reborn — Play FusionFall Free in Browser or Offline Desktop</h1>
 
 <p align="center">
-  <strong>Download and play FusionFall offline on your own PC in WebAssembly SIMD128 &amp; WebGL2, or host your own moddable OpenFusion server with zero setup.</strong><br>
-  One portable Windows ZIP bundles the desktop launcher, C++17 OpenFusion server fork, 15-module C++20/WASM SIMD128 engine (Direct GPU S3TC VRAM compression, pixel-exact Zero-DOM GPU World HUD, native FusionFall UI, 3D spatial audio &amp; persistent IndexedDB cache), all 393 high-resolution original UnityWeb bundles, Levels 1-36, Frankie &amp; Lee Kanker Nanos, hollow-cuff gauntlets, rebuilt Player Stores, hourly events, 247 achievements, titles, in-game Patch Notes, and a Save Data Inspector.
+  <strong>Download FusionFall Reborn and play FusionFall free on your own PC — offline in the desktop app or directly in your browser with WebAssembly SIMD128 &amp; WebGL2, or self-host a moddable OpenFusion server with zero setup.</strong><br>
+  One portable Windows ZIP bundles the desktop launcher, C++17 OpenFusion server fork, 15-module C++20/WASM SIMD128 engine (Direct GPU S3TC VRAM compression, pixel-exact Zero-DOM GPU World HUD, native FusionFall UI, 3D spatial audio &amp; persistent IndexedDB cache), all 393 high-resolution UnityWeb bundles, Levels 1-36, Frankie &amp; Lee Kanker Nanos, hollow-cuff gauntlets, rebuilt Player Stores, hourly events, 247 achievements, titles, in-game Patch Notes, and a Save Data Inspector.
 </p>
 
 <p align="center">
   <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.7.1">
-    <img src="https://img.shields.io/badge/Download-Windows%20v1.7.1%20(Latest)-4cc71e?style=for-the-badge" alt="Download Windows v1.7.1 Latest">
+    <img src="https://img.shields.io/badge/Download-Windows%20v1.7.1%20(Latest)-4cc71e?style=for-the-badge" alt="Download FusionFall Reborn Windows v1.7.1 Latest">
   </a>
   <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases">
-    <img src="https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20Linux%20Server-0f86cf?style=for-the-badge" alt="Windows x64 and Linux Server">
+    <img src="https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20Browser%20%7C%20Linux%20Server-0f86cf?style=for-the-badge" alt="Windows x64 Browser WebGL2 and Linux Server">
   </a>
   <img src="https://img.shields.io/badge/Levels-1--36%20Unlocked-27d4ff?style=for-the-badge" alt="Levels 1 to 36 Unlocked">
   <img src="https://img.shields.io/badge/Engine-WASM%20SIMD128%20%2B%20WebGL2%20%2B%20C%2B%2B20-1b9aaa?style=for-the-badge" alt="WebAssembly SIMD128 WebGL2 and C++20">
   <a href="LICENSE.md">
-    <img src="https://img.shields.io/badge/Code%20License-MIT-76e838?style=for-the-badge" alt="MIT License">
+    <img src="https://img.shields.io/badge/License-MIT-76e838?style=for-the-badge" alt="MIT License">
   </a>
 </p>
 
 <p align="center">
-  <a href="#quick-download-play-in-30-seconds"><strong>Download &amp; Play</strong></a>
+  <a href="#download-fusionfall-reborn--play-free-in-30-seconds"><strong>Download &amp; Play Free</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="#visual-feature-showcase"><strong>Screenshots</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="#whats-new-beyond-original-fusionfall"><strong>What's New</strong></a>
+  <a href="#whats-new-in-fusionfall-reborn"><strong>What's New</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="#item--gm-codes"><strong>Item &amp; GM Codes</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="#easy-modding--self-hosting"><strong>Modding &amp; Hosting</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="#technical--recovery-documentation"><strong>Technical Docs</strong></a>
+  <a href="#technical--documentation-index"><strong>Technical Docs</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="#frequently-asked-questions"><strong>FAQ</strong></a>
 </p>
 
 ---
 
-## Quick Download: Play in 30 Seconds
+## Download FusionFall Reborn & Play Free in 30 Seconds
 
-Looking to **download FusionFall**, **play FusionFall offline**, or run an **open-source OpenFusion / OpenFusionFall** server without configuring a database, web host, or account server? Everything runs locally on `127.0.0.1`.
+Want to **download FusionFall Reborn**, **play FusionFall free**, **play FusionFall in browser** (Chrome, Edge, or Firefox), or run an **open-source OpenFusion / OpenFusionFall** server without configuring a database, web host, or account server? Everything is 100% free and runs locally on `127.0.0.1` with no plugins or Flash/Unity Web Player required.
 
-1. Open the **[v1.7.1 Release Page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.7.1)** and download **`FusionFall-Reborn-December-v1.7.1-win64.zip`**.
+1. Open the **[v1.7.1 Release Page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.7.1)** and **download FusionFall Reborn** (**`FusionFall-Reborn-December-v1.7.1-win64.zip`**).
 2. Extract the entire ZIP to a normal writable folder such as `C:\Games\FusionFall-Reborn\` (avoid `Program Files` so your saves stay portable next to the `.exe`).
-3. Double-click **`FusionFall Reborn.exe`**, wait 2-3 seconds for the three green status lights, and click **PLAY NOW**.
-   - On the login screen, click **CREATE A NEW ACCOUNT** and pick any username (4+ characters) and password (8+ characters). Progress saves locally inside `saves\save.db` with bcrypt password hashing.
-   - Prefer Chrome, Edge, or Firefox? Click **Play in Browser** (or press `Ctrl+Shift+B`) to play in your default browser while the launcher runs your local server.
-   - Want the stripped-down September baseline without December features? [Download clean September v1.0.1](https://github.com/fusionfallreborn/fusionfall-reborn-september/releases/tag/v1.0.1).
+3. Double-click **`FusionFall Reborn.exe`**, wait 2-3 seconds for the three green status lights, and choose how you want to play:
+   - **Desktop App:** Click **PLAY NOW** to launch directly in the standalone window.
+   - **Play FusionFall in Browser:** Click **Play in Browser** (or press `Ctrl+Shift+B`) to play in Chrome, Edge, or Firefox via WebAssembly SIMD128 + WebGL2 while the launcher hosts your local server on `127.0.0.1` — or run `./scripts/start-linux.sh` / `.\scripts\start-windows.ps1 -OpenBrowser` on Linux or Windows without Electron.
+   - **Create Local Account:** On the login screen, click **CREATE A NEW ACCOUNT** and pick any username (4+ characters) and password (8+ characters). Progress saves locally inside `saves\save.db` with bcrypt password hashing.
+   - **September Baseline:** Want the stripped-down September baseline without December features? [Download clean September v1.0.1](https://github.com/fusionfallreborn/fusionfall-reborn-september/releases/tag/v1.0.1).
 
 > **Windows SmartScreen note:** Because this is a free community open-source build without a commercial EV signing certificate, Windows SmartScreen may show *"Windows protected your PC"*. Check the ZIP SHA-256 against the checksum printed in the release notes first (see [Signing & Verification Guide](docs/SIGNING-AND-VERIFICATION.md)), then choose **More info -> Run anyway**.
 
@@ -106,9 +107,9 @@ All images below are real in-game WebAssembly/WebGL2 captures and 3D renders tak
 
 ---
 
-## What's New Beyond Original FusionFall
+## What's New in FusionFall Reborn
 
-This project combines the **September Reborn WebGL2 foundation**, our **clean-room C++20 WebAssembly (SIMD128) engine upgrade**, and the **December content expansion** into one offline release while preserving classic FusionFall's original look and high-resolution textures.
+This project combines the **September Reborn WebGL2 browser engine**, our **clean-room C++20 WebAssembly (SIMD128) core**, and the **December content expansion** into one free, offline-capable desktop & browser release.
 
 | Category | Added in September Reborn Base | Added in December & WASM Expansion (v1.7.1) |
 | :--- | :--- | :--- |
@@ -202,7 +203,7 @@ Everything in this repository is plain text JSON, JavaScript, CSS, SQL, and clea
 
 ---
 
-## Technical & Recovery Documentation
+## Technical & Documentation Index
 
 All verified technical audits, WebAssembly benchmarks, package inventories, system specs, source build commands, and reference links are preserved in full below. Expand any section to inspect the raw data.
 
@@ -253,7 +254,7 @@ This repository contains **only** the local game stack (**no public website file
 - **Desktop Launcher (`launcher/`):** Custom Electron shell built with FusionFall `Jefferies` & `ChaletBook` fonts, frameless dark-glass top bar, Computress sidebar, instant **Play in Window** or **Open in Browser**, live **Save Data Inspector** with WAL-safe backups, JSON export, and server log drawer.
 - **C++20 / WebAssembly SIMD128 Core (`engine/`):** Clean-room 15-unit C++20 engine compiling to both `game/engine/ffr-core.wasm` (`142.5 KiB`, `190` exported functions) and a standalone Native Win64 OpenGL 3.3 Core binary.
 - **OpenFusion / OpenFusionFall Server Fork (`server/`):** Standalone C++17 game server derived from [OpenFusion](https://github.com/OpenFusionProject/OpenFusion) with Reborn table data, SQLite WAL storage, bcrypt authentication, Player Stores, security hardening, and crash/exploit fixes.
-- **Localhost WebGL2 + WASM Game Client (`game/`):** Hybrid WebAssembly/WebGL2 client (`build 2026-09-01-px1` + `892` reproducible patches across `82` groups in `tools/patches/clean-patches.json`), WASM LZMA bundle worker, modular runtime helpers (`game/runtime/`), lossless WebP packed icon blob (`packed-icons.ffib`), and all **393 original UnityWeb `.unity3d` / `.resourceFile` bundles** (`527.41 MiB`).
+- **Localhost WebGL2 + WASM Browser Client (`game/`):** Hybrid WebAssembly/WebGL2 browser engine (`build 2026-09-01-px1` + `892` reproducible patches across `82` groups in `tools/patches/clean-patches.json`), WASM LZMA bundle worker, modular runtime helpers (`game/runtime/`), lossless WebP packed icon blob (`packed-icons.ffib`), and all **393 UnityWeb `.unity3d` / `.resourceFile` bundles** (`527.41 MiB`).
 - **Loopback WebSocket Bridge (`gateway/`):** Zero-dependency Python 3 alternative to Electron for running the server headlessly on Windows or Linux from any WebGL2 browser on `127.0.0.1`.
 
 ### Privacy, Portability & Resource Optimizations
@@ -286,7 +287,7 @@ fusionfall-reborn/
 ├── launcher/        # Standalone Electron singleplayer launcher, Node WS gateway & Save Inspector
 │   └── assets/      # Classic FusionFall launcher backdrop, buttons, banner & local fonts
 ├── server/          # C++17 OpenFusion Reborn server fork (src/, tdata/, sql/, vendor/)
-├── game/            # Hybrid WASM/WebGL2 game client & all 393 original UnityWeb bundles
+├── game/            # Hybrid WASM/WebGL2 browser client & 393 UnityWeb bundles
 │   ├── play/        # Minimal localhost game boot shell & patched reborn-client.js
 │   ├── bundles/     # 393 .unity3d / .resourceFile game archives (527.41 MiB) + manifests
 │   ├── client/      # Client JSON tables (fwyh8m/), sealed UI styles & pristine zqv4mt8.js
@@ -389,6 +390,10 @@ python -B tools/rebuild-client-bundle.py --verify
 
 ## Frequently Asked Questions
 
+- **How do I download FusionFall Reborn and play FusionFall free?**
+  Download the portable **`FusionFall-Reborn-December-v1.7.1-win64.zip`** from the **[Releases page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.7.1)**, extract it to any folder, and run **`FusionFall Reborn.exe`**. It is 100% free and open-source with no subscriptions or external account servers.
+- **Can I play FusionFall in browser without Unity Web Player?**
+  Yes. This build runs **FusionFall in browser** natively using modern **WebAssembly (SIMD128) + WebGL2** — no Unity Web Player, NPAPI, or browser extensions required. Click **Play in Browser** (`Ctrl+Shift+B`) inside the launcher, or launch the zero-dependency Python gateway (`.\scripts\start-windows.ps1 -OpenBrowser` / `./scripts/start-linux.sh`) and open `http://127.0.0.1:8080/play/` in Chrome, Edge, or Firefox.
 - **Does this need an internet connection to play?**
   No. Once downloaded and extracted, the server, WebSocket bridge, WebAssembly engine, game bundles, and SQLite database all run offline on `127.0.0.1`.
 - **Where is my progress saved?**
@@ -396,13 +401,12 @@ python -B tools/rebuild-client-bundle.py --verify
 - **How do I open the new WebAssembly engine settings or spawn items?**
   Press **`F10`** in game for **Engine & Visual Polish** (`F3` for live WASM telemetry). To spawn items, open **SETTINGS** in the launcher, check **Enable GM / Admin commands**, click **Save Changes**, and type `/itemN <type> <id> <count>` (for example `/itemN 0 730 1` for Singularity Smashers) or `/nano 42` for Frankie in game chat. See [Item & GM Codes](#item--gm-codes) above for every ID.
 - **Why does the very first Tutorial load take longer than later loads?**
-  The first time you enter a zone, the browser decompresses the original LZMA archives inside a Web Worker and caches decoded assets, audio, and icon packs locally in IndexedDB. Every load after that is fast (`100%` warm-boot cache hit rate).
+  The first time you enter a zone, the browser decompresses the LZMA archives inside a Web Worker and caches decoded assets, audio, and icon packs locally in IndexedDB. Every load after that is fast (`100%` warm-boot cache hit rate).
 - **Is this derived from OpenFusion / OpenFusionFall?**
   Yes. The C++17 `server/` fork is derived from the MIT-licensed [OpenFusion](https://github.com/OpenFusionProject/OpenFusion) server emulator, configured with Reborn table data and isolated fixes for the WebAssembly/WebGL2 client.
 
 ---
 
-## Licensing & Attribution
+## License
 
-- **Open-Source Code (MIT):** The C++17 OpenFusion server fork (`server/src/`), clean-room C++20/WASM SIMD128 engine (`engine/`), Electron launcher & Node gateway (`launcher/`), Python loopback gateway (`gateway/`), build/launch scripts (`scripts/`), runtime helper modules (`game/runtime/`), project-owned December client code, and verification tools (`tools/`) are licensed under the **MIT License**. See [LICENSE.md](LICENSE.md).
-- **Original Game Assets:** Original *Cartoon Network Universe: FusionFall* art, 3D models, textures, audio, fonts, and table data belong to their respective copyright holders (Cartoon Network / Warner Bros. Discovery, Grigon Entertainment, and original FusionFall Reborn contributors) and are **not** covered by the MIT License. Provided strictly for non-commercial archival, preservation, and private local singleplayer play.
+The C++17 OpenFusion server fork (`server/src/`), clean-room C++20/WASM SIMD128 engine (`engine/`), Electron launcher & Node gateway (`launcher/`), Python loopback gateway (`gateway/`), build/launch scripts (`scripts/`), runtime helper modules (`game/runtime/`), project client code, and verification tools (`tools/`) are released under the **MIT License**. See [LICENSE.md](LICENSE.md).

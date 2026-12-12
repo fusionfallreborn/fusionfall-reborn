@@ -1,8 +1,8 @@
-# Licensing & Asset Separation
+# License
 
-## Server, Gateway, Scripts, Runtime Helpers & Tools (MIT License)
+## Open-Source Code (MIT License)
 
-The C++ game server (`server/src/`, derived from [OpenFusion](https://github.com/OpenFusionProject/OpenFusion)), the Python WebSocket gateway and static web server (`gateway/`), build/launch scripts (`scripts/`), clean runtime helpers (`game/runtime/`), verification/patch tools (`tools/`), and project-owned December client code and integration changes are released under the **MIT License**:
+The C++ game server (`server/src/`, derived from [OpenFusion](https://github.com/OpenFusionProject/OpenFusion)), the C++20/WebAssembly SIMD128 core (`engine/`), the Electron desktop launcher and Node gateway (`launcher/`), the Python WebSocket gateway and static web server (`gateway/`), build/launch scripts (`scripts/`), runtime helper modules (`game/runtime/`), verification/patch tools (`tools/`), and project client code and integration changes are released under the **MIT License**:
 
 ```
 MIT License
@@ -29,12 +29,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Vendored Third-Party Libraries (`server/vendor/`)
+## Vendored Open-Source Libraries (`server/vendor/`)
 
 - **SQLite** (`vendor/sqlite/`): Public domain.
-- **bcrypt / crypt_blowfish** (`vendor/bcrypt/`): Public domain / open-source license per original headers.
-- **nlohmann/json**, **INIReader**, **mingw-std-threads**: Retain their respective MIT / BSD licenses inside `server/vendor/`.
-
-## Original Game Client & Assets (`game/bundles/`, `game/engine/`, `game/client/`, `game/play/reborn-client.js`)
-
-Third-party FusionFall game art, 3D models, textures, audio, fonts, table data, and third-party client components belong to their respective copyright holders (Cartoon Network / Warner Bros. Discovery, Grigon Entertainment, and original FusionFall Reborn contributors) and are **not** covered by the MIT License above. They are included here strictly for non-commercial archival, preservation, and self-hosted private-server use.
+- **bcrypt / crypt_blowfish** (`vendor/bcrypt/`): Public domain / open-source license per included headers.
+- **nlohmann/json**, **INIReader**, **mingw-std-threads**: Retain their MIT / BSD licenses inside `server/vendor/`.

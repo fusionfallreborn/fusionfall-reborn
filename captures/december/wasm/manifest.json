@@ -1,0 +1,20 @@
+[
+  {
+    "file": "ffr-wasm-module-1-build-05-36-7fdb7a35-dfefe63d0cfb.wasm",
+    "tag": "build-05-36-7fdb7a35",
+    "bytes": 18560999,
+    "sha256": "dfefe63d0cfb606693c1c0f8fa82179569f4208bb03601d8dd0db93ef6d61d22"
+  },
+  {
+    "file": "ffr-wasm-module-1-build-04-49-65d6b7b6-019e40060923.wasm",
+    "tag": "build-04-49-65d6b7b6",
+    "bytes": 18566855,
+    "sha256": "019e4006092375cbbf16ab2478c653991c960ec0e7b1195691e802f8e564e6ea"
+  },
+  {
+    "file": "ffr-wasm-module-1-build-7-390afcb1-390afcb1c0f1.wasm",
+    "tag": "build-7-390afcb1",
+    "bytes": 18567424,
+    "sha256": "390afcb1c0f166cac61cc4bce4cad56b84a1b6f4645ebe0c96f862d64c057225"
+  }
+]

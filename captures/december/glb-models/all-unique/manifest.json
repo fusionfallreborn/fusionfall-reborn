@@ -1,0 +1,1022 @@
+[
+  {
+    "file": "b2e706a740-ffr-recovered-batch-01-5737ms.glb",
+    "bytes": 387080,
+    "sha256": "b2e706a740e9780ed257d4f7e62660bf2efde5dd1dd16ad836b74ab5f3cfed1d",
+    "source": "Build 1/FFReborn-2026-12-09T06-53-15-828Z-2e1852de/clean/published/ffr-recovered-batch-01-5737ms.glb"
+  },
+  {
+    "file": "0f1335e953-ffr-recovered-batch-02-15317ms.glb",
+    "bytes": 123964,
+    "sha256": "0f1335e953490df1288b4d3ab9878ab36511ce964cac7cbdf65e4df75d955e15",
+    "source": "Build 1/FFReborn-2026-12-09T06-53-15-828Z-2e1852de/clean/published/ffr-recovered-batch-02-15317ms.glb"
+  },
+  {
+    "file": "81266f9bb4-ffr-recovered-batch-03-71836ms.glb",
+    "bytes": 35451952,
+    "sha256": "81266f9bb441f6238cc720de6ed5e6fce72018bb2195fc51f939765ffee3c1e9",
+    "source": "Build 1/FFReborn-2026-12-09T06-53-15-828Z-2e1852de/clean/published/ffr-recovered-batch-03-71836ms.glb"
+  },
+  {
+    "file": "324e55d37c-ffr-recovered-batch-04-73287ms.glb",
+    "bytes": 8835216,
+    "sha256": "324e55d37ceeababe2ef63e0e4b1b3252d0630c78109a0f3bc89a3e600fc22a4",
+    "source": "Build 1/FFReborn-2026-12-09T06-53-15-828Z-2e1852de/clean/published/ffr-recovered-batch-04-73287ms.glb"
+  },
+  {
+    "file": "433593edb6-ffr-recovered-batch-05-79775ms.glb",
+    "bytes": 124488,
+    "sha256": "433593edb6737bd600a441c1ff8eb089d44945e069097189ee5861dc290f8cca",
+    "source": "Build 1/FFReborn-2026-12-09T06-53-15-828Z-2e1852de/clean/published/ffr-recovered-batch-05-79775ms.glb"
+  },
+  {
+    "file": "4daacca505-ffr-recovered-batch-06-82458ms.glb",
+    "bytes": 5758188,
+    "sha256": "4daacca505eabddb82a44613184884abc440d4182e8f38002cba304e233fcbf4",
+    "source": "Build 1/FFReborn-2026-12-09T06-53-15-828Z-2e1852de/clean/published/ffr-recovered-batch-06-82458ms.glb"
+  },
+  {
+    "file": "a98720dab5-ffr-recovered-batch-07-90354ms.glb",
+    "bytes": 13916088,
+    "sha256": "a98720dab59065ff370d8646f9e37a7215e259aa9146f335e2505635b979d050",
+    "source": "Build 1/FFReborn-2026-12-09T06-53-15-828Z-2e1852de/clean/published/ffr-recovered-batch-07-90354ms.glb"
+  },
+  {
+    "file": "8eb615f02b-ffr-recovered-batch-08-152809ms.glb",
+    "bytes": 116172,
+    "sha256": "8eb615f02b193c22851ec16714dc5977eb5002e7b6b3e2f0285b3576e3ee3d88",
+    "source": "Build 1/FFReborn-2026-12-09T06-53-15-828Z-2e1852de/clean/published/ffr-recovered-batch-08-152809ms.glb"
+  },
+  {
+    "file": "390c89ca79-ffr-recovered-batch-09-504590ms.glb",
+    "bytes": 41932,
+    "sha256": "390c89ca792d81ec3511bab673320531b8467e6ebb4c905bc654e0e37ffb5916",
+    "source": "Build 1/FFReborn-2026-12-09T06-53-15-828Z-2e1852de/clean/published/ffr-recovered-batch-09-504590ms.glb"
+  },
+  {
+    "file": "af44726838-ffr-recovered-batch-01-8278ms.glb",
+    "bytes": 387124,
+    "sha256": "af44726838ad73f73b595927dc59b40bf3cdf8bba6acfde0e2dbd280c8958fb2",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-01-8278ms.glb"
+  },
+  {
+    "file": "3af01e124a-ffr-recovered-batch-02-25720ms.glb",
+    "bytes": 139232,
+    "sha256": "3af01e124a76ec39525e290d2af996e0c1d9fced64d6802d22bd739dc050b0e7",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-02-25720ms.glb"
+  },
+  {
+    "file": "4832b8ad20-ffr-recovered-batch-03-47224ms.glb",
+    "bytes": 27045776,
+    "sha256": "4832b8ad2089998561f3e4fc4b56893892b4f768af378ca07a4fef73f511c506",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-03-47224ms.glb"
+  },
+  {
+    "file": "bc74e82294-ffr-recovered-batch-04-62205ms.glb",
+    "bytes": 14854696,
+    "sha256": "bc74e822947f9c5d19f75fbdde103297fe7f2f09d29714b259048bb68547af00",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-04-62205ms.glb"
+  },
+  {
+    "file": "c8d1cbf1e2-ffr-recovered-batch-05-240787ms.glb",
+    "bytes": 824108,
+    "sha256": "c8d1cbf1e23ef1f2ea6c341a20dae1f53ba5c1308456b6cce09a29c3f180151b",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-05-240787ms.glb"
+  },
+  {
+    "file": "f238bd1f11-ffr-recovered-batch-06-274719ms.glb",
+    "bytes": 164088,
+    "sha256": "f238bd1f119aba028751878a55f2244c4080c31d38c60dff28fbc173bb64307d",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-06-274719ms.glb"
+  },
+  {
+    "file": "ca555b30ce-ffr-recovered-batch-07-278772ms.glb",
+    "bytes": 136912,
+    "sha256": "ca555b30ce957cbf0ba1fc889420ccff26d7f35d2f02945775ceb3d8566b3759",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-07-278772ms.glb"
+  },
+  {
+    "file": "58bb6df847-ffr-recovered-batch-08-306575ms.glb",
+    "bytes": 4412,
+    "sha256": "58bb6df8474c45e49f627d317aec5421aab73bc418b06911ed3a2f1b43cd50f3",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-08-306575ms.glb"
+  },
+  {
+    "file": "e5dcdd918f-ffr-recovered-batch-09-337077ms.glb",
+    "bytes": 136912,
+    "sha256": "e5dcdd918fe917751f029cf024fca88edc9463a7bd19215aa3c2dbd6031245f1",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-09-337077ms.glb"
+  },
+  {
+    "file": "07d751747a-ffr-recovered-batch-10-379349ms.glb",
+    "bytes": 60220,
+    "sha256": "07d751747a481b8b56fbf22af4ebd5acc9e504b0fccd63ad1fe005032ba37895",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-10-379349ms.glb"
+  },
+  {
+    "file": "85d2a877b6-ffr-recovered-batch-11-406756ms.glb",
+    "bytes": 181688,
+    "sha256": "85d2a877b61a5946bd8908b32c2ccde67fbce801345a0ef35bf1fa5a81037e0c",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-11-406756ms.glb"
+  },
+  {
+    "file": "bb76d24f5d-ffr-recovered-batch-12-442011ms.glb",
+    "bytes": 208880,
+    "sha256": "bb76d24f5d03596219ca5b877462a4ce92acc9a7e7e819d1eec5a758e9655bf8",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-12-442011ms.glb"
+  },
+  {
+    "file": "fde6e0052e-ffr-recovered-batch-13-461328ms.glb",
+    "bytes": 13664,
+    "sha256": "fde6e0052e18867b3d75dcc2ab8bf10d3b3e60dfe0f03b20a8c7504d6910393f",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-13-461328ms.glb"
+  },
+  {
+    "file": "e70417d2a4-ffr-recovered-batch-14-464766ms.glb",
+    "bytes": 13664,
+    "sha256": "e70417d2a49fad4f4214aafc953f9cdae1dc8abe2b9a814f00f6df0e9595641f",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-14-464766ms.glb"
+  },
+  {
+    "file": "2c6298470c-ffr-recovered-batch-15-470217ms.glb",
+    "bytes": 13664,
+    "sha256": "2c6298470c6ddd1de9321bfe868671f826d46a05bdbd152bc5fad0bef4d6bfae",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-15-470217ms.glb"
+  },
+  {
+    "file": "fce3136268-ffr-recovered-batch-16-478052ms.glb",
+    "bytes": 13664,
+    "sha256": "fce31362689b400ae4fbc6d2346de7bfcf1681bfbe29283173f847e6428b433b",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-16-478052ms.glb"
+  },
+  {
+    "file": "52e8ad8621-ffr-recovered-batch-17-488416ms.glb",
+    "bytes": 13664,
+    "sha256": "52e8ad8621f84b595ab9eef55d41a1102a0f189e29d205b92bf05e5e24536690",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-17-488416ms.glb"
+  },
+  {
+    "file": "9492a5050a-ffr-recovered-batch-18-498217ms.glb",
+    "bytes": 13664,
+    "sha256": "9492a5050acbde613e24c04c5e42aff293a9af9bb037de9eb850aef681460fde",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-18-498217ms.glb"
+  },
+  {
+    "file": "28ada770ef-ffr-recovered-batch-19-502756ms.glb",
+    "bytes": 13200,
+    "sha256": "28ada770ef10ed55a05cca1f68cc638175e15d403327b0fa8f2cd0e1765bdcd1",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-19-502756ms.glb"
+  },
+  {
+    "file": "54b42785e0-ffr-recovered-batch-20-513716ms.glb",
+    "bytes": 13664,
+    "sha256": "54b42785e0d3d9f5c90ce450c8d9b4eac8db3b0c3f383e6ffc3120da535f1c85",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-20-513716ms.glb"
+  },
+  {
+    "file": "2c10974e82-ffr-recovered-batch-21-543031ms.glb",
+    "bytes": 181688,
+    "sha256": "2c10974e82072585245d42ce18a8f70a8174c33647d10f003b06edf82fc389f4",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-21-543031ms.glb"
+  },
+  {
+    "file": "49093de950-ffr-recovered-batch-22-566002ms.glb",
+    "bytes": 139752,
+    "sha256": "49093de9507248dbf5801d4d3d778cdbf6f85ca16a0c56f48fa7cf8eeed11db7",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-22-566002ms.glb"
+  },
+  {
+    "file": "2d23e79f88-ffr-recovered-batch-23-681242ms.glb",
+    "bytes": 221560,
+    "sha256": "2d23e79f8820f11dec9ff13cb6ed2fd38f71bd64e0d8289b4f0716cc20ac6563",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-23-681242ms.glb"
+  },
+  {
+    "file": "2666108e1a-ffr-recovered-batch-24-684812ms.glb",
+    "bytes": 181688,
+    "sha256": "2666108e1aa4333a3573653d3710e323cc177998809e4a9a0fe47a3107ee26b0",
+    "source": "Build 3/FFReborn-2026-12-09T08-49-51-073Z-aa1098c1/clean/published/ffr-recovered-batch-24-684812ms.glb"
+  },
+  {
+    "file": "eaec7455a7-ffr-recovered-batch-01-8777ms-take-2.glb",
+    "bytes": 352196,
+    "sha256": "eaec7455a73c5210ddcb475898f43f6865e5e1a46aa9c64eae78707c29b3fb26",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-01-8777ms-take-2.glb"
+  },
+  {
+    "file": "d6faaf3042-ffr-recovered-batch-02-17745ms-take-2.glb",
+    "bytes": 185116,
+    "sha256": "d6faaf3042f10bb17f206dd6007152a64da542f002a553113fc97df43de4e66d",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-02-17745ms-take-2.glb"
+  },
+  {
+    "file": "d921c08df1-ffr-recovered-batch-03-19916ms-take-2.glb",
+    "bytes": 218472,
+    "sha256": "d921c08df1e89d8ef01e789f0a5dc4049796ff84fb85672d0239b943ca238a99",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-03-19916ms-take-2.glb"
+  },
+  {
+    "file": "dddc3215d1-ffr-recovered-batch-04-50350ms-take-2.glb",
+    "bytes": 41268,
+    "sha256": "dddc3215d12970899655caf580d795d2ef0aef6995a18c50c6d458d3eac9a42b",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-04-50350ms-take-2.glb"
+  },
+  {
+    "file": "34e3735b71-ffr-recovered-batch-05-52638ms-take-2.glb",
+    "bytes": 46219300,
+    "sha256": "34e3735b713924560257b67f245b1487b14fecaf52cce6ee664edc3b3f1b6828",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-05-52638ms-take-2.glb"
+  },
+  {
+    "file": "d5ba22685e-ffr-recovered-batch-05-52638ms-take-3.glb",
+    "bytes": 46219304,
+    "sha256": "d5ba22685ed4064f38836113ad5ad0388e209355fee11e860947bccd7bdffdc7",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-05-52638ms-take-3.glb"
+  },
+  {
+    "file": "debd03949c-ffr-recovered-batch-06-74614ms-take-3.glb",
+    "bytes": 5758008,
+    "sha256": "debd03949c1cd56ddd57d94194ae4d5262f45e999d26079b4a11c8666def76e6",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-06-74614ms-take-3.glb"
+  },
+  {
+    "file": "106ba5d5b8-ffr-recovered-batch-07-112114ms-take-3.glb",
+    "bytes": 13916408,
+    "sha256": "106ba5d5b8db725ac7381dbeed81694b7b5b84287e82e26eadade333e0266522",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-07-112114ms-take-3.glb"
+  },
+  {
+    "file": "fa38bfd349-ffr-recovered-batch-08-118846ms-take-3.glb",
+    "bytes": 108696,
+    "sha256": "fa38bfd349644ba517615a92f4d161b9e1fdca1788d9e50801b1bd5c37a68620",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-08-118846ms-take-3.glb"
+  },
+  {
+    "file": "28487aa718-ffr-recovered-batch-09-134904ms-take-3.glb",
+    "bytes": 330568,
+    "sha256": "28487aa7181adec9593a87670a6fb8788f5b0e5f8de4002ed5f5904beca3c032",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-09-134904ms-take-3.glb"
+  },
+  {
+    "file": "f2dfc92194-ffr-recovered-batch-10-157469ms-take-3.glb",
+    "bytes": 124496,
+    "sha256": "f2dfc92194e46b114bd64bc7aed160d594d1b6e8822c7cd99c2c238b362708ca",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-10-157469ms-take-3.glb"
+  },
+  {
+    "file": "80cbefb018-ffr-recovered-batch-100-1730374ms-take-3.glb",
+    "bytes": 165108,
+    "sha256": "80cbefb018d8950171362d90d3ace656f9b24febe7fe2eded8ff38a092036d23",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-100-1730374ms-take-3.glb"
+  },
+  {
+    "file": "37457b464f-ffr-recovered-batch-101-1734394ms-take-3.glb",
+    "bytes": 178280,
+    "sha256": "37457b464fc8883426bebfcbe17d31684c0ac20815023368c23bcb5f06720683",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-101-1734394ms-take-3.glb"
+  },
+  {
+    "file": "fb967b8aec-ffr-recovered-batch-11-161228ms-take-3.glb",
+    "bytes": 291600,
+    "sha256": "fb967b8aec002abf21ba849c8272cb26563164cfeb108ee9ccd3ddf45d064cc7",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-11-161228ms-take-3.glb"
+  },
+  {
+    "file": "e7dbaf3183-ffr-recovered-batch-12-223367ms-take-3.glb",
+    "bytes": 313176,
+    "sha256": "e7dbaf31837e5b5102e4e1730c1d806aafb8e89fc1cd5c37321fb801050906c8",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-12-223367ms-take-3.glb"
+  },
+  {
+    "file": "788625fb66-ffr-recovered-batch-13-225441ms-take-3.glb",
+    "bytes": 255160,
+    "sha256": "788625fb661956c0cad7c527174822f0bb883ebb34ac793407bff8c89fb726e0",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-13-225441ms-take-3.glb"
+  },
+  {
+    "file": "2bd210effa-ffr-recovered-batch-14-230066ms-take-3.glb",
+    "bytes": 329368,
+    "sha256": "2bd210effa12e134fc13437f7d0359e32601c5f2a6767b42f3353a1afc789d14",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-14-230066ms-take-3.glb"
+  },
+  {
+    "file": "e03e1401f4-ffr-recovered-batch-15-332576ms-take-3.glb",
+    "bytes": 124500,
+    "sha256": "e03e1401f4918c381802e00ed448bd98a6992b9dd7a9ce1924d57855da7daa7d",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-15-332576ms-take-3.glb"
+  },
+  {
+    "file": "a53c4f2795-ffr-recovered-batch-16-414823ms-take-3.glb",
+    "bytes": 223924,
+    "sha256": "a53c4f279572810493d8d70b5ac496f9cedd926fb4cf994cfb9c26735b68a376",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-16-414823ms-take-3.glb"
+  },
+  {
+    "file": "695c4c448e-ffr-recovered-batch-17-453121ms-take-3.glb",
+    "bytes": 196968,
+    "sha256": "695c4c448eec89c5dfb8480fb551287019c8923bd180a259628be686dd821ed2",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-17-453121ms-take-3.glb"
+  },
+  {
+    "file": "5a80fad248-ffr-recovered-batch-18-456461ms-take-3.glb",
+    "bytes": 27456,
+    "sha256": "5a80fad248d4ebd20bc83f2cdea8aa2ef205e19ea0eef23c27ad7112a2576e52",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-18-456461ms-take-3.glb"
+  },
+  {
+    "file": "4276c586a9-ffr-recovered-batch-19-496450ms-take-3.glb",
+    "bytes": 291656,
+    "sha256": "4276c586a95a9da15ae01329218ce5e9b6486959c55c21e7417b4ed334962186",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-19-496450ms-take-3.glb"
+  },
+  {
+    "file": "1188ace60b-ffr-recovered-batch-20-498365ms-take-3.glb",
+    "bytes": 6040,
+    "sha256": "1188ace60b4415ecdfc58da5797bb484abbebf67b9994db264306b8bb8eaffd0",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-20-498365ms-take-3.glb"
+  },
+  {
+    "file": "0eb02d9253-ffr-recovered-batch-21-504246ms-take-3.glb",
+    "bytes": 20360,
+    "sha256": "0eb02d925364113d2dfc9be982b1bd2afa2798144d23e92e0af1fab365bd25a3",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-21-504246ms-take-3.glb"
+  },
+  {
+    "file": "add25ba8e6-ffr-recovered-batch-22-516063ms-take-3.glb",
+    "bytes": 211288,
+    "sha256": "add25ba8e659e548f928f87ff60f828e1ba22362b5de347b363d174e27d9f63b",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-22-516063ms-take-3.glb"
+  },
+  {
+    "file": "9a180c2033-ffr-recovered-batch-23-517462ms-take-3.glb",
+    "bytes": 192908,
+    "sha256": "9a180c2033ba806cb8aa9b2dafe2c590a9231c54ffbcce77a223077bd6e0e97b",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-23-517462ms-take-3.glb"
+  },
+  {
+    "file": "b233e71f2d-ffr-recovered-batch-24-522062ms-take-3.glb",
+    "bytes": 20360,
+    "sha256": "b233e71f2d28bee3a4932fc64ef69f825cf4b74de17fa07a70c478b387e319f8",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-24-522062ms-take-3.glb"
+  },
+  {
+    "file": "ab0acc6ab4-ffr-recovered-batch-25-525960ms-take-3.glb",
+    "bytes": 27456,
+    "sha256": "ab0acc6ab444af6debde07a8a4ac731cfc268c8fd2014adb33c9215d3431be33",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-25-525960ms-take-3.glb"
+  },
+  {
+    "file": "b3c88a3cca-ffr-recovered-batch-26-527563ms-take-3.glb",
+    "bytes": 20360,
+    "sha256": "b3c88a3ccab322e150dc8a56a99d6c473c3d68fd47ec1ae64ad8be872801a5ab",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-26-527563ms-take-3.glb"
+  },
+  {
+    "file": "f4f23ccfd2-ffr-recovered-batch-27-533361ms-take-3.glb",
+    "bytes": 6040,
+    "sha256": "f4f23ccfd2f9d7ef97925d0cc782474e2ce765adc4e0ab0d7918c3704f9eb15a",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-27-533361ms-take-3.glb"
+  },
+  {
+    "file": "51758257e9-ffr-recovered-batch-28-539841ms-take-3.glb",
+    "bytes": 78172,
+    "sha256": "51758257e9778e72feadaac56fe3d5564fa9cb60d511914de926bff0e3854d01",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-28-539841ms-take-3.glb"
+  },
+  {
+    "file": "57eba0d858-ffr-recovered-batch-29-547770ms-take-3.glb",
+    "bytes": 20360,
+    "sha256": "57eba0d858272371c6f45092488250d12e114b41058b4a5db14a26276982b76e",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-29-547770ms-take-3.glb"
+  },
+  {
+    "file": "b7eb33dd2a-ffr-recovered-batch-30-569362ms-take-3.glb",
+    "bytes": 20360,
+    "sha256": "b7eb33dd2a46f6aeb66ced6d33c685dc6b0fadfce49441832301d2a512ca11f0",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-30-569362ms-take-3.glb"
+  },
+  {
+    "file": "c2e61a6ee5-ffr-recovered-batch-31-581461ms-take-3.glb",
+    "bytes": 6040,
+    "sha256": "c2e61a6ee542cd564d0d868eae98de00d11fc8c8818a3cc907cd7f197c24b882",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-31-581461ms-take-3.glb"
+  },
+  {
+    "file": "bc83761815-ffr-recovered-batch-32-584361ms-take-3.glb",
+    "bytes": 20360,
+    "sha256": "bc83761815267bbd8d141b28a610a90edfda9b1787b248a0a16d6259de86cc40",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-32-584361ms-take-3.glb"
+  },
+  {
+    "file": "e86d8f0a02-ffr-recovered-batch-33-587161ms-take-3.glb",
+    "bytes": 27456,
+    "sha256": "e86d8f0a02782604872aa8ac6ac7f2a99bc927914abe5081c7a2146cf1c4aff8",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-33-587161ms-take-3.glb"
+  },
+  {
+    "file": "8c1c020824-ffr-recovered-batch-34-598462ms-take-3.glb",
+    "bytes": 20360,
+    "sha256": "8c1c0208241c4962a190eaf8d0248d9be2136c091cf3f970f2e29e5c375314fe",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-34-598462ms-take-3.glb"
+  },
+  {
+    "file": "9251782cd2-ffr-recovered-batch-35-600661ms-take-3.glb",
+    "bytes": 6040,
+    "sha256": "9251782cd24a3914ca1f9b0dca351f44d7db2aac411e00dea293a7663af501d7",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-35-600661ms-take-3.glb"
+  },
+  {
+    "file": "dd4884c590-ffr-recovered-batch-36-623735ms-take-3.glb",
+    "bytes": 116172,
+    "sha256": "dd4884c5906b977fe82fcd95c4c750c6337a786b05230efa6921a7a49227aab6",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-36-623735ms-take-3.glb"
+  },
+  {
+    "file": "c9cb08f80f-ffr-recovered-batch-37-635461ms-take-3.glb",
+    "bytes": 6040,
+    "sha256": "c9cb08f80f3c6b01c43c633b738956b18c6c70f7085dbb65b189f88c5789f0a4",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-37-635461ms-take-3.glb"
+  },
+  {
+    "file": "ca244c6f8d-ffr-recovered-batch-38-646690ms-take-3.glb",
+    "bytes": 151448,
+    "sha256": "ca244c6f8d3cd6afcc84b536223e7f9887f85fa161fd084103ac23c61cd96955",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-38-646690ms-take-3.glb"
+  },
+  {
+    "file": "8961b042e8-ffr-recovered-batch-39-673490ms-take-3.glb",
+    "bytes": 7040,
+    "sha256": "8961b042e8b8cbe22094a993478e1719020c8678075f56b7c3200b025df99de8",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-39-673490ms-take-3.glb"
+  },
+  {
+    "file": "8f1c46ab1c-ffr-recovered-batch-40-745767ms-take-3.glb",
+    "bytes": 124500,
+    "sha256": "8f1c46ab1c42eb4492f290484ff3e9fb9653832f2556cfd093b157d96e821451",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-40-745767ms-take-3.glb"
+  },
+  {
+    "file": "5ecf7eb5b5-ffr-recovered-batch-41-856393ms-take-3.glb",
+    "bytes": 252644,
+    "sha256": "5ecf7eb5b5d3ec85ea1eccd1789e37e8594037f6fbbebf4cee300f1b55d10848",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-41-856393ms-take-3.glb"
+  },
+  {
+    "file": "60a5906788-ffr-recovered-batch-42-874042ms-take-3.glb",
+    "bytes": 129736,
+    "sha256": "60a5906788f032350a97de07834f329949f15e0b824c914180820ee8dff0d0a4",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-42-874042ms-take-3.glb"
+  },
+  {
+    "file": "0abad9a1db-ffr-recovered-batch-43-878376ms-take-3.glb",
+    "bytes": 124496,
+    "sha256": "0abad9a1db37c930390dce0380ced75af89ccd3035f0e9482a5d79a3f8189529",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-43-878376ms-take-3.glb"
+  },
+  {
+    "file": "44fb930066-ffr-recovered-batch-44-882516ms-take-3.glb",
+    "bytes": 438356,
+    "sha256": "44fb9300661d2d62a0d4cf22e59a99894cc7554f77750f57e87d3bd7dd2bccda",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-44-882516ms-take-3.glb"
+  },
+  {
+    "file": "e923f0c7e7-ffr-recovered-batch-45-889925ms-take-3.glb",
+    "bytes": 2348,
+    "sha256": "e923f0c7e7a7626e137f3b6acd9014201838cf15d0f3e1a0f631d47ca254f980",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-45-889925ms-take-3.glb"
+  },
+  {
+    "file": "006db4b440-ffr-recovered-batch-46-896151ms-take-3.glb",
+    "bytes": 8124,
+    "sha256": "006db4b44047c0ca8dc56d03b89c9d3ff8b2b6ea671b2687fd87d25fa246578e",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-46-896151ms-take-3.glb"
+  },
+  {
+    "file": "2dfc55df6f-ffr-recovered-batch-47-914177ms-take-3.glb",
+    "bytes": 309424,
+    "sha256": "2dfc55df6f9260a354450623962e5d978503b1671bb531335cefa2427107cf65",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-47-914177ms-take-3.glb"
+  },
+  {
+    "file": "c48d97af64-ffr-recovered-batch-48-916814ms-take-3.glb",
+    "bytes": 100884,
+    "sha256": "c48d97af64417d143eebf02ee2f1b6a95894268ebfdef98d2d2b0461a4941d3d",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-48-916814ms-take-3.glb"
+  },
+  {
+    "file": "5d835796fe-ffr-recovered-batch-49-919699ms-take-3.glb",
+    "bytes": 299700,
+    "sha256": "5d835796fee61da021d3b14184ca927f7b92cc5aaee3c4c6fb74303de52c7d63",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-49-919699ms-take-3.glb"
+  },
+  {
+    "file": "22131471e2-ffr-recovered-batch-50-943563ms-take-3.glb",
+    "bytes": 7040,
+    "sha256": "22131471e28f95661eab6a2c838e051d4fd8ac753716d3f2612d085498fa0b01",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-50-943563ms-take-3.glb"
+  },
+  {
+    "file": "2c5d90bebc-ffr-recovered-batch-51-946265ms-take-3.glb",
+    "bytes": 13668,
+    "sha256": "2c5d90bebcd18a614ac782e2b85aa169215ce9ea03e9d4b344733f9a04fe8cc6",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-51-946265ms-take-3.glb"
+  },
+  {
+    "file": "abd1771991-ffr-recovered-batch-52-948605ms-take-3.glb",
+    "bytes": 6088,
+    "sha256": "abd1771991203a9dcdaf1b06f11e09036f5ef1d273be313768f527571feedce6",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-52-948605ms-take-3.glb"
+  },
+  {
+    "file": "708e67302f-ffr-recovered-batch-53-959789ms-take-3.glb",
+    "bytes": 186404,
+    "sha256": "708e67302f175da7d4e58b8f3e17ff4f3113cfa53a9c312ea9f038597dfaaf20",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-53-959789ms-take-3.glb"
+  },
+  {
+    "file": "0f3ed09372-ffr-recovered-batch-54-967589ms-take-3.glb",
+    "bytes": 199012,
+    "sha256": "0f3ed09372c82eb0508ae9fd648cb0f7ff02dd2ca19360a602f4138bfef9c695",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-54-967589ms-take-3.glb"
+  },
+  {
+    "file": "ca8ff7ca9a-ffr-recovered-batch-55-979769ms-take-3.glb",
+    "bytes": 124496,
+    "sha256": "ca8ff7ca9a60ed0f3626c7013064b64623b7e69a8913297c4545a756bd0a202f",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-55-979769ms-take-3.glb"
+  },
+  {
+    "file": "32c1f8a7fa-ffr-recovered-batch-56-990516ms-take-3.glb",
+    "bytes": 5736,
+    "sha256": "32c1f8a7fae55905be639b6bf800012eca4beb3db9b1ac4c584a6cd0d4c0de65",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-56-990516ms-take-3.glb"
+  },
+  {
+    "file": "808ec3c435-ffr-recovered-batch-57-1057381ms-take-3.glb",
+    "bytes": 5740,
+    "sha256": "808ec3c4359ad6bc1a1cfb25bbd014254b881741da1c7c2c318b102d19ce35d0",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-57-1057381ms-take-3.glb"
+  },
+  {
+    "file": "53d180f4c6-ffr-recovered-batch-58-1067935ms-take-3.glb",
+    "bytes": 5740,
+    "sha256": "53d180f4c616e434a7d10f2c06b99b223ad48a0da2f9c4a09b0061a4ed902b01",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-58-1067935ms-take-3.glb"
+  },
+  {
+    "file": "913c02946d-ffr-recovered-batch-59-1070637ms-take-3.glb",
+    "bytes": 5740,
+    "sha256": "913c02946d8c4f02be71543a2fafe9111b17d2e4534464ed90cdeb97db1b4796",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-59-1070637ms-take-3.glb"
+  },
+  {
+    "file": "5a37e46a6e-ffr-recovered-batch-60-1076455ms-take-3.glb",
+    "bytes": 5740,
+    "sha256": "5a37e46a6eaa7957de8d4d515410a78a9ef89a46dd61e4a70f36f1459b700cce",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-60-1076455ms-take-3.glb"
+  },
+  {
+    "file": "5ef222f7a1-ffr-recovered-batch-61-1089361ms-take-3.glb",
+    "bytes": 636520,
+    "sha256": "5ef222f7a1b9c9d333c5015e35ece65f1de4ae23151eb61af1bef7113b1a14b5",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-61-1089361ms-take-3.glb"
+  },
+  {
+    "file": "44898a196c-ffr-recovered-batch-62-1096367ms-take-3.glb",
+    "bytes": 5288,
+    "sha256": "44898a196c77e5b82690349b0fa03b4ea10a326376ba938f9fc09b437bb9015d",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-62-1096367ms-take-3.glb"
+  },
+  {
+    "file": "47bbedb06b-ffr-recovered-batch-63-1097983ms-take-3.glb",
+    "bytes": 324376,
+    "sha256": "47bbedb06b7f3e6a471571bc8250e8b61d359f9ca86a31a9131c4baff030473f",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-63-1097983ms-take-3.glb"
+  },
+  {
+    "file": "5b956511e7-ffr-recovered-batch-64-1100441ms-take-3.glb",
+    "bytes": 99504,
+    "sha256": "5b956511e7f7edd0bd220b687cb31fa3044aa408ab14c2704a1fb41e8368881f",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-64-1100441ms-take-3.glb"
+  },
+  {
+    "file": "65cdd0fe66-ffr-recovered-batch-65-1102120ms-take-3.glb",
+    "bytes": 153964,
+    "sha256": "65cdd0fe66274b6ed4b4e3fb3bc10f48f8f96568a9e7fed9f21941337527e4b2",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-65-1102120ms-take-3.glb"
+  },
+  {
+    "file": "55d215aa27-ffr-recovered-batch-66-1105232ms-take-3.glb",
+    "bytes": 3776,
+    "sha256": "55d215aa2711df2e341eb9d6a3e0c6e78166f464791572525c4f3151755705e5",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-66-1105232ms-take-3.glb"
+  },
+  {
+    "file": "42b98be9e9-ffr-recovered-batch-67-1106772ms-take-3.glb",
+    "bytes": 350012,
+    "sha256": "42b98be9e9d51c6d36cc0c4f524a8e64c5af092cc0192d46ad93fbf18af1f4db",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-67-1106772ms-take-3.glb"
+  },
+  {
+    "file": "533e04c51e-ffr-recovered-batch-68-1115522ms-take-3.glb",
+    "bytes": 2039348,
+    "sha256": "533e04c51e27e84677478b5058d375e4936d7b429037249e76af7a681b56d66f",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-68-1115522ms-take-3.glb"
+  },
+  {
+    "file": "fde3ec9c1a-ffr-recovered-batch-69-1121120ms-take-3.glb",
+    "bytes": 5740,
+    "sha256": "fde3ec9c1a4ad72e25ddd0600abd344c3b9fb5006cdace23f6fd8c17d14beaae",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-69-1121120ms-take-3.glb"
+  },
+  {
+    "file": "e7d3285409-ffr-recovered-batch-70-1125913ms-take-3.glb",
+    "bytes": 5740,
+    "sha256": "e7d32854093301b1bfb50944c90a27094431c4348deb9cbab8561755b7f913c9",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-70-1125913ms-take-3.glb"
+  },
+  {
+    "file": "215f90bde6-ffr-recovered-batch-71-1130220ms-take-3.glb",
+    "bytes": 10980,
+    "sha256": "215f90bde64d55dcb749d2059e27402f69a820f3069886bda548925bc1fa4842",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-71-1130220ms-take-3.glb"
+  },
+  {
+    "file": "e301de9e09-ffr-recovered-batch-72-1136684ms-take-3.glb",
+    "bytes": 10980,
+    "sha256": "e301de9e0999ce0104d6eeb97533aa24e845fe9254ff829ea882747f3a2ae5bf",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-72-1136684ms-take-3.glb"
+  },
+  {
+    "file": "235f0851e1-ffr-recovered-batch-73-1245372ms-take-3.glb",
+    "bytes": 41932,
+    "sha256": "235f0851e119fd8cc280e2934bccfb749e753ab9369f7b132878a5e02af9ca8e",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-73-1245372ms-take-3.glb"
+  },
+  {
+    "file": "19665467ce-ffr-recovered-batch-74-1293408ms-take-3.glb",
+    "bytes": 235700,
+    "sha256": "19665467ce6bea19506ab26812c4adb2579f3425cf88280f83a0904be6878808",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-74-1293408ms-take-3.glb"
+  },
+  {
+    "file": "dd4a3439af-ffr-recovered-batch-75-1315979ms-take-3.glb",
+    "bytes": 124512,
+    "sha256": "dd4a3439afa1ee38d219bc6d9194af267a55b1d75f0c9a8fc9c7f7dd8346945c",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-75-1315979ms-take-3.glb"
+  },
+  {
+    "file": "73b36a4bf2-ffr-recovered-batch-76-1324535ms-take-3.glb",
+    "bytes": 223988,
+    "sha256": "73b36a4bf2ee76f00f894e776fcb174af030e3b1cbdeaa6946f392374ebdf602",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-76-1324535ms-take-3.glb"
+  },
+  {
+    "file": "9f659a0239-ffr-recovered-batch-77-1333086ms-take-3.glb",
+    "bytes": 6048,
+    "sha256": "9f659a023930935156b001cd91843b3770cd48cfd3db83c6dce2d6cf57df66e7",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-77-1333086ms-take-3.glb"
+  },
+  {
+    "file": "e9360c00ea-ffr-recovered-batch-78-1363405ms-take-3.glb",
+    "bytes": 200888,
+    "sha256": "e9360c00eace282014def8a57576205779aa2d7d7df83910509991768b4ad7c5",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-78-1363405ms-take-3.glb"
+  },
+  {
+    "file": "2072362915-ffr-recovered-batch-79-1365837ms-take-3.glb",
+    "bytes": 308720,
+    "sha256": "2072362915eaf457c1e941a3df5ca26096e1cb715719bb5f6ff4090eb8ced9f6",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-79-1365837ms-take-3.glb"
+  },
+  {
+    "file": "185df8e7b2-ffr-recovered-batch-80-1374659ms-take-3.glb",
+    "bytes": 156692,
+    "sha256": "185df8e7b2caccd02b9cfd438d25426113d1676231f08db4d5fd8e6ae2976816",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-80-1374659ms-take-3.glb"
+  },
+  {
+    "file": "dea0e10ef2-ffr-recovered-batch-81-1391087ms-take-3.glb",
+    "bytes": 19208,
+    "sha256": "dea0e10ef2f45aa0bacafc76a45d844af91cc0a1a21f47aef887bee054d028e8",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-81-1391087ms-take-3.glb"
+  },
+  {
+    "file": "d918ce8418-ffr-recovered-batch-82-1396186ms-take-3.glb",
+    "bytes": 33024,
+    "sha256": "d918ce84189507454ce7edbe7f18b2980f8b617d25027c8e5208bbc8cc48d132",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-82-1396186ms-take-3.glb"
+  },
+  {
+    "file": "a7d86741cd-ffr-recovered-batch-83-1400743ms-take-3.glb",
+    "bytes": 27500,
+    "sha256": "a7d86741cd3c0ebb9ae9efda7a1e1d9e85194a1b93f694c8bd6a863739faa0ec",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-83-1400743ms-take-3.glb"
+  },
+  {
+    "file": "5e902eb687-ffr-recovered-batch-84-1416701ms-take-3.glb",
+    "bytes": 116180,
+    "sha256": "5e902eb687d856bad06d258ae989ee9c653d9f09eea884cc798621a81bba429e",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-84-1416701ms-take-3.glb"
+  },
+  {
+    "file": "71e091bfd4-ffr-recovered-batch-85-1503426ms-take-3.glb",
+    "bytes": 41940,
+    "sha256": "71e091bfd4a1416c9bb01483fd22b29dbfc683934e68c0f069bb7050b704b65b",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-85-1503426ms-take-3.glb"
+  },
+  {
+    "file": "74d4276626-ffr-recovered-batch-86-1625113ms-take-3.glb",
+    "bytes": 9668,
+    "sha256": "74d427662608375ed1d70e821a4c8ce2683c6f15015376c231857bf62cb2f3e6",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-86-1625113ms-take-3.glb"
+  },
+  {
+    "file": "1e599286c4-ffr-recovered-batch-87-1643625ms-take-3.glb",
+    "bytes": 7048,
+    "sha256": "1e599286c42e915ad3047b63c3871300bcc83a35d096f57297edfe829f3e7d31",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-87-1643625ms-take-3.glb"
+  },
+  {
+    "file": "30a86fcfc5-ffr-recovered-batch-88-1646314ms-take-3.glb",
+    "bytes": 45864,
+    "sha256": "30a86fcfc5412c70d1f612639c126ddaab5ea69e26e452035b23920768849489",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-88-1646314ms-take-3.glb"
+  },
+  {
+    "file": "7d407e95e9-ffr-recovered-batch-89-1648343ms-take-3.glb",
+    "bytes": 103396,
+    "sha256": "7d407e95e95768c7d8bedb166a11c251c4697fe9c216d0539c81acffdc115c3f",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-89-1648343ms-take-3.glb"
+  },
+  {
+    "file": "7f3ad552bb-ffr-recovered-batch-90-1649606ms-take-3.glb",
+    "bytes": 382856,
+    "sha256": "7f3ad552bb4946cd7fc9015ae86e413b5e50911a06efbc8c92a4b2083b720869",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-90-1649606ms-take-3.glb"
+  },
+  {
+    "file": "e81a2bc6a8-ffr-recovered-batch-91-1652366ms-take-3.glb",
+    "bytes": 3512,
+    "sha256": "e81a2bc6a8b599266c36def8bd87f8f950b7a9dddc168d1beb5d7dc8139373e3",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-91-1652366ms-take-3.glb"
+  },
+  {
+    "file": "bf1767ddab-ffr-recovered-batch-92-1654808ms-take-3.glb",
+    "bytes": 173948,
+    "sha256": "bf1767ddabd87cf702a6bc0b535cee748324f09bb220442e9c74f34b12009b27",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-92-1654808ms-take-3.glb"
+  },
+  {
+    "file": "d694ac4588-ffr-recovered-batch-93-1657253ms-take-3.glb",
+    "bytes": 5740,
+    "sha256": "d694ac4588f72399feefebfa736d8cc054df659fd2a37bc476f7047fa9e15398",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-93-1657253ms-take-3.glb"
+  },
+  {
+    "file": "f97c587c8e-ffr-recovered-batch-94-1659146ms-take-3.glb",
+    "bytes": 300668,
+    "sha256": "f97c587c8e6b11ee920bdd6c4b970c4485e76b833f3499887868bc92d1d6cc48",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-94-1659146ms-take-3.glb"
+  },
+  {
+    "file": "0615395dd8-ffr-recovered-batch-95-1662892ms-take-3.glb",
+    "bytes": 456000,
+    "sha256": "0615395dd89e3547f18bd5cfc85cecc7ffa5f3f24d3445562cd18ceeb721f931",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-95-1662892ms-take-3.glb"
+  },
+  {
+    "file": "dc43f535cb-ffr-recovered-batch-96-1705453ms-take-3.glb",
+    "bytes": 17608,
+    "sha256": "dc43f535cb0e9066c90a9531243711b32c18de7e5e30537cb26c0383aed2c429",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-96-1705453ms-take-3.glb"
+  },
+  {
+    "file": "153c78bade-ffr-recovered-batch-97-1709238ms-take-3.glb",
+    "bytes": 51876,
+    "sha256": "153c78bade5376191dccd39b4cf667e9db4aebbc8104ee35558b0aafdd818830",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-97-1709238ms-take-3.glb"
+  },
+  {
+    "file": "66cbf49775-ffr-recovered-batch-98-1712432ms-take-3.glb",
+    "bytes": 196092,
+    "sha256": "66cbf49775ca69f543edec72abf3e22ce4389648f6f096bb27b5dc3176cba7b0",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-98-1712432ms-take-3.glb"
+  },
+  {
+    "file": "7d509ee187-ffr-recovered-batch-99-1725385ms-take-3.glb",
+    "bytes": 13672,
+    "sha256": "7d509ee18787475b6e4c8f8e5607a3889a1d9cfe0c8798809ef5b7a963b91f66",
+    "source": "otherbuilds/FFReborn-2026-12-09T06-28-48-148Z-a5469817/clean/published/ffr-recovered-batch-99-1725385ms-take-3.glb"
+  },
+  {
+    "file": "93a80d1421-ffr-recovered-batch-01-14036ms-take-2.glb",
+    "bytes": 396232,
+    "sha256": "93a80d142195482062c46361c609fadf6eee542e1ac459ab0e58ce56ffd34225",
+    "source": "otherbuilds/FFReborn-2026-12-09T03-32-45-538Z-a9fd69ae/published/ffr-recovered-batch-01-14036ms-take-2.glb"
+  },
+  {
+    "file": "e275d5a16f-ffr-recovered-batch-02-32193ms-take-3.glb",
+    "bytes": 123964,
+    "sha256": "e275d5a16f1d9fbe8fc2ffe836c54aaeef6b790161171f80c7c253e7ca92c477",
+    "source": "otherbuilds/FFReborn-2026-12-09T03-32-45-538Z-a9fd69ae/published/ffr-recovered-batch-02-32193ms-take-3.glb"
+  },
+  {
+    "file": "a21c2fba90-ffr-recovered-batch-01-5870ms-take-2.glb",
+    "bytes": 391800,
+    "sha256": "a21c2fba90e9fbbfb9b5a2cbc0d8924709f52de16b39b7451a8ed1f6b763eca0",
+    "source": "otherbuilds/FFReborn-2026-12-09T03-01-50-529Z-f8d2abbb/published/ffr-recovered-batch-01-5870ms-take-2.glb"
+  },
+  {
+    "file": "26eeac5c89-ffr-recovered-batch-02-44304ms-take-2.glb",
+    "bytes": 359340,
+    "sha256": "26eeac5c8966dc52d9f93fee937675966d2b7f43b6016cc72f505a7e87c65c63",
+    "source": "otherbuilds/FFReborn-2026-12-09T03-01-50-529Z-f8d2abbb/published/ffr-recovered-batch-02-44304ms-take-2.glb"
+  },
+  {
+    "file": "97637ec002-ffr-recovered-batch-03-57595ms-take-2.glb",
+    "bytes": 624656,
+    "sha256": "97637ec002a97097f0e934b940d05909ffe4b8c26e52547b49f61fcf73154813",
+    "source": "otherbuilds/FFReborn-2026-12-09T03-01-50-529Z-f8d2abbb/published/ffr-recovered-batch-03-57595ms-take-2.glb"
+  },
+  {
+    "file": "fa511f4db2-ffr-recovered-batch-04-60406ms-take-2.glb",
+    "bytes": 19108,
+    "sha256": "fa511f4db235857f960961f5d628943c5c03847b7dd9238da1662f368cb6ce12",
+    "source": "otherbuilds/FFReborn-2026-12-09T03-01-50-529Z-f8d2abbb/published/ffr-recovered-batch-04-60406ms-take-2.glb"
+  },
+  {
+    "file": "65041416ee-ffr-recovered-batch-05-62669ms-take-2.glb",
+    "bytes": 37728,
+    "sha256": "65041416ee79805be5714eb7b040f72c868c8010c7de46df053481bb688573d1",
+    "source": "otherbuilds/FFReborn-2026-12-09T03-01-50-529Z-f8d2abbb/published/ffr-recovered-batch-05-62669ms-take-2.glb"
+  },
+  {
+    "file": "91fdb247f8-ffr-recovered-batch-06-68624ms-take-2.glb",
+    "bytes": 19108,
+    "sha256": "91fdb247f897e1c279de144f3c748f0adec66aa9915dd2e25ecbbd349569eb18",
+    "source": "otherbuilds/FFReborn-2026-12-09T03-01-50-529Z-f8d2abbb/published/ffr-recovered-batch-06-68624ms-take-2.glb"
+  },
+  {
+    "file": "3ff42d04c1-ffr-recovered-batch-01-10334ms-take-2.glb",
+    "bytes": 352336,
+    "sha256": "3ff42d04c18b7015820a64b15ca7f2dea3beae411ca5bb4d83dbcb852a79ee86",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-01-10334ms-take-2.glb"
+  },
+  {
+    "file": "3c46c650de-ffr-recovered-batch-02-28751ms-take-2.glb",
+    "bytes": 145680,
+    "sha256": "3c46c650decc9472805e44497222db5627657de53134210feb6917564bf8f14c",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-02-28751ms-take-2.glb"
+  },
+  {
+    "file": "67368cbbf0-ffr-recovered-batch-03-49392ms-take-2.glb",
+    "bytes": 26983708,
+    "sha256": "67368cbbf0349021cc56a115c2145eaa38fbfb2a805013b52c2f13551f2ce7b1",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-03-49392ms-take-2.glb"
+  },
+  {
+    "file": "8db79a0287-ffr-recovered-batch-04-60360ms-take-2.glb",
+    "bytes": 108684,
+    "sha256": "8db79a0287e230d4cfa471551f7ca6903cd728eb9a917d51cccee897d3f0612c",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-04-60360ms-take-2.glb"
+  },
+  {
+    "file": "0f5e094895-ffr-recovered-batch-05-62452ms-take-2.glb",
+    "bytes": 14425320,
+    "sha256": "0f5e09489542889c60419756d0651cba7211b1e017d0b3536201d71c2d7b3d38",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-05-62452ms-take-2.glb"
+  },
+  {
+    "file": "67197b9923-ffr-recovered-batch-06-65822ms-take-3.glb",
+    "bytes": 5712,
+    "sha256": "67197b9923889a65dce35de3ed3381f98567a3caa09be20470302eacbf6d975f",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-06-65822ms-take-3.glb"
+  },
+  {
+    "file": "d30430f7e8-ffr-recovered-batch-07-72061ms-take-4.glb",
+    "bytes": 5758320,
+    "sha256": "d30430f7e8142f72229797519f621bee649c08f3c36ac7a360b5c5d75992e11b",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-07-72061ms-take-4.glb"
+  },
+  {
+    "file": "b327bd0da6-ffr-recovered-batch-08-87144ms-take-6.glb",
+    "bytes": 13917440,
+    "sha256": "b327bd0da6f001fe8a3e9a6608eb8fe7445220e7a439bbcc013bb2e909979324",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-08-87144ms-take-6.glb"
+  },
+  {
+    "file": "640cd90383-ffr-recovered-batch-09-111853ms-take-6.glb",
+    "bytes": 5732,
+    "sha256": "640cd90383e9732c0759839acb908b466f94c6d7472ac7460458fc85885e08ca",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-09-111853ms-take-6.glb"
+  },
+  {
+    "file": "127deb2fa5-ffr-recovered-batch-10-147729ms-take-6.glb",
+    "bytes": 124504,
+    "sha256": "127deb2fa5659c35d0bbce6ea2492095262481ef2559bde5982446d1b370bc39",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-10-147729ms-take-6.glb"
+  },
+  {
+    "file": "961aab1bfc-ffr-recovered-batch-11-166240ms-take-6.glb",
+    "bytes": 124504,
+    "sha256": "961aab1bfce98a50e90f6551b5a8e6168148b4882a039abbf93e72a100c9a4f6",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-11-166240ms-take-6.glb"
+  },
+  {
+    "file": "dac401016b-ffr-recovered-batch-12-167598ms-take-6.glb",
+    "bytes": 5732,
+    "sha256": "dac401016b655f7ec7c4dc8d16155ff20ea277ece5d468de431bb64ccade18c5",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-12-167598ms-take-6.glb"
+  },
+  {
+    "file": "102bc5401d-ffr-recovered-batch-13-172294ms-take-6.glb",
+    "bytes": 10968,
+    "sha256": "102bc5401d599189130e62cbb83c09e00ccca2e0218b8b37aab6bf538dc28624",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-13-172294ms-take-6.glb"
+  },
+  {
+    "file": "5725fe091f-ffr-recovered-batch-14-184009ms-take-6.glb",
+    "bytes": 5732,
+    "sha256": "5725fe091f6054118cd9c7b4b446aecb9e9b76d51e8fa4a10aa75e4ffb02346e",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-14-184009ms-take-6.glb"
+  },
+  {
+    "file": "32c2b571f3-ffr-recovered-batch-15-187430ms-take-6.glb",
+    "bytes": 47192,
+    "sha256": "32c2b571f3aedc09beb74c0d1ab1aea12c7e5723ce74f1316255c09f89be74ec",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-15-187430ms-take-6.glb"
+  },
+  {
+    "file": "eaa85c21a3-ffr-recovered-batch-16-193401ms-take-6.glb",
+    "bytes": 5732,
+    "sha256": "eaa85c21a382e297541a4118cd308e49000474193c7f4040cd34c29aefb0bf58",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-16-193401ms-take-6.glb"
+  },
+  {
+    "file": "7d49e7a267-ffr-recovered-batch-17-196084ms-take-6.glb",
+    "bytes": 5732,
+    "sha256": "7d49e7a2679d1f0c9cd80da896214db01e0728200f0d7f64ade1d14c75c6de8e",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-17-196084ms-take-6.glb"
+  },
+  {
+    "file": "a68bd058c9-ffr-recovered-batch-18-200517ms-take-6.glb",
+    "bytes": 5732,
+    "sha256": "a68bd058c9859b6b9d0e502318f1f2edebbc1924bf0ee5e5adaf0cd8e51352ff",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-18-200517ms-take-6.glb"
+  },
+  {
+    "file": "d859639937-ffr-recovered-batch-19-231977ms-take-6.glb",
+    "bytes": 8140,
+    "sha256": "d8596399370c23e42a52956e44621b68e0b9c64505d1703400735d721306751a",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-19-231977ms-take-6.glb"
+  },
+  {
+    "file": "f236ed4e68-ffr-recovered-batch-20-238616ms-take-6.glb",
+    "bytes": 5732,
+    "sha256": "f236ed4e689cd6cad29144221223e62c31ede2673a9896d8a2a50834552c7547",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-20-238616ms-take-6.glb"
+  },
+  {
+    "file": "c24f79d907-ffr-recovered-batch-21-252355ms-take-6.glb",
+    "bytes": 5732,
+    "sha256": "c24f79d9075405bf3cf1fa7afba92a02aaec71a40c27b864e07e86db4d43a99e",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-21-252355ms-take-6.glb"
+  },
+  {
+    "file": "9121ae8aa3-ffr-recovered-batch-22-314362ms-take-6.glb",
+    "bytes": 124504,
+    "sha256": "9121ae8aa3fb15b91a8a587938cc90b12347c49762e1b723e56773cc56867909",
+    "source": "otherbuilds/buildb/FFReborn-2026-12-09T04-38-02-870Z-c7454c69/published/ffr-recovered-batch-22-314362ms-take-6.glb"
+  },
+  {
+    "file": "2ea5c08d2d-ffr-recovered-batch-23-490481ms-take-10.glb",
+    "bytes": 124504,
+    "sha256": "2ea5c08d2d7492804a5dd452aa45d24cf6eec44f7ed35e0da393c105699b38b8",
+    "source": "otherbuilds/buildc/FFReborn-2026-12-09T04-49-45-128Z-65d6b7b6/published/ffr-recovered-batch-23-490481ms-take-10.glb"
+  },
+  {
+    "file": "ba4edce9ed-ffr-recovered-batch-24-494499ms-take-10.glb",
+    "bytes": 124504,
+    "sha256": "ba4edce9ed2c8fc5b983a0120b3cefdcc94bbe68e2ff5375cc1ec031354544a2",
+    "source": "otherbuilds/buildc/FFReborn-2026-12-09T04-49-45-128Z-65d6b7b6/published/ffr-recovered-batch-24-494499ms-take-10.glb"
+  },
+  {
+    "file": "814a88fd3b-ffr-recovered-batch-25-498538ms-take-10.glb",
+    "bytes": 41932,
+    "sha256": "814a88fd3b0b666cc9d9581959195827fdab9556e437f993a9dd0c33b8d5e3a5",
+    "source": "otherbuilds/buildc/FFReborn-2026-12-09T04-49-45-128Z-65d6b7b6/published/ffr-recovered-batch-25-498538ms-take-10.glb"
+  },
+  {
+    "file": "39e36bdad3-ffr-recovered-batch-26-583554ms-take-10.glb",
+    "bytes": 124504,
+    "sha256": "39e36bdad3962f543c92bcfe78aa67389c0e2d483d3312d06a0a13dabcb9f9f1",
+    "source": "otherbuilds/buildc/FFReborn-2026-12-09T04-49-45-128Z-65d6b7b6/published/ffr-recovered-batch-26-583554ms-take-10.glb"
+  },
+  {
+    "file": "4463e726d7-ffr-recovered-batch-27-756559ms-take-10.glb",
+    "bytes": 116164,
+    "sha256": "4463e726d7647fe5cffc105d263851d427c44757345c9fa251d881077e0bbb25",
+    "source": "otherbuilds/buildc/FFReborn-2026-12-09T04-49-45-128Z-65d6b7b6/published/ffr-recovered-batch-27-756559ms-take-10.glb"
+  }
+]

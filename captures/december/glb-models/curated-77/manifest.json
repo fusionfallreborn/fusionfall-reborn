@@ -1,0 +1,772 @@
+{
+  "format": "ffr-glb-recovered-v1",
+  "source": "ffr-webgl-draws.json",
+  "notes": "Static geometry and optional custom skin attributes; no rig, original files or texture.",
+  "originalDrawVariants": 172,
+  "distinctNamedMeshes": 72,
+  "batches": [
+    {
+      "file": "ffreborn-observed-batch-01-07283ms.glb",
+      "meshes": 18,
+      "startMs": 7283,
+      "endMs": 7319,
+      "members": [
+        {
+          "name": "webgl-mesh-023-buffer-7",
+          "sourceDrawIndex": 23,
+          "drawTimeMs": 7283,
+          "positionBuffer": 7,
+          "indexBuffer": 107,
+          "triangleCount": 440,
+          "vertexCount": 927,
+          "skinningDataWithoutSkeleton": false
+        },
+        {
+          "name": "webgl-mesh-024-buffer-3",
+          "sourceDrawIndex": 24,
+          "drawTimeMs": 7283,
+          "positionBuffer": 3,
+          "indexBuffer": 108,
+          "triangleCount": 440,
+          "vertexCount": 927,
+          "skinningDataWithoutSkeleton": false
+        },
+        {
+          "name": "webgl-mesh-025-buffer-11",
+          "sourceDrawIndex": 25,
+          "drawTimeMs": 7292,
+          "positionBuffer": 11,
+          "indexBuffer": 109,
+          "triangleCount": 342,
+          "vertexCount": 346,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-026-buffer-17",
+          "sourceDrawIndex": 26,
+          "drawTimeMs": 7292,
+          "positionBuffer": 17,
+          "indexBuffer": 110,
+          "triangleCount": 72,
+          "vertexCount": 156,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-027-buffer-23",
+          "sourceDrawIndex": 27,
+          "drawTimeMs": 7292,
+          "positionBuffer": 23,
+          "indexBuffer": 111,
+          "triangleCount": 334,
+          "vertexCount": 240,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-028-buffer-29",
+          "sourceDrawIndex": 28,
+          "drawTimeMs": 7292,
+          "positionBuffer": 29,
+          "indexBuffer": 112,
+          "triangleCount": 430,
+          "vertexCount": 454,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-029-buffer-35",
+          "sourceDrawIndex": 29,
+          "drawTimeMs": 7300,
+          "positionBuffer": 35,
+          "indexBuffer": 113,
+          "triangleCount": 501,
+          "vertexCount": 420,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-030-buffer-41",
+          "sourceDrawIndex": 30,
+          "drawTimeMs": 7300,
+          "positionBuffer": 41,
+          "indexBuffer": 114,
+          "triangleCount": 298,
+          "vertexCount": 207,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-031-buffer-47",
+          "sourceDrawIndex": 31,
+          "drawTimeMs": 7300,
+          "positionBuffer": 47,
+          "indexBuffer": 115,
+          "triangleCount": 56,
+          "vertexCount": 42,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-032-buffer-53",
+          "sourceDrawIndex": 32,
+          "drawTimeMs": 7300,
+          "positionBuffer": 53,
+          "indexBuffer": 116,
+          "triangleCount": 428,
+          "vertexCount": 276,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-033-buffer-65",
+          "sourceDrawIndex": 33,
+          "drawTimeMs": 7300,
+          "positionBuffer": 65,
+          "indexBuffer": 117,
+          "triangleCount": 428,
+          "vertexCount": 276,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-034-buffer-77",
+          "sourceDrawIndex": 34,
+          "drawTimeMs": 7300,
+          "positionBuffer": 77,
+          "indexBuffer": 118,
+          "triangleCount": 462,
+          "vertexCount": 360,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-035-buffer-83",
+          "sourceDrawIndex": 35,
+          "drawTimeMs": 7300,
+          "positionBuffer": 83,
+          "indexBuffer": 119,
+          "triangleCount": 324,
+          "vertexCount": 380,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-036-buffer-89",
+          "sourceDrawIndex": 36,
+          "drawTimeMs": 7301,
+          "positionBuffer": 89,
+          "indexBuffer": 120,
+          "triangleCount": 560,
+          "vertexCount": 526,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-037-buffer-95",
+          "sourceDrawIndex": 37,
+          "drawTimeMs": 7301,
+          "positionBuffer": 95,
+          "indexBuffer": 121,
+          "triangleCount": 684,
+          "vertexCount": 495,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-038-buffer-101",
+          "sourceDrawIndex": 38,
+          "drawTimeMs": 7301,
+          "positionBuffer": 101,
+          "indexBuffer": 122,
+          "triangleCount": 456,
+          "vertexCount": 298,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-055-buffer-71",
+          "sourceDrawIndex": 55,
+          "drawTimeMs": 7319,
+          "positionBuffer": 71,
+          "indexBuffer": 123,
+          "triangleCount": 260,
+          "vertexCount": 162,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-056-buffer-59",
+          "sourceDrawIndex": 56,
+          "drawTimeMs": 7319,
+          "positionBuffer": 59,
+          "indexBuffer": 124,
+          "triangleCount": 260,
+          "vertexCount": 162,
+          "skinningDataWithoutSkeleton": true
+        }
+      ]
+    },
+    {
+      "file": "ffreborn-observed-batch-02-27795ms.glb",
+      "meshes": 9,
+      "startMs": 27795,
+      "endMs": 27802,
+      "members": [
+        {
+          "name": "webgl-mesh-067-buffer-129",
+          "sourceDrawIndex": 67,
+          "drawTimeMs": 27795,
+          "positionBuffer": 129,
+          "indexBuffer": 176,
+          "triangleCount": 710,
+          "vertexCount": 580,
+          "skinningDataWithoutSkeleton": false
+        },
+        {
+          "name": "webgl-mesh-068-buffer-125",
+          "sourceDrawIndex": 68,
+          "drawTimeMs": 27795,
+          "positionBuffer": 125,
+          "indexBuffer": 177,
+          "triangleCount": 162,
+          "vertexCount": 158,
+          "skinningDataWithoutSkeleton": false
+        },
+        {
+          "name": "webgl-mesh-069-buffer-170",
+          "sourceDrawIndex": 69,
+          "drawTimeMs": 27796,
+          "positionBuffer": 170,
+          "indexBuffer": 178,
+          "triangleCount": 384,
+          "vertexCount": 358,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-070-buffer-133",
+          "sourceDrawIndex": 70,
+          "drawTimeMs": 27796,
+          "positionBuffer": 133,
+          "indexBuffer": 179,
+          "triangleCount": 194,
+          "vertexCount": 144,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-071-buffer-145",
+          "sourceDrawIndex": 71,
+          "drawTimeMs": 27796,
+          "positionBuffer": 145,
+          "indexBuffer": 180,
+          "triangleCount": 240,
+          "vertexCount": 238,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-072-buffer-151",
+          "sourceDrawIndex": 72,
+          "drawTimeMs": 27796,
+          "positionBuffer": 151,
+          "indexBuffer": 181,
+          "triangleCount": 360,
+          "vertexCount": 243,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-073-buffer-164",
+          "sourceDrawIndex": 73,
+          "drawTimeMs": 27796,
+          "positionBuffer": 164,
+          "indexBuffer": 182,
+          "triangleCount": 953,
+          "vertexCount": 794,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-081-buffer-157",
+          "sourceDrawIndex": 81,
+          "drawTimeMs": 27801,
+          "positionBuffer": 157,
+          "indexBuffer": 183,
+          "triangleCount": 146,
+          "vertexCount": 128,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-083-buffer-139",
+          "sourceDrawIndex": 83,
+          "drawTimeMs": 27802,
+          "positionBuffer": 139,
+          "indexBuffer": 184,
+          "triangleCount": 117,
+          "vertexCount": 77,
+          "skinningDataWithoutSkeleton": true
+        }
+      ]
+    },
+    {
+      "file": "ffreborn-observed-batch-03-30145ms.glb",
+      "meshes": 39,
+      "startMs": 30145,
+      "endMs": 30467,
+      "members": [
+        {
+          "name": "webgl-mesh-085-buffer-185",
+          "sourceDrawIndex": 85,
+          "drawTimeMs": 30145,
+          "positionBuffer": 185,
+          "indexBuffer": 238,
+          "triangleCount": 136,
+          "vertexCount": 111,
+          "skinningDataWithoutSkeleton": false
+        },
+        {
+          "name": "webgl-mesh-086-buffer-189",
+          "sourceDrawIndex": 86,
+          "drawTimeMs": 30145,
+          "positionBuffer": 189,
+          "indexBuffer": 239,
+          "triangleCount": 684,
+          "vertexCount": 495,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-087-buffer-195",
+          "sourceDrawIndex": 87,
+          "drawTimeMs": 30145,
+          "positionBuffer": 195,
+          "indexBuffer": 240,
+          "triangleCount": 444,
+          "vertexCount": 438,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-088-buffer-232",
+          "sourceDrawIndex": 88,
+          "drawTimeMs": 30146,
+          "positionBuffer": 232,
+          "indexBuffer": 241,
+          "triangleCount": 384,
+          "vertexCount": 358,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-089-buffer-201",
+          "sourceDrawIndex": 89,
+          "drawTimeMs": 30146,
+          "positionBuffer": 201,
+          "indexBuffer": 242,
+          "triangleCount": 428,
+          "vertexCount": 276,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-090-buffer-226",
+          "sourceDrawIndex": 90,
+          "drawTimeMs": 30146,
+          "positionBuffer": 226,
+          "indexBuffer": 243,
+          "triangleCount": 953,
+          "vertexCount": 794,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-092-buffer-220",
+          "sourceDrawIndex": 92,
+          "drawTimeMs": 30146,
+          "positionBuffer": 220,
+          "indexBuffer": 245,
+          "triangleCount": 256,
+          "vertexCount": 193,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-098-buffer-213",
+          "sourceDrawIndex": 98,
+          "drawTimeMs": 30147,
+          "positionBuffer": 213,
+          "indexBuffer": 244,
+          "triangleCount": 162,
+          "vertexCount": 121,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-101-buffer-207",
+          "sourceDrawIndex": 101,
+          "drawTimeMs": 30148,
+          "positionBuffer": 207,
+          "indexBuffer": 246,
+          "triangleCount": 260,
+          "vertexCount": 162,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-103-buffer-253",
+          "sourceDrawIndex": 103,
+          "drawTimeMs": 30213,
+          "positionBuffer": 253,
+          "indexBuffer": 259,
+          "triangleCount": 110,
+          "vertexCount": 92,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-105-buffer-247",
+          "sourceDrawIndex": 105,
+          "drawTimeMs": 30214,
+          "positionBuffer": 247,
+          "indexBuffer": 260,
+          "triangleCount": 196,
+          "vertexCount": 128,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-107-buffer-261",
+          "sourceDrawIndex": 107,
+          "drawTimeMs": 30216,
+          "positionBuffer": 261,
+          "indexBuffer": 263,
+          "triangleCount": 24,
+          "vertexCount": 48,
+          "skinningDataWithoutSkeleton": false
+        },
+        {
+          "name": "webgl-mesh-108-buffer-264",
+          "sourceDrawIndex": 108,
+          "drawTimeMs": 30340,
+          "positionBuffer": 264,
+          "indexBuffer": 316,
+          "triangleCount": 213,
+          "vertexCount": 325,
+          "skinningDataWithoutSkeleton": false
+        },
+        {
+          "name": "webgl-mesh-109-buffer-268",
+          "sourceDrawIndex": 109,
+          "drawTimeMs": 30340,
+          "positionBuffer": 268,
+          "indexBuffer": 317,
+          "triangleCount": 240,
+          "vertexCount": 183,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-110-buffer-274",
+          "sourceDrawIndex": 110,
+          "drawTimeMs": 30340,
+          "positionBuffer": 274,
+          "indexBuffer": 318,
+          "triangleCount": 140,
+          "vertexCount": 116,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-111-buffer-298",
+          "sourceDrawIndex": 111,
+          "drawTimeMs": 30340,
+          "positionBuffer": 298,
+          "indexBuffer": 319,
+          "triangleCount": 428,
+          "vertexCount": 276,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-112-buffer-292",
+          "sourceDrawIndex": 112,
+          "drawTimeMs": 30341,
+          "positionBuffer": 292,
+          "indexBuffer": 320,
+          "triangleCount": 412,
+          "vertexCount": 441,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-113-buffer-280",
+          "sourceDrawIndex": 113,
+          "drawTimeMs": 30341,
+          "positionBuffer": 280,
+          "indexBuffer": 321,
+          "triangleCount": 322,
+          "vertexCount": 314,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-114-buffer-286",
+          "sourceDrawIndex": 114,
+          "drawTimeMs": 30341,
+          "positionBuffer": 286,
+          "indexBuffer": 322,
+          "triangleCount": 674,
+          "vertexCount": 602,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-115-buffer-310",
+          "sourceDrawIndex": 115,
+          "drawTimeMs": 30341,
+          "positionBuffer": 310,
+          "indexBuffer": 323,
+          "triangleCount": 314,
+          "vertexCount": 362,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-124-buffer-304",
+          "sourceDrawIndex": 124,
+          "drawTimeMs": 30342,
+          "positionBuffer": 304,
+          "indexBuffer": 324,
+          "triangleCount": 260,
+          "vertexCount": 162,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-126-buffer-325",
+          "sourceDrawIndex": 126,
+          "drawTimeMs": 30344,
+          "positionBuffer": 325,
+          "indexBuffer": 377,
+          "triangleCount": 213,
+          "vertexCount": 325,
+          "skinningDataWithoutSkeleton": false
+        },
+        {
+          "name": "webgl-mesh-127-buffer-335",
+          "sourceDrawIndex": 127,
+          "drawTimeMs": 30344,
+          "positionBuffer": 335,
+          "indexBuffer": 378,
+          "triangleCount": 524,
+          "vertexCount": 415,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-128-buffer-347",
+          "sourceDrawIndex": 128,
+          "drawTimeMs": 30344,
+          "positionBuffer": 347,
+          "indexBuffer": 379,
+          "triangleCount": 428,
+          "vertexCount": 276,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-129-buffer-371",
+          "sourceDrawIndex": 129,
+          "drawTimeMs": 30344,
+          "positionBuffer": 371,
+          "indexBuffer": 380,
+          "triangleCount": 384,
+          "vertexCount": 358,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-130-buffer-341",
+          "sourceDrawIndex": 130,
+          "drawTimeMs": 30344,
+          "positionBuffer": 341,
+          "indexBuffer": 381,
+          "triangleCount": 112,
+          "vertexCount": 88,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-131-buffer-359",
+          "sourceDrawIndex": 131,
+          "drawTimeMs": 30344,
+          "positionBuffer": 359,
+          "indexBuffer": 382,
+          "triangleCount": 268,
+          "vertexCount": 294,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-132-buffer-365",
+          "sourceDrawIndex": 132,
+          "drawTimeMs": 30344,
+          "positionBuffer": 365,
+          "indexBuffer": 383,
+          "triangleCount": 953,
+          "vertexCount": 794,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-133-buffer-329",
+          "sourceDrawIndex": 133,
+          "drawTimeMs": 30345,
+          "positionBuffer": 329,
+          "indexBuffer": 384,
+          "triangleCount": 256,
+          "vertexCount": 193,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-142-buffer-353",
+          "sourceDrawIndex": 142,
+          "drawTimeMs": 30346,
+          "positionBuffer": 353,
+          "indexBuffer": 385,
+          "triangleCount": 260,
+          "vertexCount": 162,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-144-buffer-386",
+          "sourceDrawIndex": 144,
+          "drawTimeMs": 30463,
+          "positionBuffer": 386,
+          "indexBuffer": 439,
+          "triangleCount": 213,
+          "vertexCount": 325,
+          "skinningDataWithoutSkeleton": false
+        },
+        {
+          "name": "webgl-mesh-145-buffer-390",
+          "sourceDrawIndex": 145,
+          "drawTimeMs": 30463,
+          "positionBuffer": 390,
+          "indexBuffer": 440,
+          "triangleCount": 252,
+          "vertexCount": 208,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-146-buffer-421",
+          "sourceDrawIndex": 146,
+          "drawTimeMs": 30463,
+          "positionBuffer": 421,
+          "indexBuffer": 441,
+          "triangleCount": 374,
+          "vertexCount": 250,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-147-buffer-415",
+          "sourceDrawIndex": 147,
+          "drawTimeMs": 30463,
+          "positionBuffer": 415,
+          "indexBuffer": 442,
+          "triangleCount": 276,
+          "vertexCount": 244,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-148-buffer-403",
+          "sourceDrawIndex": 148,
+          "drawTimeMs": 30463,
+          "positionBuffer": 403,
+          "indexBuffer": 443,
+          "triangleCount": 214,
+          "vertexCount": 170,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-149-buffer-409",
+          "sourceDrawIndex": 149,
+          "drawTimeMs": 30464,
+          "positionBuffer": 409,
+          "indexBuffer": 444,
+          "triangleCount": 858,
+          "vertexCount": 755,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-150-buffer-433",
+          "sourceDrawIndex": 150,
+          "drawTimeMs": 30464,
+          "positionBuffer": 433,
+          "indexBuffer": 445,
+          "triangleCount": 277,
+          "vertexCount": 238,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-151-buffer-396",
+          "sourceDrawIndex": 151,
+          "drawTimeMs": 30464,
+          "positionBuffer": 396,
+          "indexBuffer": 446,
+          "triangleCount": 4384,
+          "vertexCount": 2500,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-160-buffer-427",
+          "sourceDrawIndex": 160,
+          "drawTimeMs": 30467,
+          "positionBuffer": 427,
+          "indexBuffer": 447,
+          "triangleCount": 196,
+          "vertexCount": 122,
+          "skinningDataWithoutSkeleton": true
+        }
+      ]
+    },
+    {
+      "file": "ffreborn-observed-batch-04-35670ms.glb",
+      "meshes": 3,
+      "startMs": 35670,
+      "endMs": 35671,
+      "members": [
+        {
+          "name": "webgl-mesh-162-buffer-454",
+          "sourceDrawIndex": 162,
+          "drawTimeMs": 35670,
+          "positionBuffer": 454,
+          "indexBuffer": 460,
+          "triangleCount": 110,
+          "vertexCount": 92,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-164-buffer-448",
+          "sourceDrawIndex": 164,
+          "drawTimeMs": 35670,
+          "positionBuffer": 448,
+          "indexBuffer": 461,
+          "triangleCount": 196,
+          "vertexCount": 128,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-166-buffer-462",
+          "sourceDrawIndex": 166,
+          "drawTimeMs": 35671,
+          "positionBuffer": 462,
+          "indexBuffer": 464,
+          "triangleCount": 24,
+          "vertexCount": 48,
+          "skinningDataWithoutSkeleton": false
+        }
+      ]
+    },
+    {
+      "file": "ffreborn-observed-batch-05-39053ms.glb",
+      "meshes": 3,
+      "startMs": 39053,
+      "endMs": 39054,
+      "members": [
+        {
+          "name": "webgl-mesh-167-buffer-471",
+          "sourceDrawIndex": 167,
+          "drawTimeMs": 39053,
+          "positionBuffer": 471,
+          "indexBuffer": 477,
+          "triangleCount": 110,
+          "vertexCount": 92,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-169-buffer-465",
+          "sourceDrawIndex": 169,
+          "drawTimeMs": 39054,
+          "positionBuffer": 465,
+          "indexBuffer": 478,
+          "triangleCount": 196,
+          "vertexCount": 128,
+          "skinningDataWithoutSkeleton": true
+        },
+        {
+          "name": "webgl-mesh-171-buffer-479",
+          "sourceDrawIndex": 171,
+          "drawTimeMs": 39054,
+          "positionBuffer": 479,
+          "indexBuffer": 481,
+          "triangleCount": 24,
+          "vertexCount": 48,
+          "skinningDataWithoutSkeleton": false
+        }
+      ]
+    }
+  ],
+  "skipped": {
+    "No explicitly named position attribute": 31
+  }
+}

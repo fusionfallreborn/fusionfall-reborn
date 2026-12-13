@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-07",
+  "time_basis": "Viewer error recorded at 22:01:15 UTC, 18:01:15 Halifax",
+  "server_page": {
+    "url": "https://ffreborn.fubby.xyz/servers",
+    "session": "signed in",
+    "visible_status": "TEST SERVER MAINTENANCE / CLOSED FOR MAINTENANCE",
+    "launch_button": "disabled"
+  },
+  "model_manifest": {
+    "url": "https://ffreborn.fubby.xyz/Game/Reborn/mdlManifest.json",
+    "request_context": "top-level navigation in the signed-in browser",
+    "http_status": 404,
+    "visible_body": "not found"
+  },
+  "character_viewer": {
+    "url": "https://ffreborn.fubby.xyz/community/player/reborn/416",
+    "runtime_log_source": "https://ffreborn.fubby.xyz/Game/engine/p3wr9db.js",
+    "error": "THREE.WebGLRenderer: Error creating WebGL context.",
+    "console_timestamp_utc": "2026-12-07T22:01:15.898Z",
+    "engine_build_or_content_hash": "unverified",
+    "model_download_verified": false
+  },
+  "art_source_page": "https://ffreborn.fubby.xyz/about-game/world",
+  "images": [
+    {
+      "zone": "KND Training Area (F)",
+      "url": "https://ffreborn.fubby.xyz/img/content/01_Scene_Sector_Sm.jpg",
+      "file": "images/01_Scene_Sector_Sm.webp",
+      "format": "WebP",
+      "width": 62,
+      "height": 62,
+      "bytes": 1298,
+      "sha256": "23f7e9c9b59cdf958c11744bd0c0a9992c10cd4cadfc9d40cf3f150d3e7a547c"
+    },
+    {
+      "zone": "Pokey Oaks Junior High (F)",
+      "url": "https://ffreborn.fubby.xyz/img/content/02_Scene_Pokey_Sm.jpg",
+      "file": "images/02_Scene_Pokey_Sm.webp",
+      "format": "WebP",
+      "width": 62,
+      "height": 62,
+      "bytes": 1556,
+      "sha256": "4d62d546f0a84223315b5de612c9234e305fe07d036638e9a154601916a7036f"
+    },
+    {
+      "zone": "Delightful Developments (F)",
+      "url": "https://ffreborn.fubby.xyz/img/content/03_Scene_Peach_Sm.jpg",
+      "file": "images/03_Scene_Peach_Sm.webp",
+      "format": "WebP",
+      "width": 62,
+      "height": 62,
+      "bytes": 1094,
+      "sha256": "9e2defb6c6f43e7c5d0985da0deff4a598c5572d70e79f05a9a010dff1b68c61"
+    },
+    {
+      "zone": "Mandark’s House (F)",
+      "url": "https://ffreborn.fubby.xyz/img/content/04_Scene_Genius_Sm.jpg",
+      "file": "images/04_Scene_Genius_Sm.webp",
+      "format": "WebP",
+      "width": 62,
+      "height": 62,
+      "bytes": 886,
+      "sha256": "ccb38579ce1d25dbdc7ba582cc8b7041e1ac0f602f141f861d82c834d4491aa1"
+    },
+    {
+      "zone": "Megas’ Last Stand (F)",
+      "url": "https://ffreborn.fubby.xyz/img/content/05_Scene_Goats_Sm.jpg",
+      "file": "images/05_Scene_Goats_Sm.webp",
+      "format": "WebP",
+      "width": 62,
+      "height": 62,
+      "bytes": 1388,
+      "sha256": "98e295b718ee9e4c762fbce5aab304a0fc132ecab32bdf4c172129ca7716d44a"
+    },
+    {
+      "zone": "Pokey Oaks Junior High",
+      "url": "https://ffreborn.fubby.xyz/img/content/07_Scene_Pokey_Sm.jpg",
+      "file": "images/07_Scene_Pokey_Sm.webp",
+      "format": "WebP",
+      "width": 62,
+      "height": 62,
+      "bytes": 1504,
+      "sha256": "67bd4dfe70609b6dd574e29d6d12292b40311ade4df066a9d1f4476c12ea05e5"
+    },
+    {
+      "zone": "Mandark’s House",
+      "url": "https://ffreborn.fubby.xyz/img/content/08_Scene_Genius_Sm.jpg",
+      "file": "images/08_Scene_Genius_Sm.webp",
+      "format": "WebP",
+      "width": 62,
+      "height": 62,
+      "bytes": 1218,
+      "sha256": "9c12ebe49ce6fb6110db7fa2f55386b0b2a573c6711460cca25f2282dfad3151"
+    },
+    {
+      "zone": "Sweet Revenge",
+      "url": "https://ffreborn.fubby.xyz/img/content/09_Scene_Candy_Sm.jpg",
+      "file": "images/09_Scene_Candy_Sm.webp",
+      "format": "WebP",
+      "width": 62,
+      "height": 62,
+      "bytes": 1988,
+      "sha256": "603b489cf740e56c66d3ba2c0599e8083f99a99ec6e6146173e03cf8f7f21576"
+    },
+    {
+      "zone": "Delightful Developments",
+      "url": "https://ffreborn.fubby.xyz/img/content/10_Scene_Peach_Sm.jpg",
+      "file": "images/10_Scene_Peach_Sm.webp",
+      "format": "WebP",
+      "width": 62,
+      "height": 62,
+      "bytes": 1152,
+      "sha256": "2d1baf1a3b132bd60aacf73b61591cb0eccef4fb653ad9ef5dcde0e4f6be5e65"
+    },
+    {
+      "zone": "Megas’ Last Stand",
+      "url": "https://ffreborn.fubby.xyz/img/content/11_Scene_Goats_Sm.jpg",
+      "file": "images/11_Scene_Goats_Sm.webp",
+      "format": "WebP",
+      "width": 62,
+      "height": 62,
+      "bytes": 1378,
+      "sha256": "4103d22786790cb1b785079e305c7910001ed9401ec0fc4052deeb3fa607d857"
+    },
+    {
+      "zone": "The Boneyard",
+      "url": "https://ffreborn.fubby.xyz/img/content/12_Scene_Eternal_Sm.jpg",
+      "file": "images/12_Scene_Eternal_Sm.webp",
+      "format": "WebP",
+      "width": 62,
+      "height": 62,
+      "bytes": 794,
+      "sha256": "ea9ef109551cfc4c81a63d7762d750a2abd78f0bcc7c29457437f5dd795bde4a"
+    }
+  ]
+}

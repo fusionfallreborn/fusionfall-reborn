@@ -5,7 +5,13 @@ import { packVaultGet, packVaultPut } from './december-vault.js';
 const base = new URL('../december/', import.meta.url);
 const decoder = new TextDecoder('ascii');
 const hex = bytes => Array.from(bytes, n => n.toString(16).padStart(2, '0')).join('');
-const CORE_BUNDLES = new Set(['TableData.resourceFile', 'Effects.resourceFile', 'FFREffect.resourceFile']);
+const CORE_BUNDLES = new Set([
+  'TableData.resourceFile',
+  'Effects.resourceFile',
+  'FFREffect.resourceFile',
+  'CharacterSelection.resourceFile',
+  'FFRAcademyNpcs.resourceFile',
+]);
 // Always preserve September's full-resolution (256x256) character textures over December's downsized (128x128) web pack
 const PRESERVE_HIGHRES_SEPTEMBER = new Set(['CharTexture.resourceFile']);
 let cataloguePromise = null;

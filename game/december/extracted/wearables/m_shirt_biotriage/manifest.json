@@ -1,0 +1,1034 @@
+[
+  {
+    "pathID": 1000213,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000213_class_1.bin"
+  },
+  {
+    "pathID": 1000214,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000214_class_1.bin"
+  },
+  {
+    "pathID": 1000215,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000215_class_1.bin"
+  },
+  {
+    "pathID": 1000216,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000216_class_4.bin"
+  },
+  {
+    "pathID": 1000217,
+    "classID": 33,
+    "bytes": 16,
+    "file": "obj_1000217_class_33.bin"
+  },
+  {
+    "pathID": 1000218,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000218_class_4.bin"
+  },
+  {
+    "pathID": 1000219,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000219_class_1.bin"
+  },
+  {
+    "pathID": 1000220,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000220_class_4.bin"
+  },
+  {
+    "pathID": 1000221,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000221_class_1.bin"
+  },
+  {
+    "pathID": 1000222,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000222_class_4.bin"
+  },
+  {
+    "pathID": 1000223,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000223_class_4.bin"
+  },
+  {
+    "pathID": 1000224,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000224_class_4.bin"
+  },
+  {
+    "pathID": 1000225,
+    "classID": 137,
+    "bytes": 168,
+    "file": "obj_1000225_class_137.bin"
+  },
+  {
+    "pathID": 1000226,
+    "classID": 4,
+    "bytes": 100,
+    "file": "obj_1000226_class_4.bin"
+  },
+  {
+    "pathID": 1000227,
+    "classID": 4,
+    "bytes": 76,
+    "file": "obj_1000227_class_4.bin"
+  },
+  {
+    "pathID": 1000228,
+    "classID": 114,
+    "bytes": 128,
+    "file": "obj_1000228_class_114.bin"
+  },
+  {
+    "pathID": 1000229,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000229_class_4.bin"
+  },
+  {
+    "pathID": 1000230,
+    "classID": 33,
+    "bytes": 16,
+    "file": "obj_1000230_class_33.bin"
+  },
+  {
+    "pathID": 1000231,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000231_class_1.bin"
+  },
+  {
+    "pathID": 1000232,
+    "classID": 33,
+    "bytes": 16,
+    "file": "obj_1000232_class_33.bin"
+  },
+  {
+    "pathID": 1000233,
+    "classID": 4,
+    "bytes": 76,
+    "file": "obj_1000233_class_4.bin"
+  },
+  {
+    "pathID": 1000234,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000234_class_1.bin"
+  },
+  {
+    "pathID": 1000235,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000235_class_4.bin"
+  },
+  {
+    "pathID": 1000236,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000236_class_4.bin"
+  },
+  {
+    "pathID": 1000237,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000237_class_1.bin"
+  },
+  {
+    "pathID": 1000238,
+    "classID": 1,
+    "bytes": 35,
+    "file": "obj_1000238_class_1.bin"
+  },
+  {
+    "pathID": 1000239,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000239_class_4.bin"
+  },
+  {
+    "pathID": 1000240,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000240_class_4.bin"
+  },
+  {
+    "pathID": 1000241,
+    "classID": 1,
+    "bytes": 55,
+    "file": "obj_1000241_class_1.bin"
+  },
+  {
+    "pathID": 1000242,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000242_class_1.bin"
+  },
+  {
+    "pathID": 1000243,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000243_class_4.bin"
+  },
+  {
+    "pathID": 1000244,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000244_class_4.bin"
+  },
+  {
+    "pathID": 1000245,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000245_class_4.bin"
+  },
+  {
+    "pathID": 1000246,
+    "classID": 21,
+    "bytes": 352,
+    "file": "obj_1000246_class_21.bin"
+  },
+  {
+    "pathID": 1000247,
+    "classID": 4,
+    "bytes": 76,
+    "file": "obj_1000247_class_4.bin"
+  },
+  {
+    "pathID": 1000248,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000248_class_4.bin"
+  },
+  {
+    "pathID": 1000249,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000249_class_1.bin"
+  },
+  {
+    "pathID": 1000250,
+    "classID": 1,
+    "bytes": 55,
+    "file": "obj_1000250_class_1.bin"
+  },
+  {
+    "pathID": 1000251,
+    "classID": 1,
+    "bytes": 51,
+    "file": "obj_1000251_class_1.bin"
+  },
+  {
+    "pathID": 1000252,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000252_class_4.bin"
+  },
+  {
+    "pathID": 1000253,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000253_class_4.bin"
+  },
+  {
+    "pathID": 1000254,
+    "classID": 137,
+    "bytes": 160,
+    "file": "obj_1000254_class_137.bin"
+  },
+  {
+    "pathID": 1000255,
+    "classID": 1,
+    "bytes": 55,
+    "file": "obj_1000255_class_1.bin"
+  },
+  {
+    "pathID": 1000256,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000256_class_4.bin"
+  },
+  {
+    "pathID": 1000257,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000257_class_1.bin"
+  },
+  {
+    "pathID": 1000258,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000258_class_1.bin"
+  },
+  {
+    "pathID": 1000259,
+    "classID": 33,
+    "bytes": 16,
+    "file": "obj_1000259_class_33.bin"
+  },
+  {
+    "pathID": 1000260,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000260_class_1.bin"
+  },
+  {
+    "pathID": 1000261,
+    "classID": 4,
+    "bytes": 92,
+    "file": "obj_1000261_class_4.bin"
+  },
+  {
+    "pathID": 1000262,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000262_class_4.bin"
+  },
+  {
+    "pathID": 1000263,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000263_class_4.bin"
+  },
+  {
+    "pathID": 1000264,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000264_class_1.bin"
+  },
+  {
+    "pathID": 1000265,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000265_class_4.bin"
+  },
+  {
+    "pathID": 1000266,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000266_class_4.bin"
+  },
+  {
+    "pathID": 1000267,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000267_class_1.bin"
+  },
+  {
+    "pathID": 1000268,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000268_class_1.bin"
+  },
+  {
+    "pathID": 1000269,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000269_class_4.bin"
+  },
+  {
+    "pathID": 1000270,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000270_class_1.bin"
+  },
+  {
+    "pathID": 1000271,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000271_class_4.bin"
+  },
+  {
+    "pathID": 1000272,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000272_class_4.bin"
+  },
+  {
+    "pathID": 1000273,
+    "classID": 114,
+    "bytes": 136,
+    "file": "obj_1000273_class_114.bin"
+  },
+  {
+    "pathID": 1000274,
+    "classID": 33,
+    "bytes": 16,
+    "file": "obj_1000274_class_33.bin"
+  },
+  {
+    "pathID": 1000275,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000275_class_1.bin"
+  },
+  {
+    "pathID": 1000276,
+    "classID": 1,
+    "bytes": 55,
+    "file": "obj_1000276_class_1.bin"
+  },
+  {
+    "pathID": 1000277,
+    "classID": 4,
+    "bytes": 76,
+    "file": "obj_1000277_class_4.bin"
+  },
+  {
+    "pathID": 1000278,
+    "classID": 4,
+    "bytes": 76,
+    "file": "obj_1000278_class_4.bin"
+  },
+  {
+    "pathID": 1000279,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000279_class_1.bin"
+  },
+  {
+    "pathID": 1000280,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000280_class_1.bin"
+  },
+  {
+    "pathID": 1000281,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000281_class_1.bin"
+  },
+  {
+    "pathID": 1000282,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000282_class_1.bin"
+  },
+  {
+    "pathID": 1000283,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000283_class_1.bin"
+  },
+  {
+    "pathID": 1000284,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000284_class_4.bin"
+  },
+  {
+    "pathID": 1000285,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000285_class_4.bin"
+  },
+  {
+    "pathID": 1000286,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000286_class_1.bin"
+  },
+  {
+    "pathID": 1000287,
+    "classID": 4,
+    "bytes": 76,
+    "file": "obj_1000287_class_4.bin"
+  },
+  {
+    "pathID": 1000288,
+    "classID": 21,
+    "bytes": 348,
+    "file": "obj_1000288_class_21.bin"
+  },
+  {
+    "pathID": 1000289,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000289_class_4.bin"
+  },
+  {
+    "pathID": 1000290,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000290_class_4.bin"
+  },
+  {
+    "pathID": 1000291,
+    "classID": 4,
+    "bytes": 76,
+    "file": "obj_1000291_class_4.bin"
+  },
+  {
+    "pathID": 1000292,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000292_class_4.bin"
+  },
+  {
+    "pathID": 1000293,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000293_class_1.bin"
+  },
+  {
+    "pathID": 1000294,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000294_class_4.bin"
+  },
+  {
+    "pathID": 1000295,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000295_class_1.bin"
+  },
+  {
+    "pathID": 1000296,
+    "classID": 33,
+    "bytes": 16,
+    "file": "obj_1000296_class_33.bin"
+  },
+  {
+    "pathID": 1000297,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000297_class_1.bin"
+  },
+  {
+    "pathID": 1000298,
+    "classID": 1,
+    "bytes": 55,
+    "file": "obj_1000298_class_1.bin"
+  },
+  {
+    "pathID": 1000299,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000299_class_1.bin"
+  },
+  {
+    "pathID": 1000300,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000300_class_1.bin"
+  },
+  {
+    "pathID": 1000301,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000301_class_4.bin"
+  },
+  {
+    "pathID": 1000302,
+    "classID": 1,
+    "bytes": 55,
+    "file": "obj_1000302_class_1.bin"
+  },
+  {
+    "pathID": 1000303,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000303_class_4.bin"
+  },
+  {
+    "pathID": 1000304,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000304_class_1.bin"
+  },
+  {
+    "pathID": 1000305,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000305_class_4.bin"
+  },
+  {
+    "pathID": 1000306,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000306_class_1.bin"
+  },
+  {
+    "pathID": 1000307,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000307_class_1.bin"
+  },
+  {
+    "pathID": 1000308,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000308_class_4.bin"
+  },
+  {
+    "pathID": 1000309,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000309_class_1.bin"
+  },
+  {
+    "pathID": 1000310,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000310_class_4.bin"
+  },
+  {
+    "pathID": 1000311,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000311_class_1.bin"
+  },
+  {
+    "pathID": 1000312,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000312_class_4.bin"
+  },
+  {
+    "pathID": 1000313,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000313_class_4.bin"
+  },
+  {
+    "pathID": 1000314,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000314_class_1.bin"
+  },
+  {
+    "pathID": 1000315,
+    "classID": 33,
+    "bytes": 16,
+    "file": "obj_1000315_class_33.bin"
+  },
+  {
+    "pathID": 1000316,
+    "classID": 4,
+    "bytes": 76,
+    "file": "obj_1000316_class_4.bin"
+  },
+  {
+    "pathID": 1000317,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000317_class_4.bin"
+  },
+  {
+    "pathID": 1000318,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000318_class_4.bin"
+  },
+  {
+    "pathID": 1000319,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000319_class_4.bin"
+  },
+  {
+    "pathID": 1000320,
+    "classID": 111,
+    "bytes": 39,
+    "file": "obj_1000320_class_111.bin"
+  },
+  {
+    "pathID": 1000321,
+    "classID": 1,
+    "bytes": 51,
+    "file": "obj_1000321_class_1.bin"
+  },
+  {
+    "pathID": 1000322,
+    "classID": 4,
+    "bytes": 100,
+    "file": "obj_1000322_class_4.bin"
+  },
+  {
+    "pathID": 1000323,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000323_class_4.bin"
+  },
+  {
+    "pathID": 1000324,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000324_class_1.bin"
+  },
+  {
+    "pathID": 1000325,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000325_class_4.bin"
+  },
+  {
+    "pathID": 1000326,
+    "classID": 4,
+    "bytes": 76,
+    "file": "obj_1000326_class_4.bin"
+  },
+  {
+    "pathID": 1000327,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000327_class_1.bin"
+  },
+  {
+    "pathID": 1000328,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000328_class_1.bin"
+  },
+  {
+    "pathID": 1000329,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000329_class_1.bin"
+  },
+  {
+    "pathID": 1000330,
+    "classID": 1,
+    "bytes": 55,
+    "file": "obj_1000330_class_1.bin"
+  },
+  {
+    "pathID": 1000331,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000331_class_4.bin"
+  },
+  {
+    "pathID": 1000332,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000332_class_4.bin"
+  },
+  {
+    "pathID": 1000333,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000333_class_4.bin"
+  },
+  {
+    "pathID": 1000334,
+    "classID": 1,
+    "bytes": 55,
+    "file": "obj_1000334_class_1.bin"
+  },
+  {
+    "pathID": 1000335,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000335_class_4.bin"
+  },
+  {
+    "pathID": 1000336,
+    "classID": 33,
+    "bytes": 16,
+    "file": "obj_1000336_class_33.bin"
+  },
+  {
+    "pathID": 1000337,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000337_class_1.bin"
+  },
+  {
+    "pathID": 1000338,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000338_class_4.bin"
+  },
+  {
+    "pathID": 1000339,
+    "classID": 33,
+    "bytes": 16,
+    "file": "obj_1000339_class_33.bin"
+  },
+  {
+    "pathID": 1000340,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000340_class_1.bin"
+  },
+  {
+    "pathID": 1000341,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000341_class_1.bin"
+  },
+  {
+    "pathID": 1000342,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000342_class_4.bin"
+  },
+  {
+    "pathID": 1000343,
+    "classID": 33,
+    "bytes": 16,
+    "file": "obj_1000343_class_33.bin"
+  },
+  {
+    "pathID": 1000344,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000344_class_4.bin"
+  },
+  {
+    "pathID": 1000345,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000345_class_1.bin"
+  },
+  {
+    "pathID": 1000346,
+    "classID": 4,
+    "bytes": 76,
+    "file": "obj_1000346_class_4.bin"
+  },
+  {
+    "pathID": 1000347,
+    "classID": 1,
+    "bytes": 71,
+    "file": "obj_1000347_class_1.bin"
+  },
+  {
+    "pathID": 1000348,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000348_class_1.bin"
+  },
+  {
+    "pathID": 1000349,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000349_class_4.bin"
+  },
+  {
+    "pathID": 1000350,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000350_class_4.bin"
+  },
+  {
+    "pathID": 1000351,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000351_class_4.bin"
+  },
+  {
+    "pathID": 1000352,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000352_class_1.bin"
+  },
+  {
+    "pathID": 1000353,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000353_class_1.bin"
+  },
+  {
+    "pathID": 1000354,
+    "classID": 1,
+    "bytes": 71,
+    "file": "obj_1000354_class_1.bin"
+  },
+  {
+    "pathID": 1000355,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000355_class_4.bin"
+  },
+  {
+    "pathID": 1000356,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000356_class_1.bin"
+  },
+  {
+    "pathID": 1000357,
+    "classID": 1,
+    "bytes": 71,
+    "file": "obj_1000357_class_1.bin"
+  },
+  {
+    "pathID": 1000358,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000358_class_4.bin"
+  },
+  {
+    "pathID": 1000359,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000359_class_1.bin"
+  },
+  {
+    "pathID": 1000360,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000360_class_1.bin"
+  },
+  {
+    "pathID": 1000361,
+    "classID": 4,
+    "bytes": 76,
+    "file": "obj_1000361_class_4.bin"
+  },
+  {
+    "pathID": 1000362,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000362_class_1.bin"
+  },
+  {
+    "pathID": 1000363,
+    "classID": 33,
+    "bytes": 16,
+    "file": "obj_1000363_class_33.bin"
+  },
+  {
+    "pathID": 1000364,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000364_class_4.bin"
+  },
+  {
+    "pathID": 1000365,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000365_class_1.bin"
+  },
+  {
+    "pathID": 1000366,
+    "classID": 33,
+    "bytes": 16,
+    "file": "obj_1000366_class_33.bin"
+  },
+  {
+    "pathID": 1000367,
+    "classID": 1,
+    "bytes": 55,
+    "file": "obj_1000367_class_1.bin"
+  },
+  {
+    "pathID": 1000368,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000368_class_4.bin"
+  },
+  {
+    "pathID": 1000369,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000369_class_1.bin"
+  },
+  {
+    "pathID": 1000370,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000370_class_1.bin"
+  },
+  {
+    "pathID": 1000371,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000371_class_1.bin"
+  },
+  {
+    "pathID": 1000372,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000372_class_1.bin"
+  },
+  {
+    "pathID": 1000373,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000373_class_1.bin"
+  },
+  {
+    "pathID": 1000374,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000374_class_4.bin"
+  },
+  {
+    "pathID": 1000375,
+    "classID": 4,
+    "bytes": 84,
+    "file": "obj_1000375_class_4.bin"
+  },
+  {
+    "pathID": 1000376,
+    "classID": 114,
+    "bytes": 44,
+    "file": "obj_1000376_class_114.bin"
+  },
+  {
+    "pathID": 1000377,
+    "classID": 1,
+    "bytes": 55,
+    "file": "obj_1000377_class_1.bin"
+  },
+  {
+    "pathID": 1000378,
+    "classID": 4,
+    "bytes": 60,
+    "file": "obj_1000378_class_4.bin"
+  },
+  {
+    "pathID": 1000379,
+    "classID": 1,
+    "bytes": 55,
+    "file": "obj_1000379_class_1.bin"
+  },
+  {
+    "pathID": 1000380,
+    "classID": 1,
+    "bytes": 39,
+    "file": "obj_1000380_class_1.bin"
+  },
+  {
+    "pathID": 1000381,
+    "classID": 4,
+    "bytes": 68,
+    "file": "obj_1000381_class_4.bin"
+  },
+  {
+    "pathID": 1000382,
+    "classID": 1,
+    "bytes": 43,
+    "file": "obj_1000382_class_1.bin"
+  },
+  {
+    "pathID": 1000383,
+    "classID": 43,
+    "bytes": 99424,
+    "file": "obj_1000383_class_43.bin"
+  },
+  {
+    "pathID": 1000384,
+    "classID": 43,
+    "bytes": 22004,
+    "file": "obj_1000384_class_43.bin"
+  }
+]

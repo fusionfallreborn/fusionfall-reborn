@@ -1,14 +1,14 @@
 <p align="center">
   <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.7.1">
-    <img src="docs/screenshots/hero-banner-v2.jpg" alt="Download FusionFall Reborn and play FusionFall free in browser or offline on Windows with WebAssembly SIMD128 and WebGL2 — showcasing Frankie Nano 42, Singularity Smashers, Blue Electric Gauntlets, and Plasma Core Gauntlets" width="100%">
+    <img src="docs/screenshots/hero-banner-v2.jpg" alt="Download FusionFall Reborn and play FusionFall free in browser or offline on Windows with WebAssembly SIMD128, WebGL2, 5 browser Content Editors, Frankie Nano 42, Singularity Smashers, Blue Electric Gauntlets, and Plasma Core Gauntlets" width="100%">
   </a>
 </p>
 
-<h1 align="center">FusionFall Reborn — Play FusionFall Free in Browser or Offline Desktop</h1>
+<h1 align="center">FusionFall Reborn: Play FusionFall Free in Browser or Offline Desktop (WASM Engine, 5 Content Editors &amp; Full Archive)</h1>
 
 <p align="center">
-  <strong>Download FusionFall Reborn and play FusionFall free on your own PC — offline in the desktop app or directly in your browser with WebAssembly SIMD128 &amp; WebGL2, or self-host a moddable OpenFusion server with zero setup.</strong><br>
-  One portable Windows ZIP bundles the desktop launcher, C++17 OpenFusion server fork, 15-module C++20/WASM SIMD128 engine (Direct GPU S3TC VRAM compression, pixel-exact Zero-DOM GPU World HUD, native FusionFall UI, 3D spatial audio &amp; persistent IndexedDB cache), all 393 high-resolution UnityWeb bundles, Levels 1-36, Frankie &amp; Lee Kanker Nanos, hollow-cuff gauntlets, rebuilt Player Stores, hourly events, 247 achievements, titles, in-game Patch Notes, and a Save Data Inspector.
+  <strong>Download FusionFall Reborn and play FusionFall free on your own PC: offline in the desktop app, directly in your browser with WebAssembly SIMD128 &amp; WebGL2, or self-host a moddable OpenFusion server with 5 built-in browser Content Editors and zero setup.</strong><br>
+  One open-source repository bundles the portable Windows launcher, C++17 OpenFusion server fork, 15-module C++20/WASM SIMD128 engine (Direct GPU S3TC VRAM compression, pixel-exact Zero-DOM GPU World HUD, native FusionFall UI, 3D spatial audio &amp; persistent IndexedDB cache), all 393 high-resolution UnityWeb bundles, Levels 1-36, Frankie &amp; Lee Kanker Nanos, hollow-cuff gauntlets, rebuilt Player Stores, hourly events, 247 achievements, titles, in-game Patch Notes, Save Data Inspector, <strong>5 recovered 3D/UI Content Editors</strong> (Map, Model, Nano, Effect &amp; UI Studio), <strong>61 recovered Nuxt admin/wiki frontends</strong>, <strong>1,341 Wiki JSONs</strong>, and <strong>raw December engine captures</strong> (207 GLSL shaders, 3 WASM builds, 512 GPU textures, 247 unique GLBs, 392 graphs, 3,276 decoded payloads &amp; 293 sealed FFS3 packs).
 </p>
 
 <p align="center">
@@ -18,8 +18,11 @@
   <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases">
     <img src="https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20Browser%20%7C%20Linux%20Server-0f86cf?style=for-the-badge" alt="Windows x64 Browser WebGL2 and Linux Server">
   </a>
-  <img src="https://img.shields.io/badge/Levels-1--36%20Unlocked-27d4ff?style=for-the-badge" alt="Levels 1 to 36 Unlocked">
   <img src="https://img.shields.io/badge/Engine-WASM%20SIMD128%20%2B%20WebGL2%20%2B%20C%2B%2B20-1b9aaa?style=for-the-badge" alt="WebAssembly SIMD128 WebGL2 and C++20">
+  <a href="#5-recovered-content-editors-admin-frontends--preservation-archive">
+    <img src="https://img.shields.io/badge/Tools-5%20Browser%20Editors%20%2B%20Web%20Archive-f59e0b?style=for-the-badge" alt="5 Browser Content Editors and Web Archive">
+  </a>
+  <img src="https://img.shields.io/badge/Levels-1--36%20Unlocked-27d4ff?style=for-the-badge" alt="Levels 1 to 36 Unlocked">
   <a href="LICENSE.md">
     <img src="https://img.shields.io/badge/License-MIT-76e838?style=for-the-badge" alt="MIT License">
   </a>
@@ -31,6 +34,8 @@
   <a href="#visual-feature-showcase"><strong>Screenshots</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="#whats-new-in-fusionfall-reborn"><strong>What's New</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="#5-recovered-content-editors-admin-frontends--preservation-archive"><strong>5 Editors &amp; Archive</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="#item--gm-codes"><strong>Item &amp; GM Codes</strong></a>
   &nbsp;&middot;&nbsp;
@@ -51,9 +56,9 @@ Want to **download FusionFall Reborn**, **play FusionFall free**, **play FusionF
 2. Extract the entire ZIP to a normal writable folder such as `C:\Games\FusionFall-Reborn\` (avoid `Program Files` so your saves stay portable next to the `.exe`).
 3. Double-click **`FusionFall Reborn.exe`**, wait 2-3 seconds for the three green status lights, and choose how you want to play:
    - **Desktop App:** Click **PLAY NOW** to launch directly in the standalone window.
-   - **Play FusionFall in Browser:** Click **Play in Browser** (or press `Ctrl+Shift+B`) to play in Chrome, Edge, or Firefox via WebAssembly SIMD128 + WebGL2 while the launcher hosts your local server on `127.0.0.1` — or run `./scripts/start-linux.sh` / `.\scripts\start-windows.ps1 -OpenBrowser` on Linux or Windows without Electron.
+   - **Play FusionFall in Browser:** Click **Play in Browser** (or press `Ctrl+Shift+B`) to play in Chrome, Edge, or Firefox via WebAssembly SIMD128 + WebGL2 while the launcher hosts your local server on `127.0.0.1`, or run `./scripts/start-linux.sh` / `.\scripts\start-windows.ps1 -OpenBrowser` on Linux or Windows without Electron.
    - **Create Local Account:** On the login screen, click **CREATE A NEW ACCOUNT** and pick any username (4+ characters) and password (8+ characters). Progress saves locally inside `saves\save.db` with bcrypt password hashing.
-   - **September Baseline:** Want the stripped-down September baseline without December features? [Download clean September v1.0.1](https://github.com/fusionfallreborn/fusionfall-reborn-september/releases/tag/v1.0.1).
+   - **Pure WebGL2 September Edition:** Prefer the pure JavaScript WebGL2 / Three.js September baseline without December WASM? Visit our dedicated sibling repo **[fusionfallreborn/fusionfall-reborn-september](https://github.com/fusionfallreborn/fusionfall-reborn-september)** (also includes all 5 Content Editors & Web/Wiki archive).
 
 > **Windows SmartScreen note:** Because this is a free community open-source build without a commercial EV signing certificate, Windows SmartScreen may show *"Windows protected your PC"*. Check the ZIP SHA-256 against the checksum printed in the release notes first (see [Signing & Verification Guide](docs/SIGNING-AND-VERIFICATION.md)), then choose **More info -> Run anyway**.
 
@@ -121,6 +126,35 @@ This project combines the **September Reborn WebGL2 browser engine**, our **clea
 | **Achievements, Titles & Social** | Stock hair spring physics, `[GUIDE]` chat formatting, character-select slot reordering. | **247-Medal Achievements Book** (14 categories, 4 tiers, filters, 28 MKFX bursts), **My Titles** sidebar (`TOTAL TITLE BONUS`, rarity sorting, colored overhead nameplates), **DexLabs 3D Leaderboard** (Level / Gear Score / Online Time + Inspect Player with Legendary frames). |
 | **Progression, World & Bags** | Levels **1-36** unlocked (Future + Past, 296 warps, 138 instances, 2,636 mission rows), permanent vehicles, **229 Monster Cards** (`1..250`), `~` Skip Tutorial & Skip Future dialogs. | 17 added December NPC placements (including Mandroid M-80, Ranger Edanur, Numbuh 818), updated mob spawns, four winter environment squares, **60-slot expandable bags** (`Inventory Slot Opener` `7:627`), **Active Buff Bar**, 36 synced December card updates, Shiny/Coco Eggs, FOV 50 & `MOUSE LOCK`. |
 | **Launcher & Local Saves** | Standalone Electron desktop shell, `127.0.0.1` loopback gateway, portable `saves\save.db`, live **Save Data Inspector**, WAL-safe backups, JSON export, Low-Resource Graphics Mode. | Built-in GM toggle for testing all December items, Nanos, events, and titles offline with zero server setup, plus 60-slot bag & 200-slot bank Save Data Inspector indexing. |
+| **Content Editors & Web Archive** | Clean open-source JSON tables and Three.js runtime hooks for easy modding. | **5 recovered browser Content Editors** (`editors/`: Map/World, Model/Item, Nano, Effects, UI Layout + 11 templates + loopback `studio-server.py`), **119 compiled Nuxt 3 bundles** (61 routes including 24 `/admin/*` staff panels & 37 public/wiki pages), **1,341 Wiki JSONs**, **46 promo media/art/font files**, **228 API contracts**, plus complete **raw December engine captures** (207 GLSL shaders, 3 WASM builds, 512 GPU textures, 247 unique GLBs, 392 graphs, 3,276 decoded payloads & 293 encrypted `FFS3` packs). |
+
+---
+
+## 5 Recovered Content Editors, Admin Frontends & Preservation Archive
+
+Beyond the playable desktop and browser game, this repository preserves the complete FusionFall Reborn modding studio, recovered website/staff frontends, wiki data, and raw December engine captures for researchers, modders, and game preservationists.
+
+### 1. Browser Content Creation Studio (`editors/`)
+Launch all five recovered browser editors locally on `127.0.0.1` with one command (`powershell -ExecutionPolicy Bypass -File .\scripts\start-admin-editors.ps1` or `python3 -B editors/studio-server.py`, then open `http://127.0.0.1:8788/`):
+
+| Editor / Tool | Path | What You Can Build & Edit |
+| :--- | :--- | :--- |
+| **World & Map Overlay Editor** | `editors/captured/mapeditor/` | Terrain splats, water planes, sky & lighting presets, regions, FX boxes, custom props (with the 1,511-entry `props_catalog.json` & `engine/p3wr9db.js`), collision, and NPC placements |
+| **Models & Items Editor** | `editors/captured/modeleditor/` | Item fits, FBX imports, hair rigging & weight painting, weapon trails, icon presets, textures, and Human NPC appearance recipes |
+| **Nano Editor** | `editors/captured/nanoeditor/` | Animated 3D Nano previews, clip retargeting, rig documents, texture swaps, and sound-event bindings |
+| **Effects Editor** | `editors/captured/effecteditor/` | Particle/VFX property overrides, custom effect definitions, presets, and textures with live mannequin preview |
+| **UI Layout Editor** | `editors/captured/uieditor/` | Visual HUD & menu layout canvas with all **11 recovered screen templates** (`world-hud`, `inventory`, `journal`, `worldmap`, `nanocom-menu`, `email`, `game-guide`, `gmpanel`, `item-collection`, `settings`, `catalog`) |
+| **Shared 3D Toolkit & Local Server** | `editors/captured/shared/` & `editors/studio-server.py` | Reusable Three.js viewport (`stage.js`), FBX loader (`fbx.js`), transform gizmos, drop uploader, and loopback-only draft server saving safely to `editors/.drafts/` |
+
+### 2. Recovered Website, Staff Admin Frontends, Wiki & Promo Media (`web-archive/`)
+- **119 Compiled Nuxt 3 Frontend Bundles (`web-archive/nuxt-frontend/_nuxt/`):** Preserves the compiled Vue/JS frontends for **all 61 website routes**, including **19 additional `/admin/*` staff & live-ops panels** beyond the 5 editors (Server Status, Online Players + Teleport, Players, Inventory, Item Owners, Live Player Stores/Stalls monitor, GM Mail with taros & items, Live Chat Tail & Search, Logs, Punishments/Spam, Character Name Approval queue, Bio Moderation queue, Comments & Forum moderation, News/Patch Notes composer, and Video manager) plus **37 public portal, wiki, leaderboard, forum & player-card routes** (`/card/:server/:id`).
+- **1,341 Captured Wiki JSON Files (`web-archive/wiki-data/`):** Structured `/api/wiki/*` data for items, missions, mobs, Nanos, and NPCs alongside static HTML page snapshots (`web-archive/html/`).
+- **46 Promo Media, Artwork & Font Files (`web-archive/assets/`):** Includes the captured promo video (`ffr-001-0284-111-edb377ba.mp4`), official event/boost artwork (`beka-event`, `server-boost`, launch & server backgrounds, story/overview art), and website fonts (`ChaletBook-Regular.ttf`).
+- **Full API Contract & Router Audit (`web-archive/contracts/`):** `CONTRACTS.md`, `contracts.json`, `editor-invocations.json`, `router-references.json`, and `API-AUDIT.md` documenting all **228 client HTTP call sites** across **189 endpoint families** (including **96 `/api/admin/*` endpoints**).
+
+### 3. Complete December Native Store & Raw Engine Captures (`game/december/` & `captures/december/`)
+- **Complete Native Store (`game/december/`):** All **392/392** verified December `FFG1` container graphs, **3,276** verified decoded `FFP1` payloads (**270/392** complete native containers, re-enabling native `CharacterSelection` and `FFRAcademyNpcs`), **1,018/1,018** UI art `.bin` packs, 4 decoded Battery audio clips, 11 zone preview WebPs, and extracted partial-container assets (`shirt_bleakspirit`, `m_shirt_biotriage`, `f_face_007_b`, battery/stats icons).
+- **Raw December Engine Captures (`captures/december/`):** **207** raw December GLSL ES 3.00 shaders, **3** distinct captured `ffr-wasm-module-1.bin` WebAssembly engine builds, **512** GPU-dumped WebGL textures + draw logs, **247** unique deduplicated GPU-captured 3D GLB models (`77` curated + `170` additional), **5** recovery catalogues, and all **293** verified encrypted `FFS3` binary payloads across `84` containers (`captures/december/sealed-ffs3/`, raw ciphertext only with zero keys or credentials).
 
 ---
 
@@ -253,7 +287,7 @@ All verified technical audits, WebAssembly benchmarks, package inventories, syst
 
 ### Localhost Game Stack
 
-This repository contains **only** the local game stack (**no public website files, no nginx/Apache configs, no external analytics, and no live-server credentials**):
+This repository contains **only** the local game stack, loopback content editors, and static public archive (**no live-server backend code, no nginx/Apache configs, no external analytics, and no live-server credentials**):
 
 - **Desktop Launcher (`launcher/`):** Custom Electron shell built with FusionFall `Jefferies` & `ChaletBook` fonts, frameless dark-glass top bar, Computress sidebar, instant **Play in Window** or **Open in Browser**, live **Save Data Inspector** with WAL-safe backups, JSON export, and server log drawer.
 - **C++20 / WebAssembly SIMD128 Core (`engine/`):** Clean-room 15-unit C++20 engine compiling to both `game/engine/ffr-core.wasm` (`142.5 KiB`, `190` exported functions) and a standalone Native Win64 OpenGL 3.3 Core binary.
@@ -400,7 +434,9 @@ python -B tools/rebuild-client-bundle.py --verify
 - **How do I download FusionFall Reborn and play FusionFall free?**
   Download the portable **`FusionFall-Reborn-December-v1.7.1-win64.zip`** from the **[Releases page](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.7.1)**, extract it to any folder, and run **`FusionFall Reborn.exe`**. It is 100% free and open-source with no subscriptions or external account servers.
 - **Can I play FusionFall in browser without Unity Web Player?**
-  Yes. This build runs **FusionFall in browser** natively using modern **WebAssembly (SIMD128) + WebGL2** — no Unity Web Player, NPAPI, or browser extensions required. Click **Play in Browser** (`Ctrl+Shift+B`) inside the launcher, or launch the zero-dependency Python gateway (`.\scripts\start-windows.ps1 -OpenBrowser` / `./scripts/start-linux.sh`) and open `http://127.0.0.1:8080/play/` in Chrome, Edge, or Firefox.
+  Yes. This build runs **FusionFall in browser** natively using modern **WebAssembly (SIMD128) + WebGL2**, with no Unity Web Player, NPAPI, or browser extensions required. Click **Play in Browser** (`Ctrl+Shift+B`) inside the launcher, or launch the zero-dependency Python gateway (`.\scripts\start-windows.ps1 -OpenBrowser` / `./scripts/start-linux.sh`) and open `http://127.0.0.1:8080/play/` in Chrome, Edge, or Firefox.
+- **How do I launch the 5 recovered Map, Model, Nano, Effects & UI Editors?**
+  Run `powershell -ExecutionPolicy Bypass -File .\scripts\start-admin-editors.ps1` on Windows (or `python3 -B editors/studio-server.py` on Windows/Linux) and open `http://127.0.0.1:8788/` in any modern browser. Edits save locally as isolated JSON/image drafts inside `editors/.drafts/`.
 - **Does this need an internet connection to play?**
   No. Once downloaded and extracted, the server, WebSocket bridge, WebAssembly engine, game bundles, and SQLite database all run offline on `127.0.0.1`.
 - **Where is my progress saved?**

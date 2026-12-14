@@ -1,0 +1,40 @@
+module,displayed_function,observed_byte_offset_hex,package_requests,observed_role
+046d3b1e,$_01c9b343,0xf9a0b7,3d25e970b6dc6f2e.ffp,appears in FFP request ancestry
+046d3b1e,$_8f5fb998,0x50feb1,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$_e9e03cb3,0x733bb2,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func13445,0xfa752a,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func1391,0x18cf94,3d25e970b6dc6f2e.ffp | 47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func1394,0x18d7d1,3d25e970b6dc6f2e.ffp | 47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func1395,0x18da3a,3d25e970b6dc6f2e.ffp | 47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func1399,0x18ebab,3d25e970b6dc6f2e.ffp | 47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func14077,0x105416c,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func14081,0x1055502,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func14087,0x10568d0,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func14088,0x10570bc,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func14089,0x10574c3,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func14090,0x1057bb6,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func14108,0x105badc,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func14144,0x10652b9,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func14149,0x106732a,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func14180,0x106e7da,3d25e970b6dc6f2e.ffp,appears in FFP request ancestry
+046d3b1e,$func14420,0x10b70c6,3d25e970b6dc6f2e.ffp,appears in FFP request ancestry
+046d3b1e,$func192,0x4f544,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func2127,0x2414ba,3d25e970b6dc6f2e.ffp | 47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func334,0x6153b,3d25e970b6dc6f2e.ffp | 47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func344,0x63949,3d25e970b6dc6f2e.ffp | 47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func349,0x65761,3d25e970b6dc6f2e.ffp | 47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func4294,0x45b133,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func4297,0x45daab,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func5354,0x526493,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func5533,0x5569b8,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func555,0x8c7c9,3d25e970b6dc6f2e.ffp | 47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func6151,0x64ba41,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func6462,0x6ade7e,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func6984,0x733803,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func700,0xccfaa,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func7004,0x7351db,3d25e970b6dc6f2e.ffp | 47f748de4b18878d.ffp | 6e673e747e835149.ffp,first Wasm frame below JavaScript request path
+046d3b1e,$func710,0xceadf,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func712,0xceee9,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func714,0xcf1d5,47f748de4b18878d.ffp,appears in FFP request ancestry
+046d3b1e,$func816,0xe5313,3d25e970b6dc6f2e.ffp,appears in FFP request ancestry
+046d3b1e,$func823,0xe5e0b,3d25e970b6dc6f2e.ffp,appears in FFP request ancestry

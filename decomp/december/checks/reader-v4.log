@@ -1,0 +1,15 @@
+206 functions · first 150
+C translation w2c_december_
+WAT (;13723;)
+Changes f64.load offset=352
+WAT 7 f64.load offset=352
+C 7 w2c_december7_
+Ghidra 7 unnamed_function_13723
+Build 7 func13723
+Host →  4868
+Host 7 FFMesh.decodeMesh
+Ghidra _5fd73707
+Readable func2235
+Assembly 8001156b
+Readable func152
+Verified

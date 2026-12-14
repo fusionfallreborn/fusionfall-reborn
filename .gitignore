@@ -5,6 +5,8 @@
 *.db.old.*
 *.sqlite
 *.log
+!decomp/december/checks/*.log
+!decomp/december/analysis/rebuilt.log
 server/config.ini
 config/server.ini
 config/gateway.json

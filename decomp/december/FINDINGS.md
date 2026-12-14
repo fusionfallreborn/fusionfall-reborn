@@ -2,7 +2,7 @@
 
 **The biggest gameplay difference is on steep ground.** Both December code variants check a 50° terrain limit. Build 7 also has a conditional downhill motion branch with a 2.0 multiplier. The two timestamped captures share one executable and lack that extra branch. At frozen-water edges, the CPU and shader sample the same noise but make different decisions.
 
-Static analysis of the local checkout of [fusionfallreborn/fusionfall-reborn at bf1b2c5](https://github.com/fusionfallreborn/fusionfall-reborn/tree/bf1b2c52e43c1d63b90120282eb83000dc84c9bd/captures/december), measured against the supplied December handoff. The report uses client units. A function number is a zero-based WASM function index including the 152 imported functions. The [function index](December-function-index.csv) gives file offsets, Ghidra addresses and decompilation status.
+Static analysis of the local checkout of [fusionfallreborn/fusionfall-reborn at bf1b2c5](https://github.com/fusionfallreborn/fusionfall-reborn/tree/bf1b2c52e43c1d63b90120282eb83000dc84c9bd/captures/december), measured against the supplied December handoff. The report uses client units. A function number is a zero-based WASM function index including the 152 imported functions. The [v1 function index](analysis/December-function-index-v1.csv) (superseded by [v2 `analysis/functions.csv`](analysis/functions.csv)) gives file offsets, Ghidra addresses and decompilation status.
 
 ## 1. What controls movement
 

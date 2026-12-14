@@ -28,6 +28,7 @@ The repository carries the full unpacked source tree (with `rebuild/main.wat.gz`
 | `December-annotated.gzf` *(packed Ghidra 12 program)* | 26.67 MiB | `fca5381206be946cc761d6def73be6eabdc939d198ae4d9623fa8cef8889a64f` |
 | `Academy-Wearables-verified.zip` *(90 GLBs, 2,123 OBJs, 136 PNGs)* | 8.43 MiB | `af40005bcce7bb5cb77aed258df2235c67e0f20bf9f4d4445e182b8b5889793c` |
 | `Winter-Fox-evidence.zip` *(prefixes, 18 transform trees, 2 Bio Triage GLBs)* | 0.18 MiB | `9ff0b5a31552413e2d61dce8d29136733a2d7c9341c29229d29098015fe9df08` |
+| `FFRAcademyWearables-December-Encrypted.zip` *(exact input bundle for wearable exporters)* | 4.74 MiB | `54ef1bd721f5a09500c1da8e83ad7af08e8442fbe648d5e7896f783fbdf64ff1` |
 
 ### Original Captured Inputs
 

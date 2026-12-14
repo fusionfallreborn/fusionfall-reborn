@@ -74,6 +74,9 @@ When cross-referencing tools, keep the four distinct coordinate systems separate
 | [`FINDINGS.md`](../decomp/december/FINDINGS.md) | Deep initial technical analysis covering movement/slopes, ice noise divergence, spatial audio, WebGL2 UI batching, MSAA/screen filters, and SIMD128 counts. |
 | [`RECOVERY-V2.md`](../decomp/december/RECOVERY-V2.md) | Recovery v2 status report documenting the `14,567 / 14,623` Ghidra pass, verified rules/slope/audio/asset tests, and GZF validation. |
 | [`WINTER-FOX-FINDINGS.md`](../decomp/december/WINTER-FOX-FINDINGS.md) | Binary forensic report on the December wearables archive (`41` FFP1, `23` sealed FFS3, `63` absent packs) and exact byte offsets proving why Winter Fox meshes/textures remain sealed/absent. |
+| [`PAYLOAD-ANALYSIS.md`](../decomp/december/PAYLOAD-ANALYSIS.md) | Structural analysis of the stock bootstrap (`ntg47r.js` ChaCha20 wrapper) and `FFS3` `698`-byte outer notice + `51 AC E4 73` boundary across `1,084` distinct bodies. |
+| [`pipeline/`](../decomp/december/pipeline/) & `checks/` | Full Python/Node decompilation, indexing, cross-build diffing, v2 reader generation, and isolated WASM verification harnesses (`wasm-mesh.cjs`, `pixel.cjs`, `b7mesh.cjs`, `b7pixels.cjs`, `compare-rules*.cjs`, `v4build.py`, etc.) plus final verification logs. |
+| [`wearables/`](../decomp/december/wearables/) | Blender 5.1 outfit armatures (`Outfit-skeletons.blend`), Khronos-validated combined male Bio Triage GLB (`Biotriage-male.glb`), `Outfits.csv`, `Packs.csv`, `hierarchies.json`, and wearable/rig extraction scripts (`export_wearables.py`, `rigs.py`, `scene.py`, `biotriage.py`). |
 | `engine/ghidra/` | Primary Ghidra C pseudocode grouped by hundreds (`001.c` .. `147.c`; `14,567` functions: `13,991` clean + `576` with decompiler warnings) plus all 6 Build 7 changed-sequence C files (`build7-F1568.c`, `build7-F2569.c`, `build7-F2589.c`, `build7-F2590.c`, `build7-F3724.c`, `build7-F13723.c`). |
 | `engine/main/` & `engine/build7/` | Complete WABT `wasm-decompile` (`.dcmp`) high-level listings for all `14,623` functions in both executable variants. |
 | `translated/` & `translated7/` | Complete `wasm2c` generated C source (`engine_*.c` / `engine7_*.c`) and headers for all `14,623` functions in both executable variants. |
@@ -100,6 +103,7 @@ Heavy binary/packed companion archives that do not belong unpacked in Git are at
 | `December-annotated.gzf` | `26.67 MiB` | `fca5381206be946cc761d6def73be6eabdc939d198ae4d9623fa8cef8889a64f` | Packed Ghidra 12.0 primary program (`05:36`) pre-annotated with `1,212` comments and `1,210` readable names. |
 | `Academy-Wearables-verified.zip` | `8.43 MiB` | `af40005bcce7bb5cb77aed258df2235c67e0f20bf9f4d4445e182b8b5889793c` | `90` Khronos-validated GLBs, `2,123` OBJ meshes (`68,372` tris), `136` PNG textures, and `122` animation clips verified against client decoders. |
 | `Winter-Fox-evidence.zip` | `0.18 MiB` | `9ff0b5a31552413e2d61dce8d29136733a2d7c9341c29229d29098015fe9df08` | `27` retained prefix records, `18` Khronos-validated transform trees, `7` first-block DXT1 PNGs, `2` usable male Bio Triage GLBs, and Ghidra listings. |
+| `FFRAcademyWearables-December-Encrypted.zip` | `4.74 MiB` | `54ef1bd721f5a09500c1da8e83ad7af08e8442fbe648d5e7896f783fbdf64ff1` | Exact verified input bundle (`41` readable `FFP1` + `24` sealed `FFS3` + `FFG1` graph) consumed by `analysis/export_academy_verified.py` and `wearables/scripts/export_wearables.py`. |
 
 ---
 

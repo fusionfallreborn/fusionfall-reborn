@@ -1,0 +1,3415 @@
+{
+  "format": "ffr-sealed-ffs3-archive-v1",
+  "note": "Encrypted FFS3 binary payload captures preserved as-is for archival completeness; no decryption keys or credentials are included.",
+  "totalSealedPacks": 293,
+  "totalSealedBytes": 36754447,
+  "byBundle": {
+    "Tutorial.resourceFile": 56,
+    "World_shared_part5.resourceFile": 25,
+    "FFRAcademyWearables.resourceFile": 23,
+    "FFRShared.resourceFile": 23,
+    "FFRAvatar.resourceFile": 16,
+    "Icons.resourceFile": 14,
+    "FFRSound.resourceFile": 13,
+    "World_shared_part2.resourceFile": 13,
+    "World_shared_part3.resourceFile": 13,
+    "World_shared_part4.resourceFile": 13,
+    "FFRGui.resourceFile": 10,
+    "DongResources_14_14.resourceFile": 9,
+    "Freearea_shared.resourceFile": 7,
+    "DongResources_06_03.resourceFile": 6,
+    "DongResources_15_12.resourceFile": 6,
+    "DongResources_15_15.resourceFile": 6,
+    "DongResources_04_02.resourceFile": 5,
+    "DongResources_04_12.resourceFile": 5,
+    "DongResources_07_08.resourceFile": 5,
+    "DongResources_10_10.resourceFile": 5,
+    "DongResources_04_07.resourceFile": 4,
+    "DongResources_06_04.resourceFile": 4,
+    "DongResources_09_10.resourceFile": 4,
+    "DongResources_10_08.resourceFile": 4,
+    "FutureMusic.resourceFile": 4,
+    "DongResources_02_04.resourceFile": 3,
+    "DongResources_03_04.resourceFile": 3,
+    "DongResources_03_05.resourceFile": 3,
+    "DongResources_03_06.resourceFile": 3,
+    "DongResources_05_02.resourceFile": 3,
+    "DongResources_08_13.resourceFile": 3,
+    "DongResources_09_06.resourceFile": 3,
+    "DongResources_09_12.resourceFile": 3,
+    "DongResources_10_09.resourceFile": 3,
+    "DongResources_14_07.resourceFile": 3,
+    "DongResources_14_15.resourceFile": 3,
+    "DongResources_15_14.resourceFile": 3,
+    "DongResources_02_12.resourceFile": 2,
+    "DongResources_04_05.resourceFile": 2,
+    "DongResources_04_06.resourceFile": 2,
+    "DongResources_05_11.resourceFile": 2,
+    "DongResources_05_12.resourceFile": 2,
+    "DongResources_06_10.resourceFile": 2,
+    "DongResources_07_05.resourceFile": 2,
+    "DongResources_08_06.resourceFile": 2,
+    "DongResources_09_09.resourceFile": 2,
+    "DongResources_12_03.resourceFile": 2,
+    "DongResources_12_13.resourceFile": 2,
+    "DongResources_12_14.resourceFile": 2,
+    "DongResources_15_09.resourceFile": 2,
+    "FUSound.resourceFile": 2,
+    "World_shared_part1.resourceFile": 2,
+    "DongResources_02_13.resourceFile": 1,
+    "DongResources_03_12.resourceFile": 1,
+    "DongResources_04_03.resourceFile": 1,
+    "DongResources_04_04.resourceFile": 1,
+    "DongResources_04_13.resourceFile": 1,
+    "DongResources_05_03.resourceFile": 1,
+    "DongResources_05_04.resourceFile": 1,
+    "DongResources_05_05.resourceFile": 1,
+    "DongResources_05_10.resourceFile": 1,
+    "DongResources_06_06.resourceFile": 1,
+    "DongResources_07_06.resourceFile": 1,
+    "DongResources_08_07.resourceFile": 1,
+    "DongResources_08_08.resourceFile": 1,
+    "DongResources_08_14.resourceFile": 1,
+    "DongResources_09_11.resourceFile": 1,
+    "DongResources_09_13.resourceFile": 1,
+    "DongResources_10_07.resourceFile": 1,
+    "DongResources_10_11.resourceFile": 1,
+    "DongResources_10_13.resourceFile": 1,
+    "DongResources_10_14.resourceFile": 1,
+    "DongResources_11_07.resourceFile": 1,
+    "DongResources_11_09.resourceFile": 1,
+    "DongResources_11_10.resourceFile": 1,
+    "DongResources_12_10.resourceFile": 1,
+    "DongResources_13_04.resourceFile": 1,
+    "DongResources_13_11.resourceFile": 1,
+    "DongResources_13_15.resourceFile": 1,
+    "DongResources_14_01.resourceFile": 1,
+    "DongResources_14_13.resourceFile": 1,
+    "DongResources_15_13.resourceFile": 1,
+    "FFRAcademyVehicles.resourceFile": 1,
+    "FFRLogin.resourceFile": 1
+  },
+  "packs": [
+    {
+      "id": "2ea79b4ad274dd87",
+      "file": "packs/2ea79b4ad274dd87.ffp",
+      "sealedBytes": 4390760,
+      "expectedDecodedBytes": 4448276,
+      "sha256": "841266fa19d83518f7712bdf5fa8919a07260533f18f67e1c63a25f617228acb",
+      "bundles": [
+        "FFRLogin.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2eac4f87fe0216d1",
+      "file": "packs/2eac4f87fe0216d1.ffp",
+      "sealedBytes": 102795,
+      "expectedDecodedBytes": 239224,
+      "sha256": "0970248f1ceed119f6d7ecae35a3dab1c276b4ab47b345b3ef1d072afa4deeb7",
+      "bundles": [
+        "World_shared_part3.resourceFile",
+        "World_shared_part4.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2eb9354eb9a69372",
+      "file": "packs/2eb9354eb9a69372.ffp",
+      "sealedBytes": 46792,
+      "expectedDecodedBytes": 131816,
+      "sha256": "11998c319d3344221dbac5c98fb7ff4094f34f716696fb09eb6b5824b90d5d64",
+      "bundles": [
+        "FFRAcademyVehicles.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2eea54e025f0532f",
+      "file": "packs/2eea54e025f0532f.ffp",
+      "sealedBytes": 97563,
+      "expectedDecodedBytes": 362268,
+      "sha256": "6922ebfdb0f4b3c0675e85cd453dd2fb3836950361f6ba8f6c7fcbdffd6a0aab",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2f172aaad4b35aa1",
+      "file": "packs/2f172aaad4b35aa1.ffp",
+      "sealedBytes": 158394,
+      "expectedDecodedBytes": 174888,
+      "sha256": "58ffa762aa85ea716776f163fb5f64924fea2784bda8566cb3a41913a3b7845c",
+      "bundles": [
+        "DongResources_06_04.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2f29dc60cf19609d",
+      "file": "packs/2f29dc60cf19609d.ffp",
+      "sealedBytes": 99227,
+      "expectedDecodedBytes": 158812,
+      "sha256": "9622fa44e662e58214daceb74cc5cc86be7022296d0e3ee2d66522e6a57d4b9d",
+      "bundles": [
+        "World_shared_part2.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2f513f6c277b53e9",
+      "file": "packs/2f513f6c277b53e9.ffp",
+      "sealedBytes": 56406,
+      "expectedDecodedBytes": 133492,
+      "sha256": "e77539f3ca11a21f9cbe79aab4bd4d292fb03915ca4bbc38f2d9bd2c0d3821f2",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2f5f0cfa91fd87ae",
+      "file": "packs/2f5f0cfa91fd87ae.ffp",
+      "sealedBytes": 73726,
+      "expectedDecodedBytes": 194400,
+      "sha256": "00ece06fb676cb44edf8e3c318d1d65e9dbccab8aa0b495e27b66b84d4c664f8",
+      "bundles": [
+        "DongResources_07_06.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2f6bd7b4b3cce41d",
+      "file": "packs/2f6bd7b4b3cce41d.ffp",
+      "sealedBytes": 81413,
+      "expectedDecodedBytes": 147464,
+      "sha256": "521d15427129737db149990b905c5b2dec4e6f56093d965183ae05eb7b121d69",
+      "bundles": [
+        "DongResources_14_07.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2f7418360ea25ecc",
+      "file": "packs/2f7418360ea25ecc.ffp",
+      "sealedBytes": 39723,
+      "expectedDecodedBytes": 138188,
+      "sha256": "777e198a6446c873aa3670cf9e7accd5da1e002f2d656960d898498b962fef43",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2f7d7a454d746148",
+      "file": "packs/2f7d7a454d746148.ffp",
+      "sealedBytes": 95875,
+      "expectedDecodedBytes": 137488,
+      "sha256": "bc45defb098e8ce5f085148ceb1a009cc9b40e1c9a27dfbd7adae88e897423b7",
+      "bundles": [
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2f8c61f302467712",
+      "file": "packs/2f8c61f302467712.ffp",
+      "sealedBytes": 94389,
+      "expectedDecodedBytes": 187780,
+      "sha256": "3428a895df6c0748898d43b87a52bb1e396cd40ee065f173fdfcd7a518c4d714",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2f9b6e94fd7fb1c8",
+      "file": "packs/2f9b6e94fd7fb1c8.ffp",
+      "sealedBytes": 90560,
+      "expectedDecodedBytes": 131428,
+      "sha256": "d049de3ced910b24f6921b8010bfbea2d6e3a5d98b6566b945675f47d77ea841",
+      "bundles": [
+        "DongResources_03_12.resourceFile",
+        "DongResources_05_11.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2fbf0e95e5597201",
+      "file": "packs/2fbf0e95e5597201.ffp",
+      "sealedBytes": 89385,
+      "expectedDecodedBytes": 137812,
+      "sha256": "3010a4b75bd886d32b111505d631e503c72f7943fd85b099007e45d0ed28b238",
+      "bundles": [
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2fc6c60e4d044edc",
+      "file": "packs/2fc6c60e4d044edc.ffp",
+      "sealedBytes": 578996,
+      "expectedDecodedBytes": 2097240,
+      "sha256": "7b3aed610cff1942f14464d63035d53470074b1d1ed6e3ca72296026cbfbf5f7",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2fd29895d7e143f2",
+      "file": "packs/2fd29895d7e143f2.ffp",
+      "sealedBytes": 69214,
+      "expectedDecodedBytes": 349612,
+      "sha256": "68a434c843c553a6466cabea5555e8f279d5e6302f1a45b4d0a140777961f17f",
+      "bundles": [
+        "DongResources_04_12.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "2feaae182dd5adba",
+      "file": "packs/2feaae182dd5adba.ffp",
+      "sealedBytes": 161791,
+      "expectedDecodedBytes": 175800,
+      "sha256": "41042b9264fb0f5420d176ef0b788b9f82a3225584645de8c180f98706334943",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "30266c032c3c1501",
+      "file": "packs/30266c032c3c1501.ffp",
+      "sealedBytes": 188804,
+      "expectedDecodedBytes": 495284,
+      "sha256": "9bcd3d18eb5a7b1a8348ecc3525ad970eafc55187ac741d5f460f39d17e41b3d",
+      "bundles": [
+        "DongResources_10_08.resourceFile",
+        "World_shared_part4.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3031ee38e2d26272",
+      "file": "packs/3031ee38e2d26272.ffp",
+      "sealedBytes": 99958,
+      "expectedDecodedBytes": 349612,
+      "sha256": "d005f9fddf1fc747829bc712f52864a9c07fddecdc89fe55bded130c5644ea99",
+      "bundles": [
+        "DongResources_10_13.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "304543766fabfbed",
+      "file": "packs/304543766fabfbed.ffp",
+      "sealedBytes": 20926,
+      "expectedDecodedBytes": 262268,
+      "sha256": "05deb1ebfe9244f570eda619f2e4c265c60399119557c6b6ad45ee9048fe8187",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "307da4c2d1313258",
+      "file": "packs/307da4c2d1313258.ffp",
+      "sealedBytes": 136451,
+      "expectedDecodedBytes": 148420,
+      "sha256": "3a54e74eb12754fe9f177e86b676640385b9ba0d9fa26ea594c11ec70aaa14d5",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "30a0cce57378cd2b",
+      "file": "packs/30a0cce57378cd2b.ffp",
+      "sealedBytes": 73989,
+      "expectedDecodedBytes": 131612,
+      "sha256": "5386e49807027c587572441784f66559e4d78bec8b4604b36ffc85b96ccf5b37",
+      "bundles": [
+        "World_shared_part4.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "30dd9d202d22662f",
+      "file": "packs/30dd9d202d22662f.ffp",
+      "sealedBytes": 113834,
+      "expectedDecodedBytes": 476596,
+      "sha256": "3e306cfe6933fa9605ec487697e2a62530602e61734f234e63c20df6fe9409ae",
+      "bundles": [
+        "World_shared_part4.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "30e491e51b39b1e3",
+      "file": "packs/30e491e51b39b1e3.ffp",
+      "sealedBytes": 118427,
+      "expectedDecodedBytes": 120620,
+      "sha256": "5ed6217da0e038be74b4569c646fc388db6291b87973406c877184b30cbdabbd",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "31064d3394d99d03",
+      "file": "packs/31064d3394d99d03.ffp",
+      "sealedBytes": 384526,
+      "expectedDecodedBytes": 699156,
+      "sha256": "807678e190f4749ce0e59ad55372900fed1b605bfccae3a7edb4c89c1dbc8e95",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3108a353b2159846",
+      "file": "packs/3108a353b2159846.ffp",
+      "sealedBytes": 89063,
+      "expectedDecodedBytes": 189188,
+      "sha256": "7cb2ab878e2646260da04d1d7f586119e3ffcf54b4f5f6e77d8f93a5b242737b",
+      "bundles": [
+        "DongResources_04_02.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "310be1c633ee1d8c",
+      "file": "packs/310be1c633ee1d8c.ffp",
+      "sealedBytes": 94083,
+      "expectedDecodedBytes": 139120,
+      "sha256": "69292749c2477207b3ad72d37d876cb12c122406e0b7d25211cd205638203acb",
+      "bundles": [
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3111495add04a37c",
+      "file": "packs/3111495add04a37c.ffp",
+      "sealedBytes": 404070,
+      "expectedDecodedBytes": 699160,
+      "sha256": "88c3dbc9ff7d318a9f30a2a0c729f0697c9e9f0625ad7149b6da8f24d351ab52",
+      "bundles": [
+        "DongResources_04_12.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "311163d204ea4689",
+      "file": "packs/311163d204ea4689.ffp",
+      "sealedBytes": 19063,
+      "expectedDecodedBytes": 153220,
+      "sha256": "b1891a1ce290d12ec9cbf7a7cd96c9ba27d7eacf8a9b6076a05883966d061581",
+      "bundles": [
+        "World_shared_part3.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "31253db3c20b5d70",
+      "file": "packs/31253db3c20b5d70.ffp",
+      "sealedBytes": 61700,
+      "expectedDecodedBytes": 133640,
+      "sha256": "4a01d8c625f665eb9c30149d58862e533e102993aac670a4474c8dab561b7ade",
+      "bundles": [
+        "Icons.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "31399fb3648e9f2a",
+      "file": "packs/31399fb3648e9f2a.ffp",
+      "sealedBytes": 109145,
+      "expectedDecodedBytes": 349612,
+      "sha256": "488795df3339b1a116b22c748423ba15a41edd696ecdb3543f40047aba2acb19",
+      "bundles": [
+        "DongResources_09_12.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3145ff0100bf5d24",
+      "file": "packs/3145ff0100bf5d24.ffp",
+      "sealedBytes": 101673,
+      "expectedDecodedBytes": 139636,
+      "sha256": "fe76add5ee61d0f732215f0979e5be63383f36c445a920a25003d90e601786a4",
+      "bundles": [
+        "Icons.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "315480d9ac4e0dcb",
+      "file": "packs/315480d9ac4e0dcb.ffp",
+      "sealedBytes": 170556,
+      "expectedDecodedBytes": 663640,
+      "sha256": "28bffd164c017688fb62d40c739422917e28a6c867a5d25d0cb4bd0ab276f28c",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "315884b88d7c8af6",
+      "file": "packs/315884b88d7c8af6.ffp",
+      "sealedBytes": 34057,
+      "expectedDecodedBytes": 133640,
+      "sha256": "6422240ded7348f29ec739f5795ef3d21b96ffc56f53a77548e94d639e8ea06a",
+      "bundles": [
+        "Icons.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3158cd38c9de4668",
+      "file": "packs/3158cd38c9de4668.ffp",
+      "sealedBytes": 53899,
+      "expectedDecodedBytes": 171256,
+      "sha256": "f696aae67b2095ad5f70f6b4fea365b30f88ab3c1e8ffdb11661f7e9e490de89",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "31591c65206aeb33",
+      "file": "packs/31591c65206aeb33.ffp",
+      "sealedBytes": 67957,
+      "expectedDecodedBytes": 139336,
+      "sha256": "7d1bfc5c5e8773f179e52cfeede8f54f000777f75b168dffc1e2234bf3e7b8d6",
+      "bundles": [
+        "DongResources_05_02.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "315db4e0037057d3",
+      "file": "packs/315db4e0037057d3.ffp",
+      "sealedBytes": 29539,
+      "expectedDecodedBytes": 133640,
+      "sha256": "a14db1cb45b1a44d445381ac54756103b9b70cff1b5ff6b508df4d886d693d16",
+      "bundles": [
+        "Icons.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "315ff73be64b062a",
+      "file": "packs/315ff73be64b062a.ffp",
+      "sealedBytes": 76136,
+      "expectedDecodedBytes": 149548,
+      "sha256": "20f1edbcb002f8fb999b778d22d9185b0815e503f8ec4a5163cb6c3eb873dc45",
+      "bundles": [
+        "World_shared_part3.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "31611a867ba7edd2",
+      "file": "packs/31611a867ba7edd2.ffp",
+      "sealedBytes": 136349,
+      "expectedDecodedBytes": 349612,
+      "sha256": "2820b128e579c9377a825d0fadef1ba16a5c26ed652c452cb510824b04e74db8",
+      "bundles": [
+        "DongResources_09_09.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "319d97cba3938d6c",
+      "file": "packs/319d97cba3938d6c.ffp",
+      "sealedBytes": 160635,
+      "expectedDecodedBytes": 365000,
+      "sha256": "05e1c648faafc4baf8b2feba811c992941ab250fca729afb5b2787ba6a9ada57",
+      "bundles": [
+        "FFRGui.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "31aee1f338f33fd9",
+      "file": "packs/31aee1f338f33fd9.ffp",
+      "sealedBytes": 96126,
+      "expectedDecodedBytes": 145952,
+      "sha256": "828139ca1fa2366fe31a7aafb4bc718cb6f1ae7fe7eb067120d2349c959ee526",
+      "bundles": [
+        "DongResources_14_07.resourceFile",
+        "World_shared_part2.resourceFile",
+        "World_shared_part4.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "31d1677b8cfcc421",
+      "file": "packs/31d1677b8cfcc421.ffp",
+      "sealedBytes": 90572,
+      "expectedDecodedBytes": 349612,
+      "sha256": "0371ecc8b28c1e3ddc2fd3ecc49e1e32d80dc82f65a563c41d88f9a137be1f49",
+      "bundles": [
+        "DongResources_08_08.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "31e9d8d07b6dff4c",
+      "file": "packs/31e9d8d07b6dff4c.ffp",
+      "sealedBytes": 72377,
+      "expectedDecodedBytes": 131376,
+      "sha256": "ef8d7a16b63b1dafea5e8c96027993850256a802d9fe4f662725e1bea0e397cd",
+      "bundles": [
+        "World_shared_part2.resourceFile",
+        "World_shared_part3.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "320b72ad2680a944",
+      "file": "packs/320b72ad2680a944.ffp",
+      "sealedBytes": 20615,
+      "expectedDecodedBytes": 349612,
+      "sha256": "c2136f14551d30b1a67fd30bcdf2b0c74e2b64fe441ca690bf81b7acafb41042",
+      "bundles": [
+        "DongResources_06_03.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "32194b1054a56970",
+      "file": "packs/32194b1054a56970.ffp",
+      "sealedBytes": 15824,
+      "expectedDecodedBytes": 262232,
+      "sha256": "c29883476cd24ad66ef174527ee623da2a577da468088e38e4ddc43ac9151ea8",
+      "bundles": [
+        "DongResources_06_03.resourceFile",
+        "DongResources_09_12.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3228a7f17aa656ee",
+      "file": "packs/3228a7f17aa656ee.ffp",
+      "sealedBytes": 79512,
+      "expectedDecodedBytes": 131700,
+      "sha256": "d7cda9bd3e21ca927abf81d6f4ec0a7ed8e4a2b262e820aeb13b9965120c233b",
+      "bundles": [
+        "DongResources_02_04.resourceFile",
+        "DongResources_04_02.resourceFile",
+        "DongResources_04_06.resourceFile",
+        "DongResources_07_08.resourceFile",
+        "DongResources_08_13.resourceFile",
+        "DongResources_10_10.resourceFile",
+        "DongResources_12_03.resourceFile",
+        "DongResources_15_15.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "322d3efef74ff2e1",
+      "file": "packs/322d3efef74ff2e1.ffp",
+      "sealedBytes": 33878,
+      "expectedDecodedBytes": 133640,
+      "sha256": "db7e7b3d538f9f82d9d2b68a6b127ed3d36ac01517aaa79ca97215f5bb874254",
+      "bundles": [
+        "Icons.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "32438167245ff086",
+      "file": "packs/32438167245ff086.ffp",
+      "sealedBytes": 93075,
+      "expectedDecodedBytes": 194248,
+      "sha256": "9a24b1761fd50d7c5a544372be60fb7ed16fa645884713e5512051f86ae2f436",
+      "bundles": [
+        "DongResources_09_06.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "32449f70fb77e29e",
+      "file": "packs/32449f70fb77e29e.ffp",
+      "sealedBytes": 103327,
+      "expectedDecodedBytes": 211848,
+      "sha256": "fd83e7cbbaa6fdef4909fc976d7485251c04ffa58e1f00ecd1a0bf727d114676",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "32eba52dd5ae8267",
+      "file": "packs/32eba52dd5ae8267.ffp",
+      "sealedBytes": 45786,
+      "expectedDecodedBytes": 133640,
+      "sha256": "11cf0f933013cd1cefd8718c1ad80707e9514717c662202329e4c4405817c05c",
+      "bundles": [
+        "Icons.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "32f0445414721205",
+      "file": "packs/32f0445414721205.ffp",
+      "sealedBytes": 92765,
+      "expectedDecodedBytes": 131408,
+      "sha256": "45137560f8ee6686884a9958421d6e162fe65c9a5e675ad4b9ef19e4a4a2ad44",
+      "bundles": [
+        "DongResources_02_04.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "32fc49490037bb29",
+      "file": "packs/32fc49490037bb29.ffp",
+      "sealedBytes": 46156,
+      "expectedDecodedBytes": 162356,
+      "sha256": "cbe82be79e81ea4a80ed325b5cddcb30975b81e5558ab39e48b5ac79a46142b8",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "332d981f875f3f3f",
+      "file": "packs/332d981f875f3f3f.ffp",
+      "sealedBytes": 56642,
+      "expectedDecodedBytes": 188728,
+      "sha256": "d8423c36e73c8dfa9209bff7b803d2a2660149f99b3432560fa7ce4a21fb3c5d",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "333a59bd93399f3b",
+      "file": "packs/333a59bd93399f3b.ffp",
+      "sealedBytes": 82221,
+      "expectedDecodedBytes": 134796,
+      "sha256": "965bf057300fc227e012b6201780c620e32d96dd7eee866cacef5e01f27d2308",
+      "bundles": [
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "337a6a14042ab883",
+      "file": "packs/337a6a14042ab883.ffp",
+      "sealedBytes": 175348,
+      "expectedDecodedBytes": 185872,
+      "sha256": "5179a98a2dd169889f814bcd5dd87582d1ce2fa88d1f2a22c1db1b7c5830a758",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "338e53890225fe38",
+      "file": "packs/338e53890225fe38.ffp",
+      "sealedBytes": 397379,
+      "expectedDecodedBytes": 699160,
+      "sha256": "c29f832f221709c11d1a10bdfd674dd0a4732e0fb38c71f8121906b0f5cfb8f2",
+      "bundles": [
+        "DongResources_10_11.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "338f5407e275c6b6",
+      "file": "packs/338f5407e275c6b6.ffp",
+      "sealedBytes": 127944,
+      "expectedDecodedBytes": 175000,
+      "sha256": "87c440b0e3cb8bc109c86cc9475fca7715373c1cfce3b928346e1bab8660455b",
+      "bundles": [
+        "DongResources_03_06.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "33ba722bf486c889",
+      "file": "packs/33ba722bf486c889.ffp",
+      "sealedBytes": 58541,
+      "expectedDecodedBytes": 174872,
+      "sha256": "10a89c73f07c526ff471f7d098ae912a9769838389b46d090cd4fd9364e22de1",
+      "bundles": [
+        "DongResources_03_04.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "33dcd1cf95281244",
+      "file": "packs/33dcd1cf95281244.ffp",
+      "sealedBytes": 190724,
+      "expectedDecodedBytes": 273400,
+      "sha256": "4ce4c4cc41b575a817d5ae79673fd9f1427f08108be7d32a031ed2b690ebd6df",
+      "bundles": [
+        "DongResources_10_09.resourceFile",
+        "World_shared_part3.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "33e66e28b9f1c8ed",
+      "file": "packs/33e66e28b9f1c8ed.ffp",
+      "sealedBytes": 45778,
+      "expectedDecodedBytes": 135348,
+      "sha256": "cebc8b84619707a2ec8c9bba2d2f3fdff1585907f22957d2d08f5979330c6f6c",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "33ffad8a790265dd",
+      "file": "packs/33ffad8a790265dd.ffp",
+      "sealedBytes": 94813,
+      "expectedDecodedBytes": 133008,
+      "sha256": "a82c9115be118c7336dd27dbb69836e783c89c8ad44372b402c27fa68f20db1c",
+      "bundles": [
+        "DongResources_05_04.resourceFile",
+        "DongResources_15_12.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "341ad38d5f3266dd",
+      "file": "packs/341ad38d5f3266dd.ffp",
+      "sealedBytes": 94097,
+      "expectedDecodedBytes": 139476,
+      "sha256": "dc6839ad512e96279657cc3ad4a06170c14b472ee29e46472ab9ed54ef5c66fc",
+      "bundles": [
+        "DongResources_10_10.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3457fae6fe73e051",
+      "file": "packs/3457fae6fe73e051.ffp",
+      "sealedBytes": 87496,
+      "expectedDecodedBytes": 176572,
+      "sha256": "f25aed8f45f62acd3ad65d4859c24ddc3c21a69b8ebc87796ba329537d180d71",
+      "bundles": [
+        "DongResources_04_07.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3476fa47d4006d6e",
+      "file": "packs/3476fa47d4006d6e.ffp",
+      "sealedBytes": 38762,
+      "expectedDecodedBytes": 133640,
+      "sha256": "16a66e08e6fe8bae9dec33734a5ca397a511b0a88f8b3c90b5ef23f9d838e0bc",
+      "bundles": [
+        "Icons.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "348afbfdee75a697",
+      "file": "packs/348afbfdee75a697.ffp",
+      "sealedBytes": 94366,
+      "expectedDecodedBytes": 174876,
+      "sha256": "e3a4882fee27c59c527ce4e86c06aa9413ddd2d11b19908397bfc0ac7168b867",
+      "bundles": [
+        "World_shared_part2.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "348ce07672285901",
+      "file": "packs/348ce07672285901.ffp",
+      "sealedBytes": 48205,
+      "expectedDecodedBytes": 7623200,
+      "sha256": "aee7dafbfb3dd8697ed44f595887c0a432361b185663126641882f9299d077e2",
+      "bundles": [
+        "DongResources_09_10.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "34a566ccbe9dc44a",
+      "file": "packs/34a566ccbe9dc44a.ffp",
+      "sealedBytes": 71658,
+      "expectedDecodedBytes": 143140,
+      "sha256": "8439102d6cc35f14eaa913a65822ba8b7df7be44cd729aaf3ebffbec6a05e6cf",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "34a8ff2f5aa899f9",
+      "file": "packs/34a8ff2f5aa899f9.ffp",
+      "sealedBytes": 120289,
+      "expectedDecodedBytes": 135048,
+      "sha256": "e3b0e903547fee99e58e7dac77449bfde6914bc503c89d187a6c1e9bb52815c5",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "34c65514b96d30c2",
+      "file": "packs/34c65514b96d30c2.ffp",
+      "sealedBytes": 79543,
+      "expectedDecodedBytes": 131404,
+      "sha256": "88b36c959cc0f12423ee3b398fef449eef87f22140927963b95f098418e599ff",
+      "bundles": [
+        "DongResources_03_04.resourceFile",
+        "DongResources_06_10.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "34d1c5e7aa81c232",
+      "file": "packs/34d1c5e7aa81c232.ffp",
+      "sealedBytes": 124097,
+      "expectedDecodedBytes": 349612,
+      "sha256": "d3180c911b1ef6ba9f43f62303d17b50a8413c4f97e73f405a116b2d3cb3e394",
+      "bundles": [
+        "DongResources_09_09.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "34d8ea82d40f2b65",
+      "file": "packs/34d8ea82d40f2b65.ffp",
+      "sealedBytes": 100154,
+      "expectedDecodedBytes": 153348,
+      "sha256": "4df14296b624eb5c59f07e749d2c085582b3f8461da3d3664f75c674ca381485",
+      "bundles": [
+        "DongResources_02_12.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "34ea937674979bac",
+      "file": "packs/34ea937674979bac.ffp",
+      "sealedBytes": 96442,
+      "expectedDecodedBytes": 138604,
+      "sha256": "8288fb07ae7efac539c4315d448f7ecea69aac2403a24ac71e431dbf5a2ec9ed",
+      "bundles": [
+        "DongResources_09_06.resourceFile",
+        "DongResources_15_12.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "34eb0271498b6a78",
+      "file": "packs/34eb0271498b6a78.ffp",
+      "sealedBytes": 54023,
+      "expectedDecodedBytes": 131760,
+      "sha256": "7002908edd6e067c3d3c159da5cfdbfc7b72808ede34e8344d9e270f4f5e7e3a",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3516931e51d8d380",
+      "file": "packs/3516931e51d8d380.ffp",
+      "sealedBytes": 77556,
+      "expectedDecodedBytes": 135496,
+      "sha256": "3bbfbce5e15273666c2cd0187b75f93aa03d6aadb6e8ef48c4acd822b487fab3",
+      "bundles": [
+        "DongResources_06_03.resourceFile",
+        "Freearea_shared.resourceFile",
+        "World_shared_part3.resourceFile",
+        "World_shared_part4.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3522e4c883c7e722",
+      "file": "packs/3522e4c883c7e722.ffp",
+      "sealedBytes": 143585,
+      "expectedDecodedBytes": 157832,
+      "sha256": "c2eeefe135e8883040b5d330f5b0c86fee0a94a709000d9545fa0b193b55485d",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "353acae25afa4ee0",
+      "file": "packs/353acae25afa4ee0.ffp",
+      "sealedBytes": 54488,
+      "expectedDecodedBytes": 6560124,
+      "sha256": "afc8d69e0d9548a91e1dc30666790dfe95f9d2a3e39193c289f29c41b518ca0d",
+      "bundles": [
+        "DongResources_08_06.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "354968e72d2b1562",
+      "file": "packs/354968e72d2b1562.ffp",
+      "sealedBytes": 184596,
+      "expectedDecodedBytes": 523184,
+      "sha256": "920beb99e9c8e10d72105fc816859d814c52795de7487312cb06f887dd6f2a6b",
+      "bundles": [
+        "DongResources_06_10.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "357c4931dcac8410",
+      "file": "packs/357c4931dcac8410.ffp",
+      "sealedBytes": 89532,
+      "expectedDecodedBytes": 135024,
+      "sha256": "6341a9ce79ff8b8f394b3f7522c065ca20d3cd0a4d6471e28bf1da9fede6dd72",
+      "bundles": [
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "358784ca2858185b",
+      "file": "packs/358784ca2858185b.ffp",
+      "sealedBytes": 148361,
+      "expectedDecodedBytes": 349612,
+      "sha256": "fc564dd43d0a1a85b45538a18f0c65572bfdbc77960aa1ec8b3e5687c7a71d11",
+      "bundles": [
+        "DongResources_05_10.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3590b6c85cbe9ef2",
+      "file": "packs/3590b6c85cbe9ef2.ffp",
+      "sealedBytes": 106998,
+      "expectedDecodedBytes": 142412,
+      "sha256": "dfe2644810ee00ea3bd0105dd63fe7fe64ad7034716d8db120ac755d38344732",
+      "bundles": [
+        "DongResources_11_10.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "35b01be707d06a50",
+      "file": "packs/35b01be707d06a50.ffp",
+      "sealedBytes": 6747,
+      "expectedDecodedBytes": 349612,
+      "sha256": "ff38fd18d86f680cf6799928981b2877fbbea4203e76a580ec809b6f4e26a0af",
+      "bundles": [
+        "DongResources_03_05.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "35bac8e4af5c4626",
+      "file": "packs/35bac8e4af5c4626.ffp",
+      "sealedBytes": 89716,
+      "expectedDecodedBytes": 131196,
+      "sha256": "e89a8136237e9c696e41e907ed4978d5943c7c3d3841871a02d49c9d296ebec6",
+      "bundles": [
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "35c65c0a2ca1557d",
+      "file": "packs/35c65c0a2ca1557d.ffp",
+      "sealedBytes": 202404,
+      "expectedDecodedBytes": 395276,
+      "sha256": "dfb953fca14f8952de3f612efee1cdd71c5235c6c03a82c204daef160cd7b7f5",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "35d145b70fca37d2",
+      "file": "packs/35d145b70fca37d2.ffp",
+      "sealedBytes": 8847,
+      "expectedDecodedBytes": 349648,
+      "sha256": "42aef831c1db523a5275e026e92d45492f716634cdb00f5e9d8a8170854ea164",
+      "bundles": [
+        "DongResources_02_13.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "360374bdc0a2fb76",
+      "file": "packs/360374bdc0a2fb76.ffp",
+      "sealedBytes": 114712,
+      "expectedDecodedBytes": 155108,
+      "sha256": "d358d9388559ff48b9568a4c31adb2f586912958dd7a32e0349b97f7a6fc8468",
+      "bundles": [
+        "FFRSound.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "362665161a8ce85e",
+      "file": "packs/362665161a8ce85e.ffp",
+      "sealedBytes": 36395,
+      "expectedDecodedBytes": 139932,
+      "sha256": "e73e62b93f9e5362a41cabef3e13af470327cffa8a1270edb755cddfbf701f40",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "36273777da8e84c7",
+      "file": "packs/36273777da8e84c7.ffp",
+      "sealedBytes": 84151,
+      "expectedDecodedBytes": 131212,
+      "sha256": "47064d492b88bae43c189e40d6549fc4be492540639ab2937a300121d0b9e77f",
+      "bundles": [
+        "DongResources_15_12.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3658358ad5b36622",
+      "file": "packs/3658358ad5b36622.ffp",
+      "sealedBytes": 389808,
+      "expectedDecodedBytes": 392768,
+      "sha256": "2e37446fd5bf9d2fe175c8a672d741bbc0ee754a218ab83a604dd20363ca164a",
+      "bundles": [
+        "FFRSound.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "367d6709ee195b79",
+      "file": "packs/367d6709ee195b79.ffp",
+      "sealedBytes": 49391,
+      "expectedDecodedBytes": 139576,
+      "sha256": "4c3d4e625b550176b78614a9518d445e88aa87da86ee2537555ae4e7f44a476a",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "367fa29b196985c0",
+      "file": "packs/367fa29b196985c0.ffp",
+      "sealedBytes": 111990,
+      "expectedDecodedBytes": 4319484,
+      "sha256": "416c05ca24db203fd912691c6417a5f428f61f8b3c4f25b852e3dbd8ea4367aa",
+      "bundles": [
+        "FFRGui.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3690ef6a3a20ba5d",
+      "file": "packs/3690ef6a3a20ba5d.ffp",
+      "sealedBytes": 129048,
+      "expectedDecodedBytes": 263812,
+      "sha256": "a7904fc6a3faa337d7f253bc257acc1c63f52f040b5fbd49ba9c261c503f6aef",
+      "bundles": [
+        "World_shared_part2.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "36a6f8e885115cca",
+      "file": "packs/36a6f8e885115cca.ffp",
+      "sealedBytes": 80122,
+      "expectedDecodedBytes": 133444,
+      "sha256": "d77298ea68c3bded1509a4e0f1e472e071b43a0c65efb2282e78f11a5970bc04",
+      "bundles": [
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "36b0c717b821566c",
+      "file": "packs/36b0c717b821566c.ffp",
+      "sealedBytes": 25395,
+      "expectedDecodedBytes": 349648,
+      "sha256": "223590fbdb4a032da40509158a3cf8e390528943ae75404a2beae0384f508bcb",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "36b336e89ff1a73b",
+      "file": "packs/36b336e89ff1a73b.ffp",
+      "sealedBytes": 154795,
+      "expectedDecodedBytes": 160160,
+      "sha256": "276a52f4692ddde87a75f649ff184e20b991e0e9aa8f8a62358dc03bf036b5cc",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "36c527504f3ba98a",
+      "file": "packs/36c527504f3ba98a.ffp",
+      "sealedBytes": 20425,
+      "expectedDecodedBytes": 349612,
+      "sha256": "697dadfb0c6a752a9634ecc21244bd45fcb68e903d0619e94e93bb0449fd7852",
+      "bundles": [
+        "DongResources_03_06.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "36e15f0ce82faa20",
+      "file": "packs/36e15f0ce82faa20.ffp",
+      "sealedBytes": 55724,
+      "expectedDecodedBytes": 133640,
+      "sha256": "974200408bf3ed6d748b8660c671b4179aac124d581787884610695ffc3ad465",
+      "bundles": [
+        "Icons.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "36f4a700bf4b5b85",
+      "file": "packs/36f4a700bf4b5b85.ffp",
+      "sealedBytes": 175591,
+      "expectedDecodedBytes": 495740,
+      "sha256": "af96564095d430721702e82767304de8f95ac48eec6c5b67f225893a37fb9c5e",
+      "bundles": [
+        "DongResources_09_13.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "36fac111d31e7120",
+      "file": "packs/36fac111d31e7120.ffp",
+      "sealedBytes": 70016,
+      "expectedDecodedBytes": 131296,
+      "sha256": "4662c2d204b10fb1143ecc24e39f34fd5d8476f47ff4e1540eb330e16a8e141e",
+      "bundles": [
+        "World_shared_part2.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "371cd1a1b968b053",
+      "file": "packs/371cd1a1b968b053.ffp",
+      "sealedBytes": 142678,
+      "expectedDecodedBytes": 203544,
+      "sha256": "fc7984582f0b7588f9f95d0f5eba2b2323dc4316d6932ce19c7e2151926cd841",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3721f6486db139b2",
+      "file": "packs/3721f6486db139b2.ffp",
+      "sealedBytes": 94559,
+      "expectedDecodedBytes": 131888,
+      "sha256": "c1e998aa2d71fdac251ee4bba9bf3cd3a3b0078c880c007d06ceaaa3401165e7",
+      "bundles": [
+        "DongResources_04_02.resourceFile",
+        "DongResources_07_08.resourceFile",
+        "Freearea_shared.resourceFile",
+        "World_shared_part2.resourceFile",
+        "World_shared_part3.resourceFile",
+        "World_shared_part4.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "37292ddc43fdb6a1",
+      "file": "packs/37292ddc43fdb6a1.ffp",
+      "sealedBytes": 81157,
+      "expectedDecodedBytes": 349612,
+      "sha256": "ce2e02eafaf7d2600ed9631f2cc49c18fcb2c3b4500df732ddd84cf4c3f25e04",
+      "bundles": [
+        "DongResources_08_14.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "37689a580dde68b2",
+      "file": "packs/37689a580dde68b2.ffp",
+      "sealedBytes": 95408,
+      "expectedDecodedBytes": 133576,
+      "sha256": "90706e9232cae7f857fb69c5090f181360a5578ce2146a248c3c4e166d9369b4",
+      "bundles": [
+        "DongResources_04_12.resourceFile",
+        "DongResources_06_03.resourceFile",
+        "DongResources_09_10.resourceFile",
+        "DongResources_14_01.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3769a84ab2c70f61",
+      "file": "packs/3769a84ab2c70f61.ffp",
+      "sealedBytes": 34476,
+      "expectedDecodedBytes": 131164,
+      "sha256": "2de97faea9b3fde760f1c4498579e05701aef4d319917284d498109c57e5a1fa",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3784d33100a20b20",
+      "file": "packs/3784d33100a20b20.ffp",
+      "sealedBytes": 132307,
+      "expectedDecodedBytes": 137932,
+      "sha256": "a893caff6e1544fd600c5b6a408f5de7c3671e3ccdea4b0986df26da3917e854",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "379fe0cf8c0c9f1c",
+      "file": "packs/379fe0cf8c0c9f1c.ffp",
+      "sealedBytes": 115989,
+      "expectedDecodedBytes": 455160,
+      "sha256": "247d3947d0199be112dc54258b1f1caf02cb37bc19c9394cda6b8079159fe4eb",
+      "bundles": [
+        "DongResources_15_13.resourceFile",
+        "World_shared_part3.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "37c2a87517ad3b07",
+      "file": "packs/37c2a87517ad3b07.ffp",
+      "sealedBytes": 184059,
+      "expectedDecodedBytes": 294364,
+      "sha256": "d100584cb876fde56703c5e858afadd618a2ca6b2284ff61162608b10673edf2",
+      "bundles": [
+        "DongResources_03_04.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "37f5d23adb761aae",
+      "file": "packs/37f5d23adb761aae.ffp",
+      "sealedBytes": 43722,
+      "expectedDecodedBytes": 6558452,
+      "sha256": "7bc152108209ed9f3faeceec8628fdf938e6aa95265a73f6a7526369f8445b52",
+      "bundles": [
+        "DongResources_03_05.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "382e2a2fe5b479cd",
+      "file": "packs/382e2a2fe5b479cd.ffp",
+      "sealedBytes": 86958,
+      "expectedDecodedBytes": 135804,
+      "sha256": "055bb0c58fef18c224a044a0e51c0ae8e3fb7de8a62bbfbbc8179d221ddba458",
+      "bundles": [
+        "DongResources_02_04.resourceFile",
+        "DongResources_04_02.resourceFile",
+        "DongResources_07_08.resourceFile",
+        "DongResources_08_13.resourceFile",
+        "DongResources_10_10.resourceFile",
+        "DongResources_12_03.resourceFile",
+        "DongResources_15_15.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "383c6827d4ce0d2f",
+      "file": "packs/383c6827d4ce0d2f.ffp",
+      "sealedBytes": 45745,
+      "expectedDecodedBytes": 131544,
+      "sha256": "13402b0d14c3cc419252f1293ff64b86ce9f6ff2373446d4dc5e3ca717bc68bf",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "38574179053b1cbf",
+      "file": "packs/38574179053b1cbf.ffp",
+      "sealedBytes": 115322,
+      "expectedDecodedBytes": 182188,
+      "sha256": "8eabeb0afe7c42a020e0b2e53f136404ee138b85a668081d0d3dd4b27c1fb1b0",
+      "bundles": [
+        "DongResources_05_12.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3877b763655d1bec",
+      "file": "packs/3877b763655d1bec.ffp",
+      "sealedBytes": 49316,
+      "expectedDecodedBytes": 349632,
+      "sha256": "b78335d5a1090d8a4e28f0a6d01c26a2a70bbc99c2a1dd12c575d00b6938e1c4",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "387f1d32d6d83ef1",
+      "file": "packs/387f1d32d6d83ef1.ffp",
+      "sealedBytes": 90675,
+      "expectedDecodedBytes": 138172,
+      "sha256": "03ac79d3430e8da8aa969d74120a184fc8b1b2fcb38ac85c1bf9ec4fc7d26e87",
+      "bundles": [
+        "DongResources_14_07.resourceFile",
+        "World_shared_part2.resourceFile",
+        "World_shared_part4.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "389ec9696b1f8f51",
+      "file": "packs/389ec9696b1f8f51.ffp",
+      "sealedBytes": 86256,
+      "expectedDecodedBytes": 187016,
+      "sha256": "7d69e0d34134dedae4fca4c9b1a7ba7cfef393b783fe4bb1ec8e21ffd634204b",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "38c0b6ffa5af688b",
+      "file": "packs/38c0b6ffa5af688b.ffp",
+      "sealedBytes": 16303,
+      "expectedDecodedBytes": 301968,
+      "sha256": "44709ca40160a5c396d29e11ac9a0fcaedad8633086098902163cdc3a8915be5",
+      "bundles": [
+        "FFRGui.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "38f26a504b9668db",
+      "file": "packs/38f26a504b9668db.ffp",
+      "sealedBytes": 5861,
+      "expectedDecodedBytes": 696516,
+      "sha256": "3bc906f7509fa0ef0a8fd9181c3ebb2429730a0977db4242f89d335910f9fb05",
+      "bundles": [
+        "FFRGui.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "392385b08572db75",
+      "file": "packs/392385b08572db75.ffp",
+      "sealedBytes": 71124,
+      "expectedDecodedBytes": 142348,
+      "sha256": "38efbfe24ddbde0dac70560c4fc39176d67697073ce9a50d9da4f899cbb4e5df",
+      "bundles": [
+        "DongResources_10_09.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "392888de1888ee2c",
+      "file": "packs/392888de1888ee2c.ffp",
+      "sealedBytes": 30334,
+      "expectedDecodedBytes": 145408,
+      "sha256": "8d14fd5025d6eb639d7031be1a64ed52838ebc5635bf0b47700c999930abfaa9",
+      "bundles": [
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "395dbf628bf7b310",
+      "file": "packs/395dbf628bf7b310.ffp",
+      "sealedBytes": 78372,
+      "expectedDecodedBytes": 233600,
+      "sha256": "8465eaef54fb1dfb69185122c89ff3fa9c4b7d8a2ed5ee2df4ca52c558eb52b4",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "396b7855309eb652",
+      "file": "packs/396b7855309eb652.ffp",
+      "sealedBytes": 68714,
+      "expectedDecodedBytes": 131932,
+      "sha256": "8e4715a576fb10ce1e1659f719841b067f40ca97e11394fa00581b4f23e7f02f",
+      "bundles": [
+        "DongResources_10_08.resourceFile",
+        "World_shared_part4.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3995649ce0bbc16a",
+      "file": "packs/3995649ce0bbc16a.ffp",
+      "sealedBytes": 109054,
+      "expectedDecodedBytes": 161064,
+      "sha256": "0615e04f9e344cea1128f76ba65e663886edaf04b05df66a69e3baa918359c1e",
+      "bundles": [
+        "DongResources_10_08.resourceFile",
+        "World_shared_part4.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3997a7cc068583c5",
+      "file": "packs/3997a7cc068583c5.ffp",
+      "sealedBytes": 13661,
+      "expectedDecodedBytes": 238068,
+      "sha256": "631b333aa9bd97ae1ee951d6351e82ef3ddb03296ad30aa98e77d20ba35c0e4d",
+      "bundles": [
+        "FFRGui.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "399c8a0c4d5eba7b",
+      "file": "packs/399c8a0c4d5eba7b.ffp",
+      "sealedBytes": 51181,
+      "expectedDecodedBytes": 349612,
+      "sha256": "c7cad4d976c45c113e51951cebb73f093491ca6f6322e292129722b805baab73",
+      "bundles": [
+        "DongResources_09_06.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "39d1b89678312da2",
+      "file": "packs/39d1b89678312da2.ffp",
+      "sealedBytes": 94036,
+      "expectedDecodedBytes": 453716,
+      "sha256": "d3f4d2fcaceb4bf9c6eefa98746f1608dd258ee6697b33293b456f50c1e16f18",
+      "bundles": [
+        "DongResources_15_09.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "39eac540838ca57c",
+      "file": "packs/39eac540838ca57c.ffp",
+      "sealedBytes": 68736,
+      "expectedDecodedBytes": 349612,
+      "sha256": "a8afdcaf2530a7413d7b8584ddedf7582dc94573f9a9d10c4e0890ebf52111c6",
+      "bundles": [
+        "DongResources_11_09.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "39f27507cad1129f",
+      "file": "packs/39f27507cad1129f.ffp",
+      "sealedBytes": 57012,
+      "expectedDecodedBytes": 349612,
+      "sha256": "7329eb999666c71ff5491d09ba1ba7a2bf05d5668afd231cff1d3adaa4867e98",
+      "bundles": [
+        "DongResources_04_04.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3a216a6e3c048a70",
+      "file": "packs/3a216a6e3c048a70.ffp",
+      "sealedBytes": 442375,
+      "expectedDecodedBytes": 699160,
+      "sha256": "c6928dfc54019854cddcee3e83742a509a3451f6142888d62b9a9c2bc68c1155",
+      "bundles": [
+        "DongResources_10_08.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3a38222d13e3006e",
+      "file": "packs/3a38222d13e3006e.ffp",
+      "sealedBytes": 114768,
+      "expectedDecodedBytes": 175112,
+      "sha256": "2f5b0ed9d1de6e65a2f9f362a8ccad76381987a6cf23d3d1fe0127520a1aa040",
+      "bundles": [
+        "DongResources_04_13.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3a4d4d2ad8a9e758",
+      "file": "packs/3a4d4d2ad8a9e758.ffp",
+      "sealedBytes": 45501,
+      "expectedDecodedBytes": 131816,
+      "sha256": "fcbd035200a9466d1429bcc72e9346d10e0d867f58cb4fc3cb788bbea1b03a3c",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3a76db2aa4460aa6",
+      "file": "packs/3a76db2aa4460aa6.ffp",
+      "sealedBytes": 95577,
+      "expectedDecodedBytes": 133456,
+      "sha256": "cbbfc1853e95881fc1b948433a351540a1c264686725036bdc2ebe67276ba2e7",
+      "bundles": [
+        "DongResources_04_03.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3a8068179e4dc603",
+      "file": "packs/3a8068179e4dc603.ffp",
+      "sealedBytes": 3198,
+      "expectedDecodedBytes": 636232,
+      "sha256": "baf85790ff7eed6bdf85b8aebb668359c9d984e6b72680983c810ee9a822da19",
+      "bundles": [
+        "FFRGui.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3a87806063dee988",
+      "file": "packs/3a87806063dee988.ffp",
+      "sealedBytes": 93468,
+      "expectedDecodedBytes": 158704,
+      "sha256": "73f1dbc3d94e3d9d4fbb3e2ad7bab5447448e634c9be0aba287f04704d87bc08",
+      "bundles": [
+        "DongResources_05_05.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3a91983adbf01359",
+      "file": "packs/3a91983adbf01359.ffp",
+      "sealedBytes": 44483,
+      "expectedDecodedBytes": 225976,
+      "sha256": "45686195f9e8ec8c5a3498edc666ea0992b404785929fa7cd65d5ddc6dde030d",
+      "bundles": [
+        "DongResources_15_12.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3a9c32527195cb00",
+      "file": "packs/3a9c32527195cb00.ffp",
+      "sealedBytes": 82877,
+      "expectedDecodedBytes": 153236,
+      "sha256": "8aba295936b81d5e460f308f47c1289fe8f566ffe3145f6b8e314e9e0256c0ac",
+      "bundles": [
+        "DongResources_09_12.resourceFile",
+        "DongResources_10_10.resourceFile",
+        "World_shared_part3.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3ac3194ea2d646ab",
+      "file": "packs/3ac3194ea2d646ab.ffp",
+      "sealedBytes": 93662,
+      "expectedDecodedBytes": 131380,
+      "sha256": "01686c590352033ed64e5b80b37536e176136588a60d6269d7f82f96140168c1",
+      "bundles": [
+        "DongResources_05_11.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3ac66c8273db2240",
+      "file": "packs/3ac66c8273db2240.ffp",
+      "sealedBytes": 8557,
+      "expectedDecodedBytes": 349612,
+      "sha256": "eec544bac739136c8be7d0ef01c3a3bb89ca46e58978458d32dc15e80cd3623e",
+      "bundles": [
+        "DongResources_08_06.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3ac9165fbcea061d",
+      "file": "packs/3ac9165fbcea061d.ffp",
+      "sealedBytes": 52240,
+      "expectedDecodedBytes": 349636,
+      "sha256": "a91218425b4ba95906d1694adee3a11b8a5a4dd96be15ddb08a44277e25a4952",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3aec44c3822e29e6",
+      "file": "packs/3aec44c3822e29e6.ffp",
+      "sealedBytes": 342488,
+      "expectedDecodedBytes": 699160,
+      "sha256": "c8ecd050baacecb693b91b8b548749b136e3063bdc72510171a501f03b099c95",
+      "bundles": [
+        "DongResources_05_12.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3aed1eb95587c8ec",
+      "file": "packs/3aed1eb95587c8ec.ffp",
+      "sealedBytes": 44111,
+      "expectedDecodedBytes": 140076,
+      "sha256": "f010abf95b2894a36878f7a7184cc7e5e18f2ef160c0898a8bac7e63544490f8",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3aefd3c2e382bb79",
+      "file": "packs/3aefd3c2e382bb79.ffp",
+      "sealedBytes": 37417,
+      "expectedDecodedBytes": 349612,
+      "sha256": "b9b18a7e8488a8e524e0bcb53aa41e0b9bb84b90cf8b820b136cc7d36c94a272",
+      "bundles": [
+        "DongResources_05_02.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3b08a98b7a58593f",
+      "file": "packs/3b08a98b7a58593f.ffp",
+      "sealedBytes": 113427,
+      "expectedDecodedBytes": 349612,
+      "sha256": "2d998b6f0feb951a874b7691adb22b96285695bea1af785773399e5ecb59122d",
+      "bundles": [
+        "DongResources_10_14.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3b1fb0fa70d36764",
+      "file": "packs/3b1fb0fa70d36764.ffp",
+      "sealedBytes": 197234,
+      "expectedDecodedBytes": 215988,
+      "sha256": "b4791d7f0e03441ac64aa4b27a81e64af3af382a11721b2056caa1d8f07781af",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3b5226b93a0a1faf",
+      "file": "packs/3b5226b93a0a1faf.ffp",
+      "sealedBytes": 80564,
+      "expectedDecodedBytes": 136104,
+      "sha256": "8d2f27cf955f478644341ba57e892377ebe8188469e04847614a1938536370f9",
+      "bundles": [
+        "DongResources_04_06.resourceFile",
+        "DongResources_09_10.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3b882794b3bfbe1c",
+      "file": "packs/3b882794b3bfbe1c.ffp",
+      "sealedBytes": 201323,
+      "expectedDecodedBytes": 225308,
+      "sha256": "4759168dbdb04b1623ad04dc1118f7e058187587957e2ee8373e26f6b039673b",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3b8e330082f823ce",
+      "file": "packs/3b8e330082f823ce.ffp",
+      "sealedBytes": 86422,
+      "expectedDecodedBytes": 138376,
+      "sha256": "d20a3cfbd65d1df3df81c021f6ba9ed6a42fb3ff5487c1416f32841004bab898",
+      "bundles": [
+        "DongResources_04_07.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3b9253a1c301c6dd",
+      "file": "packs/3b9253a1c301c6dd.ffp",
+      "sealedBytes": 336634,
+      "expectedDecodedBytes": 699160,
+      "sha256": "7936cd56bb0f913454508cc1bc3ac1b8bca7278017ff3f556b38be35ed3a83bd",
+      "bundles": [
+        "DongResources_07_05.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3b96da624a1a3e3d",
+      "file": "packs/3b96da624a1a3e3d.ffp",
+      "sealedBytes": 74077,
+      "expectedDecodedBytes": 132612,
+      "sha256": "ec090134583fdf44b9c81b3fc68f44bb8721f860776858141fdc48d02431fa99",
+      "bundles": [
+        "DongResources_12_10.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3becc55f7af1930e",
+      "file": "packs/3becc55f7af1930e.ffp",
+      "sealedBytes": 60451,
+      "expectedDecodedBytes": 146172,
+      "sha256": "592d86b5bba1f97ecd3068c7b29b4ccad9ba2a7272e2332a7becc7d26b2642fc",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3c069f0257f98418",
+      "file": "packs/3c069f0257f98418.ffp",
+      "sealedBytes": 126734,
+      "expectedDecodedBytes": 174880,
+      "sha256": "d1fa91f9689a1925fd0e2236314d698b9bb434469e4fe83fbfe4c41c3bb355b1",
+      "bundles": [
+        "World_shared_part2.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3c2f92887264ab2b",
+      "file": "packs/3c2f92887264ab2b.ffp",
+      "sealedBytes": 146838,
+      "expectedDecodedBytes": 155800,
+      "sha256": "1ede1d9dc76c798b27342d17c62633088aba6fcbe6d1182861a98e1677e5e79f",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3e5a185b17a4676c",
+      "file": "packs/3e5a185b17a4676c.ffp",
+      "sealedBytes": 98645,
+      "expectedDecodedBytes": 140816,
+      "sha256": "3380a380c490b59983bc83cf8d2068804af07bfb29fed1bfde7aaace3d7fd573",
+      "bundles": [
+        "DongResources_08_07.resourceFile",
+        "DongResources_10_10.resourceFile",
+        "Freearea_shared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3e62381b35359111",
+      "file": "packs/3e62381b35359111.ffp",
+      "sealedBytes": 103964,
+      "expectedDecodedBytes": 349612,
+      "sha256": "8561da1736d55cc0e8cc3d9563848ecb7e72a83556fe7150b6377a92f496bca7",
+      "bundles": [
+        "DongResources_09_11.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3f1d95edf095ee19",
+      "file": "packs/3f1d95edf095ee19.ffp",
+      "sealedBytes": 109119,
+      "expectedDecodedBytes": 174880,
+      "sha256": "41b3f848a841d112bed4e1a862b1b27d49949b7fd445e363b4f480c0b8db4bb3",
+      "bundles": [
+        "DongResources_04_05.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3f50eb1517138681",
+      "file": "packs/3f50eb1517138681.ffp",
+      "sealedBytes": 170101,
+      "expectedDecodedBytes": 172724,
+      "sha256": "5a19b79dcff69baebc75abeb35e735b4a12547446f010a8f2bf974d1b88bcd1d",
+      "bundles": [
+        "FUSound.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3faf05ab6b50b2a3",
+      "file": "packs/3faf05ab6b50b2a3.ffp",
+      "sealedBytes": 114777,
+      "expectedDecodedBytes": 349612,
+      "sha256": "10ae5507207f1b058ea4e8acfa2c88c0b0f50686464fb206b73e244894e411d6",
+      "bundles": [
+        "DongResources_02_12.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3fb57560b957267a",
+      "file": "packs/3fb57560b957267a.ffp",
+      "sealedBytes": 137361,
+      "expectedDecodedBytes": 178332,
+      "sha256": "1ea69ab2a232a7275fe11bbc7ee93c8cfa8c37c6d46aec1543f0486b711fc450",
+      "bundles": [
+        "FFRGui.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "3fd185b1410fc387",
+      "file": "packs/3fd185b1410fc387.ffp",
+      "sealedBytes": 36244,
+      "expectedDecodedBytes": 133640,
+      "sha256": "eab6de9a37180bfb6e2074e337856c3f37751701109d5ecaadd8095b1591e18f",
+      "bundles": [
+        "Icons.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "402ffa7405a2229b",
+      "file": "packs/402ffa7405a2229b.ffp",
+      "sealedBytes": 91837,
+      "expectedDecodedBytes": 136536,
+      "sha256": "38367b0710ff518a1f6b564f58e722d4b5bcb3ebc73cb3e17404b96e6ff7b3bd",
+      "bundles": [
+        "DongResources_11_07.resourceFile",
+        "DongResources_12_14.resourceFile",
+        "World_shared_part4.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "41a7eff6e13e0784",
+      "file": "packs/41a7eff6e13e0784.ffp",
+      "sealedBytes": 78406,
+      "expectedDecodedBytes": 184700,
+      "sha256": "530a9b65a5ecab63b3e17b2fa68b92b9fd3dc82024e3c338112218dbdf8168b3",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "41b480e36ec2adba",
+      "file": "packs/41b480e36ec2adba.ffp",
+      "sealedBytes": 36958,
+      "expectedDecodedBytes": 133640,
+      "sha256": "78470431cacd3fa77029a10e5c28081d83c70c74515eb8a292d86b93ad149bb1",
+      "bundles": [
+        "Icons.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "41b92e39f4772f1e",
+      "file": "packs/41b92e39f4772f1e.ffp",
+      "sealedBytes": 172542,
+      "expectedDecodedBytes": 224424,
+      "sha256": "4d90b333199f63361a316d478f9e0385b5863a995e5fcf93309f4645781a038e",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "41cc895c7868eab0",
+      "file": "packs/41cc895c7868eab0.ffp",
+      "sealedBytes": 81948,
+      "expectedDecodedBytes": 225136,
+      "sha256": "7e87af4361717c2c8e7b1e8403559e17aebeda2f7c149fdfa2e2ae429dce06f6",
+      "bundles": [
+        "DongResources_05_03.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "41fc62d607c09f8c",
+      "file": "packs/41fc62d607c09f8c.ffp",
+      "sealedBytes": 189398,
+      "expectedDecodedBytes": 252996,
+      "sha256": "7b256bccc5e52f389d656cc08446008542adfc11964dd2b52556c6044403ea04",
+      "bundles": [
+        "World_shared_part4.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "42345817164235a5",
+      "file": "packs/42345817164235a5.ffp",
+      "sealedBytes": 89434,
+      "expectedDecodedBytes": 138212,
+      "sha256": "fc288b10147ce03cf430c27a16a4982ab4edd2d69d8747b854f7baae46bf6203",
+      "bundles": [
+        "DongResources_04_07.resourceFile",
+        "DongResources_06_04.resourceFile",
+        "DongResources_15_14.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4245da9385853038",
+      "file": "packs/4245da9385853038.ffp",
+      "sealedBytes": 41760,
+      "expectedDecodedBytes": 133640,
+      "sha256": "16de983f9fb42edd37716e32b6c9dbced4ff337a1a1bc74842fc53db2c9d78c4",
+      "bundles": [
+        "Icons.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "42e6beafd83d37a8",
+      "file": "packs/42e6beafd83d37a8.ffp",
+      "sealedBytes": 86756,
+      "expectedDecodedBytes": 349612,
+      "sha256": "f19571033624cad5bb75fb2771f5d2d47cb3a5eed33fcb0716f5e07922ba9aa3",
+      "bundles": [
+        "DongResources_07_05.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "432ccb9e77f76ec3",
+      "file": "packs/432ccb9e77f76ec3.ffp",
+      "sealedBytes": 5879,
+      "expectedDecodedBytes": 349612,
+      "sha256": "ab22d66c1e2b16f9d990f050a81ded41e55f2697d0d970819da2cd0e0fd7e23c",
+      "bundles": [
+        "DongResources_13_11.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4335780f0f9d7d3f",
+      "file": "packs/4335780f0f9d7d3f.ffp",
+      "sealedBytes": 83488,
+      "expectedDecodedBytes": 289212,
+      "sha256": "873159692e0c57c944fc2bde7ac4c3e85c55db2d68ee7756edb4ddeebcb4094a",
+      "bundles": [
+        "DongResources_04_05.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "43c74ca733c16eb7",
+      "file": "packs/43c74ca733c16eb7.ffp",
+      "sealedBytes": 92727,
+      "expectedDecodedBytes": 134612,
+      "sha256": "83e545f06d60fdbb98defb0e8cc9c080e3be98c8c5b5f74c8cb3a1814ce58028",
+      "bundles": [
+        "DongResources_06_03.resourceFile",
+        "DongResources_14_14.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "43d948249ffb34b1",
+      "file": "packs/43d948249ffb34b1.ffp",
+      "sealedBytes": 63470,
+      "expectedDecodedBytes": 7627960,
+      "sha256": "688ca0641b223efc417cc94a2fd7e3b00eacfa44d773bf77b952442329b869bc",
+      "bundles": [
+        "DongResources_03_06.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "43e36704f9417a84",
+      "file": "packs/43e36704f9417a84.ffp",
+      "sealedBytes": 90093,
+      "expectedDecodedBytes": 131160,
+      "sha256": "33473741606d9280d944c7500e2b096410e4bc0fca6b01af511a1ec2c677aa92",
+      "bundles": [
+        "DongResources_10_09.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "44200d7cb94aea7a",
+      "file": "packs/44200d7cb94aea7a.ffp",
+      "sealedBytes": 76431,
+      "expectedDecodedBytes": 139636,
+      "sha256": "d7b02f25f9caec89897c0264e0cfd3f1af4bceccf8e33c7813d71b99a09cbbe6",
+      "bundles": [
+        "Icons.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "44d50c379c67f0e4",
+      "file": "packs/44d50c379c67f0e4.ffp",
+      "sealedBytes": 101153,
+      "expectedDecodedBytes": 150036,
+      "sha256": "4c0debbe473c9a27ed486aeb3203d1baf00edba64f84c276a6a51b60e7d2e5d4",
+      "bundles": [
+        "World_shared_part1.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4b151372a2b1ad89",
+      "file": "packs/4b151372a2b1ad89.ffp",
+      "sealedBytes": 161513,
+      "expectedDecodedBytes": 186496,
+      "sha256": "d2bf405512c9055b82153d55d9ace78eae7756267b2d3c003eb47ba0d8f95b50",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4b28359f1c598ae8",
+      "file": "packs/4b28359f1c598ae8.ffp",
+      "sealedBytes": 148799,
+      "expectedDecodedBytes": 153940,
+      "sha256": "96196bce4ebcdb34d2bb309093367be679184571e6bc8f7f807894f396524330",
+      "bundles": [
+        "FFRSound.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4b670c0318d0aaec",
+      "file": "packs/4b670c0318d0aaec.ffp",
+      "sealedBytes": 62080,
+      "expectedDecodedBytes": 240712,
+      "sha256": "7e6e372d1beecc27a4f2c514449f1255c58cf4a6521f825b2838b90c26dcf3a3",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4b767c927ef3a325",
+      "file": "packs/4b767c927ef3a325.ffp",
+      "sealedBytes": 74054,
+      "expectedDecodedBytes": 138132,
+      "sha256": "3a62a1cc310645fe0ac6d0c7f69d83dc09b0fcb6c1698ef8ea28209c34c86123",
+      "bundles": [
+        "DongResources_04_12.resourceFile",
+        "World_shared_part3.resourceFile",
+        "World_shared_part4.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4b80390e6c477c50",
+      "file": "packs/4b80390e6c477c50.ffp",
+      "sealedBytes": 56467,
+      "expectedDecodedBytes": 186764,
+      "sha256": "f399084c9a198f613f54810ea5c4b3a44bcd7dab2e661377bfb7f827fe11fc40",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4be1497ec7823748",
+      "file": "packs/4be1497ec7823748.ffp",
+      "sealedBytes": 112727,
+      "expectedDecodedBytes": 497012,
+      "sha256": "07a2c14964c42039e63a8695cf4a9290143ca50faa9aa9ac22658453ad384651",
+      "bundles": [
+        "DongResources_12_13.resourceFile",
+        "DongResources_15_09.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4bf0b016ed361322",
+      "file": "packs/4bf0b016ed361322.ffp",
+      "sealedBytes": 89595,
+      "expectedDecodedBytes": 138536,
+      "sha256": "dcb2eeba31721bb78e11eec3862bc2d148900b05142c02816566d80418136747",
+      "bundles": [
+        "DongResources_03_05.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4c03d61d5360e16a",
+      "file": "packs/4c03d61d5360e16a.ffp",
+      "sealedBytes": 93822,
+      "expectedDecodedBytes": 139636,
+      "sha256": "08b2340de9f16f4b7fe90f8d1d0708d8201e186681f0b141ef417848b7368d24",
+      "bundles": [
+        "Icons.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4c09d44e5413ba67",
+      "file": "packs/4c09d44e5413ba67.ffp",
+      "sealedBytes": 139270,
+      "expectedDecodedBytes": 143908,
+      "sha256": "cc957c179257fd1feba32b8a2e591b9568508eea5db27924f4dcc8806229dfe4",
+      "bundles": [
+        "FFRSound.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4c138e64a9b065b8",
+      "file": "packs/4c138e64a9b065b8.ffp",
+      "sealedBytes": 179461,
+      "expectedDecodedBytes": 349612,
+      "sha256": "f8219408fcb4f0ea5e0ceaa26ac622ad618edd450a4b813233a2b71d9d280668",
+      "bundles": [
+        "DongResources_08_13.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4c1c510007ce674b",
+      "file": "packs/4c1c510007ce674b.ffp",
+      "sealedBytes": 252278,
+      "expectedDecodedBytes": 254468,
+      "sha256": "f6ecd4065ada2961d3f255ca4b8cab5834a179ffdc791ab15bcdeb78ec4c0d39",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4c26582d8bc2a0e0",
+      "file": "packs/4c26582d8bc2a0e0.ffp",
+      "sealedBytes": 138546,
+      "expectedDecodedBytes": 143344,
+      "sha256": "7b9c788e483d75977088fb0d7fa8df1d2276ca87cf4833ba8a45dc1ad735d150",
+      "bundles": [
+        "FFRSound.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4c6acee7a70cbb30",
+      "file": "packs/4c6acee7a70cbb30.ffp",
+      "sealedBytes": 89470,
+      "expectedDecodedBytes": 134432,
+      "sha256": "db605476d5115e87c83e73c07497ccd78a59d3ddb759a8f99e1f73cf2279596c",
+      "bundles": [
+        "DongResources_04_07.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4c870654e1c3c4d9",
+      "file": "packs/4c870654e1c3c4d9.ffp",
+      "sealedBytes": 240830,
+      "expectedDecodedBytes": 699160,
+      "sha256": "ec115f29045e838c81718027266860f1dee1c2062523b155c573d8ef85392584",
+      "bundles": [
+        "DongResources_10_07.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4cb2ad16693ac1c5",
+      "file": "packs/4cb2ad16693ac1c5.ffp",
+      "sealedBytes": 164474,
+      "expectedDecodedBytes": 174888,
+      "sha256": "605cd111e72309e7087e5f595cecd58a669d8fa9b1d1686deecf44ae05c50631",
+      "bundles": [
+        "DongResources_06_04.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4cc769b8293d8b66",
+      "file": "packs/4cc769b8293d8b66.ffp",
+      "sealedBytes": 85398,
+      "expectedDecodedBytes": 291952,
+      "sha256": "8faf4a9cb8536246a45085793d666b2c8009687ffd18450a78b4bb106de02417",
+      "bundles": [
+        "DongResources_04_12.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4ce548eaf460460c",
+      "file": "packs/4ce548eaf460460c.ffp",
+      "sealedBytes": 62419,
+      "expectedDecodedBytes": 165692,
+      "sha256": "dc6b45b316ee3349ee25ee9912247fd8fcbeb76696789692a2d9217f2ff062d7",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4cfd454af12e4eda",
+      "file": "packs/4cfd454af12e4eda.ffp",
+      "sealedBytes": 33279,
+      "expectedDecodedBytes": 133640,
+      "sha256": "20716fa9c345121b1ffddabff1d58649a3d5836c4d370a4e2dfdfd361a7d74fd",
+      "bundles": [
+        "Icons.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4cfecacbe67687b4",
+      "file": "packs/4cfecacbe67687b4.ffp",
+      "sealedBytes": 120558,
+      "expectedDecodedBytes": 174876,
+      "sha256": "ff69ad1bfd862026684b51c9a3560e429e53846ebba48f57dc70a7c370b3e174",
+      "bundles": [
+        "DongResources_04_02.resourceFile",
+        "World_shared_part2.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4d00b420f1bbd424",
+      "file": "packs/4d00b420f1bbd424.ffp",
+      "sealedBytes": 41541,
+      "expectedDecodedBytes": 168648,
+      "sha256": "d2e6a654178fca9dc65d63caa205a1b5edaa6ef4ad746c01ed5c8b457a09e4ad",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4d032fddfd81758d",
+      "file": "packs/4d032fddfd81758d.ffp",
+      "sealedBytes": 359940,
+      "expectedDecodedBytes": 4194400,
+      "sha256": "a2ac29ced477f49a59e8156bffb7b32567774c7089749dc00b7438b003da5f84",
+      "bundles": [
+        "FFRGui.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4d0cd533654fd227",
+      "file": "packs/4d0cd533654fd227.ffp",
+      "sealedBytes": 131723,
+      "expectedDecodedBytes": 160768,
+      "sha256": "d2bc9262bc15ed6c67c38ec7d7c01eec8879a8408ea71b826726284f900a6e04",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4d1982d6fecfcc61",
+      "file": "packs/4d1982d6fecfcc61.ffp",
+      "sealedBytes": 28595,
+      "expectedDecodedBytes": 131164,
+      "sha256": "2e08df833cfdf5e0842de1bb3f9e79586c535ae186daae63dc4afa6e70666dd8",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "4d444902e0fdd1c1",
+      "file": "packs/4d444902e0fdd1c1.ffp",
+      "sealedBytes": 81943,
+      "expectedDecodedBytes": 309988,
+      "sha256": "444edfc42af297eed829a9819ef57cb51fafa7c0585e45d297e151ede7a78445",
+      "bundles": [
+        "DongResources_09_10.resourceFile"
+      ],
+      "source": "Build 6 sealed store"
+    },
+    {
+      "id": "503a993e4bc89ac6",
+      "file": "packs/503a993e4bc89ac6.ffp",
+      "sealedBytes": 99454,
+      "expectedDecodedBytes": 368328,
+      "sha256": "18fcbdad157c5af6aad7ca2c04c4c9c4f05023c31c38ae307d61579ab313f2d0",
+      "bundles": [
+        "DongResources_14_14.resourceFile",
+        "DongResources_15_15.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "otherbuilds/builda"
+    },
+    {
+      "id": "51f5978ae75e6fce",
+      "file": "packs/51f5978ae75e6fce.ffp",
+      "sealedBytes": 120657,
+      "expectedDecodedBytes": 145112,
+      "sha256": "e491a70837df52b50f08f62b68c90e49239dec10e58dd1938bdf5636e60564de",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "5249252ed5ffe5c6",
+      "file": "packs/5249252ed5ffe5c6.ffp",
+      "sealedBytes": 98133,
+      "expectedDecodedBytes": 231236,
+      "sha256": "0b7e6cd0e56fec64c219c93c92b401bf166c22b29a252344c7ee5cb2c1f09af9",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "52c9b75f1a11e902",
+      "file": "packs/52c9b75f1a11e902.ffp",
+      "sealedBytes": 116053,
+      "expectedDecodedBytes": 174884,
+      "sha256": "6c15b8466864812b852830d2cbef30085de50bc82abd5826cf54c57130594a5e",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "54e2a399d21a7232",
+      "file": "packs/54e2a399d21a7232.ffp",
+      "sealedBytes": 133502,
+      "expectedDecodedBytes": 172984,
+      "sha256": "df21cc671dd1cf1d0926495454ff8171debeeb21cccda26a40efcb2500d73571",
+      "bundles": [
+        "DongResources_05_02.resourceFile",
+        "Freearea_shared.resourceFile",
+        "Tutorial.resourceFile",
+        "World_shared_part2.resourceFile",
+        "World_shared_part3.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "59b780d310264f3f",
+      "file": "packs/59b780d310264f3f.ffp",
+      "sealedBytes": 137374,
+      "expectedDecodedBytes": 149168,
+      "sha256": "62fe8ea94f67d29098534c3aa7031542e8b64016b32e1e12267136cc17390f67",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "5c3386ca595b71c0",
+      "file": "packs/5c3386ca595b71c0.ffp",
+      "sealedBytes": 321094,
+      "expectedDecodedBytes": 329824,
+      "sha256": "ce779f842b80ebff890492eaaed4c58d15566931e6ab44d3127a036226bcd5a1",
+      "bundles": [
+        "FUSound.resourceFile",
+        "FutureMusic.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "5ece3028b357c450",
+      "file": "packs/5ece3028b357c450.ffp",
+      "sealedBytes": 49068,
+      "expectedDecodedBytes": 160600,
+      "sha256": "230eea28510fbeb7ec581607b0e89411ad36fc318c24ece49c8489797f21872a",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "675b4192d4cdf988",
+      "file": "packs/675b4192d4cdf988.ffp",
+      "sealedBytes": 48303,
+      "expectedDecodedBytes": 131800,
+      "sha256": "754a22cbaf4e289ce8faba60091945d1b7408acbe7eb3c5e86622f9b2691be96",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "6808600dfe82fee4",
+      "file": "packs/6808600dfe82fee4.ffp",
+      "sealedBytes": 70095,
+      "expectedDecodedBytes": 156096,
+      "sha256": "7f1b8c8fab16db70c27f17f25aa41004917530297ceca8a01fff3cb41f1afcbf",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "68ebc35d95fcaf24",
+      "file": "packs/68ebc35d95fcaf24.ffp",
+      "sealedBytes": 102490,
+      "expectedDecodedBytes": 306752,
+      "sha256": "0967f883aa9f5f8498e616465a794ac92bedf4bbdb167a5111fb852a80adf43c",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "697cd21d326f3c7e",
+      "file": "packs/697cd21d326f3c7e.ffp",
+      "sealedBytes": 80836,
+      "expectedDecodedBytes": 150636,
+      "sha256": "b31b1d2d85508d92bd69cbcc5186dc5982e0e37376cc373c915fe86860f88d4e",
+      "bundles": [
+        "Tutorial.resourceFile",
+        "World_shared_part2.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "69b3cea4021756ab",
+      "file": "packs/69b3cea4021756ab.ffp",
+      "sealedBytes": 25993,
+      "expectedDecodedBytes": 145156,
+      "sha256": "a4ac6aec93371706f767faea5820d96a6203e78e2e76f1d2e991e643d584f1d9",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "6b51afe8d6fcc921",
+      "file": "packs/6b51afe8d6fcc921.ffp",
+      "sealedBytes": 450510,
+      "expectedDecodedBytes": 1048688,
+      "sha256": "cf34961891b417e5d317abdc9434a58a4dcd18602211548bc5119fb477f5ba0f",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "6de9b6d9cd31722b",
+      "file": "packs/6de9b6d9cd31722b.ffp",
+      "sealedBytes": 94982,
+      "expectedDecodedBytes": 133716,
+      "sha256": "aa64a149c8c222df9809a2b498e23ce51719c086fa8bbcc1db108ea29781bb68",
+      "bundles": [
+        "FFRSound.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "6e73740e172440d2",
+      "file": "packs/6e73740e172440d2.ffp",
+      "sealedBytes": 75077,
+      "expectedDecodedBytes": 418428,
+      "sha256": "2cd9dbd453da03a82966fde5cb89489ac7963f637f04ed0e566f9b652c1f970e",
+      "bundles": [
+        "DongResources_14_14.resourceFile",
+        "DongResources_15_14.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "701c43a6e07c8577",
+      "file": "packs/701c43a6e07c8577.ffp",
+      "sealedBytes": 60853,
+      "expectedDecodedBytes": 187640,
+      "sha256": "92704d20c8268796ca59e38db0c136385386b872b4afa6f70c4a6c0f508a1bc0",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "730ec22680b88efd",
+      "file": "packs/730ec22680b88efd.ffp",
+      "sealedBytes": 69099,
+      "expectedDecodedBytes": 141492,
+      "sha256": "c8da7eb7816abc45d34c4f9f0530d1c50d025c2aa3cdbbea0d64336d7bc58846",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "7608af87d2424da1",
+      "file": "packs/7608af87d2424da1.ffp",
+      "sealedBytes": 90231,
+      "expectedDecodedBytes": 184996,
+      "sha256": "3589d4429d4394b7116a46e7c54ff5bfb5df0f83a17770462c74630220495963",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "77568478f44ee843",
+      "file": "packs/77568478f44ee843.ffp",
+      "sealedBytes": 42391,
+      "expectedDecodedBytes": 136296,
+      "sha256": "d3b546bc6c51af7deb12cace24f7f54fb63a1e164aae4adaed62ad41a9e79040",
+      "bundles": [
+        "DongResources_06_03.resourceFile",
+        "DongResources_12_13.resourceFile",
+        "DongResources_15_12.resourceFile",
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "7759a7b3cb79f993",
+      "file": "packs/7759a7b3cb79f993.ffp",
+      "sealedBytes": 47098,
+      "expectedDecodedBytes": 144864,
+      "sha256": "4672e4ba7e486a58315e5347a89585f095173819cce67a04f156bb3355534e2b",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "78a3b839065996e4",
+      "file": "packs/78a3b839065996e4.ffp",
+      "sealedBytes": 108579,
+      "expectedDecodedBytes": 214004,
+      "sha256": "53546618a655df6274e5517ca567f450e89eb7f8c8fc3a05d7ef46bc79546c31",
+      "bundles": [
+        "Tutorial.resourceFile",
+        "World_shared_part3.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "79c82f1091d2a615",
+      "file": "packs/79c82f1091d2a615.ffp",
+      "sealedBytes": 85877,
+      "expectedDecodedBytes": 137668,
+      "sha256": "6c7cbdc215f34e166bc46c0599ac49b5c0af0063bbc4cfb9c8d0e12fbd91f20c",
+      "bundles": [
+        "DongResources_15_15.resourceFile",
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "7a24f616217a28b6",
+      "file": "packs/7a24f616217a28b6.ffp",
+      "sealedBytes": 310879,
+      "expectedDecodedBytes": 488752,
+      "sha256": "836aa6a2e509e0893f74866e347af9ab73c265824a7156ed6a3794203366b430",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "87400f361b1bc8df",
+      "file": "packs/87400f361b1bc8df.ffp",
+      "sealedBytes": 126936,
+      "expectedDecodedBytes": 134720,
+      "sha256": "d00c501be7d896354ce6890cd4c158d9c70176a15907920026e59c7cde2d0814",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "8779d5f90aabf76a",
+      "file": "packs/8779d5f90aabf76a.ffp",
+      "sealedBytes": 154330,
+      "expectedDecodedBytes": 502496,
+      "sha256": "ae7cf05ec042e4b990c13dedc4ab607ec17e03a0fa73e411f456ddc56d7f115e",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "87c7ec74e07d2736",
+      "file": "packs/87c7ec74e07d2736.ffp",
+      "sealedBytes": 74258,
+      "expectedDecodedBytes": 131672,
+      "sha256": "2843b819392dd79177d8d448980bceb464a2c786f727e30537c1738ba32a3f39",
+      "bundles": [
+        "DongResources_14_14.resourceFile",
+        "DongResources_15_15.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "otherbuilds/builda"
+    },
+    {
+      "id": "887d4613431bfcc0",
+      "file": "packs/887d4613431bfcc0.ffp",
+      "sealedBytes": 27817,
+      "expectedDecodedBytes": 179284,
+      "sha256": "a178e037bb4c66471c441b50f8910df0de63e3087b6f7c6ba6be165ba5f9ec05",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "888640762f619298",
+      "file": "packs/888640762f619298.ffp",
+      "sealedBytes": 121075,
+      "expectedDecodedBytes": 134036,
+      "sha256": "c5aa97b5329bf20efc7f365f959c82a7418752f32c2e73a14687e06d3c9908dd",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "8b8fc262b84cc197",
+      "file": "packs/8b8fc262b84cc197.ffp",
+      "sealedBytes": 16580,
+      "expectedDecodedBytes": 699160,
+      "sha256": "187e4da0d74a948ca30b9ef4db24018f38a05456a69e91b3d0cc48abeb506393",
+      "bundles": [
+        "DongResources_13_04.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "8caf203eaf5751ac",
+      "file": "packs/8caf203eaf5751ac.ffp",
+      "sealedBytes": 120293,
+      "expectedDecodedBytes": 145504,
+      "sha256": "1e52bb2f07f01c837b0f0ac0f7ebadf86c1626c12d5f1a27d4496cefd047560c",
+      "bundles": [
+        "FFRSound.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "8f01b8bac470e344",
+      "file": "packs/8f01b8bac470e344.ffp",
+      "sealedBytes": 90157,
+      "expectedDecodedBytes": 140104,
+      "sha256": "0527fdb5bc6514d281a529381cb56ac106b99e396982f108f236b71cfe4a44f9",
+      "bundles": [
+        "DongResources_14_14.resourceFile",
+        "DongResources_15_15.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "otherbuilds/builda"
+    },
+    {
+      "id": "8f1b0babfe56c601",
+      "file": "packs/8f1b0babfe56c601.ffp",
+      "sealedBytes": 8593,
+      "expectedDecodedBytes": 487336,
+      "sha256": "51176bf4777a4bd11c79741c25a9895e39c275f85bd45364dcd3caf270bbfb6b",
+      "bundles": [
+        "FFRGui.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "9042221f16b580eb",
+      "file": "packs/9042221f16b580eb.ffp",
+      "sealedBytes": 200347,
+      "expectedDecodedBytes": 517260,
+      "sha256": "b79d22f7bb08aad94311a21a6a433720abed30b6458bafece8cf0b17284e0e36",
+      "bundles": [
+        "DongResources_07_08.resourceFile",
+        "DongResources_14_15.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "947832c3264389ef",
+      "file": "packs/947832c3264389ef.ffp",
+      "sealedBytes": 101442,
+      "expectedDecodedBytes": 164200,
+      "sha256": "8dc2a6e890b732f375bece9d92f18a644955ad842e6929b23f6806b99e4dbb34",
+      "bundles": [
+        "Freearea_shared.resourceFile",
+        "World_shared_part1.resourceFile",
+        "World_shared_part2.resourceFile",
+        "World_shared_part3.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "950e6aef3cb66341",
+      "file": "packs/950e6aef3cb66341.ffp",
+      "sealedBytes": 79275,
+      "expectedDecodedBytes": 135664,
+      "sha256": "e9ce6795d8bc650dfdb0c3fc1701a5832d47ee59957e7d99b5bb836d0dceed8b",
+      "bundles": [
+        "DongResources_06_06.resourceFile",
+        "DongResources_12_14.resourceFile",
+        "DongResources_13_15.resourceFile",
+        "Freearea_shared.resourceFile"
+      ],
+      "source": "otherbuilds/builda"
+    },
+    {
+      "id": "9764ba8c94473eb8",
+      "file": "packs/9764ba8c94473eb8.ffp",
+      "sealedBytes": 246306,
+      "expectedDecodedBytes": 247224,
+      "sha256": "f61d37c8b4e391a15e65fdda4fdaab5b18b0579147d321ab4b40de7295d1c93d",
+      "bundles": [
+        "FutureMusic.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "97e684aa88773496",
+      "file": "packs/97e684aa88773496.ffp",
+      "sealedBytes": 51208,
+      "expectedDecodedBytes": 194600,
+      "sha256": "42f6945be48c30b5201beefa3acaa06f6e658c5b3ca0916ed6ad82a4eea6de40",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "98116bdab6c19aad",
+      "file": "packs/98116bdab6c19aad.ffp",
+      "sealedBytes": 176271,
+      "expectedDecodedBytes": 202744,
+      "sha256": "46fdb3fb0f634b5bb2e6087ddeb05ce36f3763f45cb4a5af44d9f4db51c22087",
+      "bundles": [
+        "FFRSound.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "9d75190645e9d65b",
+      "file": "packs/9d75190645e9d65b.ffp",
+      "sealedBytes": 108284,
+      "expectedDecodedBytes": 1048692,
+      "sha256": "4e2516fb1ced889c0190cb58afab8b7518ffa194c6f762c4f121bae58693d206",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "9d9b4d0906a0369a",
+      "file": "packs/9d9b4d0906a0369a.ffp",
+      "sealedBytes": 8001,
+      "expectedDecodedBytes": 262248,
+      "sha256": "df0660b9ecabf2e15aa82c7bf0bd98ed62f5a7a52f70d5acdd931633b41ee174",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "a25b6f4d3e16a55a",
+      "file": "packs/a25b6f4d3e16a55a.ffp",
+      "sealedBytes": 126897,
+      "expectedDecodedBytes": 154224,
+      "sha256": "dd069f58cfe55797108871915fa8b367a660305d476e599210577623c19a234b",
+      "bundles": [
+        "FFRSound.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "a413decf18910596",
+      "file": "packs/a413decf18910596.ffp",
+      "sealedBytes": 151725,
+      "expectedDecodedBytes": 170588,
+      "sha256": "c704fbf5727d89c663a4b60bc57a44d96bb9c756ebfb91e89f53db80cce251ac",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "a437ef8efa683469",
+      "file": "packs/a437ef8efa683469.ffp",
+      "sealedBytes": 50816,
+      "expectedDecodedBytes": 272692,
+      "sha256": "de7f42dbdecda0db0db0428714ec6239a68251869caf7ffa3619c9702849836e",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "a56b6acb16df0e55",
+      "file": "packs/a56b6acb16df0e55.ffp",
+      "sealedBytes": 121625,
+      "expectedDecodedBytes": 139368,
+      "sha256": "656e58e0cb7543863a465e8bb48b43fa4a20e947efe9be7cbd509e802da8c618",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "a91a4288ecf59f54",
+      "file": "packs/a91a4288ecf59f54.ffp",
+      "sealedBytes": 117206,
+      "expectedDecodedBytes": 502736,
+      "sha256": "5af9ae4b869e43b1a1e0d4f6abec3259002079a25ebcf8d098549fa51969a01a",
+      "bundles": [
+        "DongResources_14_15.resourceFile",
+        "DongResources_15_12.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "aac8953018b886d2",
+      "file": "packs/aac8953018b886d2.ffp",
+      "sealedBytes": 87209,
+      "expectedDecodedBytes": 143320,
+      "sha256": "a3693ff3daf2adf68aef2e16856ec84179511cbfe70011e0275e761d10ecd995",
+      "bundles": [
+        "DongResources_06_04.resourceFile",
+        "Freearea_shared.resourceFile",
+        "Tutorial.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "aaeba022372eff7f",
+      "file": "packs/aaeba022372eff7f.ffp",
+      "sealedBytes": 144149,
+      "expectedDecodedBytes": 156492,
+      "sha256": "acd7d8ccc433f7c724a1e51b7b7757a996c9a70bca73f58d8aa6d9ffbc48f0fa",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "aca554bd7ed44284",
+      "file": "packs/aca554bd7ed44284.ffp",
+      "sealedBytes": 213381,
+      "expectedDecodedBytes": 699160,
+      "sha256": "66cbea5b70cd3c52c166e4b63fa8833541ca620287b58b37ebac460673597321",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "ae215eee23d64ca5",
+      "file": "packs/ae215eee23d64ca5.ffp",
+      "sealedBytes": 216264,
+      "expectedDecodedBytes": 699160,
+      "sha256": "a3f9d0bbc85bfe1f69826c7d4e56a4c0eb335412470cd3fb3450fd7b72793c47",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "aeeac3bfa5a360b5",
+      "file": "packs/aeeac3bfa5a360b5.ffp",
+      "sealedBytes": 219169,
+      "expectedDecodedBytes": 699160,
+      "sha256": "437c19ef6d021403dde2353cf189a867b17dc5060ccd2ad3fa1741a585c9dbd5",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "b11344ffc3e37f1e",
+      "file": "packs/b11344ffc3e37f1e.ffp",
+      "sealedBytes": 4174,
+      "expectedDecodedBytes": 262248,
+      "sha256": "34f1f62bb77dd1a049f80f49f3681582fe701073cc7d460dc478097515da420f",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "b17a3541ac204ffe",
+      "file": "packs/b17a3541ac204ffe.ffp",
+      "sealedBytes": 50957,
+      "expectedDecodedBytes": 181980,
+      "sha256": "bf245015b31875fa0070c146b9ea716d73a032bf17e4e09c16c5407b1bf93974",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "b3d85a4183aaf282",
+      "file": "packs/b3d85a4183aaf282.ffp",
+      "sealedBytes": 2271,
+      "expectedDecodedBytes": 165576,
+      "sha256": "e782f0d30b4bad2cd317b64d4d61b49b8625f7b92e1ef66d039acde399258bee",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "b4208e38d02d087d",
+      "file": "packs/b4208e38d02d087d.ffp",
+      "sealedBytes": 369045,
+      "expectedDecodedBytes": 496084,
+      "sha256": "a90a33cf82c1537977508f223f236709828b1729e58e06f623c5e276af29eb80",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "b47f90ce37a94e80",
+      "file": "packs/b47f90ce37a94e80.ffp",
+      "sealedBytes": 87039,
+      "expectedDecodedBytes": 159824,
+      "sha256": "abffa49518e50155145900d7c6cdb138999473a02ac20496b296e453565bd995",
+      "bundles": [
+        "FFRSound.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "b49639105efde6a6",
+      "file": "packs/b49639105efde6a6.ffp",
+      "sealedBytes": 182725,
+      "expectedDecodedBytes": 197004,
+      "sha256": "8433c52321eb7eb4074d484b6847dc0af900b29cd3442b52d9b6a62b66258748",
+      "bundles": [
+        "FFRSound.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "b642986270e376cf",
+      "file": "packs/b642986270e376cf.ffp",
+      "sealedBytes": 458614,
+      "expectedDecodedBytes": 475920,
+      "sha256": "56a6d43572d6c2c544e7212b14e2a9abeb13dc041d1a011629e4d5417bb0f6d6",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "b70a5aac2991538f",
+      "file": "packs/b70a5aac2991538f.ffp",
+      "sealedBytes": 114161,
+      "expectedDecodedBytes": 143408,
+      "sha256": "8fb6dd9ab5458c600481d2e65b5f887f950726eefc7ad042d1feafc343ac47b4",
+      "bundles": [
+        "FFRSound.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "bc2692d9202f3062",
+      "file": "packs/bc2692d9202f3062.ffp",
+      "sealedBytes": 67415,
+      "expectedDecodedBytes": 349612,
+      "sha256": "367bd2201e7ed8d0e403f8316c7ff2f4a2ff2814480775adc3dcb8e104f3fedb",
+      "bundles": [
+        "DongResources_14_14.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "bf89e4ed8357f626",
+      "file": "packs/bf89e4ed8357f626.ffp",
+      "sealedBytes": 101181,
+      "expectedDecodedBytes": 174884,
+      "sha256": "1c7a8edb641541a7976c67c1897ff6390382a0b955c0ee5499d98ff20d4587d3",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "c0c907e45d21f5e3",
+      "file": "packs/c0c907e45d21f5e3.ffp",
+      "sealedBytes": 3914,
+      "expectedDecodedBytes": 262272,
+      "sha256": "90fa618e6ba1fc8ce83fc58e93f649d52d6228880a125e6d3c50e7bb6d18c53d",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "c138be1d01ca4edc",
+      "file": "packs/c138be1d01ca4edc.ffp",
+      "sealedBytes": 404981,
+      "expectedDecodedBytes": 408228,
+      "sha256": "384f5ec1661193bfe0346876e33be1fb9f3a5ebd58ba878e727170469b210135",
+      "bundles": [
+        "FutureMusic.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "c194e1ff939a48ff",
+      "file": "packs/c194e1ff939a48ff.ffp",
+      "sealedBytes": 76315,
+      "expectedDecodedBytes": 131416,
+      "sha256": "168816ddc2ed299bcfc4a6b66ac7038be79df12f6680f2d936ceacb95bde11ac",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "c2f85e761f843560",
+      "file": "packs/c2f85e761f843560.ffp",
+      "sealedBytes": 51388,
+      "expectedDecodedBytes": 141184,
+      "sha256": "53f0cb8c6827d9352162ea51c33757b53f70fc9c3fc73b77271412fcf9f0ae53",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "c9b245390a12bda7",
+      "file": "packs/c9b245390a12bda7.ffp",
+      "sealedBytes": 36800,
+      "expectedDecodedBytes": 144952,
+      "sha256": "7a476acd0b6d7f2b41c736777d331c913b5f12b1159f173f3e92164edc480816",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "c9c341f601aee62f",
+      "file": "packs/c9c341f601aee62f.ffp",
+      "sealedBytes": 70032,
+      "expectedDecodedBytes": 262236,
+      "sha256": "00ca0688dcb2aeb5d52de8283e65e67864d2f2e4447eef1ec05e972b9096b79f",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "ca2795f511db0916",
+      "file": "packs/ca2795f511db0916.ffp",
+      "sealedBytes": 399456,
+      "expectedDecodedBytes": 408044,
+      "sha256": "152f781965be08a50748c998e309472b1a5bc8fb17578e1962f543ceb73af3c5",
+      "bundles": [
+        "FutureMusic.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "cb63f44fc0f573e6",
+      "file": "packs/cb63f44fc0f573e6.ffp",
+      "sealedBytes": 233572,
+      "expectedDecodedBytes": 253112,
+      "sha256": "d230bb2841bdb3b4306183f74394f3aa2d3587f3e8cb342c21992bba2dd6a643",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "cdfadf59d5211766",
+      "file": "packs/cdfadf59d5211766.ffp",
+      "sealedBytes": 19094,
+      "expectedDecodedBytes": 2296620,
+      "sha256": "7b8272412ef449fe6a77d9bad8af2f30113048a8b8162030609878b4c93857df",
+      "bundles": [
+        "DongResources_14_14.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "cdfed7807b77ab46",
+      "file": "packs/cdfed7807b77ab46.ffp",
+      "sealedBytes": 54735,
+      "expectedDecodedBytes": 141468,
+      "sha256": "ba1e542923aa87b8154d180cada24b9bff2b2ef6932a33a22c454f68efd4c7f2",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "ce38ad20060a4001",
+      "file": "packs/ce38ad20060a4001.ffp",
+      "sealedBytes": 39049,
+      "expectedDecodedBytes": 4427304,
+      "sha256": "c7f5a616314d891f29ea6ce261cf269505b056eee9710bccb03c9eec082e76d6",
+      "bundles": [
+        "DongResources_14_13.resourceFile"
+      ],
+      "source": "otherbuilds/builda"
+    },
+    {
+      "id": "ce6cc9dfde38ce50",
+      "file": "packs/ce6cc9dfde38ce50.ffp",
+      "sealedBytes": 123515,
+      "expectedDecodedBytes": 522096,
+      "sha256": "22471a5fda17d1f8ebe5bd1ff085965c6ca67bbd6ec73a8e4d1c72fafc79d516",
+      "bundles": [
+        "DongResources_14_14.resourceFile",
+        "World_shared_part5.resourceFile"
+      ],
+      "source": "otherbuilds/builda"
+    },
+    {
+      "id": "cf65a3e17b152b53",
+      "file": "packs/cf65a3e17b152b53.ffp",
+      "sealedBytes": 154305,
+      "expectedDecodedBytes": 156592,
+      "sha256": "3da9eed8ade0c991d78cb7b127dd38fa44fc4089c64df80055ab3d20fcff2a1a",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "d043f5bf67b2cfb6",
+      "file": "packs/d043f5bf67b2cfb6.ffp",
+      "sealedBytes": 109037,
+      "expectedDecodedBytes": 492132,
+      "sha256": "b1315dd2e814a98bb751754744413b12c526f50d92fb6571a81112a9f6bc9c6a",
+      "bundles": [
+        "DongResources_14_14.resourceFile",
+        "DongResources_15_14.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "d2db04e73b78b7d6",
+      "file": "packs/d2db04e73b78b7d6.ffp",
+      "sealedBytes": 187379,
+      "expectedDecodedBytes": 194944,
+      "sha256": "bd5eb96db687319782255235dc2a2da6142428b572dbeb3c1c07f99e991fbd57",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "d7965211de605fae",
+      "file": "packs/d7965211de605fae.ffp",
+      "sealedBytes": 105218,
+      "expectedDecodedBytes": 310036,
+      "sha256": "406d7a4a237922b72076630c67c5102f71c62c7465d24b39bff0bcdfb3bff018",
+      "bundles": [
+        "DongResources_07_08.resourceFile",
+        "DongResources_14_15.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "d8a4f6eb84dba77d",
+      "file": "packs/d8a4f6eb84dba77d.ffp",
+      "sealedBytes": 95489,
+      "expectedDecodedBytes": 141084,
+      "sha256": "cbefa31259ffd87ca79723b3e73aa7707b07c84e1d34b2633d2a00607b151a58",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "db307aa0c0a8d924",
+      "file": "packs/db307aa0c0a8d924.ffp",
+      "sealedBytes": 133100,
+      "expectedDecodedBytes": 510268,
+      "sha256": "36e2171d3bd641af570ef561900adf17a6c21d5aad1a9d1885f5d92bcb6631a2",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "dc8360f643660697",
+      "file": "packs/dc8360f643660697.ffp",
+      "sealedBytes": 56405,
+      "expectedDecodedBytes": 131900,
+      "sha256": "bda6a4c20128edbbd1cacc9ef68431e491521332277599081f7fcb77b0c83399",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "dd88e2dda07db838",
+      "file": "packs/dd88e2dda07db838.ffp",
+      "sealedBytes": 128006,
+      "expectedDecodedBytes": 136684,
+      "sha256": "f395a838c3c2d11d90c0bf9a50419d7a29116d07e6dd8760a3745e9968c9979e",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "de5960881fe29af4",
+      "file": "packs/de5960881fe29af4.ffp",
+      "sealedBytes": 44828,
+      "expectedDecodedBytes": 140476,
+      "sha256": "8b38d70f2f2ed1ffd43ef7fb9bd560a76005f8bfbca0705ed83bce14fa313843",
+      "bundles": [
+        "FFRShared.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "df52bdf5d2c0920f",
+      "file": "packs/df52bdf5d2c0920f.ffp",
+      "sealedBytes": 79629,
+      "expectedDecodedBytes": 131588,
+      "sha256": "9fdcb5e0a9d1596415a44a2cb1afa2eca36a07e62689291a91a1b6f984f1de02",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "e1f2e49110d392f9",
+      "file": "packs/e1f2e49110d392f9.ffp",
+      "sealedBytes": 80379,
+      "expectedDecodedBytes": 193128,
+      "sha256": "cbc57f3e15e5ce99def5df0cafd23812f6caadae6b579820fb1f165b733a9f59",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "e289b5aef591bc0e",
+      "file": "packs/e289b5aef591bc0e.ffp",
+      "sealedBytes": 307633,
+      "expectedDecodedBytes": 325096,
+      "sha256": "a94f74607a3f432053ab5ccfa2b95a88569be16e5591b4a86d680b8f5bf5ee58",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "e49e4dd7f7370302",
+      "file": "packs/e49e4dd7f7370302.ffp",
+      "sealedBytes": 128602,
+      "expectedDecodedBytes": 136308,
+      "sha256": "6543a5c8fbfdca7bbd31e4d42640c607b62b5c7f84394de938e79851f6e5cc37",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "e50f8e48bdd6dbe3",
+      "file": "packs/e50f8e48bdd6dbe3.ffp",
+      "sealedBytes": 219371,
+      "expectedDecodedBytes": 491844,
+      "sha256": "78749bb00feedee2d14d8b2c215cbab156b41ce0cc81a9ae62fe6d3cc1289528",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "e8e394601e243ed8",
+      "file": "packs/e8e394601e243ed8.ffp",
+      "sealedBytes": 342582,
+      "expectedDecodedBytes": 841320,
+      "sha256": "308b1634a6f7eae65c81c2236acf47f5e73b34b5125a316aed2dc8dd4cd06550",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "e9e02ec75f88b400",
+      "file": "packs/e9e02ec75f88b400.ffp",
+      "sealedBytes": 134681,
+      "expectedDecodedBytes": 140004,
+      "sha256": "908904ec3378304c43fcbaefa9f0ac0f9bee4d9349e2e4e4a2179cf14cdcd141",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "eb01158e6cc0cf46",
+      "file": "packs/eb01158e6cc0cf46.ffp",
+      "sealedBytes": 107201,
+      "expectedDecodedBytes": 134348,
+      "sha256": "7caac8b02c2157656373bda4774648b51990b011a6e689acf822a4bd8b4e7cb3",
+      "bundles": [
+        "FFRSound.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "ecde93c728e8695d",
+      "file": "packs/ecde93c728e8695d.ffp",
+      "sealedBytes": 213774,
+      "expectedDecodedBytes": 699160,
+      "sha256": "c8f37a5b039ee50c24505b8f6569b0ab7ff1f8044376386eb5778b844108aa25",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "ed2ad8ce916587bc",
+      "file": "packs/ed2ad8ce916587bc.ffp",
+      "sealedBytes": 62237,
+      "expectedDecodedBytes": 148248,
+      "sha256": "849d382896b7f870ee9e4c36cdc4454730fff834204083c2d1601709b88ce1f5",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "f5a5fdeddf2f2392",
+      "file": "packs/f5a5fdeddf2f2392.ffp",
+      "sealedBytes": 149023,
+      "expectedDecodedBytes": 519608,
+      "sha256": "f535f83afd37670ef0a05c10c4ec7c532fa37bbd0db3a05205fbe32daea26d8b",
+      "bundles": [
+        "Tutorial.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "f6be3b31fdaf92c4",
+      "file": "packs/f6be3b31fdaf92c4.ffp",
+      "sealedBytes": 80542,
+      "expectedDecodedBytes": 145316,
+      "sha256": "8744f23d36646850d165437753c7ca5f1f85592bb5b4ad442291de6b474bfd8e",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "f92197eb53b38b76",
+      "file": "packs/f92197eb53b38b76.ffp",
+      "sealedBytes": 58108,
+      "expectedDecodedBytes": 140928,
+      "sha256": "853bee3d101cfdc171dd58ca6ea2160efabbd04654741abbbd1c943858f76026",
+      "bundles": [
+        "FFRAcademyWearables.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "fe7e45d6408aed69",
+      "file": "packs/fe7e45d6408aed69.ffp",
+      "sealedBytes": 14202,
+      "expectedDecodedBytes": 699148,
+      "sha256": "abd4cd9798d898fbe59a09bea9ad6e92b44bf0ffdcbc8f4b066d2515de7bb8c3",
+      "bundles": [
+        "FFRGui.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    },
+    {
+      "id": "ff7438d0fcd52c13",
+      "file": "packs/ff7438d0fcd52c13.ffp",
+      "sealedBytes": 14550,
+      "expectedDecodedBytes": 262248,
+      "sha256": "d42ebc4dc6798988b0c46d3e42e1510aa3d7bd24309d286c0051f252b8e27e45",
+      "bundles": [
+        "FFRAvatar.resourceFile"
+      ],
+      "source": "Build 8 compilation"
+    }
+  ]
+}

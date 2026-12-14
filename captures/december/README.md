@@ -12,6 +12,7 @@ This directory stores verified, non-screenshot raw engine captures and reference
 | [`glb-models/curated-77/`](glb-models/curated-77/) | Curated deduplicated GPU mesh parts (`72`) and scene batches (`5`) with raw `_FFR_JOINTS`/`_FFR_WEIGHTS` attributes | 77 `.glb` files |
 | [`glb-models/all-unique/`](glb-models/all-unique/) | Additional SHA-256 deduplicated GPU GLBs across all captured December builds + `manifest.json` | 170 `.glb` files (247 unique total) |
 | [`catalogues/`](catalogues/) | Targeted Nano/Frankie JSON captures, full 5,886-entry `ui-art-catalogue.json`, `All_392_Container_Coverage.csv`, and `FFReborn-All-Discovered-Packs.csv` | 5 files |
+| [`sealed-ffs3/`](sealed-ffs3/) | Verified raw encrypted `FFS3` binary `.ffp` payloads preserved for packs without decoded `FFP1` equivalents (`84` containers, including `23` `FFRAcademyWearables` packs) + `manifest.json` | 293 `.ffp` files |
 
 ## Native Store & Extracted Playable Assets (under `game/december/`)
 
@@ -21,4 +22,4 @@ This directory stores verified, non-screenshot raw engine captures and reference
 - `game/december/zone-previews/`: All 11 verified zone preview WebPs (`01_Scene_Sector_Sm.webp` through `12_Scene_Eternal_Sm.webp`).
 - `game/december/extracted/`: Decoded individual assets extracted from partial December containers (`FFRGui` battery/stats/generalitem icons, `FFRAcademyWearables` `shirt_bleakspirit` & `m_shirt_biotriage`, `FFRAvatar` `f_face_007_b`).
 
-> Note: No session keys, auth tokens, cookies, sealed `FFS3` envelopes, or screenshots are included.
+> Note: No session keys, auth tokens, cookies, credentials, or screenshots are included. Sealed `FFS3` files under `sealed-ffs3/` are unmodified raw ciphertext only.

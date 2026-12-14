@@ -12,6 +12,9 @@
 </p>
 
 <p align="center">
+  <a href="https://fusionfallreborn.com/">
+    <img src="https://img.shields.io/badge/Official%20Site-fusionfallreborn.com-00b4d8?style=for-the-badge" alt="FusionFall Reborn Official Website fusionfallreborn.com">
+  </a>
   <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.7.1">
     <img src="https://img.shields.io/badge/Download-Windows%20v1.7.1%20(Latest)-4cc71e?style=for-the-badge" alt="Download FusionFall Reborn Windows v1.7.1 Latest">
   </a>
@@ -49,6 +52,9 @@
   &nbsp;&middot;&nbsp;
   <a href="#frequently-asked-questions"><strong>FAQ</strong></a>
 </p>
+
+> **Official Website & Release Verification ([fusionfallreborn.com](https://fusionfallreborn.com/)):** **[fusionfallreborn.com](https://fusionfallreborn.com/)** is the sole official website for this open-source GitHub project — **[Download Windows v1.7.1](https://fusionfallreborn.com/download/)** &middot; **[Interactive 3D Character & Nano Wiki](https://fusionfallreborn.com/wiki/3d-models/)** &middot; **[Decompilation & 5 Modding Editors](https://fusionfallreborn.com/open-source-decomp-and-modding/)** &middot; **[Which Site Is Real? (Domain & SHA-256 Check)](https://fusionfallreborn.com/which-site-is-real/)** *(unaffiliated with any third-party `.net` websites using a similar name; for shared live browser multiplayer with friends, visit **[FusionFall Forever at fusionfall.org](https://fusionfall.org/play-fusionfall/)**)*.  
+
 
 ---
 

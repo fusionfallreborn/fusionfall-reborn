@@ -1,0 +1,1089 @@
+﻿Topic,Handler,Table slot,Registration function,Evidence
+assetpass.assume,4288,5527,152,literal
+assetpass.playingNow,4287,5526,152,literal
+assetpass.sent,4286,5525,152,literal
+audiogate.init,1979,1960,152,literal
+audiogate.quiet,1982,1963,152,literal
+audiogate.silent,1981,1962,152,literal
+audiogate.visibility,1980,1961,152,literal
+avatar.anim,421,236,2274,literal
+avatar.animNames,426,241,2274,literal
+avatar.animNamesAsync,427,242,2274,literal
+avatar.atlasStats,465,281,2274,literal
+avatar.attachAnim,429,244,2274,literal
+avatar.attachAnims,428,243,2274,literal
+avatar.beginMergeFrame,466,282,2274,literal
+avatar.boneMatrix,446,262,2274,literal
+avatar.bones,445,261,2274,literal
+avatar.clear,416,231,2274,literal
+avatar.clearEmoteFace,442,258,2274,literal
+avatar.clips,2260,2224,152,literal
+avatar.create,410,225,2274,literal
+avatar.dispose,412,227,2274,literal
+avatar.disposePart,433,249,2274,literal
+avatar.dropOverlaySkin,459,275,2274,literal
+avatar.eyes.configure,470,286,2274,literal
+avatar.eyes.settings,471,287,2274,literal
+avatar.fadeTo,431,247,2274,literal
+avatar.findNode,443,259,2274,literal
+avatar.guardReport,453,269,2274,literal
+avatar.hasAnim,425,240,2274,literal
+avatar.info,417,232,2274,literal
+avatar.isPartLinked,437,253,2274,literal
+avatar.load,414,229,2274,literal
+avatar.loadAnimations,418,233,2274,literal
+avatar.loadCustomAnimations,419,234,2274,literal
+avatar.loadServedStand,420,235,2274,literal
+avatar.mergeStats,464,280,2274,literal
+avatar.partNodes,435,251,2274,literal
+avatar.partObjects,434,250,2274,literal
+avatar.prebakeFarLod,449,265,2274,literal
+avatar.pressParams,456,272,2274,literal
+avatar.resolve,413,228,2274,literal
+avatar.rigBone,444,260,2274,literal
+avatar.rigNames,2258,2223,152,literal
+avatar.set,411,226,2274,literal
+avatar.setAnisotropy,461,277,2274,literal
+avatar.setColors,439,255,2274,literal
+avatar.setDetailFar,450,266,2274,literal
+avatar.setDyeColor,440,256,2274,literal
+avatar.setEmoteFace,441,257,2274,literal
+avatar.setFarLod,448,264,2274,literal
+avatar.setHeight,415,230,2274,literal
+avatar.setPartFit,438,254,2274,literal
+avatar.setPartLinked,436,252,2274,literal
+avatar.setTextureCap,460,276,2274,literal
+avatar.setTrail,451,267,2274,literal
+avatar.setWearFx,467,283,2274,literal
+avatar.simParams,455,271,2274,literal
+avatar.state,424,239,2274,literal
+avatar.statics,454,270,2274,literal
+avatar.stats,458,274,2274,literal
+avatar.stepCloth,457,273,2274,literal
+avatar.stepClothFrame,2261,2225,152,literal
+avatar.swapAttach,430,246,2274,literal
+avatar.swapPart,430,245,2274,literal
+avatar.sweepTextures,462,278,2274,literal
+avatar.swordTrail,452,268,2274,literal
+avatar.takePart,432,248,2274,literal
+avatar.texStats,463,279,2274,literal
+avatar.track,447,263,2274,literal
+avatar.update,422,237,2274,literal
+avatar.updateMany,423,238,2274,literal
+avatar.viewer.clear,475,291,2274,literal
+avatar.viewer.create,472,288,2274,literal
+avatar.viewer.dispose,479,295,2274,literal
+avatar.viewer.frame,2263,2227,152,literal
+avatar.viewer.load,474,290,2274,literal
+avatar.viewer.orbit,478,294,2274,literal
+avatar.viewer.render,2262,2226,152,literal
+avatar.viewer.resize,473,289,2274,literal
+avatar.viewer.tick,476,292,2274,literal
+avatar.viewer.zoom,477,293,2274,literal
+avatar.wearFxCue,469,285,2274,literal
+avatar.wearFxDoc,468,284,2274,literal
+backend.accountInfo,5319,6486,152,literal
+backend.characters,5318,6485,152,literal
+backend.createCharacter,5322,6489,152,literal
+backend.createCharacterName,5321,6488,152,literal
+backend.deleteCharacter,5320,6487,152,literal
+backend.enterWorld,5324,6491,152,literal
+backend.finishTutorial,5323,6490,152,literal
+backend.kind,5314,6481,152,literal
+backend.login,5315,6482,152,literal
+backend.loginWithTicket,5317,6484,152,literal
+backend.logout,5325,6492,152,literal
+backend.register,5316,6483,152,literal
+backend.set,5313,6480,152,literal
+bundles.base,213,34,152,literal
+bundles.budget,220,40,152,literal
+bundles.configure,212,33,152,literal
+bundles.epoch,216,36,152,literal
+bundles.evictIdle,227,47,152,literal
+bundles.get,229,48,152,literal
+bundles.has,226,46,152,literal
+bundles.manifest,2271,2233,152,literal
+bundles.mounted,214,35,152,literal
+bundles.parallel,219,39,152,literal
+bundles.pin,221,41,152,literal
+bundles.release,217,37,152,literal
+bundles.stats,218,38,152,literal
+bundles.touch,224,44,152,literal
+bundles.trim,223,43,152,literal
+bundles.unpin,222,42,152,literal
+bundles.version,2268,2232,152,literal
+bundles.zombies,225,45,152,literal
+config.get,13393,13792,2274,literal
+config.tune,13392,13791,2274,literal
+conn.closed,5769,6947,5520,literal
+conn.error,5770,6948,5520,literal
+conn.opened,5768,6946,5520,literal
+cooltime.getMax,13771,14134,13768,literal
+cooltime.isCallCoolTime,13776,14139,13768,literal
+cooltime.isCooling,13774,14137,13768,literal
+cooltime.item.isCooling,13778,14141,13768,literal
+cooltime.item.percent,13779,14142,13768,literal
+cooltime.left,13775,14138,13768,literal
+cooltime.now,13769,14132,13768,literal
+cooltime.reset,13777,14140,13768,literal
+cooltime.setAt,13773,14136,13768,literal
+cooltime.setMax,13770,14133,13768,literal
+cooltime.start,13772,14135,13768,literal
+crypto.bytes,2208,2200,152,literal
+crypto.giveUp,2207,2199,152,literal
+data.attendance.emptyAttendance,5305,6469,152,literal
+data.attendance.hasClaimable,5306,6470,152,literal
+data.avatar-recipe.buildRecipe,4390,5598,152,prefix and suffix
+data.avatar-recipe.dyeFrom,4403,5611,152,prefix and suffix
+data.avatar-recipe.dyeableTexture,4404,5612,152,prefix and suffix
+data.avatar-recipe.ensureLooks,4391,5599,152,prefix and suffix
+data.avatar-recipe.hairPalette,4400,5608,152,prefix and suffix
+data.avatar-recipe.isDyeableItem,4405,5613,152,prefix and suffix
+data.avatar-recipe.itemFit,4393,5601,152,prefix and suffix
+data.avatar-recipe.itemRig,4398,5606,152,prefix and suffix
+data.avatar-recipe.itemSwaps,4395,5603,152,prefix and suffix
+data.avatar-recipe.itemTags,4394,5602,152,prefix and suffix
+data.avatar-recipe.itemTexture,4397,5605,152,prefix and suffix
+data.avatar-recipe.itemTrail,4396,5604,152,prefix and suffix
+data.avatar-recipe.loadAvatarXdt,4388,5597,152,prefix and suffix
+data.avatar-recipe.lookReady,4392,5600,152,prefix and suffix
+data.avatar-recipe.packedRgb,4402,5610,152,prefix and suffix
+data.avatar-recipe.skinPalette,4399,5607,152,prefix and suffix
+data.avatar-recipe.skinRgb,4401,5609,152,prefix and suffix
+data.avatar-stats.maxFusionMatter,4412,5629,152,literal
+data.avatar-stats.maxHP,4411,5628,152,literal
+data.buddies.buddyByUid,5409,6559,152,literal
+data.buddies.buddyList,5407,6557,152,literal
+data.buddies.buddyName,5408,6558,152,literal
+data.buddies.buddySlotByUid,5404,6554,152,literal
+data.buddies.isBlockedId,5406,6556,152,literal
+data.buddies.isBlockedUid,5405,6555,152,literal
+data.collection-data.collectionCategories,4428,5636,152,literal
+data.collection-data.collectionCategory,4429,5637,152,literal
+data.collection-data.collectionDataReady,4426,5634,152,literal
+data.collection-data.collectionItems,4430,5638,152,literal
+data.collection-data.groupProgress,4434,5642,152,literal
+data.collection-data.groupsOfItem,4432,5640,152,literal
+data.collection-data.isCollectable,4431,5639,152,literal
+data.collection-data.itemKey,4427,5635,152,literal
+data.collection-data.loadCollectionData,4425,5633,152,literal
+data.collection-data.totalCollectable,4433,5641,152,literal
+data.collection.collectionNotices,5500,6609,152,literal
+data.combat-data.attackSound,4452,5654,152,prefix and suffix
+data.combat-data.attrib,4451,5653,152,prefix and suffix
+data.combat-data.avatarAttrib,4449,5651,152,prefix and suffix
+data.combat-data.loadCombatData,4448,5650,152,prefix and suffix
+data.combat-data.weaponRow,4450,5652,152,prefix and suffix
+data.combi.attachCombiItem,5513,6626,152,literal
+data.combi.clearCombi,5515,6628,152,literal
+data.combi.detachCombiItem,5514,6627,152,literal
+data.combi.stagedAs,5512,6625,152,literal
+data.creation-data.creationData,4466,5664,152,prefix and suffix
+data.creation-data.creationItems,4470,5668,152,prefix and suffix
+data.creation-data.faceName,4472,5670,152,prefix and suffix
+data.creation-data.hairName,4471,5669,152,prefix and suffix
+data.creation-data.itemIcon,4473,5671,152,prefix and suffix
+data.creation-data.loadCreationData,4465,5663,152,prefix and suffix
+data.creation-data.maxOf,4467,5665,152,prefix and suffix
+data.creation-data.nameColumn,4474,5672,152,prefix and suffix
+data.creation-data.rowCount,4469,5667,152,prefix and suffix
+data.creation-data.rowValue,4468,5666,152,prefix and suffix
+data.cutscene-data.cutSceneLoaded,4503,5727,152,prefix and suffix
+data.cutscene-data.loadCutSceneXdt,4502,5726,152,prefix and suffix
+data.cutscene-data.sceneText,4504,5728,152,prefix and suffix
+data.dismantle.breakBagView,5555,6674,152,literal
+data.dismantle.breakStagedView,5556,6675,152,literal
+data.dismantle.clearBreak,5554,6673,152,literal
+data.dismantle.emptyDismantle,5552,6671,152,literal
+data.dismantle.isBreakSlotType,5551,6670,152,literal
+data.dismantle.writeDismantleSlot,5553,6672,152,literal
+data.dye.appearanceId,4518,5736,152,literal
+data.dye.dyeKitStock,4521,5739,152,literal
+data.dye.dyeOfItem,4522,5740,152,literal
+data.dye.dyeSwatchCss,4523,5741,152,literal
+data.dye.isDyeKit,4520,5738,152,literal
+data.dye.isDyeable,4519,5737,152,literal
+data.dye.packDye,4513,5731,152,literal
+data.dye.parseHexColor,4516,5734,152,literal
+data.dye.toHexString,4517,5735,152,literal
+data.dye.unpackIntensity,4515,5733,152,literal
+data.dye.unpackRgb,4514,5732,152,literal
+data.effectprops.loadEffectProps,4528,5747,152,literal
+data.email.attachMailItem,5584,6702,152,literal
+data.email.detachAllMailItems,5586,6704,152,literal
+data.email.detachMailItem,5585,6703,152,literal
+data.enchant.benchBagView,5609,6761,152,literal
+data.enchant.benchStagedAs,5608,6760,152,literal
+data.enchant.benchStagedView,5610,6762,152,literal
+data.enchant.clearBench,5607,6759,152,literal
+data.enchant.clearEnchant,5603,6755,152,literal
+data.enchant.emptyBench,5606,6758,152,literal
+data.enchant.emptyEnchant,5601,6753,152,literal
+data.enchant.enchantBagView,5604,6756,152,literal
+data.enchant.enchantStagedAs,5602,6754,152,literal
+data.enchant.enchantStagedView,5605,6757,152,literal
+data.firstuse-data.firstUseReady,4544,5761,152,prefix and suffix
+data.firstuse-data.firstUseRow,4545,5762,152,prefix and suffix
+data.firstuse-data.loadFirstUseData,4543,5760,152,prefix and suffix
+data.firstuse-data.loadFirstUseRow,4546,5763,152,prefix and suffix
+data.fmboost.emptyFmBoost,5616,6766,152,literal
+data.fmboost.fmAllActive,5619,6769,152,literal
+data.fmboost.fmIsActive,5618,6768,152,literal
+data.fmboost.fmPct,5620,6770,152,literal
+data.fmboost.fmSecondsLeft,5617,6767,152,literal
+data.help-data.categoryBlockLength,4572,5782,152,prefix and suffix
+data.help-data.categoryCount,4569,5779,152,prefix and suffix
+data.help-data.categoryStart,4571,5781,152,prefix and suffix
+data.help-data.categoryTitle,4570,5780,152,prefix and suffix
+data.help-data.firstUseHelp,4578,5788,152,prefix and suffix
+data.help-data.helpData,4568,5778,152,prefix and suffix
+data.help-data.loadHelpData,4567,5777,152,prefix and suffix
+data.help-data.loadHelpPage,4577,5787,152,prefix and suffix
+data.help-data.pageElements,4576,5786,152,prefix and suffix
+data.help-data.sectionTitle,4574,5784,152,prefix and suffix
+data.help-data.sectionsOfCategory,4573,5783,152,prefix and suffix
+data.help-data.smallTitlePageId,4575,5785,152,prefix and suffix
+data.inventory.applyDyes,5745,6911,152,literal
+data.inventory.bagGlobal,5737,6903,152,literal
+data.inventory.bagOpen,5738,6904,152,literal
+data.inventory.isBagSlotOpen,5739,6905,152,literal
+data.inventory.item,5736,6902,152,literal
+data.inventory.noteEntry,5740,6906,152,literal
+data.inventory.noteHelpOf,5741,6907,152,literal
+data.inventory.noteLinesOf,5742,6908,152,literal
+data.inventory.notesOfSlot,5743,6909,152,literal
+data.inventory.setInvenSlot,5746,6912,152,literal
+data.inventory.splitGlobalSlots,5744,6910,152,literal
+data.item-data.DYEABLE_SLOTS,4686,5818,152,constant list
+data.item-data.EQUIP_ROWS,4686,5818,152,constant list
+data.item-data.FACE_REVEAL,4686,5818,152,constant list
+data.item-data.FACE_SLOTS,4686,5818,152,constant list
+data.item-data.HEAD_REVEAL,4686,5818,152,constant list
+data.item-data.HEAD_SLOTS,4686,5818,152,constant list
+data.item-data.ITEM,4686,5818,152,constant list
+data.item-data.accessoryGroup,4695,5827,152,prefix and suffix
+data.item-data.applyItemShape,4683,5815,152,prefix and suffix
+data.item-data.boundKind,4719,5851,152,prefix and suffix
+data.item-data.cardNow,4726,5858,152,prefix and suffix
+data.item-data.cardText,4730,5862,152,prefix and suffix
+data.item-data.combiId,4705,5837,152,prefix and suffix
+data.item-data.combiPreview,4725,5857,152,prefix and suffix
+data.item-data.dropCards,4729,5861,152,prefix and suffix
+data.item-data.dyeItemTypeOf,4696,5828,152,prefix and suffix
+data.item-data.dyePartLabel,4697,5829,152,prefix and suffix
+data.item-data.enchantLevel,4706,5838,152,prefix and suffix
+data.item-data.ensureItems,4702,5834,152,prefix and suffix
+data.item-data.equipSlotForType,4694,5826,152,prefix and suffix
+data.item-data.equipSoundKind,4698,5830,152,prefix and suffix
+data.item-data.gumStyles,4716,5848,152,prefix and suffix
+data.item-data.gumballFits,4717,5849,152,prefix and suffix
+data.item-data.isCombiType,4688,5820,152,prefix and suffix
+data.item-data.isEnchantType,4690,5822,152,prefix and suffix
+data.item-data.isEquipType,4707,5839,152,prefix and suffix
+data.item-data.isHideable,4693,5825,152,prefix and suffix
+data.item-data.isLevelStampedCrate,4722,5854,152,prefix and suffix
+data.item-data.isLinkableType,4691,5823,152,prefix and suffix
+data.item-data.isLockableType,4692,5824,152,prefix and suffix
+data.item-data.isLookType,4687,5819,152,prefix and suffix
+data.item-data.isStackType,4689,5821,152,prefix and suffix
+data.item-data.isTradable,4709,5841,152,prefix and suffix
+data.item-data.itemCard,4727,5859,152,prefix and suffix
+data.item-data.itemCooldownSkill,4718,5850,152,prefix and suffix
+data.item-data.itemIconPath,4708,5840,152,prefix and suffix
+data.item-data.itemIds,4704,5836,152,prefix and suffix
+data.item-data.itemInfo,4710,5842,152,prefix and suffix
+data.item-data.itemRarity,4711,5843,152,prefix and suffix
+data.item-data.itemShapeReady,4684,5816,152,prefix and suffix
+data.item-data.itemTypeNames,4685,5817,152,prefix and suffix
+data.item-data.itemUse,4713,5845,152,prefix and suffix
+data.item-data.itemXdtReady,4700,5832,152,prefix and suffix
+data.item-data.loadFullItemTable,4703,5835,152,prefix and suffix
+data.item-data.loadItemXdt,4699,5831,152,prefix and suffix
+data.item-data.mayTryOn,4724,5856,152,prefix and suffix
+data.item-data.mayWear,4723,5855,152,prefix and suffix
+data.item-data.noteLook,4720,5852,152,prefix and suffix
+data.item-data.opensAWindow,4715,5847,152,prefix and suffix
+data.item-data.prefetchCards,4728,5860,152,prefix and suffix
+data.item-data.quickSlotAllowed,4721,5853,152,prefix and suffix
+data.item-data.stackSize,4712,5844,152,prefix and suffix
+data.item-data.usableFromBag,4714,5846,152,prefix and suffix
+data.item-data.whenItem,4701,5833,152,prefix and suffix
+data.map-npcs.loadMapNpcs,4758,5930,152,literal
+data.map-npcs.mapNpcsIn,4760,5932,152,literal
+data.map-npcs.npcInfo,4759,5931,152,literal
+data.menuchat-data.calcTextWidth,4783,5955,152,prefix and suffix
+data.menuchat-data.emoteRow,4782,5954,152,prefix and suffix
+data.menuchat-data.loadMenuBranch,4781,5953,152,prefix and suffix
+data.menuchat-data.loadMenuChatXdt,4777,5949,152,prefix and suffix
+data.menuchat-data.menuBranchLoaded,4780,5952,152,prefix and suffix
+data.menuchat-data.menuChatItems,4779,5951,152,prefix and suffix
+data.menuchat-data.menuChatLoaded,4778,5950,152,prefix and suffix
+data.mission-data.difficultyName,4869,6027,152,literal
+data.mission-data.ensureMissions,4850,6008,152,literal
+data.mission-data.ensureTasks,4849,6007,152,literal
+data.mission-data.guideRow,4866,6024,152,literal
+data.mission-data.guideStr,4867,6025,152,literal
+data.mission-data.journalAt,4858,6016,152,literal
+data.mission-data.knownTaskIndexes,4852,6010,152,literal
+data.mission-data.loadMissionXdt,4847,6005,152,literal
+data.mission-data.messageStr,4865,6023,152,literal
+data.mission-data.missionKnown,4851,6009,152,literal
+data.mission-data.missionStr,4857,6015,152,literal
+data.mission-data.missionTypeName,4868,6026,152,literal
+data.mission-data.missionXdtLoaded,4848,6006,152,literal
+data.mission-data.questItem,4861,6019,152,literal
+data.mission-data.questItemComment,4863,6021,152,literal
+data.mission-data.questItemIcon,4864,6022,152,literal
+data.mission-data.questItemName,4862,6020,152,literal
+data.mission-data.rewardAt,4859,6017,152,literal
+data.mission-data.rewardCount,4860,6018,152,literal
+data.mission-data.taskAt,4855,6013,152,literal
+data.mission-data.taskById,4856,6014,152,literal
+data.mission-data.taskCol,4854,6012,152,literal
+data.mission-data.taskCount,4853,6011,152,literal
+data.mission-markers.clientNpcPos,4889,6056,152,literal
+data.mission-markers.loadMissionMarkers,4886,6053,152,literal
+data.mission-markers.missionMarkersLoaded,4887,6054,152,literal
+data.mission-markers.mobPos,4888,6055,152,literal
+data.missions.addRepeatFlag,5805,6986,152,literal
+data.missions.countQuestItem,5803,6984,152,literal
+data.missions.isRepeatCompleted,5804,6985,152,literal
+data.missions.questFlagSet,5806,6987,152,literal
+data.monstercard-data.CARD_BG_FALLBACK,4919,6084,152,literal
+data.monstercard-data.cardById,4913,6078,152,literal
+data.monstercard-data.cardByItem,4914,6079,152,literal
+data.monstercard-data.cardMobIcon,4917,6082,152,literal
+data.monstercard-data.cardMobIconOf,4918,6083,152,literal
+data.monstercard-data.cardMobName,4915,6080,152,literal
+data.monstercard-data.cardUnlockNotice,4916,6081,152,literal
+data.monstercard-data.loadMonsterCards,4910,6075,152,literal
+data.monstercard-data.monsterCards,4912,6077,152,literal
+data.monstercard-data.monsterCardsLoaded,4911,6076,152,literal
+data.monstercard.canUnlockCard,5947,7145,152,literal
+data.monstercard.cardKills,5944,7142,152,literal
+data.monstercard.cardUnlocked,5945,7143,152,literal
+data.monstercard.hasCardItem,5946,7144,152,literal
+data.nano-data.extraBuffIds,4970,6127,152,literal
+data.nano-data.growNanoCreate,4967,6124,152,literal
+data.nano-data.growNanoTune,4968,6125,152,literal
+data.nano-data.loadNanoData,4962,6119,152,literal
+data.nano-data.nanoData,4963,6120,152,literal
+data.nano-data.nanoRow,4964,6121,152,literal
+data.nano-data.nanoTabList,4965,6122,152,literal
+data.nano-data.nanoTuneRow,4966,6123,152,literal
+data.nano-data.previousLevelNano,4969,6126,152,literal
+data.nano-data.skillBuffOfType,4971,6128,152,literal
+data.nano-data.skillBuffRow,4972,6129,152,literal
+data.nano-data.skillIconRow,4974,6131,152,literal
+data.nano-data.skillRow,4973,6130,152,literal
+data.npc-data.barkerRow,5050,6191,152,literal
+data.npc-data.ensureNpcs,5040,6181,152,literal
+data.npc-data.hnpcColors,5060,6201,152,literal
+data.npc-data.hnpcGroundPart,5062,6203,152,literal
+data.npc-data.hnpcLookOf,5053,6194,152,literal
+data.npc-data.hnpcRecipe,5061,6202,152,literal
+data.npc-data.hnpcRow,5052,6193,152,literal
+data.npc-data.hnpcStandAnims,5063,6204,152,literal
+data.npc-data.iconRow,5049,6190,152,literal
+data.npc-data.isVendorNpc,5055,6196,152,literal
+data.npc-data.loadFullNpcTable,5041,6182,152,literal
+data.npc-data.loadNpcXdt,5037,6178,152,literal
+data.npc-data.meshRow,5046,6187,152,literal
+data.npc-data.npcBodySize,5047,6188,152,literal
+data.npc-data.npcComments,5054,6195,152,literal
+data.npc-data.npcExtras,5043,6184,152,literal
+data.npc-data.npcIconPath,5058,6199,152,literal
+data.npc-data.npcName,5048,6189,152,literal
+data.npc-data.npcPortraitIconPath,5059,6200,152,literal
+data.npc-data.npcProps,5042,6183,152,literal
+data.npc-data.npcRow,5044,6185,152,literal
+data.npc-data.npcService,5056,6197,152,literal
+data.npc-data.npcSkillLine,5051,6192,152,literal
+data.npc-data.npcTypes,5045,6186,152,literal
+data.npc-data.npcXdtLoaded,5038,6179,152,literal
+data.npc-data.rulesName,5057,6198,152,literal
+data.npc-data.whenNpc,5039,6180,152,literal
+data.racing.raceElapsed,5968,7173,152,literal
+data.racing.raceRemaining,5969,7174,152,literal
+data.rules-data.loadRulesPage,5077,6231,152,prefix and suffix
+data.rules-data.rulesImagePath,5079,6233,152,prefix and suffix
+data.rules-data.rulesPage,5078,6232,152,prefix and suffix
+data.skillresults.addBuffType,6268,7654,152,literal
+data.skillresults.isBuffType,6267,7653,152,literal
+data.stall-registry.forgetStall,6314,7720,152,literal
+data.stall-registry.formatRemaining,6317,7723,152,literal
+data.stall-registry.getPriceHint,6315,7721,152,literal
+data.stall-registry.getStall,6310,7716,152,literal
+data.stall-registry.isStall,6311,7717,152,literal
+data.stall-registry.localPlayerId,6309,7715,152,literal
+data.stall-registry.myStall,6313,7719,152,literal
+data.stall-registry.needPriceHint,6316,7722,152,literal
+data.stall-registry.stallIds,6312,7718,152,literal
+data.stall-state.addSoldRow,6334,7729,152,literal
+data.stall-state.addStoreRow,6332,7727,152,literal
+data.stall-state.firstFreeShelf,6337,7732,152,literal
+data.stall-state.highestShelf,6336,7731,152,literal
+data.stall-state.isSoldSlot,6335,7730,152,literal
+data.stall-state.newStoreState,6329,7724,152,literal
+data.stall-state.removeStoreRow,6333,7728,152,literal
+data.stall-state.resetStore,6330,7725,152,literal
+data.stall-state.storeBagView,6338,7733,152,literal
+data.stall-state.storeRow,6331,7726,152,literal
+data.stall-state.storeShelfView,6339,7734,152,literal
+data.transport-data.broomstickLoc,5127,6270,152,literal
+data.transport-data.broomstickName,5128,6271,152,literal
+data.transport-data.loadScamperStops,5135,6278,152,literal
+data.transport-data.loadTransportRoute,5131,6274,152,literal
+data.transport-data.loadTransportXdt,5123,6266,152,literal
+data.transport-data.scamperStops,5136,6279,152,literal
+data.transport-data.skywayRoutesFor,5125,6268,152,literal
+data.transport-data.transIcon,5134,6277,152,literal
+data.transport-data.transportMesh,5133,6276,152,literal
+data.transport-data.transportRegistration,5137,6280,152,literal
+data.transport-data.transportRoute,5132,6275,152,literal
+data.transport-data.transportXdtLoaded,5124,6267,152,literal
+data.transport-data.warpLoc,5129,6272,152,literal
+data.transport-data.warpName,5130,6273,152,literal
+data.transport-data.warpRoutesFor,5126,6269,152,literal
+data.ui-channel.listen,6398,7815,152,literal
+data.ui-channel.mockPush,6400,7817,152,literal
+data.ui-channel.openScreen,6397,7814,152,literal
+data.ui-channel.send,6396,7816,152,literal
+data.ui-channel.sendScreen,6396,7813,152,literal
+data.ui-channel.serverTable,6390,7810,152,literal
+data.ui-channel.unwatchScreen,6395,7812,152,literal
+data.ui-channel.watchScreen,6391,7811,152,literal
+data.vehicle-data.loadVehicle,5155,6303,152,literal
+data.vehicle-data.vehicleFor,5156,6304,152,literal
+data.warp-data.epList,5187,6341,152,literal
+data.warp-data.instanceName,5184,6338,152,literal
+data.warp-data.instanceRow,5183,6337,152,literal
+data.warp-data.loadEpList,5186,6340,152,literal
+data.warp-data.loadWarpRow,5182,6336,152,literal
+data.warp-data.loadWarpXdt,5178,6332,152,literal
+data.warp-data.warpEntersSealedInstance,5185,6339,152,literal
+data.warp-data.warpForNpc,5180,6334,152,literal
+data.warp-data.warpRow,5181,6335,152,literal
+data.warp-data.warpXdtLoaded,5179,6333,152,literal
+data.wire-tables.TABLES_FROM_SITE,5219,6375,152,literal
+data.wire-tables.fetchTable,5220,6376,152,literal
+data.wire-tables.setEditorTables,5218,6374,152,literal
+data.wire-tables.tableJson,5222,6377,152,literal
+data.worldname.dongEntryAtClient,5236,6406,152,literal
+data.worldname.dongZoneAt,5234,6404,152,literal
+data.worldname.dongZoneAtClient,5233,6403,152,literal
+data.worldname.insideDongEntry,5237,6407,152,literal
+data.worldname.loadWorldNames,5231,6401,152,literal
+data.worldname.ready,5232,6402,152,literal
+data.worldname.warpDongZone,5235,6405,152,literal
+data.zonelevels.contentLevelCap,5254,6426,152,literal
+data.zonelevels.dongMinLevel,5255,6427,152,literal
+data.zonelevels.isDongAllowed,5256,6428,152,literal
+data.zonelevels.isPositionAllowed,5257,6429,152,literal
+data.zonelevels.izLevelForDong,5258,6430,152,literal
+data.zonelevels.loadZoneLevels,5252,6424,152,literal
+data.zonelevels.zoneLevelsKnown,5253,6425,152,literal
+diag.configure,1642,1531,152,literal
+diag.context,1647,1535,152,literal
+diag.error,1645,1533,152,literal
+diag.log,1646,1534,152,literal
+diag.specs,1643,1532,152,literal
+engine.configure,2211,2205,152,literal
+engine.seedRandom,2005,1982,152,literal
+exported.readExportedOnly,1983,1964,152,literal
+fx.catalog,1726,1592,152,literal
+fx.clear,1708,1574,152,literal
+fx.constants,1691,1557,152,literal
+fx.create,1696,1562,152,literal
+fx.custom.create,1737,1603,152,literal
+fx.custom.dispose,1740,1606,152,literal
+fx.custom.finished,1739,1605,152,literal
+fx.custom.setFrame,1738,1604,152,literal
+fx.dispose,1709,1575,152,literal
+fx.dropTexture,1723,1589,152,literal
+fx.esIndex,1725,1591,152,literal
+fx.esKey,1724,1590,152,literal
+fx.ffr.clear,1733,1599,152,literal
+fx.ffr.create,1729,1595,152,literal
+fx.ffr.dispose,1736,1602,152,literal
+fx.ffr.load,1727,1593,152,literal
+fx.ffr.release,1728,1594,152,literal
+fx.ffr.setLook,1731,1597,152,literal
+fx.ffr.setTransform,1730,1596,152,literal
+fx.ffr.state,1735,1601,152,literal
+fx.ffr.stop,1732,1598,152,literal
+fx.ffr.update,1734,1600,152,literal
+fx.field.add,1711,1577,152,literal
+fx.field.create,1710,1576,152,literal
+fx.field.dispose,1718,1584,152,literal
+fx.field.empty,1717,1583,152,literal
+fx.field.place,1713,1579,152,literal
+fx.field.positions,1715,1581,152,literal
+fx.field.replay,1714,1580,152,literal
+fx.field.shift,1712,1578,152,literal
+fx.field.update,1716,1582,152,literal
+fx.frame,1706,1572,152,literal
+fx.load,1692,1558,152,literal
+fx.overrideFor,1721,1587,152,literal
+fx.overrides,1722,1588,152,literal
+fx.setEmit,1700,1566,152,literal
+fx.setEmitterOverride,1704,1570,152,literal
+fx.setLook,1698,1564,152,literal
+fx.setOverride,1720,1586,152,literal
+fx.setOverrides,1719,1585,152,literal
+fx.setScript,1702,1568,152,literal
+fx.setStick,1699,1565,152,literal
+fx.setTrailTimes,1703,1569,152,literal
+fx.setTransform,1697,1563,152,literal
+fx.setVisible,1701,1567,152,literal
+fx.spec.fromJson,1694,1560,152,literal
+fx.spec.info,1693,1559,152,literal
+fx.spec.release,1695,1561,152,literal
+fx.state,1707,1573,152,literal
+fx.update,1705,1571,152,literal
+gl.canvas,1995,1969,152,literal
+gl.fit,1996,1970,152,literal
+gl.guiContext,1997,1971,152,literal
+gl.paint,2250,2219,152,literal
+gl.paintBatch,2251,2220,152,literal
+gl.raw,2257,2222,152,literal
+gl.setDevicePixelRatio,1993,1967,152,literal
+gl.setUiScale,1994,1968,152,literal
+gl.warmup,2254,2221,152,literal
+hitfeel.configure,13630,14065,2274,literal
+hitfeel.isEnabled,13634,14069,2274,literal
+hitfeel.mark,13635,14070,2274,literal
+hitfeel.reset,13632,14067,2274,literal
+hitfeel.setEnabled,13633,14068,2274,literal
+hitfeel.settings,13631,14066,2274,literal
+log.init,1999,1977,152,literal
+log.isOn,2001,1979,152,literal
+log.set,2000,1978,152,literal
+loop.visibility,13391,13790,2274,literal
+map.cameraClip,2298,2272,152,via adapter 2291
+map.consts,2296,2269,152,via adapter 2291
+map.cutVoice,2309,2278,152,literal
+map.dial,2311,2280,152,literal
+map.dropVoice,2310,2279,152,literal
+map.entryBundles,2823,3084,152,via adapter 2291
+map.grass.setSoft,2323,2292,152,literal
+map.hasSfx,2302,2276,152,via adapter 2291
+map.instanceName,2824,3085,152,via adapter 2291
+map.loadedCount,2315,2284,152,literal
+map.memDetail,2317,2286,152,literal
+map.memStats,2316,2285,152,literal
+map.memo,2318,2287,152,literal
+map.overlay.configure,2320,2289,152,literal
+map.overlay.isEditor,2321,2290,152,literal
+map.overlay.isEditorDong,2322,2291,152,literal
+map.playSfx,2299,2273,152,via adapter 2291
+map.prewarmSfx,2308,2275,152,literal
+map.sampleHeight,2297,2271,152,via adapter 2291
+map.scenePrefix,2307,2270,152,literal
+map.sfxListener,2306,2277,152,via adapter 2291
+map.sfxMove,2301,2274,152,via adapter 2291
+map.stopAudio,2313,2282,152,literal
+map.streamPending,2314,2283,152,literal
+map.sweepUnused,2312,2281,152,literal
+map.tune,2822,3083,152,via adapter 2291
+map.water.setQuality,2319,2288,152,literal
+mapaudio.call,2281,2254,152,via adapter 2291
+mapaudio.create,2275,2252,152,via adapter 2291
+mapaudio.dispose,2279,2253,152,via adapter 2291
+mapaudio.maySoundMount,2294,2257,152,literal
+mapaudio.setSoundMounts,2293,2256,152,literal
+mapaudio.soundMountStats,2295,2258,152,literal
+mapaudio.update,2290,2255,152,via adapter 2291
+mdlsrc.ask,2347,2333,152,via adapter 2291
+mdlsrc.mayMount,2391,2336,152,literal
+mdlsrc.mountStats,2392,2337,152,literal
+mdlsrc.setEnabled,2389,2334,152,literal
+mdlsrc.setModelMounts,2390,2335,152,literal
+mem.r3,6796,8332,152,via adapter 2291
+mshsrc.ask,2350,2338,152,via adapter 2291
+mshsrc.setEnabled,2394,2339,152,literal
+nano.dropOverlay,4260,5499,152,literal
+nano.model.call,4264,5503,152,literal
+nano.model.clips,4268,5507,152,literal
+nano.model.create,4261,5500,152,literal
+nano.model.dispose,4262,5501,152,literal
+nano.model.findNode,4267,5506,152,literal
+nano.model.load,4263,5502,152,literal
+nano.model.set,4265,5504,152,literal
+nano.model.state,4266,5505,152,literal
+nano.setProps,4259,5498,152,literal
+nano.setSwaps,4258,5497,152,literal
+net.configure,4285,5524,152,literal
+npc.anim.call,6680,8200,152,literal
+npc.anim.create,6678,8198,152,literal
+npc.anim.dispose,6679,8199,152,literal
+npc.anim.set,6681,8201,152,literal
+npc.anim.state,6682,8202,152,literal
+npc.clips,6659,8179,152,literal
+npc.dongSignature,6660,8180,152,literal
+npc.model.animOverrun,6673,8193,152,literal
+npc.model.clear,6665,8185,152,literal
+npc.model.clips,6674,8194,152,literal
+npc.model.create,6663,8183,152,literal
+npc.model.curAnim,6672,8192,152,literal
+npc.model.dispose,6666,8186,152,literal
+npc.model.hasAnim,6669,8189,152,literal
+npc.model.info,6677,8197,152,literal
+npc.model.injectEndEvents,6675,8195,152,literal
+npc.model.load,6664,8184,152,literal
+npc.model.playAdditiveOnceAnim,6671,8191,152,literal
+npc.model.playAnim,6670,8190,152,literal
+npc.model.setHit,6668,8188,152,literal
+npc.model.setVisible,6667,8187,152,literal
+npc.model.update,6676,8196,152,literal
+npc.preloadIndex,6661,8181,152,literal
+npc.setIndexSource,6662,8182,152,literal
+options.set,13394,13793,2274,literal
+preview.addCamera,13995,14376,2274,literal
+preview.blank,14000,14381,2274,literal
+preview.camera,13996,14377,2274,literal
+preview.create,13994,14375,2274,literal
+preview.dispose,14001,14382,2274,literal
+preview.paint,13997,14378,2274,literal
+preview.paintBatch,13998,14379,2274,literal
+preview.skinnedPoints,14002,14383,2274,literal
+preview.warmup,13999,14380,2274,literal
+prof.set,7041,8380,152,literal
+prof.take,7043,8381,152,literal
+s3d.bubbles.has,7287,8579,152,literal
+s3d.bubbles.place,7289,8580,152,literal
+s3d.cards.create,7062,8386,152,literal
+s3d.cards.dispose,7066,8387,152,literal
+s3d.cards.dropUi,7082,8398,152,literal
+s3d.cards.hide,7074,8394,152,literal
+s3d.cards.holder,7067,8388,152,literal
+s3d.cards.measureBegin,7070,8390,152,literal
+s3d.cards.measureEnd,7072,8392,152,literal
+s3d.cards.precompile,7073,8393,152,literal
+s3d.cards.remove,7069,8389,152,literal
+s3d.cards.render,7075,8395,152,literal
+s3d.cards.renderBatch,7076,8396,152,literal
+s3d.cards.renderUi,7080,8397,152,literal
+s3d.cards.sample,7071,8391,152,literal
+s3d.cards.unsolo,7083,8399,152,literal
+s3d.charcreate.busy,7087,8405,152,literal
+s3d.charcreate.dropUi,7088,8406,152,literal
+s3d.charcreate.headY,7084,8403,152,literal
+s3d.charcreate.render,7089,8407,152,literal
+s3d.charcreate.renderUi,7085,8404,152,literal
+s3d.chat.hairFind,7136,8461,152,literal
+s3d.chat.hairHull,7137,8462,152,literal
+s3d.chat.jump,7134,8459,152,literal
+s3d.chat.melee,7135,8460,152,literal
+s3d.chat.recoilFire,7133,8458,152,literal
+s3d.chat.sampler,7138,8463,152,literal
+s3d.chat.state,7132,8457,152,literal
+s3d.fit,7168,8477,152,literal
+s3d.group,7170,8479,152,literal
+s3d.holo.create,7173,8488,152,literal
+s3d.holo.dispose,7178,8493,152,literal
+s3d.holo.paint,7176,8491,152,literal
+s3d.holo.paintUi,7177,8492,152,literal
+s3d.holo.place,7175,8490,152,literal
+s3d.holo.setCamera,7174,8489,152,literal
+s3d.mic.place,7330,8622,152,literal
+s3d.nanofree.angle,7307,8598,152,literal
+s3d.nanofree.camera,7308,8599,152,literal
+s3d.nanofree.create,7290,8589,152,literal
+s3d.nanofree.dispose,7292,8590,152,literal
+s3d.nanofree.diveCam,7298,8594,152,literal
+s3d.nanofree.find,7293,8591,152,literal
+s3d.nanofree.fire,7299,8595,152,literal
+s3d.nanofree.fxClear,7310,8601,152,literal
+s3d.nanofree.fxUpdate,7309,8600,152,literal
+s3d.nanofree.park,7305,8596,152,literal
+s3d.nanofree.place,7306,8597,152,literal
+s3d.nanofree.spawnFx,7296,8592,152,literal
+s3d.nanofree.throwCam,7297,8593,152,literal
+s3d.nanowheel.paint,7248,8552,152,via adapter 2291
+s3d.occl.drop,7286,8578,152,literal
+s3d.occl.make,7285,8577,152,literal
+s3d.paint,7161,8472,152,literal
+s3d.paintUi,7162,8473,152,literal
+s3d.pixelRatio,7167,8476,152,literal
+s3d.portrait.clear,7232,8537,152,literal
+s3d.portrait.clearCamera,7244,8546,152,literal
+s3d.portrait.countDriven,7235,8540,152,literal
+s3d.portrait.create,7225,8534,152,literal
+s3d.portrait.dispose,7228,8535,152,literal
+s3d.portrait.distanceForHead,7234,8539,152,literal
+s3d.portrait.distanceForSpread,7247,8549,152,literal
+s3d.portrait.frame,7229,8536,152,literal
+s3d.portrait.frameFor,7233,8538,152,literal
+s3d.portrait.headFamily,7245,8547,152,literal
+s3d.portrait.measureHead,7246,8548,152,literal
+s3d.portrait.nearestDistance,7241,8544,152,literal
+s3d.portrait.nearestInView,7243,8545,152,literal
+s3d.portrait.pickHeadBone,7236,8541,152,literal
+s3d.portrait.sampleSurface,7239,8543,152,literal
+s3d.portrait.skinnedBones,7237,8542,152,literal
+s3d.rcam.create,7259,8555,152,literal
+s3d.rcam.direction,7264,8560,152,literal
+s3d.rcam.dispose,7260,8556,152,literal
+s3d.rcam.dropUi,7268,8564,152,literal
+s3d.rcam.get,7262,8558,152,literal
+s3d.rcam.paint,7266,8562,152,literal
+s3d.rcam.paintUi,7267,8563,152,literal
+s3d.rcam.set,7261,8557,152,literal
+s3d.rcam.setAspect,7263,8559,152,literal
+s3d.rcam.update,7265,8561,152,literal
+s3d.rotate,7169,8478,152,literal
+s3d.stallIdle.clear,7328,8620,152,literal
+s3d.storeSigns.place,7329,8621,152,literal
+s3d.talkCam.create,7313,8608,152,literal
+s3d.talkCam.dispose,7315,8609,152,literal
+s3d.talkCam.moveBack,7320,8612,152,literal
+s3d.talkCam.moveIn,7317,8611,152,literal
+s3d.talkCam.reset,7321,8613,152,literal
+s3d.talkCam.rotationWait,7316,8610,152,literal
+s3d.talkCam.update,7322,8614,152,literal
+s3d.talkPrompt.create,7323,8616,152,literal
+s3d.talkPrompt.dispose,7325,8617,152,literal
+s3d.talkPrompt.reset,7326,8618,152,literal
+s3d.talkPrompt.update,7327,8619,152,literal
+s3d.warmup,7164,8474,152,literal
+s3d.warmupUi,7165,8475,152,literal
+scene.add,2332,2302,152,literal
+scene.children,2338,2308,152,literal
+scene.find,2337,2307,152,literal
+scene.get,2335,2305,152,literal
+scene.group,2330,2300,152,literal
+scene.release,2331,2301,152,literal
+scene.remove,2333,2303,152,literal
+scene.set,2334,2304,152,literal
+scene.world,2336,2306,152,literal
+session.answer,5403,6553,152,literal
+session.chGet,5343,6511,5338,literal
+session.chSet,5344,6512,5338,literal
+session.get,5341,6509,5338,literal
+session.hook,5339,6507,5338,literal
+session.hooks,5340,6508,5338,literal
+session.init,5312,6479,152,literal
+session.put,5342,6510,5338,literal
+sndsrc.ask,2354,2340,152,via adapter 2291
+sndsrc.setEnabled,2398,2341,152,literal
+store.configure,364,162,152,literal
+store.ensure,369,166,152,literal
+store.faultLog,366,164,152,literal
+store.packUse,368,165,152,literal
+store.stats,365,163,152,literal
+tblsrc.ask,2339,2329,152,via adapter 2291
+tblsrc.mayMount,2386,2331,152,literal
+tblsrc.mountStats,2387,2332,152,literal
+tblsrc.setTableMounts,2385,2330,152,literal
+texsrc.ask,2403,2400,152,via adapter 2291
+texsrc.configure,2405,2398,152,literal
+texsrc.setEnabled,2406,2399,152,literal
+text.constants,7610,8814,152,literal
+text.label.create,7613,8817,152,literal
+text.label.dispose,7621,8825,152,literal
+text.label.glyphs,7618,8822,152,literal
+text.label.material,2265,2229,152,literal
+text.label.node,2264,2228,152,literal
+text.label.setColor,7615,8819,152,literal
+text.label.setColorRGB,7616,8820,152,literal
+text.label.setGlyphColors,7620,8824,152,literal
+text.label.setGlyphLift,7619,8823,152,literal
+text.label.setOpacity,7617,8821,152,literal
+text.label.setText,7614,8818,152,literal
+text.measure,7612,8816,152,literal
+text.ready,7611,8815,152,literal
+textures.mayMount,2401,2344,152,literal
+textures.mountStats,2402,2345,152,literal
+textures.set16BitTextures,2400,2343,152,literal
+textures.setTextureMounts,2399,2342,152,literal
+timescale.capture,13397,13796,2274,literal
+timescale.get,13398,13797,2274,literal
+timescale.reset,13396,13795,2274,literal
+timescale.set,13395,13794,2274,literal
+toon.arcCount,7359,8650,152,literal
+toon.configure,7331,8623,152,literal
+toon.hatcut.press,7361,8652,152,literal
+toon.isEnabled,7335,8627,152,literal
+toon.leakCount,7358,8649,152,literal
+toon.obj,2267,2231,152,literal
+toon.outlineEnabled,7337,8629,152,literal
+toon.profiles,7357,8648,152,literal
+toon.propWindOn,7341,8633,152,literal
+toon.reflectLevels,7360,8651,152,literal
+toon.reset,7333,8625,152,literal
+toon.rimLightOn,7339,8631,152,literal
+toon.setEnabled,7334,8626,152,literal
+toon.setEnvTint,7352,8643,152,literal
+toon.setFusionFx,7342,8634,152,literal
+toon.setFusionTime,7356,8647,152,literal
+toon.setHairCollide,7343,8635,152,literal
+toon.setOutline,7336,8628,152,literal
+toon.setPropTime,7355,8646,152,literal
+toon.setPropWind,7340,8632,152,literal
+toon.setRimDir,7353,8644,152,literal
+toon.setRimLight,7338,8630,152,literal
+toon.setSkyTint,7350,8642,152,literal
+toon.setToonTime,7354,8645,152,literal
+toon.settings,7332,8624,152,literal
+toon.shadows.detach,7349,8641,152,literal
+toon.shadows.follow,2266,2230,152,literal
+toon.shadows.isEnabled,7347,8639,152,literal
+toon.shadows.radius,7348,8640,152,literal
+toon.shadows.setEnabled,7346,8638,152,literal
+toon.shatter.enabled,7345,8637,152,literal
+toon.shatter.setEnabled,7344,8636,152,literal
+tutorial.character,7704,8838,152,literal
+tutorial.create,7706,8840,152,literal
+tutorial.destroy,7717,8850,152,literal
+tutorial.event,7714,8847,152,literal
+tutorial.exit,7716,8849,152,literal
+tutorial.handleKey,7712,8845,152,literal
+tutorial.init,7707,8841,152,literal
+tutorial.initRest,7709,8842,152,literal
+tutorial.key,7713,8846,152,literal
+tutorial.mouse,7715,8848,152,literal
+tutorial.project,7719,8852,152,literal
+tutorial.session,7705,8839,152,literal
+tutorial.state,7718,8851,152,literal
+tutorial.update,7710,8843,152,literal
+tutorial.updateCamera,7711,8844,152,literal
+ui.art.load,7967,9125,152,literal
+ui.attach,8656,9632,2274,literal
+ui.backBlur,8578,9594,152,literal
+ui.blurred,8668,9644,2274,literal
+ui.cc.enter,10648,11363,152,literal
+ui.cc.leave,10649,11364,152,literal
+ui.cs.enter,10730,11491,152,literal
+ui.cs.leave,10731,11492,152,literal
+ui.debug.frame,10786,11552,152,literal
+ui.debug.hide,10785,11551,152,literal
+ui.debug.toggle,10783,11549,152,literal
+ui.debug.update,10787,11553,152,literal
+ui.debug.visible,10784,11550,152,literal
+ui.doc,8658,9634,2274,literal
+ui.doc.hide,8660,9636,2274,literal
+ui.doc.show,8659,9635,2274,literal
+ui.drag.arm,8604,9604,2274,literal
+ui.drag.bind,8602,9602,2274,literal
+ui.drag.claim,8605,9605,2274,literal
+ui.drag.create,8601,9601,2274,literal
+ui.drag.destroy,8607,9607,2274,literal
+ui.drag.state,8606,9606,2274,literal
+ui.drag.unbind,8603,9603,2274,literal
+ui.draw2d,11252,11891,2274,literal
+ui.draw2d.drop,11253,11892,2274,literal
+ui.env.set,11908,12527,2274,literal
+ui.glue.env,12540,13091,152,literal
+ui.glue.value,12541,13092,152,literal
+ui.hit,8664,9640,2274,literal
+ui.hud.add,8900,9849,2274,literal
+ui.hud.call,8903,9852,2274,literal
+ui.hud.close,8899,9848,2274,literal
+ui.hud.cost,8905,9854,2274,literal
+ui.hud.frame,8902,9851,2274,literal
+ui.hud.fullscreen,8960,9881,152,literal
+ui.hud.grayWorld,8906,9855,2274,literal
+ui.hud.list,8904,9853,2274,literal
+ui.hud.native,8959,9880,152,literal
+ui.hud.open,8898,9847,2274,literal
+ui.hud.remove,8901,9850,2274,literal
+ui.hud.tz,8961,9883,152,literal
+ui.input,8666,9642,2274,literal
+ui.input.set,11909,12528,2274,literal
+ui.key,8667,9643,2274,literal
+ui.loading.begin,10817,11563,2274,literal
+ui.loading.busy,10823,11569,2274,literal
+ui.loading.end,10818,11564,2274,literal
+ui.loading.part,10820,11566,2274,literal
+ui.loading.progress,10821,11567,2274,literal
+ui.loading.set,10819,11565,2274,literal
+ui.loading.settle,10824,11570,2274,literal
+ui.loading.veil,10822,11568,2274,literal
+ui.login.enter,10845,11598,152,literal
+ui.login.leave,10846,11599,152,literal
+ui.msgbox.answer,10493,11261,2274,literal
+ui.msgbox.create,10491,11259,2274,literal
+ui.msgbox.destroy,10497,11265,2274,literal
+ui.msgbox.domShown,10499,11267,2274,literal
+ui.msgbox.hide,10494,11262,2274,literal
+ui.msgbox.open,10496,11264,2274,literal
+ui.msgbox.push,10492,11260,2274,literal
+ui.msgbox.shown,10495,11263,2274,literal
+ui.msgbox.system,10498,11266,2274,literal
+ui.nc.enter,10904,11656,152,literal
+ui.nc.leave,10905,11657,152,literal
+ui.node,8665,9641,2274,literal
+ui.notecard.create,10928,11679,152,literal
+ui.notecard.drop,10931,11682,152,literal
+ui.notecard.say,10929,11680,152,literal
+ui.notecard.show,10930,11681,152,literal
+ui.pointer.mods,11907,12526,2274,literal
+ui.pre.docs,10964,11693,152,literal
+ui.pre.done,10962,11691,152,literal
+ui.pre.fullscreen,10963,11692,152,literal
+ui.srv.apply,11034,11729,2274,literal
+ui.srv.build,11033,11728,2274,literal
+ui.srv.cells,11036,11731,2274,literal
+ui.srv.content,11038,11733,2274,literal
+ui.srv.drop,11045,11740,2274,literal
+ui.srv.gate,11041,11736,2274,literal
+ui.srv.host,11169,11801,152,literal
+ui.srv.host.bind,11170,11802,152,literal
+ui.srv.host.destroy,11171,11803,152,literal
+ui.srv.host.own,11172,11804,152,literal
+ui.srv.host.send,11173,11805,152,literal
+ui.srv.place,11040,11735,2274,literal
+ui.srv.play,11042,11737,2274,literal
+ui.srv.rect,11044,11739,2274,literal
+ui.srv.screen.call,11176,11807,152,literal
+ui.srv.screen.create,11174,11806,152,literal
+ui.srv.scroll,11039,11734,2274,literal
+ui.srv.shade,11043,11738,2274,literal
+ui.srv.show,11035,11730,2274,literal
+ui.srv.text,11037,11732,2274,literal
+ui.stats,8670,9646,2274,literal
+ui.streambar.hide,10981,11704,152,literal
+ui.streambar.update,10980,11703,152,literal
+ui.target.doc,11310,11930,2274,literal
+ui.target.drop,11312,11932,2274,literal
+ui.target.source,11311,11931,2274,literal
+ui.text.tune,8669,9645,2274,literal
+ui.time.freeze,8661,9637,2274,literal
+ui.time.thaw,8662,9638,2274,literal
+ui.tree,8663,9639,2274,literal
+ui.view.add,11255,11894,2274,literal
+ui.view.create,11254,11893,2274,literal
+ui.view.drop,11261,11900,2274,literal
+ui.view.list,11262,11901,2274,literal
+ui.view.measure,11258,11897,2274,literal
+ui.view.patch,11256,11895,2274,literal
+ui.view.rect,11260,11899,2274,literal
+ui.view.remove,11257,11896,2274,literal
+ui.view.widget,11259,11898,2274,literal
+ui.viewport,8657,9633,2274,literal
+ui.w.build,11308,11928,2274,literal
+ui.w.force,11307,11927,2274,literal
+ui.w.get,11306,11926,2274,literal
+ui.w.remove,11309,11929,2274,literal
+ui.w.set,11305,11925,2274,literal
+ui.win.call,12924,13405,2274,literal
+ui.win.create,12922,13403,2274,literal
+ui.win.destroy,12923,13404,2274,literal
+ui.win.get,12925,13406,2274,literal
+ui.win.list,12927,13408,2274,literal
+ui.win.opening,10926,11677,2274,literal
+ui.win.set,12926,13407,2274,literal
+world.animTest,13014,13483,2274,literal
+world.attachScreens,13380,13779,2274,literal
+world.broom.state,14196,14592,2274,literal
+world.buffEffects.flagsOf,13250,13655,2274,literal
+world.builder,13390,13789,2274,literal
+world.bullets.addOni,13242,13647,2274,literal
+world.bullets.count,13241,13646,2274,literal
+world.bullets.targetIs,13243,13648,2274,literal
+world.bus.state,14200,14596,2274,literal
+world.call,13378,13777,2274,literal
+world.camera.set,13386,13785,2274,literal
+world.cinematic.answer,13005,13474,2274,literal
+world.cinematic.call,13008,13477,2274,literal
+world.cinematic.frame,13011,13480,2274,literal
+world.cinematic.lists,13010,13479,2274,literal
+world.cinematic.mirrorActive,13007,13476,2274,literal
+world.cinematic.playResult,13006,13475,2274,literal
+world.cinematic.state,13009,13478,2274,literal
+world.combat.activePower,13239,13644,2274,literal
+world.combat.equipItems,13240,13645,2274,literal
+world.combat.nanoSkillUse,13237,13642,2274,literal
+world.combat.setEnableAttackPC,13236,13641,2274,literal
+world.combat.slotHasActivePower,13238,13643,2274,literal
+world.combat.state,13235,13640,2274,literal
+world.create,13375,13774,2274,literal
+world.crowd.setLodEnabled,2429,2437,152,literal
+world.crowd.state,2430,2438,152,literal
+world.dash.state,14188,14584,2274,literal
+world.dash.takeEdge,14187,14583,2274,literal
+world.debugLines,13016,13485,2274,literal
+world.flare.tune,13013,13482,2274,literal
+world.floatNums.add,13247,13652,2274,literal
+world.floatNums.clear,13248,13653,2274,literal
+world.fx.handle,13246,13651,2274,literal
+world.fx.move,13245,13650,2274,literal
+world.fx.spawn,13244,13649,2274,literal
+world.fxCues.debug,13251,13656,2274,literal
+world.headBlocked,13388,13787,2274,literal
+world.jumpanim.config,13002,13471,2274,literal
+world.knockdown.escape,14190,14586,2274,literal
+world.knockdown.state,14189,14585,2274,literal
+world.launcher.close,14198,14594,2274,literal
+world.launcher.state,14197,14593,2274,literal
+world.layout,13376,13775,2274,literal
+world.leave,13384,13783,2274,literal
+world.meleeanim.config,13003,13472,2274,literal
+world.missions.act,13706,14114,2274,literal
+world.missions.attach,13704,14112,2274,literal
+world.missions.create,13703,14111,2274,literal
+world.missions.destroy,13705,14113,2274,literal
+world.nameTag,2431,2439,152,literal
+world.nanos.addNano,2433,2442,152,literal
+world.nanos.live,2432,2441,152,literal
+world.night,13012,13481,2274,literal
+world.npc.anim,2420,2440,152,via adapter 2291
+world.npc.faceTarget,13835,14191,152,literal
+world.npc.firePoint,13845,14201,152,literal
+world.npc.forceStop,13837,14193,152,literal
+world.npc.iconPoint,13838,14194,152,literal
+world.npc.ids,13831,14187,152,literal
+world.npc.info,13829,14186,152,literal
+world.npc.resetRotation,13836,14192,152,literal
+world.npc.set,13834,14190,152,literal
+world.npc.setQuestSymbol,13832,14188,152,literal
+world.npc.setSmartIndicator,13833,14189,152,literal
+world.npcs.add,13839,14195,152,literal
+world.npcs.attack,13843,14199,152,literal
+world.npcs.delayDelete,13841,14197,152,literal
+world.npcs.move,13842,14198,152,literal
+world.npcs.remove,13840,14196,152,literal
+world.npcs.removeAll,13844,14200,152,literal
+world.player.set,13387,13786,2274,literal
+world.race.setStartEcom,14211,14607,2274,literal
+world.race.state,14212,14608,2274,literal
+world.raceMode.fail,14215,14611,2274,literal
+world.raceMode.failDone,14216,14612,2274,literal
+world.raceMode.finish,14214,14610,2274,literal
+world.raceMode.start,14213,14609,2274,literal
+world.recoil.config,13004,13473,2274,literal
+world.regions,13015,13484,2274,literal
+world.remote.ids,2421,2430,152,literal
+world.remote.info,2422,2431,152,literal
+world.remote.recipe,2424,2432,152,literal
+world.remotes.emote,2427,2435,152,literal
+world.remotes.removeAll,2428,2436,152,literal
+world.remotes.setGroupNames,2425,2433,152,literal
+world.remotes.setGroupStats,2426,2434,152,literal
+world.resize,13377,13776,2274,literal
+world.reticle.clear,13249,13654,2274,literal
+world.roletags.iconPixels,14221,14614,2274,literal
+world.shadows.set,13389,13788,2274,literal
+world.slide.state,14199,14595,2274,literal
+world.spawn,13379,13778,2274,literal
+world.start,13382,13781,2274,literal
+world.stop,13383,13782,2274,literal
+world.stunEscape.state,14201,14597,2274,literal
+world.transport.go,14210,14606,2274,literal
+world.transport.open,14209,14605,2274,literal
+world.transport.update,2434,2443,152,literal
+world.ui.state,13385,13784,2274,literal
+world.vehicle.lastSlot,14195,14591,2274,literal
+world.vehicle.recent,14192,14588,2274,literal
+world.vehicle.rideSlot,14194,14590,2274,literal
+world.vehicle.state,14191,14587,2274,literal
+world.vehicle.toggle,14193,14589,2274,literal
+world.warp.expectArrival,14206,14602,2274,literal
+world.warp.revealed,14207,14603,2274,literal
+world.warp.start,14205,14601,2274,literal
+world.warp.state,14208,14604,2274,literal
+world.warpAway.cancel,14203,14599,2274,literal
+world.warpAway.start,14202,14598,2274,literal
+world.warpAway.state,14204,14600,2274,literal
+world.wire,13381,13780,2274,literal

@@ -11,3 +11,6 @@
 *.ico binary
 *.ogg binary
 *.wav binary
+*.gz binary
+*.bin binary
+*.gzf binary

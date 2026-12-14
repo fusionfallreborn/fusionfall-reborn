@@ -4,16 +4,19 @@
   </a>
 </p>
 
-<h1 align="center">FusionFall Reborn: Play FusionFall Free in Browser or Offline Desktop (WASM Engine, 5 Content Editors &amp; Full Archive)</h1>
+<h1 align="center">FusionFall Reborn: Playable WASM/WebGL2 Game, Open-Source December Client Decompilation Project &amp; 5 Content Editors</h1>
 
 <p align="center">
-  <strong>Download FusionFall Reborn and play FusionFall free on your own PC: offline in the desktop app, directly in your browser with WebAssembly SIMD128 &amp; WebGL2, or self-host a moddable OpenFusion server with 5 built-in browser Content Editors and zero setup.</strong><br>
-  One open-source repository bundles the portable Windows launcher, C++17 OpenFusion server fork, 15-module C++20/WASM SIMD128 engine (Direct GPU S3TC VRAM compression, pixel-exact Zero-DOM GPU World HUD, native FusionFall UI, 3D spatial audio &amp; persistent IndexedDB cache), all 393 high-resolution UnityWeb bundles, Levels 1-36, Frankie &amp; Lee Kanker Nanos, hollow-cuff gauntlets, rebuilt Player Stores, hourly events, 247 achievements, titles, in-game Patch Notes, Save Data Inspector, <strong>5 recovered 3D/UI Content Editors</strong> (Map, Model, Nano, Effect &amp; UI Studio), <strong>61 recovered Nuxt admin/wiki frontends</strong>, <strong>1,341 Wiki JSONs</strong>, and <strong>raw December engine captures</strong> (207 GLSL shaders, 3 WASM builds, 512 GPU textures, 247 unique GLBs, 392 graphs, 3,276 decoded payloads &amp; 293 sealed FFS3 packs).
+  <strong>Play FusionFall free offline or in browser, self-host a moddable OpenFusion server, and explore the full open-source December WebAssembly Client Decompilation Project (99.62% Ghidra C &middot; 14,623 functions &middot; bit-exact WAT reassembly &middot; full architecture docs).</strong><br>
+  One open-source repository bundles the portable Windows launcher, C++17 OpenFusion server fork, clean-room 15-module C++20/WASM SIMD128 engine (Direct GPU S3TC VRAM compression, Zero-DOM GPU World HUD, native FusionFall UI, 3D spatial audio &amp; persistent IndexedDB cache), all 393 high-resolution UnityWeb bundles, Levels 1-36, Frankie &amp; Lee Kanker Nanos, hollow-cuff gauntlets, rebuilt Player Stores, hourly events, 247 achievements, titles, in-game Patch Notes, Save Data Inspector, the <strong>complete December WASM Client Decompilation (`decomp/december/`)</strong> (<code>14,567 / 14,623</code> Ghidra 12 C listings, <code>100%</code> WAT/WABT/<code>wasm2c</code> C across both executable variants, <code>1,088</code> registered operations across <code>83</code> systems, <code>66,562</code> call-graph edges, offline source browser, 10 Ghidra scripts, Node/WASM fixtures &amp; bit-exact 6-file rebuild), <strong>5 recovered 3D/UI Content Editors</strong>, <strong>61 recovered Nuxt admin/wiki frontends</strong>, <strong>1,341 Wiki JSONs</strong>, and <strong>raw December engine captures</strong> (207 GLSL shaders, 3 WASM builds, 512 GPU textures, 247 unique GLBs, 392 graphs, 3,276 decoded payloads &amp; 293 sealed FFS3 packs).
 </p>
 
 <p align="center">
   <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/v1.7.1">
     <img src="https://img.shields.io/badge/Download-Windows%20v1.7.1%20(Latest)-4cc71e?style=for-the-badge" alt="Download FusionFall Reborn Windows v1.7.1 Latest">
+  </a>
+  <a href="#december-wasm-client-decompilation-project--how-it-works">
+    <img src="https://img.shields.io/badge/Decomp-99.62%25%20Ghidra%20C%20(14%2C567%2F14%2C623)-9333ea?style=for-the-badge" alt="December WASM Client Decompilation 99.62 percent Ghidra C">
   </a>
   <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases">
     <img src="https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20Browser%20%7C%20Linux%20Server-0f86cf?style=for-the-badge" alt="Windows x64 Browser WebGL2 and Linux Server">
@@ -22,7 +25,6 @@
   <a href="#5-recovered-content-editors-admin-frontends--preservation-archive">
     <img src="https://img.shields.io/badge/Tools-5%20Browser%20Editors%20%2B%20Web%20Archive-f59e0b?style=for-the-badge" alt="5 Browser Content Editors and Web Archive">
   </a>
-  <img src="https://img.shields.io/badge/Levels-1--36%20Unlocked-27d4ff?style=for-the-badge" alt="Levels 1 to 36 Unlocked">
   <a href="LICENSE.md">
     <img src="https://img.shields.io/badge/License-MIT-76e838?style=for-the-badge" alt="MIT License">
   </a>
@@ -30,6 +32,8 @@
 
 <p align="center">
   <a href="#download-fusionfall-reborn--play-free-in-30-seconds"><strong>Download &amp; Play Free</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="#december-wasm-client-decompilation-project--how-it-works"><strong>Decompilation &amp; How It Works</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="#visual-feature-showcase"><strong>Screenshots</strong></a>
   &nbsp;&middot;&nbsp;
@@ -127,6 +131,48 @@ This project combines the **September Reborn WebGL2 browser engine**, our **clea
 | **Progression, World & Bags** | Levels **1-36** unlocked (Future + Past, 296 warps, 138 instances, 2,636 mission rows), permanent vehicles, **229 Monster Cards** (`1..250`), `~` Skip Tutorial & Skip Future dialogs. | 17 added December NPC placements (including Mandroid M-80, Ranger Edanur, Numbuh 818), updated mob spawns, four winter environment squares, **60-slot expandable bags** (`Inventory Slot Opener` `7:627`), **Active Buff Bar**, 36 synced December card updates, Shiny/Coco Eggs, FOV 50 & `MOUSE LOCK`. |
 | **Launcher & Local Saves** | Standalone Electron desktop shell, `127.0.0.1` loopback gateway, portable `saves\save.db`, live **Save Data Inspector**, WAL-safe backups, JSON export, Low-Resource Graphics Mode. | Built-in GM toggle for testing all December items, Nanos, events, and titles offline with zero server setup, plus 60-slot bag & 200-slot bank Save Data Inspector indexing. |
 | **Content Editors & Web Archive** | Clean open-source JSON tables and Three.js runtime hooks for easy modding. | **5 recovered browser Content Editors** (`editors/`: Map/World, Model/Item, Nano, Effects, UI Layout + 11 templates + loopback `studio-server.py`), **119 compiled Nuxt 3 bundles** (61 routes including 24 `/admin/*` staff panels & 37 public/wiki pages), **1,341 Wiki JSONs**, **46 promo media/art/font files**, **228 API contracts**, plus complete **raw December engine captures** (207 GLSL shaders, 3 WASM builds, 512 GPU textures, 247 unique GLBs, 392 graphs, 3,276 decoded payloads & 293 encrypted `FFS3` packs). |
+
+---
+
+## December WASM Client Decompilation Project & How It Works
+
+**FusionFall Reborn is also an open-source WebAssembly client decompilation project.** Alongside the playable game and our clean-room MIT C++20/WASM engine (`engine/`), [`decomp/december/`](decomp/december/) preserves the **Recovery v2** static decompilation, annotated source listings, cross-build diffs, call graphs, GLSL shaders, Ghidra 12 scripts, offline verification harnesses, and **bit-exact WAT reassembly** of the captured December WebAssembly + WebGL2 client.
+
+> **Read the full architectural walkthrough:** **[docs/DECEMBER-DECOMPILATION.md](docs/DECEMBER-DECOMPILATION.md)** &middot; **[Analyst Handoff (`HANDOFF.md`)](decomp/december/HANDOFF.md)** &middot; **[Technical Findings (`FINDINGS.md`)](decomp/december/FINDINGS.md)** &middot; **[Recovery v2 Report](decomp/december/RECOVERY-V2.md)** &middot; **[Winter Fox & Wearable Forensics](decomp/december/WINTER-FOX-FINDINGS.md)** &middot; **[1,088 Registered Systems (`SYSTEMS.md`)](decomp/december/analysis/SYSTEMS.md)** &middot; **[Portable Release Downloads (`decomp-december-v2`)](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/decomp-december-v2)**
+
+### Decompilation Coverage & Source Breakdown (`decomp/december/`)
+
+| Artifact / Metric | Coverage & Location |
+| :--- | :--- |
+| **Ghidra 12 C Pseudocode (`05:36` primary)** | **`14,567 / 14,623`** defined functions (**`99.62%`** — `13,991` clean + `576` with decompiler warnings) grouped by hundreds in `decomp/december/engine/ghidra/001.c..147.c`, plus **`6 / 6`** Build 7 changed instruction sequences (`build7-F*.c`). |
+| **Complete WAT, WABT `.dcmp` & `wasm2c` C** | **`14,623 / 14,623` (`100%`)** per executable variant (`05:36` & `Build 7`): `engine/main/`, `engine/build7/`, `translated/`, `translated7/`, and gzipped `rebuild/main.wat.gz` / `rebuild/build7.wat.gz` (`13.14 MiB` each in Git; `185 MiB` raw). |
+| **Remaining 56 Functions** | **`56 / 56`** backed by address-verified contiguous Ghidra disassembly (`analysis/ghidra-assembly/`, `analysis/remaining.csv`), WABT `.dcmp`, `wasm2c` C, and WAT. |
+| **Subsystem Map, Call Graph & Cross-Build Diff** | **`1,088`** registered topic handlers across **`83`** groups (`analysis/SYSTEMS.md`), **`66,562`** direct call edges (`direct-calls.csv`), **`14,888`** indirect `funcref` table slots (`function-table.csv`), `29`-column master index (`analysis/functions.csv`), and `9` aligned Build 7 diffs (`analysis/changes/`). |
+| **Bit-Exact 6-File Reassembly** | `decomp/december/rebuild/rebuild.py` reassembles all **3 captured WASM binaries** (`05:36`, `04:49`, `Build 7`) and all **3 `25.4 MiB` JavaScript hosts** (`main`, `buildc`, `build7`) matching every original byte length and SHA-256 hash. |
+| **Interactive Offline Reader & Ghidra 12 Project** | Open **`decomp/december/index.html`** directly in any browser (e.g., `#2235` for mesh decoding, `#13723` for movement), or import **`December-annotated.gzf`** (`1,212` comments, `1,210` readable names) from [`decomp-december-v2`](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/decomp-december-v2) with the `10` Java scripts in `decomp/december/ghidra/scripts/`. |
+
+### How the December WASM Client Works In Depth
+
+1. **Module Layout & JS-WASM Host Bridge (`F0..F151` imports, `F152..F14774` engine):** Each `25.4 MiB` host shell (`decomp/december/host/`) decodes an inline Base64 `18.56 MiB` WASM module, supplies **`152` host imports** (WebGL2, Web Audio, timers, storage, network, UTF-8 memory), runs initializer `F152` and startup hub `F2274`, and registers **`1,088` topic handlers** across `83` namespaces (`ui` `126`, `world` `113`, `s3d` `98`, `avatar` `76`, `data.item-data` `54`, `fx` `50`, `toon` `32`, `map` `27`, `npc` `24`, `bundles` `18`, etc.). The `05:36` and `04:49` binaries share **identical executable sections** (differing only by two `ffreborn.notice` custom sections totaling `5,856` bytes), whereas `Build 7` has `6,601` identical bodies, `8,013` constant/offset shifts, `3` vector-constant shifts (`F11284`, `F13154`, `F14180`), and **`6` changed instruction sequences** (`F1568`, `F2569`, `F2589`, `F2590`, `F3724`, `F13723`).
+2. **Quarter-Unit Movement, Terrain Heightfields, `50°` Slope Limit & Build 7 Downhill Slide (`F13723`–`F13731`, `F1567`–`F1568`, `F3697`, `F3703`):**
+   - `F13724` splits any horizontal displacement $D$ into `max(1, ceil(4D))` substeps (inverting `X` for world queries) so players cannot tunnel through thin geometry. `F3697`/`F3838`/`F2751` index a `32 × 32` grid of `512`-unit cells and bilinearly interpolate signed 16-bit height patches (`scale / 32,766 + baseY`).
+   - `F3703` resolves a `0.35`-radius player against `32`-unit collision cells (`±0.36` margin, up to 3 passes); `F13724` probes `0.24`-unit step-ups; `F13728` verifies headroom (`Y + 0.36` to `Y + 1.65`, radius `0.05`).
+   - `F13730` computes a 5-point (`±0.25`-unit) terrain gradient and `F13727` enforces the `50°` steepness limit (`+344`, `tan(50°) ≈ 1.19175`) by projecting out uphill motion while preserving sideways travel. **Build 7** adds a `+352` setting (`2.0`) in `F1568` and a gated downhill push branch in `F13723` (verified by `analysis/slope-check.cjs`). `F13726` / `F13731` compute run speed (`6.1` default + modifiers `1`/`8` + `/1,000` scale) and jump velocity (`5.55` default + modifier `3`).
+3. **Frozen Water / Ice CPU vs GLSL Divergence (`F3625`, `F3711`, `shaders/079`–`080`):** Both CPU physics and water shaders sample the same `256 × 256` noise field (`75%` base + `25%` at `4.3x + 0.21`), but use three different thresholds: CPU `F3711` switches from water to solid ice strictly at **`N > T + 0.3Z`**, Fragment Shader 80 blends visually over **`T − Z .. T + Z`** (already **`~71.8%`** solid ice visually at the CPU cutoff), and Vertex Shader 79 damps waves over **`T − 3Z .. T`**.
+4. **Spatial Audio Handoff, 14-Voice Hysteresis & Build 7 Loop Scaling (`F2569`, `F2589`–`F2590`, `F2595`, `F2601`, `F2603`, `F3724`):** `F2595` uses a cheap gain-only curve (`base / (1 + 0.1 * (max(d, 1) - 1))`) below `3` units and hands off seamlessly to a Web Audio inverse-distance `PannerNode` (`refDistance=1, rolloff=0.1`) at `>= 3` units. `F2603` snaps the listener on jumps `> 50` units (`60 ms` ramps otherwise), runs a `14`-voice hysteresis window (`< 30` admit / `> 40` evict on 2s ticks, `150 ms` fade / `200 ms` stop), and `F2601` stops groups in `40 ms`. **Build 7** multiplies active/new loop gain by **`clampedMixerLevel / 0.10625`** (`100 ms` ramp; verified by `analysis/audio-check.cjs`).
+5. **WebGL2 Batched UI, Static Mesh Offload, MSAA & Half-Res Post-FX (`F8621`, `F8624`, `F8652`, `F6738`, `F6964`–`F6966`, `F8671`/`F8577`):** UI quads stream `8 × vec4` (`128`-byte stride, `512` B/quad, `Shader 1`) over one shared `196,608`-byte `uint16` index buffer (`16,384` quads, `65,536`-vertex / `8 MiB` chunks — corroborated by `4,900` draws / `56,231` quads in `ffr-webgl-draws.json`). `F6738` frees CPU static mesh memory after computing bounding radii; `F6964`–`F6966` choose MSAA RTT or explicit nearest-filter blit resolve; `F8671`/`F8577` run a separable half-resolution two-pass RGBA8 screen filter.
+6. **Unity Asset, Compressed Mesh, Skinning & DXT Decoder (`F2218`, `F2222`, `F2231`, `F2235`, `F2025`–`F2029`, `F1355`, `F2236`–`F2237`, `F1229`/`F1234`):** Unpacks the `57,331`-record Unity object table, little-endian bitstreams with client float32 normal-Z rounding, `/31` 4-bone skin weights, triangle-strip winding alternation, and DXT1/RGBA textures — matching **`2,123 / 2,123` complete meshes** (`68,372` tris), **`136 / 136` textures**, and **`90 / 90` Khronos-validated GLBs** byte-for-byte across both WASM builds and `analysis/export_academy_verified.py`.
+7. **Inventory Slots, Costume Dye Packing & Decoded SIMD128 Profile (`F5737`–`F5739`, `F4513`–`F4517`):** Verified across `5,504` isolated calls (`analysis/check-rules.cjs`): local slot `49 -> 61` (open) vs `50 -> 262` (closed), and 32-bit packed dye words (`24`-bit RGB + bit `24` flag + `7`-bit `1/32`-step intensity). Full opcode decoding measures **`143,201` SIMD128 operations across `6,329` functions** (`89.6%` vector stores, constants, and loads).
+
+### Verify the Decompilation & Bit-Exact Rebuild Locally
+
+```bash
+cd decomp/december
+node analysis/check-rules.cjs                            # Replays 2,752 inventory/dye cases (5,504 across both builds)
+node analysis/slope-check.cjs                            # Tests F13730/F1577 50° slope & Build 7 downhill branch (needs wat2wasm)
+node analysis/audio-check.cjs                            # Tests F2569/F2589/F2590 Build 7 loop gain scaling (needs wat2wasm)
+python3 -B rebuild/rebuild.py --output /tmp/december-out # Bit-exact reassembly & SHA-256 check of all 6 binaries (needs wat2wasm)
+```
 
 ---
 
@@ -335,6 +381,7 @@ fusionfall-reborn/
 │   ├── maps/        # Map overlay definitions
 │   └── overlays/    # Item/NPC/Nano prop, hollow-cuff gauntlet meshes & texture overlays
 ├── editors/         # 5 recovered Reborn content editors (map/model/nano/effect/UI), /shared/ 3D toolkit & loopback studio-server.py
+├── decomp/          # December WASM Client Decompilation v2 (99.62% Ghidra C, 100% WAT/WABT/wasm2c, offline reader, Ghidra scripts, fixtures & bit-exact rebuild)
 ├── web-archive/     # 119 Nuxt 3 frontend bundles (61 routes / 24 /admin/* screens), 1,341 Wiki JSONs, promo media & API contracts
 ├── captures/        # Raw December GLSL shaders, WASM builds, GPU textures, 247 unique GLBs, catalogues & 293 sealed FFS3 packs
 ├── gateway/         # Zero-dependency Python 3 loopback WebSocket & HTTP server (optional)
@@ -412,6 +459,7 @@ python -B tools/rebuild-client-bundle.py --verify
 
 <br>
 
+- **[December WASM Client Decompilation & Architecture Guide](docs/DECEMBER-DECOMPILATION.md):** In-depth technical documentation of the decompiled December WASM client (`14,567 / 14,623` Ghidra C, `100%` WAT/WABT/`wasm2c`), how movement/terrain/slopes, ice shaders, spatial audio, WebGL2 UI batching, Unity mesh/skinning/DXT decoding, inventory/dye packing, and Build 7 diffs work internally, plus bit-exact reassembly & Ghidra 12 workflow ([Analyst Handoff](decomp/december/HANDOFF.md) &middot; [Technical Findings](decomp/december/FINDINGS.md) &middot; [Recovery v2](decomp/december/RECOVERY-V2.md) &middot; [Winter Fox Forensics](decomp/december/WINTER-FOX-FINDINGS.md) &middot; [1,088 Systems Index](decomp/december/analysis/SYSTEMS.md)).
 - **[Hybrid C++20 / WebAssembly SIMD128 Engine](docs/WASM-HYBRID-ENGINE.md):** Architecture, 15-unit C++20 core, Direct S3TC VRAM compression, Zero-DOM GPU World HUD, verified A/B benchmarks, Native Win32/OpenGL 3.3 build, Forever Engine shared kernels, and `window.FFWasm` modding API.
 - **[Installation & Build Guide](docs/INSTALL-AND-BUILD.md):** Windows & Linux setup, compiling `fusion`, packaging Electron.
 - **[Launcher, Saves & Controls Guide](docs/LAUNCHER-AND-SAVES.md):** Where `save.db` lives, WAL backups, JSON exports, keyboard shortcuts & singleplayer GM commands.
@@ -445,6 +493,8 @@ python -B tools/rebuild-client-bundle.py --verify
   Press **`F10`** in game for **Engine & Visual Polish** (`F3` for live WASM telemetry). To spawn items, open **SETTINGS** in the launcher, check **Enable GM / Admin commands**, click **Save Changes**, and type `/itemN <type> <id> <count>` (for example `/itemN 0 730 1` for Singularity Smashers) or `/nano 42` for Frankie in game chat. See [Item & GM Codes](#item--gm-codes) above for every ID.
 - **Why does the very first Tutorial load take longer than later loads?**
   The first time you enter a zone, the browser decompresses the LZMA archives inside a Web Worker and caches decoded assets, audio, and icon packs locally in IndexedDB. Every load after that is fast (`100%` warm-boot cache hit rate).
+- **How do I browse the December WASM decompilation, open it in Ghidra 12, or verify the bit-exact rebuild?**
+  Open **`decomp/december/index.html`** directly in Chrome, Edge, or Firefox to browse all `14,623` functions offline (e.g. `#2235` for the mesh reader or `#13723` for movement), or read **[docs/DECEMBER-DECOMPILATION.md](docs/DECEMBER-DECOMPILATION.md)** and **[decomp/december/HANDOFF.md](decomp/december/HANDOFF.md)** for the full architecture walkthrough. To inspect the annotated binary in Ghidra 12.0 (with the WebAssembly `2.4.0` extension), download **`December-annotated.gzf`** from the **[`decomp-december-v2` release](https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/decomp-december-v2)** and import it into a fresh Non-Shared Project. To verify all 6 captured binaries bit-for-bit, run `python3 -B decomp/december/rebuild/rebuild.py --output /tmp/december-out` with WABT `wat2wasm` on `PATH`.
 - **Is this derived from OpenFusion / OpenFusionFall?**
   Yes. The C++17 `server/` fork is derived from the MIT-licensed [OpenFusion](https://github.com/OpenFusionProject/OpenFusion) server emulator, configured with Reborn table data and isolated fixes for the WebAssembly/WebGL2 client.
 

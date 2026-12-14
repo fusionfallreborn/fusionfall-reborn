@@ -1,0 +1,13 @@
+Main (−) → Build 7 (+) · Aligned by instruction. Local numbers, label comments, and large (7+ digit) positive i32 literals and offsets are ignored for alignment. Context uses the main operands. See both WAT tabs for exact text.
+
+@@ main.wat L6762011   build7.wat L6762130 @@
+  i32.const 40
+  i32.add
+  i32.store offset=120
+  local.get 1
+- v128.const i32x4 0x001743cc 0x00000000 0x00000000 0x00000000
++ v128.const i32x4 0x001743dc 0x00000000 0x00000000 0x00000000
+  v128.store offset=84 align=4
+  local.get 1
+  i32.const 1950
+  i32.store offset=80

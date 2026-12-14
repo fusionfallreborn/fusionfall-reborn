@@ -1,0 +1,22 @@
+﻿Index,Export,Role,Host line,Test
+1577,,Two-dimensional length,,Terrain fixture
+2216,_c142af50,Read result length for asset calls,4340,Serialized Unity data or pixel test
+2218,_a02b7e3e,Open serialized Unity asset from bytes,4511,Serialized Unity data or pixel test
+2221,_9c6fc64a,Release asset handle,4660 4756,Serialized Unity data or pixel test
+2222,_f841ffb2,Read Unity object table as JSON,4675,Serialized Unity data or pixel test
+2231,_b069d5f6,Read an object into tagged binary values,4722,Serialized Unity data or pixel test
+2235,_5fd73707,Decode a mesh from asset handle and object index,4843,Serialized Unity data or pixel test
+2236,_56c6a65b,Convert texture to RGBA with optional row reversal,4580,Serialized Unity data or pixel test
+2237,_6260a040,Calculate mip zero byte count,4585,Serialized Unity data or pixel test
+2569,,Audio level update,,Mixer test
+2589,,Deferred loop start,,Mixer test
+2590,,Loop gain update,,Mixer test
+4513,,data.dye.packDye,,Rule fixture
+4514,,data.dye.unpackRgb,,Rule fixture
+4515,,data.dye.unpackIntensity,,Rule fixture
+4516,,data.dye.parseHexColor,,Rule fixture
+4517,,data.dye.toHexString,,Rule fixture
+5737,,data.inventory.bagGlobal,,Rule fixture
+5738,,data.inventory.bagOpen,,Rule fixture
+5739,,data.inventory.isBagSlotOpen,,Rule fixture
+13730,,Five-point slope sample,,Terrain fixture

@@ -1,0 +1,21 @@
+﻿Unity path ID,Mesh,Pack ID,Status,Object bytes,Triangles (header),Bones (renderer),Available prefix bytes,Vertex count field offset,Estimated vertices under Bio Triage layout,Verified vertices if readable,Estimated bytes for XYZ positions
+1000211,f_shirt_biotriage:0,5249252ed5ffe5c6,sealed_FFS3,99424,1622,13,88,9788,1384,,16608
+1000212,f_shirt_biotriage:1,5249252ed5ffe5c6,sealed_FFS3,22004,324,12,88,2000,297,,3564
+1000383,m_shirt_biotriage:0,1bd9027efe43dc83,decoded_FFP1,99424,1622,13,88,9788,1384,1384,16608
+1000384,m_shirt_biotriage:1,1bd9027efe43dc83,decoded_FFP1,22004,324,12,88,2000,297,297,3564
+1002159,m_shirt_tatteredroguetop:0,ebcc9fb0d490b2d4,uncaptured_absent,106376,1478,43,96,8932,1476,,17712
+1002434,m_pants_heavybellobislacks:0,ebcc9fb0d490b2d4,uncaptured_absent,99304,1782,7,96,10756,1373,,16476
+1002721,m_shoes_boundstriderwraps:0,32449f70fb77e29e,sealed_FFS3,10240,186,4,96,1180,134,,1608
+1002932,f_shirt_tatteredroguetop:0,32449f70fb77e29e,sealed_FFS3,106376,1478,43,96,8932,1476,,17712
+1003241,f_pants_heavybellobislacks:0,32449f70fb77e29e,sealed_FFS3,95208,1686,6,96,10180,1319,,15828
+1003583,f_shoes_boundstriderwraps:0,86b9e7d0898ed3ab,uncaptured_absent,10240,186,4,96,1180,134,,1608
+1004394,m_shirt_winterfoxcoat:0,ee7b034a8f85c061,uncaptured_absent,137016,2084,43,92,12564,1898,,22776
+1004395,m_shirt_winterfoxcoat:1,ee7b034a8f85c061,uncaptured_absent,1956,22,6,92,192,18,,216
+1004674,m_pants_winterfoxpants:0,2f8c61f302467712,sealed_FFS3,24740,374,6,92,2304,341,,4092
+1004675,m_pants_winterfoxpants:1,2f8c61f302467712,sealed_FFS3,4760,84,6,92,564,56,,672
+1004963,m_shoes_winterfoxboots:0,2f8c61f302467712,sealed_FFS3,19260,346,4,92,2136,260,,3120
+1005174,f_shirt_winterfoxcoat:0,2f8c61f302467712,sealed_FFS3,137016,2084,43,92,12564,1898,,22776
+1005175,f_shirt_winterfoxcoat:1,2f8c61f302467712,sealed_FFS3,1956,22,6,92,192,18,,216
+1005488,f_pants_winterfoxpants:0,7082a54005288866,uncaptured_absent,24740,374,6,92,2304,341,,4092
+1005489,f_pants_winterfoxpants:1,7082a54005288866,uncaptured_absent,4080,56,6,92,396,48,,576
+1005832,f_shoes_winterfoxboots:0,7082a54005288866,uncaptured_absent,19260,346,4,92,2136,260,,3120

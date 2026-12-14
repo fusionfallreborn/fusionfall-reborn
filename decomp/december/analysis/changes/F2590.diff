@@ -1,0 +1,29 @@
+Main (−) → Build 7 (+) · Aligned by instruction. Local numbers, label comments, and large (7+ digit) positive i32 literals and offsets are ignored for alignment. Context uses the main operands. See both WAT tabs for exact text.
+
+@@ main.wat L1168941   build7.wat L1169047 @@
+  (func (;2590;) (type 17) (param i32 f64 f64)
++ (local i32)
+  block  ;; label = @1
+  local.get 0
+  i32.load
+  local.tee 0
+  i32.eqz
+  br_if 0 (;@1;)
+  local.get 0
+- i32.load8_u offset=16
++ i32.load8_u offset=24
+  br_if 0 (;@1;)
+  local.get 0
+  local.get 1
+  f64.store offset=8
+
+@@ main.wat L1168959   build7.wat L1169066 @@
+  local.get 0
+  i32.const 0
+  local.get 1
+  local.get 2
++ f64.load offset=16
++ f64.mul
++ local.get 2
+  call 7
+  end)

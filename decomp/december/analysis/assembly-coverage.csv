@@ -1,0 +1,63 @@
+﻿Index,Start,Bytes checked,Ghidra rows including locals,Ghidra C status
+152,0x8001156b,223356,70668,Ghidra assembly + WABT
+848,0x800e7534,58187,25755,Ghidra assembly + WABT
+855,0x800f6114,30860,14009,Ghidra with warnings
+892,0x80101079,57948,25212,Ghidra assembly + WABT
+1323,0x8017a751,7114,3055,Ghidra assembly + WABT
+1542,0x801aa6b0,33178,12730,Ghidra assembly + WABT
+2274,0x802604f5,29931,11249,Ghidra assembly + WABT
+2738,0x802c6b06,11441,5343,Ghidra with warnings
+3208,0x803394aa,1698,701,Ghidra assembly + WABT
+3291,0x80365a7e,27000,11751,Ghidra assembly + WABT
+3557,0x803a97df,26729,10701,Ghidra assembly + WABT
+3902,0x80405f9d,45060,19350,Ghidra assembly + WABT
+4370,0x8046dac8,51485,21462,Ghidra assembly + WABT
+5835,0x805bc3c7,47410,18061,Ghidra assembly + WABT
+6108,0x8061d8b8,36248,14792,Ghidra assembly + WABT
+6127,0x8062ea57,85153,33273,Ghidra assembly + WABT
+6236,0x8066c9c3,32541,13061,Ghidra assembly + WABT
+6576,0x806c8929,28038,12127,Ghidra with warnings
+6870,0x8070f3fa,76467,32036,Ghidra assembly + WABT
+7579,0x807a04ec,36218,15324,Ghidra assembly + WABT
+7737,0x807dea21,38592,16561,Ghidra assembly + WABT
+8851,0x80888602,28322,11462,Ghidra assembly + WABT
+9405,0x8092f958,57135,23362,Ghidra assembly + WABT
+9423,0x8093fbd0,35715,15116,Ghidra assembly + WABT
+9489,0x8095d4c8,47398,20646,Ghidra assembly + WABT
+9508,0x8096aec7,100903,41047,Ghidra assembly + WABT
+9644,0x809b2ae0,56068,23050,Ghidra assembly + WABT
+9787,0x809e6be0,32029,13081,Ghidra assembly + WABT
+9860,0x80a1449f,88732,37779,Ghidra assembly + WABT
+9908,0x80a4714e,103011,42365,Ghidra assembly + WABT
+9945,0x80a6828f,54604,22679,Ghidra assembly + WABT
+9982,0x80a7b3b3,35862,15295,Ghidra assembly + WABT
+10011,0x80a8f30d,66932,27476,Ghidra assembly + WABT
+11141,0x80b98c30,56489,22920,Ghidra assembly + WABT
+11284,0x80bd7356,34910,13828,Ghidra assembly + WABT
+11391,0x80bf79b0,106597,44700,Ghidra assembly + WABT
+11392,0x80c11a18,27861,11955,Ghidra with warnings
+11434,0x80c278fe,90531,36873,Ghidra assembly + WABT
+11622,0x80c79913,31164,13444,Ghidra assembly + WABT
+11626,0x80c81c7e,4402,1865,Ghidra assembly + WABT
+11660,0x80c8a5a1,76843,31007,Ghidra assembly + WABT
+11772,0x80ccbe94,96100,40592,Ghidra assembly + WABT
+11808,0x80cf6b44,28973,12619,Ghidra assembly + WABT
+11857,0x80d060f2,23741,10356,Ghidra assembly + WABT
+11911,0x80d1571a,90451,36938,Ghidra assembly + WABT
+11933,0x80d2ebe2,46931,20076,Ghidra assembly + WABT
+11970,0x80d4a6b1,59252,23793,Ghidra assembly + WABT
+11980,0x80d5be90,41362,17636,Ghidra assembly + WABT
+12183,0x80dc43fe,33594,14049,Ghidra assembly + WABT
+12198,0x80dd24a5,34191,14244,Ghidra assembly + WABT
+12327,0x80e03304,43214,16883,Ghidra assembly + WABT
+12360,0x80e16544,81389,33019,Ghidra assembly + WABT
+12638,0x80e8053e,40341,16735,Ghidra assembly + WABT
+12691,0x80e9efbe,24388,9763,Ghidra assembly + WABT
+12729,0x80ead509,22286,8931,Ghidra
+12769,0x80ebe31d,32480,13183,Ghidra assembly + WABT
+12854,0x80ee8a7b,31803,12980,Ghidra assembly + WABT
+12938,0x80f03ed7,41478,16790,Ghidra assembly + WABT
+13375,0x80f77cbe,91068,36301,Ghidra assembly + WABT
+13589,0x80fc86a6,20136,8226,Ghidra with warnings
+13597,0x80fcf3cc,42058,17703,Ghidra assembly + WABT
+14180,0x8106a739,54867,22925,Ghidra assembly + WABT

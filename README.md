@@ -199,7 +199,10 @@ Everything in this repository is plain text JSON, JavaScript, CSS, SQL, and clea
 - **No-code gameplay tweaks:** Edit `config/server.example.ini` (or **SETTINGS** in the launcher) to change `contentcap`, `allowskipfuture`, welcome banner, auto-save interval, or `adminaccounts`.
 - **Edit tables, drops, quests & cards:** All server data lives in readable JSON under `server/tdata/` (`xdt.json`, `drops.json`, `mobs.json`, `npcs.json`, `patch/reborn/`) and client tables under `game/client/fwyh8m/`.
 - **Add custom Nanos, weapons, textures & GPU UI:** Drop custom `.json` / `.mesh.json` / `.png` files into `game/overlays/` and extend `game/runtime/` (or tap into `window.FFWasm` for GPU UI and SIMD128 helpers) without recompiling C++.
+- **Use the 5 recovered browser Content Editors (`editors/`):** Run `scripts/start-admin-editors.ps1` (or `python3 -B editors/studio-server.py`) and open `http://127.0.0.1:8788/` to launch the recovered **World & Map Overlay Editor**, **Models & Items Editor**, **Nano Editor**, **Effects Editor**, and **UI Layout Editor** (with all 11 screen templates) saving isolated local drafts under `editors/.drafts/`.
+- **Explore the recovered Web, Staff Admin & Wiki archive (`web-archive/`):** Preserves all 119 compiled Nuxt 3 frontend bundles (all 61 routes including 24 `/admin/*` staff dashboards and 37 public/wiki/community routes), 1,341 captured Wiki JSON files, promotional video/artwork/fonts, and the complete 228-call-site HTTP API contract audit (`web-archive/contracts/CONTRACTS.md`).
 - **Host a server for friends:** Run the C++17 server (`server/`) + zero-dependency Python 3 WebSocket gateway (`gateway/`) on Windows or Linux and point any WebGL2 browser at `http://<host>:8080/play/?gateway=ws://<host>:8080/ws`.
+- **Looking for the pure WebGL2 (Three.js) September build without December WASM?** See our dedicated sibling repository **[fusionfallreborn/fusionfall-reborn-september](https://github.com/fusionfallreborn/fusionfall-reborn-september)**.
 
 ---
 
@@ -297,9 +300,12 @@ fusionfall-reborn/
 │   ├── december/    # Recovered December cursors, lossless WebP icon blob, audio & UI assets
 │   ├── maps/        # Map overlay definitions
 │   └── overlays/    # Item/NPC/Nano prop, hollow-cuff gauntlet meshes & texture overlays
+├── editors/         # 5 recovered Reborn content editors (map/model/nano/effect/UI), /shared/ 3D toolkit & loopback studio-server.py
+├── web-archive/     # 119 Nuxt 3 frontend bundles (61 routes / 24 /admin/* screens), 1,341 Wiki JSONs, promo media & API contracts
+├── captures/        # Raw December GLSL shaders, WASM builds, GPU textures, 247 unique GLBs, catalogues & 293 sealed FFS3 packs
 ├── gateway/         # Zero-dependency Python 3 loopback WebSocket & HTTP server (optional)
 ├── config/          # Example loopback server & gateway configs
-├── scripts/         # Build & local startup scripts for Windows and Linux
+├── scripts/         # Build & local startup scripts for Windows and Linux (incl. start-admin-editors)
 ├── tools/           # WASM builder/benchmarks, integrity check, security scan & bundle rebuilder
 └── docs/            # Detailed setup, engine, build, save data, signing, protocol & recovery docs
 ```

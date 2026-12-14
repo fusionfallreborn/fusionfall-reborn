@@ -1,0 +1,4849 @@
+// 10400  |  main.wat line 4792149  |  engine_3.c line 22032
+function F10400(a:{ a:int, b:int, c:int }) { // func10400
+  var b:int;
+  a = 2040764[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2040756[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2040748[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10401  |  main.wat line 4792271  |  engine_3.c line 22181
+function F10401():int { // func10401
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2040816[0]:ubyte)) {
+    a[3]:int = 121;
+    a[2]:int = 1150358;
+    a[0]:long = a[2]:long@4;
+    F7018(2040776, a, 0);
+    F14685(11185);
+    2040816[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2040776;
+}
+
+// 10402  |  main.wat line 4792307  |  engine_3.c line 22230
+function F10402(a:{ a:int, b:int, c:int }) { // func10402
+  var b:int;
+  a = 2040812[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2040804[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2040796[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10403  |  main.wat line 4792429  |  engine_3.c line 22379
+function F10403(a:{ a:int, b:int, c:int }) { // func10403
+  var b:int;
+  a = 2040860[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2040852[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2040844[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10404  |  main.wat line 4792551  |  engine_3.c line 22528
+function F10404(a:{ a:int, b:int, c:int }) { // func10404
+  var b:int;
+  a = 2040908[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2040900[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2040892[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10405  |  main.wat line 4792673  |  engine_3.c line 22677
+function F10405(a:{ a:int, b:int, c:int }) { // func10405
+  var b:int;
+  a = 2040956[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2040948[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2040940[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10406  |  main.wat line 4792795  |  engine_3.c line 22826
+function F10406(a:{ a:int, b:int, c:int }) { // func10406
+  var b:int;
+  a = 2041004[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2040996[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2040988[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10407  |  main.wat line 4792917  |  engine_3.c line 22975
+function F10407(a:{ a:int, b:int, c:int }) { // func10407
+  var b:int;
+  a = 2041052[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041044[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041036[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10408  |  main.wat line 4793039  |  engine_3.c line 23124
+function F10408(a:{ a:int, b:int, c:int }) { // func10408
+  var b:int;
+  a = 2041100[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041092[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041084[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10409  |  main.wat line 4793161  |  engine_3.c line 23273
+function F10409(a:{ a:int, b:int, c:int }) { // func10409
+  var b:int;
+  a = 2041148[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041140[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041132[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10410  |  main.wat line 4793283  |  engine_3.c line 23422
+function F10410(a:int) { // func10410
+  if (2041167[0]:byte < 0) {
+    2041164[0]:int;
+    F14769(2041156[0]:int);
+  }
+}
+
+// 10411  |  main.wat line 4793296  |  engine_3.c line 23444
+function F10411(a:{ a:int, b:int, c:int }) { // func10411
+  var b:int;
+  a = 2041204[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041196[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041188[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10412  |  main.wat line 4793418  |  engine_3.c line 23593
+function F10412(a:{ a:int, b:int, c:int }) { // func10412
+  var b:int;
+  a = 2041252[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041244[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041236[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10413  |  main.wat line 4793540  |  engine_3.c line 23742
+function F10413(a:{ a:int, b:int, c:int }) { // func10413
+  var b:int;
+  a = 2041300[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041292[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041284[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10414  |  main.wat line 4793662  |  engine_3.c line 23891
+function F10414(a:int) { // func10414
+  if (2041319[0]:byte < 0) {
+    2041316[0]:int;
+    F14769(2041308[0]:int);
+  }
+}
+
+// 10415  |  main.wat line 4793675  |  engine_3.c line 23913
+function F10415(a:{ a:int, b:int, c:int }) { // func10415
+  var b:int;
+  a = 2041356[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041348[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041340[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10416  |  main.wat line 4793797  |  engine_3.c line 24062
+function F10416(a:{ a:int, b:int, c:int }) { // func10416
+  var b:int;
+  a = 2041404[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041396[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041388[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10417  |  main.wat line 4793919  |  engine_3.c line 24211
+function F10417(a:int) { // func10417
+  if (2041423[0]:byte < 0) {
+    2041420[0]:int;
+    F14769(2041412[0]:int);
+  }
+}
+
+// 10418  |  main.wat line 4793932  |  engine_3.c line 24233
+function F10418(a:{ a:int, b:int, c:int }) { // func10418
+  var b:int;
+  a = 2041460[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041452[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041444[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10419  |  main.wat line 4794054  |  engine_3.c line 24382
+function F10419(a:{ a:int, b:int, c:int }) { // func10419
+  var b:int;
+  a = 2041508[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041500[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041492[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10420  |  main.wat line 4794176  |  engine_3.c line 24531
+function F10420(a:{ a:int, b:int, c:int }) { // func10420
+  var b:int;
+  a = 2041556[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041548[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041540[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10421  |  main.wat line 4794298  |  engine_3.c line 24680
+function F10421():int { // func10421
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2041608[0]:ubyte)) {
+    a[3]:int = 29;
+    a[2]:int = 1141416;
+    a[0]:long = a[2]:long@4;
+    F7018(2041568, a, 0);
+    F14685(11201);
+    2041608[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2041568;
+}
+
+// 10422  |  main.wat line 4794334  |  engine_3.c line 24729
+function F10422(a:{ a:int, b:int, c:int }) { // func10422
+  var b:int;
+  a = 2041604[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041596[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041588[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10423  |  main.wat line 4794456  |  engine_3.c line 24878
+function F10423(a:{ a:int, b:int, c:int }) { // func10423
+  var b:int;
+  a = 2041652[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041644[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041636[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10424  |  main.wat line 4794578  |  engine_3.c line 25027
+function F10424(a:int) { // func10424
+  if (2041671[0]:byte < 0) {
+    2041668[0]:int;
+    F14769(2041660[0]:int);
+  }
+}
+
+// 10425  |  main.wat line 4794591  |  engine_3.c line 25049
+function F10425():int { // func10425
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2041712[0]:ubyte)) {
+    a[3]:int = 16;
+    a[2]:int = 1142321;
+    a[0]:long = a[2]:long@4;
+    F7018(2041672, a, 0);
+    F14685(11203);
+    2041712[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2041672;
+}
+
+// 10426  |  main.wat line 4794627  |  engine_3.c line 25098
+function F10426(a:{ a:int, b:int, c:int }) { // func10426
+  var b:int;
+  a = 2041708[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041700[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041692[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10427  |  main.wat line 4794749  |  engine_3.c line 25247
+function F10427():int { // func10427
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2041760[0]:ubyte)) {
+    a[3]:int = 27;
+    a[2]:int = 1141820;
+    a[0]:long = a[2]:long@4;
+    F7018(2041720, a, 0);
+    F14685(11204);
+    2041760[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2041720;
+}
+
+// 10428  |  main.wat line 4794785  |  engine_3.c line 25296
+function F10428(a:{ a:int, b:int, c:int }) { // func10428
+  var b:int;
+  a = 2041756[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041748[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041740[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10429  |  main.wat line 4794907  |  engine_3.c line 25445
+function F10429(a:{ a:int, b:int, c:int }) { // func10429
+  var b:int;
+  a = 2041804[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041796[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041788[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10430  |  main.wat line 4795029  |  engine_3.c line 25594
+function F10430(a:{ a:int, b:int, c:int }) { // func10430
+  var b:int;
+  a = 2041852[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041844[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041836[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10431  |  main.wat line 4795151  |  engine_3.c line 25743
+function F10431(a:{ a:int, b:int, c:int }) { // func10431
+  var b:int;
+  a = 2041900[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041892[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041884[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10432  |  main.wat line 4795273  |  engine_3.c line 25892
+function F10432(a:int) { // func10432
+  if (2041919[0]:byte < 0) {
+    2041916[0]:int;
+    F14769(2041908[0]:int);
+  }
+}
+
+// 10433  |  main.wat line 4795286  |  engine_3.c line 25914
+function F10433(a:{ a:int, b:int, c:int }) { // func10433
+  var b:int;
+  a = 2041956[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041948[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041940[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10434  |  main.wat line 4795408  |  engine_3.c line 26063
+function F10434(a:{ a:int, b:int, c:int }) { // func10434
+  var b:int;
+  a = 2042004[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2041996[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2041988[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10435  |  main.wat line 4795530  |  engine_3.c line 26212
+function F10435(a:{ a:int, b:int, c:int }) { // func10435
+  var b:int;
+  a = 2042052[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042044[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042036[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10436  |  main.wat line 4795652  |  engine_3.c line 26361
+function F10436(a:{ a:int, b:int, c:int }) { // func10436
+  var b:int;
+  a = 2042100[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042092[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042084[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10437  |  main.wat line 4795774  |  engine_3.c line 26510
+function F10437(a:{ a:int, b:int, c:int }) { // func10437
+  var b:int;
+  a = 2042148[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042140[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042132[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10438  |  main.wat line 4795896  |  engine_3.c line 26659
+function F10438(a:{ a:int, b:int, c:int }) { // func10438
+  var b:int;
+  a = 2042196[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042188[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042180[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10439  |  main.wat line 4796018  |  engine_3.c line 26808
+function F10439(a:{ a:int, b:int, c:int }) { // func10439
+  var b:int;
+  a = 2042244[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042236[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042228[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10440  |  main.wat line 4796140  |  engine_3.c line 26957
+function F10440(a:{ a:int, b:int, c:int }) { // func10440
+  var b:int;
+  a = 2042292[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042284[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042276[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10441  |  main.wat line 4796262  |  engine_3.c line 27106
+function F10441(a:{ a:int, b:int, c:int }) { // func10441
+  var b:int;
+  a = 2042340[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042332[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042324[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10442  |  main.wat line 4796384  |  engine_3.c line 27255
+function F10442():int { // func10442
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2042392[0]:ubyte)) {
+    a[3]:int = 375;
+    a[2]:int = 1360926;
+    a[0]:long = a[2]:long@4;
+    F7018(2042352, a, 0);
+    F14685(11217);
+    2042392[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2042352;
+}
+
+// 10443  |  main.wat line 4796420  |  engine_3.c line 27304
+function F10443(a:{ a:int, b:int, c:int }) { // func10443
+  var b:int;
+  a = 2042388[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042380[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042372[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10444  |  main.wat line 4796542  |  engine_3.c line 27453
+function F10444():int { // func10444
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2042440[0]:ubyte)) {
+    a[3]:int = 345;
+    a[2]:int = 1170919;
+    a[0]:long = a[2]:long@4;
+    F7018(2042400, a, 0);
+    F14685(11218);
+    2042440[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2042400;
+}
+
+// 10445  |  main.wat line 4796578  |  engine_3.c line 27502
+function F10445(a:{ a:int, b:int, c:int }) { // func10445
+  var b:int;
+  a = 2042436[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042428[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042420[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10446  |  main.wat line 4796700  |  engine_3.c line 27651
+function F10446(a:{ a:int, b:int, c:int }) { // func10446
+  var b:int;
+  a = 2042484[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042476[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042468[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10447  |  main.wat line 4796822  |  engine_3.c line 27800
+function F10447(a:{ a:int, b:int, c:int }) { // func10447
+  var b:int;
+  a = 2042532[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042524[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042516[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10448  |  main.wat line 4796944  |  engine_3.c line 27949
+function F10448():int { // func10448
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2042584[0]:ubyte)) {
+    a[3]:int = 259;
+    a[2]:int = 1159528;
+    a[0]:long = a[2]:long@4;
+    F7018(2042544, a, 0);
+    F14685(11221);
+    2042584[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2042544;
+}
+
+// 10449  |  main.wat line 4796980  |  engine_3.c line 27998
+function F10449(a:{ a:int, b:int, c:int }) { // func10449
+  var b:int;
+  a = 2042580[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042572[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042564[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10450  |  main.wat line 4797102  |  engine_3.c line 28147
+function F10450():int { // func10450
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2042632[0]:ubyte)) {
+    a[3]:int = 130;
+    a[2]:int = 1129977;
+    a[0]:long = a[2]:long@4;
+    F7018(2042592, a, 0);
+    F14685(11222);
+    2042632[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2042592;
+}
+
+// 10451  |  main.wat line 4797138  |  engine_3.c line 28196
+function F10451(a:{ a:int, b:int, c:int }) { // func10451
+  var b:int;
+  a = 2042628[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042620[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042612[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10452  |  main.wat line 4797260  |  engine_3.c line 28345
+function F10452(a:{ a:int, b:int, c:int }) { // func10452
+  var b:int;
+  a = 2042676[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042668[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042660[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10453  |  main.wat line 4797382  |  engine_3.c line 28494
+function F10453(a:int) { // func10453
+  if (2042695[0]:byte < 0) {
+    2042692[0]:int;
+    F14769(2042684[0]:int);
+  }
+}
+
+// 10454  |  main.wat line 4797395  |  engine_3.c line 28516
+function F10454(a:int) { // func10454
+  if (2042707[0]:byte < 0) {
+    2042704[0]:int;
+    F14769(2042696[0]:int);
+  }
+}
+
+// 10455  |  main.wat line 4797408  |  engine_3.c line 28538
+function F10455():int { // func10455
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2042752[0]:ubyte)) {
+    a[3]:int = 62;
+    a[2]:int = 1138959;
+    a[0]:long = a[2]:long@4;
+    F7018(2042712, a, 0);
+    F14685(11231);
+    2042752[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2042712;
+}
+
+// 10456  |  main.wat line 4797444  |  engine_3.c line 28587
+function F10456(a:{ a:int, b:int, c:int }) { // func10456
+  var b:int;
+  a = 2042748[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042740[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042732[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10457  |  main.wat line 4797566  |  engine_3.c line 28736
+function F10457():int { // func10457
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2042800[0]:ubyte)) {
+    a[3]:int = 60;
+    a[2]:int = 1141031;
+    a[0]:long = a[2]:long@4;
+    F7018(2042760, a, 0);
+    F14685(11232);
+    2042800[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2042760;
+}
+
+// 10458  |  main.wat line 4797602  |  engine_3.c line 28785
+function F10458(a:{ a:int, b:int, c:int }) { // func10458
+  var b:int;
+  a = 2042796[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042788[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042780[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10459  |  main.wat line 4797724  |  engine_3.c line 28934
+function F10459(a:{ a:int, b:int, c:int }) { // func10459
+  var b:int;
+  a = 2042844[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042836[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042828[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10460  |  main.wat line 4797846  |  engine_3.c line 29083
+function F10460(a:{ a:int, b:int, c:int }) { // func10460
+  var b:int;
+  a = 2042892[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042884[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042876[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10461  |  main.wat line 4797968  |  engine_3.c line 29232
+function F10461(a:int) { // func10461
+  if (2042911[0]:byte < 0) {
+    2042908[0]:int;
+    F14769(2042900[0]:int);
+  }
+}
+
+// 10462  |  main.wat line 4797981  |  engine_3.c line 29254
+function F10462():int { // func10462
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2042952[0]:ubyte)) {
+    a[3]:int = 67;
+    a[2]:int = 1139267;
+    a[0]:long = a[2]:long@4;
+    F7018(2042912, a, 0);
+    F14685(11235);
+    2042952[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2042912;
+}
+
+// 10463  |  main.wat line 4798017  |  engine_3.c line 29303
+function F10463(a:{ a:int, b:int, c:int }) { // func10463
+  var b:int;
+  a = 2042948[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042940[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042932[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10464  |  main.wat line 4798139  |  engine_3.c line 29452
+function F10464():int { // func10464
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2043000[0]:ubyte)) {
+    a[3]:int = 132;
+    a[2]:int = 1129580;
+    a[0]:long = a[2]:long@4;
+    F7018(2042960, a, 0);
+    F14685(11236);
+    2043000[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2042960;
+}
+
+// 10465  |  main.wat line 4798175  |  engine_3.c line 29501
+function F10465(a:{ a:int, b:int, c:int }) { // func10465
+  var b:int;
+  a = 2042996[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2042988[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2042980[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10466  |  main.wat line 4798297  |  engine_3.c line 29650
+function F10466():int { // func10466
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2043048[0]:ubyte)) {
+    a[3]:int = 63;
+    a[2]:int = 1140171;
+    a[0]:long = a[2]:long@4;
+    F7018(2043008, a, 0);
+    F14685(11237);
+    2043048[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2043008;
+}
+
+// 10467  |  main.wat line 4798333  |  engine_3.c line 29699
+function F10467(a:{ a:int, b:int, c:int }) { // func10467
+  var b:int;
+  a = 2043044[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2043036[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2043028[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10468  |  main.wat line 4798455  |  engine_3.c line 29848
+function F10468(a:{ a:int, b:int, c:int }) { // func10468
+  var b:int;
+  a = 2043092[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2043084[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2043076[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10469  |  main.wat line 4798577  |  engine_3.c line 29997
+function F10469(a:{ a:int, b:int, c:int }) { // func10469
+  var b:int;
+  a = 2043140[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2043132[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2043124[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10470  |  main.wat line 4798699  |  engine_3.c line 30146
+function F10470(a:{ a:int, b:int, c:int }) { // func10470
+  var b:int;
+  a = 2043188[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2043180[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2043172[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10471  |  main.wat line 4798821  |  engine_3.c line 30295
+function F10471(a:int) { // func10471
+  if (2043207[0]:byte < 0) {
+    2043204[0]:int;
+    F14769(2043196[0]:int);
+  }
+}
+
+// 10472  |  main.wat line 4798834  |  engine_3.c line 30317
+function F10472(a:{ a:int, b:int, c:int }) { // func10472
+  var b:int;
+  a = 2043244[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2043236[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2043228[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10473  |  main.wat line 4798956  |  engine_3.c line 30466
+function F10473():int { // func10473
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2043296[0]:ubyte)) {
+    a[3]:int = 59;
+    a[2]:int = 1140675;
+    a[0]:long = a[2]:long@4;
+    F7018(2043256, a, 0);
+    F14685(11242);
+    2043296[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2043256;
+}
+
+// 10474  |  main.wat line 4798992  |  engine_3.c line 30515
+function F10474(a:{ a:int, b:int, c:int }) { // func10474
+  var b:int;
+  a = 2043292[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2043284[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2043276[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10475  |  main.wat line 4799114  |  engine_3.c line 30664
+function F10475(a:{ a:int, b:int, c:int }) { // func10475
+  var b:int;
+  a = 2043340[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2043332[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2043324[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10476  |  main.wat line 4799236  |  engine_3.c line 30813
+function F10476(a:{ a:int, b:int, c:int }) { // func10476
+  var b:int;
+  a = 2043388[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2043380[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2043372[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10477  |  main.wat line 4799358  |  engine_3.c line 30962
+function F10477(a:{ a:int, b:int, c:int }) { // func10477
+  var b:int;
+  a = 2043436[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2043428[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2043420[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10478  |  main.wat line 4799480  |  engine_3.c line 31111
+function F10478(a:int) { // func10478
+  if (2043455[0]:byte < 0) {
+    2043452[0]:int;
+    F14769(2043444[0]:int);
+  }
+}
+
+// 10479  |  main.wat line 4799493  |  engine_3.c line 31133
+function F10479():int { // func10479
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2043496[0]:ubyte)) {
+    a[3]:int = 345;
+    a[2]:int = 1170919;
+    a[0]:long = a[2]:long@4;
+    F7018(2043456, a, 0);
+    F14685(11246);
+    2043496[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2043456;
+}
+
+// 10480  |  main.wat line 4799529  |  engine_3.c line 31182
+function F10480(a:{ a:int, b:int, c:int }) { // func10480
+  var b:int;
+  a = 2043492[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2043484[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2043476[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10481  |  main.wat line 4799651  |  engine_3.c line 31331
+function F10481():int { // func10481
+  var a:int = stack_pointer - 16;
+  stack_pointer = a;
+  if (eqz(2043544[0]:ubyte)) {
+    a[3]:int = 93;
+    a[2]:int = 1153195;
+    a[0]:long = a[2]:long@4;
+    F7018(2043504, a, 0);
+    F14685(11247);
+    2043544[0]:byte = 1;
+  }
+  stack_pointer = a + 16;
+  return 2043504;
+}
+
+// 10482  |  main.wat line 4799687  |  engine_3.c line 31380
+function F10482(a:{ a:int, b:int, c:int }) { // func10482
+  var b:int;
+  a = 2043540[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2043532[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2043524[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10483  |  main.wat line 4799809  |  engine_3.c line 31529
+function F10483(a:{ a:int, b:int, c:int }) { // func10483
+  var b:int;
+  a = 2043588[0]:int;
+  if (eqz(a)) goto B_a;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_a;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_b;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_b:
+  label B_a:
+  a = 2043580[0]:int;
+  if (eqz(a)) goto B_d;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_e;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_e:
+  label B_d:
+  a = 2043572[0]:int;
+  if (eqz(a)) goto B_g;
+  a.b = (b = a.b) - 1;
+  if (b) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  b = a.c;
+  if (b) {
+    a.c = b - 1;
+    if (b) goto B_h;
+  }
+  call_indirect(a, a.a[4]:int);
+  label B_h:
+  label B_g:
+}
+
+// 10484  |  main.wat line 4799931  |  engine_3.c line 31678
+function F10484():int { // func10484
+  if (eqz(2043712[0]:ubyte)) {
+    2043692[0]:simd@4 = V128;
+    2043708[0]:int = 1065353216;
+    F14685(11252);
+    2043712[0]:byte = 1;
+  }
+  var a:int = 2043700[0]:int;
+  if (a) {
+    loop L_c {
+      if (eqz(a[22]:int)) goto B_d;
+      if (eqz(a[96]:ubyte)) goto B_d;
+      return 1;
+      label B_d:
+      a = a[0]:int;
+      if (a) continue L_c;
+    }
+  }
+  return 0;
+}
+
+// 10485  |  main.wat line 4799973  |  engine_3.c line 31731
+function F10485(a:int_ptr) { // func10485
+  a = 2043700[0]:int;
+  if (a) {
+    loop L_b {
+      let t0 = a[0];
+      F10530(a + 12);
+      F14769(a);
+      a = t0;
+      if (a) continue L_b;
+    }
+  }
+  a = 2043692[0]:int;
+  2043692[0]:int = 0;
+  if (a) {
+    2043696[0]:int;
+    F14769(a);
+  }
+}
+
+// 10486  |  main.wat line 4800006  |  engine_3.c line 31774
+// Text candidates: OKAY | EXIT CHARACTER CREATION | CONTINUE | UpperLeft | font | anchor | wrap | FFRGui/Main/ | style
+function F10486(a:int) { // func10486
+  var c:int;
+  var d:int;
+  var i:int;
+  var e:int;
+  var f:int;
+  var n:int;
+  var l:int;
+  var g:int;
+  var j:int;
+  var s:int_ptr;
+  var r:int;
+  var t:int;
+  var ba:simd;
+  var b:int = stack_pointer - 1056;
+  stack_pointer = b;
+  (a[1]:int)[144]:byte = a[84]:ubyte;
+  (a[2]:int)[144]:byte = (d = (c = a[19]:int) != 0);
+  (a[5]:int)[144]:byte = d;
+  (a[3]:int)[144]:byte = c > 1;
+  (a[4]:int)[144]:byte = c > 2;
+  2043864[0]:byte = 0;
+  if (eqz(c)) goto B_b;
+  var o:int = 11253;
+  var p:int = 1387584;
+  var q:int = 11254;
+  var h:int = 1376825;
+  i = a[18]:int + a[19]:int * 72;
+  s = i - 72;
+  g = s[0];
+  br_table[B_c, B_j, B_d, B_d, B_i, B_d, B_d, B_h, B_d, B_d, B_g, B_f, B_d, B_e, ..B_d](
+    g - 2);
+  label B_j:
+  p = 1382470;
+  h = 1380230;
+  o = 11254;
+  goto B_c;
+  label B_i:
+  r = 1;
+  q = 11255;
+  h = 1383415;
+  goto B_c;
+  label B_h:
+  o = 11254;
+  q = 11255;
+  h = 1389544;
+  goto B_c;
+  label B_g:
+  q = 11255;
+  h = 1389899;
+  goto B_c;
+  label B_f:
+  h = 1381713;
+  goto B_c;
+  label B_e:
+  o = 11254;
+  h = 1389565;
+  goto B_c;
+  label B_d:
+  p = 0;
+  t = 1;
+  o = 0;
+  label B_c:
+  b[263]:int = 0;
+  b[261]:long@4 = 0L;
+  var k:int = i + -64;
+  var m:int = i - 57;
+  d = i - 68;
+  c = 0;
+  loop L_m {
+    e = select_if(k[0]:int, e = m[0]:byte, f = e < 0);
+    if (e < c) goto B_l;
+    e = e - c;
+    c = 
+      select_if(
+        e,
+        select_if(
+          e,
+          c = 
+            (f = 
+               select_if(
+                 (l = F14742(n = (f = select_if(d[0]:int, d, f)) + c, 10, e)) - f,
+                 -1,
+                 l)) -
+            c,
+          c > e),
+        f == -1);
+    if (c >= 2147483631) goto B_a;
+    if (c <= 10) {
+      b[963]:byte = c;
+      e = b + 952;
+      goto B_n;
+    }
+    l = c & 2147483632;
+    e = F14676_Znwm(l + 16);
+    b[240]:int = l - 2147483632;
+    b[239]:int = c;
+    b[238]:int = e;
+    label B_n:
+    if (c) { memory_copy(e, n, c) }
+    (c + e)[0]:byte = 0;
+    b[226]:int = (c = b[261]:int + (e = b[262]:int) * 12);
+    n = b[263]:int;
+    b[252]:int = b + 1044;
+    b[251]:int = b + 952;
+    b[250]:int = b + 904;
+    b[262]:int =
+      ({
+         if (e != n) {
+           c[2]:int = b[240]:int;
+           c[0]:long@4 = b[119]:long;
+           b[119]:long = 0L;
+           b[240]:int = 0;
+           c + 12;
+           goto B_q;
+         }
+         F378(b + 1000);
+         b[226]:int;
+         label B_q:
+       } -
+       b[261]:int) /
+      12;
+    if (b[963]:byte < 0) {
+      b[240]:int;
+      F14769(b[238]:int);
+    }
+    c = f + 1;
+    if (c) continue L_m;
+  }
+  var aa:double = select_if(220.0, 420.0, g == 14);
+  if (b[262]:int <= 1) {
+    (a[9]:int)[144]:byte = 0;
+    c = a[8]:int;
+    c[144]:byte = 1;
+    F10545(c, d);
+    c = a[8]:int;
+    c[6]:long = 4637018766331346944L;
+    c[5]:double = aa;
+    c[4]:long = 4626322717216342016L;
+    c[3]:long = 4639129828656676864L;
+    goto B_t;
+  }
+  (a[8]:int)[144]:byte = 0;
+  d = a[9]:int;
+  d[6]:long = 4637018766331346944L;
+  d[5]:double = aa;
+  d[4]:long = 4627448617123184640L;
+  d[3]:long = 4639129828656676864L;
+  d[144]:byte = 1;
+  c = d[270]:int;
+  if (c) {
+    f = d[269]:int;
+    g = f - 4;
+    c = c << 2;
+    loop L_x {
+      k = c + g;
+      e = k[0]:int;
+      k[0]:int = 0;
+      if (e) { F14769(F10540(e)) }
+      c = c - 4;
+      if (c) continue L_x;
+    }
+    d[270]:int = f - d[269]:int >> 2;
+    if (eqz(b[262]:int)) goto B_v;
+  }
+  k = b + 776;
+  var u:simd_ptr@8 = b + 832;
+  var v:simd_ptr@8 = b + 880;
+  var w:simd_ptr@8 = b + 928;
+  m = b + 968;
+  n = b + 1008;
+  var ca:long = d_WJhGP1fBvl3J35pfft_nPSF9n2KV[209577]:long@1;
+  var x:int = d_WJhGP1fBvl3J35pfft_nPSF9n2KV[209585]:ubyte;
+  c = 0;
+  loop L_z {
+    n[2]:long = 0L;
+    n[0]:simd@8 = V128;
+    b[1000]:byte = 5;
+    d = F14676_Znwm(24);
+    m[0]:long = 0L;
+    d[5]:int = 0;
+    d[0]:int = 1524576;
+    d[1]:simd@4 = V128;
+    m[1]:simd@8 = V128;
+    b[120]:double = select_if(12.0, 10.0, c);
+    b[952]:byte = 2;
+    b[249]:int = 4;
+    b[248]:int = 1314131;
+    b[259]:int = d;
+    b[258]:int = d + 12;
+    b[55]:simd@8 = b[122]:simd@8;
+    b[53]:simd@8 = b[120]:simd@8;
+    b[52]:long = b[119]:long;
+    b[57]:long = b[248]:long@4;
+    F7016(b + 1000, b + 456, b + 416);
+    b[237]:int = 4;
+    b[236]:int = 1251983;
+    b[114]:long = 0L;
+    b[904]:byte = 3;
+    d = F14676_Znwm(24);
+    d[0]:int = 1524520;
+    d[1]:long@4 = 0L;
+    e = F14676_Znwm(32);
+    d[5]:int = -2147483616;
+    d[4]:int = (f = select_if(16, 19, c));
+    d[3]:int = e;
+    if (f) { memory_copy(e, select_if(1488209, 1488226, c), f) }
+    (e + f)[0]:byte = 0;
+    w[0] = V128;
+    b[231]:int = d;
+    b[230]:int = d + 12;
+    b[46]:long = b[113]:long;
+    b[47]:simd@8 = b[114]:simd@8;
+    b[49]:simd@8 = b[116]:simd@8;
+    b[51]:long = b[236]:long@4;
+    F7016(b + 1000, b + 408, b + 368);
+    b[225]:int = 5;
+    b[224]:int = 1274504;
+    b[108]:long = 0L;
+    b[856]:byte = 3;
+    d = F14676_Znwm(24);
+    d[0]:int = 1524520;
+    d[1]:long@4 = 0L;
+    e = F14676_Znwm(32);
+    d[5]:int = -2147483616;
+    d[4]:int = (f = select_if(18, 16, c));
+    d[3]:int = e;
+    if (f) { memory_copy(e, select_if(1490144, 1492037, c), f) }
+    (e + f)[0]:byte = 0;
+    v[0] = V128;
+    b[219]:int = d;
+    b[218]:int = d + 12;
+    b[40]:long = b[107]:long;
+    b[41]:simd@8 = b[108]:simd@8;
+    b[43]:simd@8 = b[110]:simd@8;
+    b[45]:long = b[224]:long@4;
+    e = b + 1000;
+    F7016(e, b + 360, b + 320);
+    b[213]:int = 6;
+    b[212]:int = 1275424;
+    b[102]:long = 0L;
+    b[808]:byte = 3;
+    d = F14676_Znwm(24);
+    d[23]:byte = 9;
+    d[0]:int = 1524520;
+    d[1]:long@4 = 0L;
+    d[21]:byte = 0;
+    u[0] = V128;
+    d[12]:long@1 = ca;
+    d[20]:byte = x;
+    b[207]:int = d;
+    b[206]:int = d + 12;
+    b[39]:long = b[212]:long@4;
+    b[37]:simd@8 = b[104]:simd@8;
+    b[35]:simd@8 = b[102]:simd@8;
+    b[34]:long = b[101]:long;
+    F7016(e, b + 312, b + 272);
+    k[0]:long = 0L;
+    k[1]:simd@8 = V128;
+    b[96]:long = 4607182418800017408L;
+    b[201]:int = 4;
+    b[200]:int = 1281368;
+    b[760]:byte = 1;
+    b[28]:long = b[95]:long;
+    b[29]:simd@8 = b[96]:simd@8;
+    b[31]:simd@8 = b[98]:simd@8;
+    b[33]:long = b[200]:long@4;
+    F7016(e, b + 264, b + 224);
+    f = a[9]:int;
+    g = select_if(f[2]:int, d = f[15]:byte, l = d < 0);
+    d = g + 1;
+    if (d >= 2147483631) goto B_a;
+    var y:int = f[1]:int;
+    if (d <= 10) {
+      b[739]:byte = d;
+      e = b + 728;
+      goto B_ca;
+    }
+    var z:int = d & 2147483632;
+    e = F14676_Znwm(z + 16);
+    b[184]:int = z - 2147483632;
+    b[183]:int = d;
+    b[182]:int = e;
+    label B_ca:
+    if (g) { memory_copy(e, select_if(y, f + 4, l), g) }
+    (e + g)[0]:short@1 = 46;
+    d = b + 716;
+    F14626_ZNSt3__29to_stringEj(d, c);
+    f = select_if(b[179]:int, d, e = (d = b[727]:byte) < 0);
+    d = select_if(b[180]:int, d, e);
+    if (d >
+        (l = 
+           select_if((b[184]:int & 2147483647) - 1, 10, g = (e = b[739]:byte) < 0)) -
+        (e = select_if(b[183]:int, e, g))) {
+      F14525_ZNSt3__212basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow(
+        b + 728,
+        l,
+        d + e - l,
+        e,
+        e,
+        0,
+        d,
+        f);
+      goto B_fa;
+    }
+    if (eqz(d)) goto B_fa;
+    g = select_if(b[182]:int, b + 728, g);
+    if (d) { memory_copy(e + g, f, d) }
+    d = d + e;
+    if (b[739]:byte < 0) {
+      b[183]:int = d;
+      goto B_ia;
+    }
+    b[739]:byte = d & 127;
+    label B_ia:
+    (d + g)[0]:byte = 0;
+    label B_fa:
+    b[188]:int = b[184]:int;
+    b[93]:long = b[91]:long;
+    b[91]:long = 0L;
+    b[184]:int = 0;
+    b[85]:simd@8 = V128;
+    b[88]:long = 0L;
+    b[87]:double = aa;
+    d = F11280(b + 744, b + 680, b[261]:int + j, b + 1000);
+    if (b[755]:byte < 0) {
+      b[188]:int;
+      F14769(b[186]:int);
+    }
+    if (b[727]:byte < 0) {
+      b[181]:int;
+      F14769(b[179]:int);
+    }
+    if (b[739]:byte < 0) {
+      b[184]:int;
+      F14769(b[182]:int);
+    }
+    d[3]:simd@8 = V128;
+    d[109]:simd@8 = V128;
+    d[60]:long = 0L;
+    d[6]:long = 0L;
+    d[5]:double = aa;
+    d[88]:byte = 1;
+    d[14]:double = select_if(14.0, select_if(5.0, 0.0, c), c == 1);
+    F10542(a[9]:int, d);
+    d = b[259]:int;
+    if (eqz(d)) goto B_na;
+    d[1]:int = (e = d[1]:int) - 1;
+    if (e) goto B_na;
+    call_indirect(d, (d[0]:int)[2]:int);
+    e = d[2]:int;
+    if (e) {
+      d[2]:int = e - 1;
+      if (e) goto B_oa;
+    }
+    call_indirect(d, (d[0]:int)[4]:int);
+    label B_oa:
+    label B_na:
+    d = b[257]:int;
+    if (eqz(d)) goto B_qa;
+    d[1]:int = (e = d[1]:int) - 1;
+    if (e) goto B_qa;
+    call_indirect(d, (d[0]:int)[2]:int);
+    e = d[2]:int;
+    if (e) {
+      d[2]:int = e - 1;
+      if (e) goto B_ra;
+    }
+    call_indirect(d, (d[0]:int)[4]:int);
+    label B_ra:
+    label B_qa:
+    d = b[255]:int;
+    if (eqz(d)) goto B_ta;
+    d[1]:int = (e = d[1]:int) - 1;
+    if (e) goto B_ta;
+    call_indirect(d, (d[0]:int)[2]:int);
+    e = d[2]:int;
+    if (e) {
+      d[2]:int = e - 1;
+      if (e) goto B_ua;
+    }
+    call_indirect(d, (d[0]:int)[4]:int);
+    label B_ua:
+    label B_ta:
+    j = j + 12;
+    c = c + 1;
+    if (c < b[262]:int) continue L_z;
+  }
+  label B_v:
+  2043864[0]:byte = 0;
+  label B_t:
+  d = b[261]:int;
+  if (d) {
+    let t0, t1 = b, c = d;
+    if (e = b[262]:int) {
+      c = e * 12;
+      loop L_ya {
+        if (((e = c + d) - 1)[0]:byte < 0) {
+          (e - 4)[0]:int;
+          F14769((e - 12)[0]:int);
+        }
+        if (c = c - 12) continue L_ya;
+      }
+      c = b[261]:int;
+    }
+    t0[262]:int = (t1 - c) / 12;
+    b[263]:int;
+    F14769(c);
+  }
+  g = 1306124;
+  c = (i - 56)[0]:int;
+  if (c > 7) goto B_ab;
+  if (c - 4 < 3) goto B_ab;
+  g = (c << 2)[472088]:int;
+  label B_ab:
+  d = F14676_Znwm(16);
+  d[12]:byte = 0;
+  d[8]:int@1 = d_WJhGP1fBvl3J35pfft_nPSF9n2KV[422504]:int@1;
+  d[0]:long@1 = d_WJhGP1fBvl3J35pfft_nPSF9n2KV[422496]:long@1;
+  f = F14745(g);
+  if (f >= 4) {
+    e = f + 12;
+    if (e >= 2147483631) goto B_a;
+    j = select_if(30, e, e <= 30) & 2147483632;
+    c = F14676_Znwm(j + 16);
+    c[8]:int@1 = d_WJhGP1fBvl3J35pfft_nPSF9n2KV[422504]:int@1;
+    c[0]:long@1 = d_WJhGP1fBvl3J35pfft_nPSF9n2KV[422496]:long@1;
+    if (f) { memory_copy(c + 12, g, f) }
+    (c + e)[0]:byte = 0;
+    F14769(d);
+    j = j - 2147483632;
+    goto B_bb;
+  }
+  e = 12;
+  j = -2147483632;
+  if (f) {
+    if (f) { memory_copy(d + 12, g, f) }
+    (d + (e = f | 12))[0]:byte = 0;
+  }
+  c = d;
+  label B_bb:
+  d = a[7]:int;
+  if (d[547]:byte < 0) {
+    d[136]:int;
+    F14769(d[134]:int);
+  }
+  d[136]:int = j;
+  d[135]:int = e;
+  d[134]:int = c;
+  (a[6]:int)[144]:byte = s[0] != 15;
+  j = a + 48;
+  e = 1;
+  g = i - 48;
+  k = F7011(g) == 2;
+  c = 0;
+  loop L_hb {
+    f = F7012_Read_indexed_value(g, c);
+    if (f[0]:ubyte != 5) {
+      d = j + c * 12;
+      (d[0]:int)[144]:byte = 0;
+      (d[1]:int)[144]:byte = 0;
+      goto B_jb;
+    }
+    b[169]:int = 4;
+    b[168]:int = 1286356;
+    b[27]:long = b[168]:long@4;
+    d = F7014_Read_keyed_value(f, b + 216);
+    b[963]:byte = 0;
+    b[952]:byte = 0;
+    d = select_if(d[4]:int, b + 952, d[0]:ubyte == 3);
+    if (d[11]:byte >= 0) {
+      b[252]:int = d[2]:int;
+      b[125]:long = d[0]:long@4;
+      goto B_lb;
+    }
+    F14554_ZNSt3__212basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__init(
+      b + 1000,
+      d[0]:int,
+      d[1]:int);
+    label B_lb:
+    d = k & select_if(b[251]:int, d = b[1011]:byte, i = d < 0) != 0;
+    if (i) {
+      b[252]:int;
+      F14769(b[250]:int);
+    }
+    i = j + c * 12;
+    let t2 = i[1]:int;
+    (i[0]:int)[144]:byte = d;
+    t2[144]:byte = d;
+    if (eqz(d)) goto B_jb;
+    b[167]:int = 5;
+    b[166]:int = 1298721;
+    b[26]:long = b[166]:long@4;
+    c = F7010(F7014_Read_keyed_value(f, b + 208));
+    (i[2]:int)[144]:byte = c;
+    b[165]:int = 4;
+    b[164]:int = 1286356;
+    b[25]:long = b[164]:long@4;
+    c = 
+      select_if(1837968, (c = F7014_Read_keyed_value(f, b + 200))[4]:int, c[0]:ubyte != 3);
+    if (c == (d = (i = i[1]:int) + 536)) goto B_ib;
+    f = c[11]:byte;
+    if (i[547]:byte < 0) {
+      F14556_ZNSt3__212basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assig(
+        d,
+        select_if(c[0]:int, c, d = f < 0),
+        select_if(c[1]:int, f, d));
+      goto B_ib;
+    }
+    if (f < 0) {
+      F14557_ZNSt3__212basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assig(
+        d,
+        c[0]:int,
+        c[1]:int);
+      goto B_ib;
+    }
+    d[2]:int = c[2]:int;
+    d[0]:long@4 = c[0]:long@4;
+    goto B_ib;
+    label B_jb:
+    ((a + c * 12)[14]:int)[144]:byte = 0;
+    label B_ib:
+    c = 1;
+    let t3 = e & 1;
+    e = 0;
+    if (t3) continue L_hb;
+  }
+  goto B_k;
+  label B_l:
+  F655();
+  unreachable;
+  label B_k:
+  b[128]:long = 0L;
+  b[126]:simd@8 = V128;
+  b[1000]:byte = 5;
+  c = F14676_Znwm(24);
+  c[5]:int = 0;
+  c[0]:int = 1524576;
+  c[1]:simd@4 = V128;
+  b[259]:int = c;
+  b[163]:int = 4;
+  b[162]:int = 1247032;
+  b[77]:long = 0L;
+  b[608]:byte = 3;
+  b[258]:int = c + 12;
+  e = F14676_Znwm(24);
+  e[0]:int = 1524520;
+  e[1]:long@4 = 0L;
+  f = F14745(h);
+  if (f >= 2147483631) goto B_a;
+  d = e + 12;
+  if (f <= 10) {
+    e[23]:byte = f;
+    c = d;
+    goto B_qb;
+  }
+  i = f & 2147483632;
+  c = F14676_Znwm(i + 16);
+  e[5]:int = i - 2147483632;
+  e[4]:int = f;
+  e[3]:int = c;
+  label B_qb:
+  if (f) { memory_copy(c, h, f) }
+  (c + f)[0]:byte = 0;
+  b[157]:int = e;
+  b[156]:int = d;
+  b[79]:simd@8 = V128;
+  b[24]:long = b[162]:long@4;
+  b[19]:simd@8 = b[76]:simd@8;
+  b[21]:long = b[78]:long;
+  b[22]:long = b[79]:long;
+  b[23]:long = b[80]:long;
+  F7016(b + 1000, b + 192, b + 152);
+  b[151]:int = 5;
+  b[150]:int = 1326367;
+  b[70]:simd@8 = (c = call_indirect(q))[0]:simd@8;
+  b[144]:int = c[4]:int;
+  b[145]:int = (d = c[5]:int);
+  if (d) { d[1]:int = d[1]:int + 1 }
+  b[146]:int = c[6]:int;
+  b[147]:int = (d = c[7]:int);
+  if (d) { d[1]:int = d[1]:int + 1 }
+  b[148]:int = c[8]:int;
+  b[149]:int = (c = c[9]:int);
+  if (c) { c[1]:int = c[1]:int + 1 }
+  b[18]:long = b[150]:long@4;
+  b[13]:long = b[70]:long;
+  b[14]:simd@8 = b[71]:simd@8;
+  b[16]:simd@8 = b[73]:simd@8;
+  c = b + 1000;
+  F7016(c, b + 144, b + 104);
+  d = a[10]:int;
+  e = d[200]:int;
+  call_indirect(e, d, c, (e[0]:int)[4]:int);
+  c = a[10]:int;
+  c[144]:byte = 1;
+  c[6]:long = 4627730092099895296L;
+  c[5]:double = select_if(245.0, 110.0, r);
+  c[4]:long = 4638426141214900224L;
+  c[3]:double = select_if(320.0, 454.0, r);
+  b[122]:long = 0L;
+  b[120]:simd@8 = V128;
+  b[952]:byte = 5;
+  d = F14676_Znwm(24);
+  d[0]:int = 1524576;
+  d[1]:simd@4 = V128;
+  d[5]:int = 0;
+  b[247]:int = d;
+  b[246]:int = d + 12;
+  d = c[200]:int;
+  call_indirect(d, c, b + 952, (d[0]:int)[4]:int);
+  if (t) {
+    (a[11]:int)[144]:byte = 0;
+    goto B_wb;
+  }
+  b[116]:long = 0L;
+  b[114]:simd@8 = V128;
+  b[904]:byte = 5;
+  c = F14676_Znwm(24);
+  c[5]:int = 0;
+  c[0]:int = 1524576;
+  c[1]:simd@4 = V128;
+  b[235]:int = c;
+  b[139]:int = 4;
+  b[138]:int = 1247032;
+  b[65]:long = 0L;
+  b[512]:byte = 3;
+  b[234]:int = c + 12;
+  e = F14676_Znwm(24);
+  e[0]:int = 1524520;
+  e[1]:long@4 = 0L;
+  h = F14745(p);
+  if (h >= 2147483631) goto B_a;
+  d = e + 12;
+  if (h <= 10) {
+    e[23]:byte = h;
+    c = d;
+    goto B_yb;
+  }
+  f = h & 2147483632;
+  c = F14676_Znwm(f + 16);
+  e[5]:int = f - 2147483632;
+  e[4]:int = h;
+  e[3]:int = c;
+  label B_yb:
+  if (h) { memory_copy(c, p, h) }
+  (c + h)[0]:byte = 0;
+  b[133]:int = e;
+  b[132]:int = d;
+  b[67]:simd@8 = V128;
+  b[12]:long = b[138]:long@4;
+  b[7]:simd@8 = b[64]:simd@8;
+  b[9]:long = b[66]:long;
+  b[10]:long = b[67]:long;
+  b[11]:long = b[68]:long;
+  F7016(b + 904, b + 96, b + 56);
+  b[127]:int = 5;
+  b[126]:int = 1326367;
+  b[58]:simd@8 = (c = call_indirect(o))[0]:simd@8;
+  b[120]:int = c[4]:int;
+  b[121]:int = (d = c[5]:int);
+  if (d) { d[1]:int = d[1]:int + 1 }
+  b[122]:int = c[6]:int;
+  b[123]:int = (d = c[7]:int);
+  if (d) { d[1]:int = d[1]:int + 1 }
+  b[124]:int = c[8]:int;
+  b[125]:int = (c = c[9]:int);
+  if (c) { c[1]:int = c[1]:int + 1 }
+  b[6]:long = b[126]:long@4;
+  b[1]:long = b[58]:long;
+  b[2]:simd@8 = b[59]:simd@8;
+  b[4]:simd@8 = b[61]:simd@8;
+  c = b + 904;
+  F7016(c, b + 48, b + 8);
+  d = a[11]:int;
+  e = d[200]:int;
+  call_indirect(e, d, c, (e[0]:int)[4]:int);
+  (a[11]:int)[144]:byte = 1;
+  c = b[235]:int;
+  if (eqz(c)) goto B_ec;
+  c[1]:int = (d = c[1]:int) - 1;
+  if (d) goto B_ec;
+  call_indirect(c, (c[0]:int)[2]:int);
+  d = c[2]:int;
+  if (d) {
+    c[2]:int = d - 1;
+    if (d) goto B_fc;
+  }
+  call_indirect(c, (c[0]:int)[4]:int);
+  label B_fc:
+  label B_ec:
+  c = b[233]:int;
+  if (eqz(c)) goto B_hc;
+  c[1]:int = (d = c[1]:int) - 1;
+  if (d) goto B_hc;
+  call_indirect(c, (c[0]:int)[2]:int);
+  d = c[2]:int;
+  if (d) {
+    c[2]:int = d - 1;
+    if (d) goto B_ic;
+  }
+  call_indirect(c, (c[0]:int)[4]:int);
+  label B_ic:
+  label B_hc:
+  c = b[231]:int;
+  if (eqz(c)) goto B_wb;
+  c[1]:int = (d = c[1]:int) - 1;
+  if (d) goto B_wb;
+  call_indirect(c, (c[0]:int)[2]:int);
+  d = c[2]:int;
+  if (d) {
+    c[2]:int = d - 1;
+    if (d) goto B_kc;
+  }
+  call_indirect(c, (c[0]:int)[4]:int);
+  label B_kc:
+  label B_wb:
+  (a[3]:int)[3]:simd@8 =
+    f64x2_floor(
+      ((ba = (d_B4udw2[2@8]:simd@8 f64x2_add V128) f64x2_mul V128) f64x2_add
+       V128) f64x2_add
+      V128);
+  (a[4]:int)[3]:simd@8 =
+    f64x2_floor((ba f64x2_add V128) f64x2_add V128);
+  (a[5]:int)[3]:simd@8 =
+    f64x2_floor(
+      (f64x2_splat(
+         f64_convert_i32_u(select_if(1, a = a[19]:int, a <= 1)) * 10.0) f64x2_add
+       ba) f64x2_add
+      V128);
+  2043864[0]:byte = 0;
+  a = b[247]:int;
+  if (eqz(a)) goto B_mc;
+  a[1]:int = (c = a[1]:int) - 1;
+  if (c) goto B_mc;
+  call_indirect(a, (a[0]:int)[2]:int);
+  c = a[2]:int;
+  if (c) {
+    a[2]:int = c - 1;
+    if (c) goto B_nc;
+  }
+  call_indirect(a, (a[0]:int)[4]:int);
+  label B_nc:
+  label B_mc:
+  a = b[245]:int;
+  if (eqz(a)) goto B_pc;
+  a[1]:int = (c = a[1]:int) - 1;
+  if (c) goto B_pc;
+  call_indirect(a, (a[0]:int)[2]:int);
+  c = a[2]:int;
+  if (c) {
+    a[2]:int = c - 1;
+    if (c) goto B_qc;
+  }
+  call_indirect(a, (a[0]:int)[4]:int);
+  label B_qc:
+  label B_pc:
+  a = b[243]:int;
+  if (eqz(a)) goto B_sc;
+  a[1]:int = (c = a[1]:int) - 1;
+  if (c) goto B_sc;
+  call_indirect(a, (a[0]:int)[2]:int);
+  c = a[2]:int;
+  if (c) {
+    a[2]:int = c - 1;
+    if (c) goto B_tc;
+  }
+  call_indirect(a, (a[0]:int)[4]:int);
+  label B_tc:
+  label B_sc:
+  a = b[259]:int;
+  if (eqz(a)) goto B_vc;
+  a[1]:int = (c = a[1]:int) - 1;
+  if (c) goto B_vc;
+  call_indirect(a, (a[0]:int)[2]:int);
+  c = a[2]:int;
+  if (c) {
+    a[2]:int = c - 1;
+    if (c) goto B_wc;
+  }
+  call_indirect(a, (a[0]:int)[4]:int);
+  label B_wc:
+  label B_vc:
+  a = b[257]:int;
+  if (eqz(a)) goto B_yc;
+  a[1]:int = (c = a[1]:int) - 1;
+  if (c) goto B_yc;
+  call_indirect(a, (a[0]:int)[2]:int);
+  c = a[2]:int;
+  if (c) {
+    a[2]:int = c - 1;
+    if (c) goto B_zc;
+  }
+  call_indirect(a, (a[0]:int)[4]:int);
+  label B_zc:
+  label B_yc:
+  a = b[255]:int;
+  if (eqz(a)) goto B_b;
+  a[1]:int = (c = a[1]:int) - 1;
+  if (c) goto B_b;
+  call_indirect(a, (a[0]:int)[2]:int);
+  c = a[2]:int;
+  if (c) {
+    a[2]:int = c - 1;
+    if (c) goto B_bd;
+  }
+  call_indirect(a, (a[0]:int)[4]:int);
+  label B_bd:
+  label B_b:
+  stack_pointer = b + 1056;
+  return ;
+  label B_a:
+  F209();
+  unreachable;
+}
+
+// 10487  |  main.wat line 4802734  |  engine_3.c line 34637
+// Text candidates: depth | ui.msgbox.native
+function F10487(a:int) { // func10487
+  var e:double;
+  var b:int = stack_pointer - 432;
+  stack_pointer = b;
+  b[52]:long = 0L;
+  b[50]:simd@8 = V128;
+  b[392]:byte = 5;
+  var c:int = F14676_Znwm(24);
+  c[5]:int = 0;
+  c[0]:int = 1524576;
+  c[1]:simd@4 = V128;
+  b[97]:int = 3;
+  b[96]:int = 1241297;
+  b[344]:byte = 2;
+  b[45]:long = 0L;
+  b[46]:simd@8 = V128;
+  b[107]:int = c;
+  b[106]:int = c + 12;
+  c = a[0]:int;
+  b[23]:long = b[96]:long@4;
+  b[18]:long = b[43]:long;
+  b[19]:double = (e = f64_convert_i32_s(c));
+  b[20]:long = b[45]:long;
+  b[21]:simd@8 = b[46]:simd@8;
+  b[44]:double = e;
+  c = b + 392;
+  F7016(c, b + 184, b + 144);
+  b[40]:simd@8 = V128;
+  b[296]:byte = 2;
+  b[85]:int = 5;
+  b[84]:int = 1299020;
+  b[39]:long = 0L;
+  var d:int = a[22]:int;
+  b[16]:long = 0L;
+  b[14]:long = 0L;
+  b[15]:long = b[40]:long;
+  b[13]:double = (e = f64_convert_i32_s(d));
+  b[12]:long = b[37]:long;
+  b[17]:long = b[84]:long@4;
+  b[38]:double = e;
+  F7016(c, b + 136, b + 96);
+  b[34]:simd@8 = V128;
+  b[248]:byte = 1;
+  b[73]:int = 5;
+  b[72]:int = 1283494;
+  b[33]:long = 0L;
+  a = a[87]:ubyte;
+  b[10]:long = 0L;
+  b[8]:long = 0L;
+  b[9]:long = b[34]:long;
+  b[7]:double = (e = f64_convert_i32_u(a));
+  b[6]:long = b[31]:long;
+  b[11]:long = b[72]:long@4;
+  b[32]:double = e;
+  F7016(c, b + 88, b + 48);
+  a = F14676_Znwm(32);
+  a[16]:byte = 0;
+  a[0]:simd@1 = d_WJhGP1fBvl3J35pfft_nPSF9n2KV[266756]:simd@1;
+  b[60]:long@4 = -9223371899415822320L;
+  b[59]:int = a;
+  b[24]:simd@8 = b[49]:simd@8;
+  b[52]:int = b[102]:int;
+  b[53]:int = (a = b[103]:int);
+  if (a) { a[1]:int = a[1]:int + 1 }
+  b[54]:int = b[104]:int;
+  b[55]:int = (a = b[105]:int);
+  if (a) { a[1]:int = a[1]:int + 1 }
+  b[56]:int = b[106]:int;
+  b[57]:int = (a = b[107]:int);
+  if (a) { a[1]:int = a[1]:int + 1 }
+  b[5]:long = b[28]:long;
+  b[3]:simd@8 = b[26]:simd@8;
+  b[1]:simd@8 = b[24]:simd@8;
+  F10563(b + 236, b + 8);
+  if (b[247]:byte < 0) {
+    b[61]:int;
+    F14769(b[59]:int);
+  }
+  a = b[107]:int;
+  if (eqz(a)) goto B_e;
+  a[1]:int = (c = a[1]:int) - 1;
+  if (c) goto B_e;
+  call_indirect(a, (a[0]:int)[2]:int);
+  c = a[2]:int;
+  if (c) {
+    a[2]:int = c - 1;
+    if (c) goto B_f;
+  }
+  call_indirect(a, (a[0]:int)[4]:int);
+  label B_f:
+  label B_e:
+  a = b[105]:int;
+  if (eqz(a)) goto B_h;
+  a[1]:int = (c = a[1]:int) - 1;
+  if (c) goto B_h;
+  call_indirect(a, (a[0]:int)[2]:int);
+  c = a[2]:int;
+  if (c) {
+    a[2]:int = c - 1;
+    if (c) goto B_i;
+  }
+  call_indirect(a, (a[0]:int)[4]:int);
+  label B_i:
+  label B_h:
+  a = b[103]:int;
+  if (eqz(a)) goto B_k;
+  a[1]:int = (c = a[1]:int) - 1;
+  if (c) goto B_k;
+  call_indirect(a, (a[0]:int)[2]:int);
+  c = a[2]:int;
+  if (c) {
+    a[2]:int = c - 1;
+    if (c) goto B_l;
+  }
+  call_indirect(a, (a[0]:int)[4]:int);
+  label B_l:
+  label B_k:
+  stack_pointer = b + 432;
+}
+
+// 10488  |  main.wat line 4803157  |  engine_3.c line 35094
+function F10488():int { // func10488
+  if (eqz(2043808[0]:ubyte)) {
+    F10512(2043768, 1305150, 1305117, 1305117, 1490331, 1490144);
+    F14685(11256);
+    2043808[0]:byte = 1;
+  }
+  return 2043768;
+}
+
+// 10489  |  main.wat line 4803176  |  engine_3.c line 35125
+function F10489():int { // func10489
+  if (eqz(2043760[0]:ubyte)) {
+    F10512(2043720, 1305117, 1303078, 1305117, 1492018, 1491612);
+    F14685(11257);
+    2043760[0]:byte = 1;
+  }
+  return 2043720;
+}
+
+// 10490  |  main.wat line 4803195  |  engine_3.c line 35156
+function F10490():int { // func10490
+  if (eqz(2043856[0]:ubyte)) {
+    F10512(2043816, 1305054, 1303237, 1305054, 1490331, 1490144);
+    F14685(11258);
+    2043856[0]:byte = 1;
+  }
+  return 2043816;
+}
+
+// 10491  |  main.wat line 4803214  |  engine_3.c line 35187
+// Registered names: ui.msgbox.create
+// Text candidates: mobile
+function F10491_ui_msgbox_create(a:int, b:int, c:int_ptr) { // func10491
+  b = stack_pointer - 16;
+  stack_pointer = b;
+  b[3]:int = 6;
+  b[2]:int = 1327436;
+  b[0]:long = b[2]:long@4;
+  c = F10510(F7010(F7014_Read_keyed_value(c, b)));
+  a[2]:long = 0L;
+  a[0]:byte = 2;
+  a[3]:simd@8 = V128;
+  a[1]:double = f64_convert_i32_s(c[0]);
+  stack_pointer = b + 16;
+}
+
+// 10492  |  main.wat line 4803254  |  engine_3.c line 35242
+// Registered names: ui.msgbox.push
+// Text candidates: type | items
+function F10492_ui_msgbox_push(a:int, b:int, c:int) { // func10492
+  var g:int;
+  var f:int;
+  var i:int;
+  var h:int;
+  var e:int;
+  var d:int = stack_pointer - 128;
+  stack_pointer = d;
+  if (eqz(2043712[0]:ubyte)) {
+    2043692[0]:simd@4 = V128;
+    2043708[0]:int = 1065353216;
+    F14685(11252);
+    2043712[0]:byte = 1;
+  }
+  d[31]:int = 3;
+  d[30]:int = 1241297;
+  d[5]:long = d[30]:long@4;
+  b = F7014_Read_keyed_value(c, d + 40);
+  e = 2043696[0]:int;
+  if (eqz(e)) goto B_b;
+  if (eqz(2043704[0]:int)) goto B_b;
+  b = 
+    (2043692[0]:int +
+     ((i = {
+             (g = select_if(i32_wrap_i64(i64_trunc_sat_f64_s(b[1]:double)),
+                            0,
+                            (b[0]:ubyte - 1 & 255) < 2)) &
+             e - 1;
+             if ((f = popcnt(e)) <= 1) goto B_c;
+             g;
+             if (e > g) goto B_c;
+             g % e;
+             label B_c:
+           }) <<
+      2))[0]:int;
+  if (eqz(b)) goto B_b;
+  b = b[0]:int;
+  if (eqz(b)) goto B_b;
+  var j:int = e - 1;
+  var k:int = f > 1;
+  loop L_d {
+    if (g != (f = b[1]:int)) {
+      if (eqz(k)) {
+        f = f & j;
+        goto B_g;
+      }
+      if (e > f) goto B_g;
+      f = f % e;
+      label B_g:
+      if (f != i) goto B_b;
+      goto B_e;
+    }
+    if (b[2]:int != g) goto B_e;
+    h = b;
+    goto B_b;
+    label B_e:
+    b = b[0]:int;
+    if (b) continue L_d;
+  }
+  label B_b:
+  if (eqz(2043712[0]:ubyte)) {
+    2043692[0]:simd@4 = V128;
+    2043708[0]:int = 1065353216;
+    F14685(11252);
+    2043712[0]:byte = 1;
+  }
+  if (eqz(h)) {
+    a[0]:byte = 1;
+    a[1]:simd@8 = V128;
+    goto B_j;
+  }
+  d[29]:int = 4;
+  d[28]:int = 1321979;
+  d[4]:long = d[28]:long@4;
+  b = F7014_Read_keyed_value(c, d + 32);
+  d[23]:int = 4;
+  d[22]:int = 1247032;
+  var l:double = b[1]:double;
+  e = b[0]:ubyte;
+  d[3]:long = d[22]:long@4;
+  b = F7014_Read_keyed_value(c, d + 24);
+  d[87]:byte = 0;
+  d[76]:byte = 0;
+  e = 
+    select_if(1, i32_wrap_i64(i64_trunc_sat_f64_s(l)), (e - 1 & 255) >= 2);
+  let t0 = h + 12;
+  if ((b = select_if(b[4]:int, d + 76, b[0]:ubyte == 3))[11]:byte >= 0) {
+    d[26]:int = b[2]:int;
+    d[12]:long = b[0]:long@4;
+    goto B_l;
+  }
+  F14554_ZNSt3__212basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__init(
+    d + 96,
+    b[0]:int,
+    b[1]:int);
+  label B_l:
+  d[18]:int = 4;
+  d[17]:int = 1286356;
+  d[2]:long = d[17]:long@4;
+  b = F7014_Read_keyed_value(c, d + 16);
+  d[16]:int = 5;
+  d[15]:int = 1265442;
+  l = b[1]:double;
+  b = b[0]:ubyte;
+  d[1]:long = d[15]:long@4;
+  f = F7014_Read_keyed_value(c, d + 8);
+  d[14]:int = 5;
+  d[13]:int = 1288439;
+  d[0]:long = d[13]:long@4;
+  F10522(
+    t0,
+    e,
+    d + 96,
+    select_if(i32_wrap_i64(i64_trunc_sat_f64_s(l)), 0, (b - 1 & 255) < 2),
+    f,
+    select_if(
+      i32_wrap_i64(i64_trunc_sat_f64_s((b = F7014_Read_keyed_value(c, d))[1]:double)),
+      0,
+      (b[0]:ubyte - 1 & 255) < 2));
+  if (d[107]:byte < 0) {
+    d[26]:int;
+    F14769(d[24]:int);
+  }
+  if (d[87]:byte < 0) {
+    d[21]:int;
+    F14769(d[19]:int);
+  }
+  F10568();
+  a[2]:long = 0L;
+  a[1]:long = 4607182418800017408L;
+  a[0]:byte = 1;
+  label B_j:
+  a[3]:simd@8 = V128;
+  stack_pointer = d + 128;
+}
+
+// 10493  |  main.wat line 4803659  |  engine_3.c line 35663
+// Registered names: ui.msgbox.answer
+function F10493_ui_msgbox_answer(a:int, b:{ a:ubyte, b:double }, c:int) { // func10493
+  var e:int;
+  var i:int;
+  var h:int;
+  var d:int = stack_pointer - 32;
+  stack_pointer = d;
+  if (eqz(2043712[0]:ubyte)) {
+    2043692[0]:simd@4 = V128;
+    2043708[0]:int = 1065353216;
+    F14685(11252);
+    2043712[0]:byte = 1;
+  }
+  d[7]:int = 3;
+  d[6]:int = 1241297;
+  d[1]:long = d[6]:long@4;
+  b = F7014_Read_keyed_value(c, d + 8);
+  var f:int = 2043696[0]:int;
+  if (eqz(f)) goto B_b;
+  if (eqz(2043704[0]:int)) goto B_b;
+  b = 
+    select_if(i32_wrap_i64(i64_trunc_sat_f64_s(b.b)), 0, (b.a - 1 & 255) < 2);
+  var g:{ a:int, b:int, c:int } = 
+    (2043692[0]:int +
+     ((i = {
+             b & f - 1;
+             if ((e = popcnt(f)) <= 1) goto B_c;
+             b;
+             if (b < f) goto B_c;
+             b % f;
+             label B_c:
+           }) <<
+      2))[0]:int;
+  if (eqz(g)) goto B_b;
+  g = g.a;
+  if (eqz(g)) goto B_b;
+  var j:int = f - 1;
+  var k:int = e > 1;
+  loop L_d {
+    if (b != (e = g.b)) {
+      if (eqz(k)) {
+        e = e & j;
+        goto B_g;
+      }
+      if (e < f) goto B_g;
+      e = e % f;
+      label B_g:
+      if (e != i) goto B_b;
+      goto B_e;
+    }
+    if (g.c != b) goto B_e;
+    h = g;
+    goto B_b;
+    label B_e:
+    g = g.a;
+    if (g) continue L_d;
+  }
+  label B_b:
+  if (eqz(2043712[0]:ubyte)) {
+    2043692[0]:simd@4 = V128;
+    2043708[0]:int = 1065353216;
+    F14685(11252);
+    2043712[0]:byte = 1;
+  }
+  var l:double = if (h) {
+                   d[5]:int = 3;
+                   d[4]:int = 1267079;
+                   d[0]:long = d[4]:long@4;
+                   F10533(h + 12, F7010(F7014_Read_keyed_value(c, d)));
+                   F10568();
+                   1.0;
+                 } else {
+                   0.0
+                 }
+  a[4]:long = 0L;
+  a[2]:simd@8 = V128;
+  a[1]:double = l;
+  a[0]:byte = 1;
+  stack_pointer = d + 32;
+}
+
+// 10494  |  main.wat line 4803875  |  engine_3.c line 35892
+// Registered names: ui.msgbox.hide
+function F10494_ui_msgbox_hide(a:int, b:int_ptr, c:int) { // func10494
+  var f:int;
+  var h:int;
+  var e:int;
+  var d:int;
+  var g:int = stack_pointer - 16;
+  stack_pointer = g;
+  b = 0;
+  if (eqz(2043712[0]:ubyte)) {
+    2043692[0]:simd@4 = V128;
+    2043708[0]:int = 1065353216;
+    F14685(11252);
+    2043712[0]:byte = 1;
+  }
+  g[3]:int = 3;
+  g[2]:int = 1241297;
+  g[0]:long = g[2]:long@4;
+  c = F7014_Read_keyed_value(c, g);
+  d = 2043696[0]:int;
+  if (eqz(d)) goto B_b;
+  if (eqz(2043704[0]:int)) goto B_b;
+  e = select_if(i32_wrap_i64(i64_trunc_sat_f64_s(c[1]:double)),
+                0,
+                (c[0]:ubyte - 1 & 255) < 2);
+  c = (2043692[0]:int +
+       ((h = {
+               e & d - 1;
+               if ((f = popcnt(d)) <= 1) goto B_c;
+               e;
+               if (d > e) goto B_c;
+               e % d;
+               label B_c:
+             }) <<
+        2))[0]:int;
+  if (eqz(c)) goto B_b;
+  c = c[0]:int;
+  if (eqz(c)) goto B_b;
+  var i:int = d - 1;
+  var j:int = f > 1;
+  loop L_d {
+    if (e != (f = c[1]:int)) {
+      if (eqz(j)) {
+        f = f & i;
+        goto B_g;
+      }
+      if (d > f) goto B_g;
+      f = f % d;
+      label B_g:
+      if (f != h) goto B_b;
+      goto B_e;
+    }
+    if (c[2]:int != e) goto B_e;
+    b = c;
+    goto B_b;
+    label B_e:
+    c = c[0]:int;
+    if (c) continue L_d;
+  }
+  label B_b:
+  if (eqz(2043712[0]:ubyte)) {
+    2043692[0]:simd@4 = V128;
+    2043708[0]:int = 1065353216;
+    F14685(11252);
+    2043712[0]:byte = 1;
+  }
+  if (eqz(b)) {
+    a[0]:byte = 1;
+    a[1]:simd@8 = V128;
+    goto B_j;
+  }
+  e = b[21];
+  c = e;
+  b[22] =
+    (e -
+     if (h = b[22]) {
+       d = e - 72;
+       c = h * 72;
+       loop L_m {
+         F10529(c + d);
+         if (c = c - 72) continue L_m;
+       }
+       b[21];
+     } else {
+       c
+     }) /
+    72;
+  F10486(b + 12);
+  a[2]:long = 0L;
+  a[1]:long = 4607182418800017408L;
+  a[0]:byte = 1;
+  label B_j:
+  a[3]:simd@8 = V128;
+  stack_pointer = g + 16;
+}
+
+// 10495  |  main.wat line 4804120  |  engine_3.c line 36145
+// Registered names: ui.msgbox.shown
+function F10495_ui_msgbox_shown(a:int, b:{ a:ubyte, b:double }, c:int) { // func10495
+  var e:int;
+  var i:int;
+  var h:byte_ptr;
+  var d:int = stack_pointer - 32;
+  stack_pointer = d;
+  if (eqz(2043712[0]:ubyte)) {
+    2043692[0]:simd@4 = V128;
+    2043708[0]:int = 1065353216;
+    F14685(11252);
+    2043712[0]:byte = 1;
+  }
+  d[7]:int = 3;
+  d[6]:int = 1241297;
+  d[1]:long = d[6]:long@4;
+  b = F7014_Read_keyed_value(c, d + 8);
+  var f:int = 2043696[0]:int;
+  if (eqz(f)) goto B_b;
+  if (eqz(2043704[0]:int)) goto B_b;
+  b = 
+    select_if(i32_wrap_i64(i64_trunc_sat_f64_s(b.b)), 0, (b.a - 1 & 255) < 2);
+  var g:{ a:int, b:int, c:int } = 
+    (2043692[0]:int +
+     ((i = {
+             b & f - 1;
+             if ((e = popcnt(f)) <= 1) goto B_c;
+             b;
+             if (b < f) goto B_c;
+             b % f;
+             label B_c:
+           }) <<
+      2))[0]:int;
+  if (eqz(g)) goto B_b;
+  g = g.a;
+  if (eqz(g)) goto B_b;
+  var j:int = f - 1;
+  var k:int = e > 1;
+  loop L_d {
+    if (b != (e = g.b)) {
+      if (eqz(k)) {
+        e = e & j;
+        goto B_g;
+      }
+      if (e < f) goto B_g;
+      e = e % f;
+      label B_g:
+      if (e != i) goto B_b;
+      goto B_e;
+    }
+    if (g.c != b) goto B_e;
+    h = g;
+    goto B_b;
+    label B_e:
+    g = g.a;
+    if (g) continue L_d;
+  }
+  label B_b:
+  if (eqz(2043712[0]:ubyte)) {
+    2043692[0]:simd@4 = V128;
+    2043708[0]:int = 1065353216;
+    F14685(11252);
+    2043712[0]:byte = 1;
+  }
+  var l:double = if (h) {
+                   d[5]:int = 2;
+                   d[4]:int = 1286609;
+                   d[0]:long = d[4]:long@4;
+                   h[96] = F7010(F7014_Read_keyed_value(c, d));
+                   F10486(h + 12);
+                   1.0;
+                 } else {
+                   0.0
+                 }
+  a[4]:long = 0L;
+  a[2]:simd@8 = V128;
+  a[1]:double = l;
+  a[0]:byte = 1;
+  stack_pointer = d + 32;
+}
+
+// 10496  |  main.wat line 4804337  |  engine_3.c line 36374
+// Registered names: ui.msgbox.open
+function F10496_ui_msgbox_open(a:int, b:{ a:ubyte, b:double }, c:{ a:int, b:int, c:int }) { // func10496
+  var d:int;
+  var h:int;
+  var g:int_ptr;
+  var f:int = stack_pointer - 16;
+  stack_pointer = f;
+  if (eqz(2043712[0]:ubyte)) {
+    2043692[0]:simd@4 = V128;
+    2043708[0]:int = 1065353216;
+    F14685(11252);
+    2043712[0]:byte = 1;
+  }
+  f[3]:int = 3;
+  f[2]:int = 1241297;
+  f[0]:long = f[2]:long@4;
+  b = F7014_Read_keyed_value(c, f);
+  var e:int = 2043696[0]:int;
+  if (eqz(e)) goto B_b;
+  if (eqz(2043704[0]:int)) goto B_b;
+  b = 
+    select_if(i32_wrap_i64(i64_trunc_sat_f64_s(b.b)), 0, (b.a - 1 & 255) < 2);
+  c = (2043692[0]:int +
+       ((h = {
+               b & e - 1;
+               if ((d = popcnt(e)) <= 1) goto B_c;
+               b;
+               if (b < e) goto B_c;
+               b % e;
+               label B_c:
+             }) <<
+        2))[0]:int;
+  if (eqz(c)) goto B_b;
+  c = c.a;
+  if (eqz(c)) goto B_b;
+  var i:int = e - 1;
+  var j:int = d > 1;
+  loop L_d {
+    if (b != (d = c.b)) {
+      if (eqz(j)) {
+        d = d & i;
+        goto B_g;
+      }
+      if (d < e) goto B_g;
+      d = d % e;
+      label B_g:
+      if (d != h) goto B_b;
+      goto B_e;
+    }
+    if (c.c != b) goto B_e;
+    g = c;
+    goto B_b;
+    label B_e:
+    c = c.a;
+    if (c) continue L_d;
+  }
+  label B_b:
+  if (eqz(2043712[0]:ubyte)) {
+    2043692[0]:simd@4 = V128;
+    2043708[0]:int = 1065353216;
+    F14685(11252);
+    2043712[0]:byte = 1;
+  }
+  var k:double = if (g) { select_if(1.0, 0.0, g[22]) } else { 0.0 }
+  a[2]:long = 0L;
+  a[1]:double = k;
+  a[0]:byte = 1;
+  a[3]:simd@8 = V128;
+  stack_pointer = f + 16;
+}
+
+// 10497  |  main.wat line 4804536  |  engine_3.c line 36582
+// Registered names: ui.msgbox.destroy
+function F10497_ui_msgbox_destroy(a:int, b:int, c:{ a:ubyte, b:double }) { // func10497
+  b = stack_pointer - 16;
+  stack_pointer = b;
+  b[3]:int = 3;
+  b[2]:int = 1241297;
+  b[0]:long = b[2]:long@4;
+  c = F7014_Read_keyed_value(c, b);
+  F10519(
+    select_if(i32_wrap_i64(i64_trunc_sat_f64_s(c.b)), 0, (c.a - 1 & 255) < 2));
+  a[2]:long = 0L;
+  a[1]:long = 4607182418800017408L;
+  a[0]:byte = 1;
+  a[3]:simd@8 = V128;
+  stack_pointer = b + 16;
+}
+
+// 10498  |  main.wat line 4804586  |  engine_3.c line 36646
+// Registered names: ui.msgbox.system
+// Text candidates: Message  | args | type | items
+function F10498_ui_msgbox_system(a:int, b:int, c:int) { // func10498
+  var h:int;
+  var f:ubyte_ptr;
+  var i:int;
+  var g:int;
+  var e:int;
+  var l:double;
+  var d:int = stack_pointer - 272;
+  stack_pointer = d;
+  if (eqz(2043712[0]:ubyte)) {
+    2043692[0]:simd@4 = V128;
+    2043708[0]:int = 1065353216;
+    F14685(11252);
+    2043712[0]:byte = 1;
+  }
+  d[67]:int = 3;
+  d[66]:int = 1241297;
+  d[9]:long = d[66]:long@4;
+  b = F7014_Read_keyed_value(c, d + 72);
+  e = 2043696[0]:int;
+  if (eqz(e)) goto B_b;
+  if (eqz(2043704[0]:int)) goto B_b;
+  b = 
+    (2043692[0]:int +
+     ((i = {
+             (h = select_if(i32_wrap_i64(i64_trunc_sat_f64_s(b[1]:double)),
+                            0,
+                            (b[0]:ubyte - 1 & 255) < 2)) &
+             e - 1;
+             if ((f = popcnt(e)) <= 1) goto B_c;
+             h;
+             if (e > h) goto B_c;
+             h % e;
+             label B_c:
+           }) <<
+      2))[0]:int;
+  if (eqz(b)) goto B_b;
+  b = b[0]:int;
+  if (eqz(b)) goto B_b;
+  var j:int = e - 1;
+  var k:int = f > 1;
+  loop L_d {
+    if (h != (f = b[1]:int)) {
+      if (eqz(k)) {
+        f = f & j;
+        goto B_g;
+      }
+      if (e > f) goto B_g;
+      f = f % e;
+      label B_g:
+      if (f != i) goto B_b;
+      goto B_e;
+    }
+    if (b[2]:int != h) goto B_e;
+    g = b;
+    goto B_b;
+    label B_e:
+    b = b[0]:int;
+    if (b) continue L_d;
+  }
+  label B_b:
+  if (eqz(2043712[0]:ubyte)) {
+    2043692[0]:simd@4 = V128;
+    2043708[0]:int = 1065353216;
+    F14685(11252);
+    2043712[0]:byte = 1;
+  }
+  if (eqz(g)) {
+    a[0]:byte = 1;
+    a[1]:simd@8 = V128;
+    a[3]:simd@8 = V128;
+    goto B_j;
+  }
+  d[64]:int = 1336944;
+  d[65]:int = 2;
+  d[8]:long = d[64]:long@4;
+  F8375(
+    d + 216,
+    select_if(
+      f64_convert_i32_s(
+        i32_wrap_i64(i64_trunc_sat_f64_s((b = F7014_Read_keyed_value(c, d - -64))[1]:double))),
+      0.0,
+      (b[0]:ubyte - 1 & 255) < 2));
+  if (d[216]:ubyte != 5) {
+    d[31]:int = 1336944;
+    d[32]:int = 2;
+    d[7]:long = d[31]:long@4;
+    b = d + 184;
+    F5760(b,
+          select_if((e = F7014_Read_keyed_value(c, d + 56))[1]:double,
+                    0.0,
+                    (e[0]:ubyte - 1 & 255) < 2));
+    b = 
+      F14530_ZNSt3__212basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEm(
+        b,
+        0,
+        1498870,
+        8);
+    var m:long = b[0]:long@4;
+    b[0]:long@4 = 0L;
+    e = b[2]:int;
+    b[2]:int = 0;
+    d[52]:int = e;
+    d[25]:long = m;
+    d[21]:simd@8 = V128;
+    d[19]:simd@8 = V128;
+    d[144]:byte = 4;
+    b = F14676_Znwm(24);
+    b[5]:int = 0;
+    b[0]:int = 1524664;
+    b[1]:simd@4 = V128;
+    d[35]:int = 5;
+    d[34]:int = 1288439;
+    d[43]:int = b;
+    d[42]:int = b + 12;
+    d[6]:long = d[34]:long@4;
+    F10522(
+      g + 12,
+      1,
+      d + 200,
+      0,
+      d + 144,
+      select_if(
+        i32_wrap_i64(i64_trunc_sat_f64_s((b = F7014_Read_keyed_value(c, d + 48))[1]:double)),
+        0,
+        (b[0]:ubyte - 1 & 255) < 2));
+    b = d[45]:int;
+    if (eqz(b)) goto B_n;
+    b[1]:int = (c = b[1]:int) - 1;
+    if (c) goto B_n;
+    call_indirect(b, (b[0]:int)[2]:int);
+    c = b[2]:int;
+    if (c) {
+      b[2]:int = c - 1;
+      if (c) goto B_o;
+    }
+    call_indirect(b, (b[0]:int)[4]:int);
+    label B_o:
+    label B_n:
+    b = d[43]:int;
+    if (eqz(b)) goto B_q;
+    b[1]:int = (c = b[1]:int) - 1;
+    if (c) goto B_q;
+    call_indirect(b, (b[0]:int)[2]:int);
+    c = b[2]:int;
+    if (c) {
+      b[2]:int = c - 1;
+      if (c) goto B_r;
+    }
+    call_indirect(b, (b[0]:int)[4]:int);
+    label B_r:
+    label B_q:
+    b = d[41]:int;
+    if (eqz(b)) goto B_t;
+    b[1]:int = (c = b[1]:int) - 1;
+    if (c) goto B_t;
+    call_indirect(b, (b[0]:int)[2]:int);
+    c = b[2]:int;
+    if (c) {
+      b[2]:int = c - 1;
+      if (c) goto B_u;
+    }
+    call_indirect(b, (b[0]:int)[4]:int);
+    label B_u:
+    label B_t:
+    if (d[211]:byte < 0) {
+      d[52]:int;
+      F14769(d[50]:int);
+    }
+    if (d[195]:byte >= 0) goto B_l;
+    d[48]:int;
+    F14769(d[46]:int);
+    goto B_l;
+  }
+  d[34]:int = 1266673;
+  d[52]:int = 0;
+  d[50]:long@4 = 0L;
+  d[35]:int = 4;
+  d[5]:long = d[34]:long@4;
+  f = F7014_Read_keyed_value(c, d + 40);
+  if (f[0] != 4) goto B_x;
+  b = 0;
+  loop L_y {
+    if (F7011(f) <= b) goto B_x;
+    e = F7012_Read_indexed_value(f, b);
+    d[135]:byte = 0;
+    d[124]:byte = 0;
+    e = select_if(e[4]:int, d + 124, e[0]:ubyte == 3);
+    if (e[11]:byte >= 0) {
+      d[48]:int = e[2]:int;
+      d[23]:long = e[0]:long@4;
+      goto B_z;
+    }
+    F14554_ZNSt3__212basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__init(
+      d + 184,
+      e[0]:int,
+      e[1]:int);
+    label B_z:
+    d[29]:int = (e = d[50]:int + (h = d[51]:int) * 12);
+    i = d[52]:int;
+    d[38]:int = d + 200;
+    d[37]:int = d + 184;
+    d[36]:int = d + 116;
+    d[51]:int =
+      ({
+         if (h != i) {
+           e[2]:int = d[48]:int;
+           e[0]:long@4 = d[23]:long;
+           d[23]:long = 0L;
+           d[48]:int = 0;
+           e + 12;
+           goto B_ba;
+         }
+         F378(d + 144);
+         d[29]:int;
+         label B_ba:
+       } -
+       d[50]:int) /
+      12;
+    if (d[195]:byte < 0) {
+      d[48]:int;
+      F14769(d[46]:int);
+    }
+    b = b + 1;
+    if (f[0] == 4) continue L_y;
+  }
+  label B_x:
+  d[30]:int = 4;
+  d[29]:int = 1321979;
+  d[4]:long = d[29]:long@4;
+  e = d + 216;
+  b = F7014_Read_keyed_value(e, d + 32);
+  d[28]:int = 4;
+  d[27]:int = 1247032;
+  let t0 = b[1]:double;
+  f = b[0]:ubyte;
+  d[3]:long = d[27]:long@4;
+  b = F7014_Read_keyed_value(e, d + 24);
+  d[135]:byte = 0;
+  d[124]:byte = 0;
+  e = 
+    select_if(i32_wrap_i64(i64_trunc_sat_f64_s(t0)), 0, (f - 1 & 255) < 2);
+  let t1 = g + 12;
+  if ((b = select_if(b[4]:int, d + 124, b[0]:ubyte == 3))[11]:byte >= 0) {
+    d[48]:int = b[2]:int;
+    d[23]:long = b[0]:long@4;
+    goto B_ea;
+  }
+  F14554_ZNSt3__212basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__init(
+    d + 184,
+    b[0]:int,
+    b[1]:int);
+  label B_ea:
+  F10509(f = d + 144, d + 184, d + 200);
+  d[26]:int = 4;
+  d[25]:int = 1286356;
+  d[2]:long = d[25]:long@4;
+  b = F7014_Read_keyed_value(c, d + 16);
+  d[24]:int = 5;
+  d[23]:int = 1265442;
+  l = b[1]:double;
+  b = b[0]:ubyte;
+  d[1]:long = d[23]:long@4;
+  h = F7014_Read_keyed_value(c, d + 8);
+  d[22]:int = 5;
+  d[21]:int = 1288439;
+  d[0]:long = d[21]:long@4;
+  F10522(
+    t1,
+    e,
+    f,
+    select_if(i32_wrap_i64(i64_trunc_sat_f64_s(l)), 0, (b - 1 & 255) < 2),
+    h,
+    select_if(
+      i32_wrap_i64(i64_trunc_sat_f64_s((b = F7014_Read_keyed_value(c, d))[1]:double)),
+      0,
+      (b[0]:ubyte - 1 & 255) < 2));
+  if (d[155]:byte < 0) {
+    d[38]:int;
+    F14769(d[36]:int);
+  }
+  if (d[195]:byte < 0) {
+    d[48]:int;
+    F14769(d[46]:int);
+  }
+  if (d[135]:byte < 0) {
+    d[33]:int;
+    F14769(d[31]:int);
+  }
+  c = d[50]:int;
+  if (eqz(c)) goto B_l;
+  let t2, t3 = d, b = c;
+  if (g = d[51]:int) {
+    b = g * 12;
+    loop L_ka {
+      if (((g = b + c) - 1)[0]:byte < 0) {
+        (g - 4)[0]:int;
+        F14769((g - 12)[0]:int);
+      }
+      if (b = b - 12) continue L_ka;
+    }
+    b = d[50]:int;
+  }
+  t2[51]:int = (t3 - b) / 12;
+  d[52]:int;
+  F14769(b);
+  label B_l:
+  F10568();
+  a[2]:long = 0L;
+  a[1]:long = 4607182418800017408L;
+  a[0]:byte = 1;
+  a[3]:simd@8 = V128;
+  a = d[63]:int;
+  if (eqz(a)) goto B_ma;
+  a[1]:int = (b = a[1]:int) - 1;
+  if (b) goto B_ma;
+  call_indirect(a, (a[0]:int)[2]:int);
+  b = a[2]:int;
+  if (b) {
+    a[2]:int = b - 1;
+    if (b) goto B_na;
+  }
+  call_indirect(a, (a[0]:int)[4]:int);
+  label B_na:
+  label B_ma:
+  a = d[61]:int;
+  if (eqz(a)) goto B_pa;
+  a[1]:int = (b = a[1]:int) - 1;
+  if (b) goto B_pa;
+  call_indirect(a, (a[0]:int)[2]:int);
+  b = a[2]:int;
+  if (b) {
+    a[2]:int = b - 1;
+    if (b) goto B_qa;
+  }
+  call_indirect(a, (a[0]:int)[4]:int);
+  label B_qa:
+  label B_pa:
+  a = d[59]:int;
+  if (eqz(a)) goto B_j;
+  a[1]:int = (b = a[1]:int) - 1;
+  if (b) goto B_j;
+  call_indirect(a, (a[0]:int)[2]:int);
+  b = a[2]:int;
+  if (b) {
+    a[2]:int = b - 1;
+    if (b) goto B_sa;
+  }
+  call_indirect(a, (a[0]:int)[4]:int);
+  label B_sa:
+  label B_j:
+  stack_pointer = d + 272;
+}
+
+// 10499  |  main.wat line 4805672  |  engine_3.c line 37794
+// Registered names: ui.msgbox.domShown
+function F10499_ui_msgbox_domShown(a:int, b:{ a:ubyte, b:double }, c:int) { // func10499
+  var j:int;
+  var i:int;
+  var f:int;
+  var d:int = stack_pointer - 32;
+  stack_pointer = d;
+  if (eqz(2043712[0]:ubyte)) {
+    2043692[0]:simd@4 = V128;
+    2043708[0]:int = 1065353216;
+    F14685(11252);
+    2043712[0]:byte = 1;
+  }
+  d[7]:int = 3;
+  d[6]:int = 1241297;
+  d[1]:long = d[6]:long@4;
+  b = F7014_Read_keyed_value(c, d + 8);
+  var g:int = 2043696[0]:int;
+  if (eqz(g)) goto B_b;
+  if (eqz(2043704[0]:int)) goto B_b;
+  var h:int = 
+    select_if(i32_wrap_i64(i64_trunc_sat_f64_s(b.b)), 0, (b.a - 1 & 255) < 2);
+  var e:{ a:int, b:int, c:int } = 
+    (2043692[0]:int +
+     ((b = {
+             h & g - 1;
+             if ((j = popcnt(g)) <= 1) goto B_c;
+             h;
+             if (g > h) goto B_c;
+             h % g;
+             label B_c:
+           }) <<
+      2))[0]:int;
+  if (eqz(e)) goto B_b;
+  e = e.a;
+  if (eqz(e)) goto B_b;
+  var k:int = g - 1;
+  j = j > 1;
+  loop L_d {
+    if (h != (i = e.b)) {
+      if (eqz(j)) {
+        i = i & k;
+        goto B_g;
+      }
+      if (g > i) goto B_g;
+      i = i % g;
+      label B_g:
+      if (b != i) goto B_b;
+      goto B_e;
+    }
+    if (e.c != h) goto B_e;
+    f = e;
+    goto B_b;
+    label B_e:
+    e = e.a;
+    if (e) continue L_d;
+  }
+  label B_b:
+  if (eqz(2043712[0]:ubyte)) {
+    2043692[0]:simd@4 = V128;
+    2043708[0]:int = 1065353216;
+    F14685(11252);
+    2043712[0]:byte = 1;
+  }
+  if (f) { if (f[97]:ubyte) goto B_k }
+  a[0]:byte = 1;
+  a[1]:simd@8 = V128;
+  goto B_j;
+  label B_k:
+  d[5]:int = 2;
+  d[4]:int = 1286609;
+  d[0]:long = d[4]:long@4;
+  f[98]:byte = (b = F7010(F7014_Read_keyed_value(c, d)));
+  e = 0;
+  f[96]:byte = if (b) { f[99]:ubyte } else { 0 } & 1;
+  F10486(f + 12);
+  a[2]:long = 0L;
+  a[1]:long = 4607182418800017408L;
+  a[0]:byte = 1;
+  label B_j:
+  a[3]:simd@8 = V128;
+  stack_pointer = d + 32;
+}
+

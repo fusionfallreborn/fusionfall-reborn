@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>December · Client source</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111720;color:#d6e3ea;font:14px system-ui;display:grid;grid-template-columns:300px 1fr;height:100dvh}aside,main{overflow:auto;min-width:0}aside{border-right:1px solid #304252;background:#151f2b;padding:18px}main{display:flex;flex-direction:column}strong{color:#83e9c7;letter-spacing:.1em;font-size:11px}h1{font-size:20px;overflow-wrap:anywhere;margin:10px 0}header{padding:18px 22px 12px;max-height:43vh;overflow:auto;flex-shrink:0}small,#info{color:#a4bbcc;line-height:1.7}button,input,select{background:#202e3e;color:inherit;border:1px solid #33485b;padding:7px 10px;border-radius:6px;font:inherit;max-width:100%;cursor:pointer}button:hover,button.on{color:#93f4cf;background:#1c423f;border-color:#3c8f7c}input{width:100%;margin:16px 0 8px;cursor:text}select{width:100%;margin-bottom:8px}#list button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%;text-align:left;border:0;margin:2px 0;font-size:13px}#links button,#tags button{font-size:12px;padding:3px 6px;margin:2px}details{padding:5px 0}summary{cursor:pointer;color:#a0c9e7}nav{padding:6px 20px;border-bottom:1px solid #35475b}nav button{margin:2px}pre{margin:0;overflow:auto;tab-size:2;flex:1;min-height:120px;padding:18px 22px;line-height:1.55;font-size:13px;color:#cde4ea;background:#0d141d}a{color:#90cfff}#tags{max-height:9em;overflow:auto}#list{margin-top:8px}
+@media(max-width:700px){body{display:block}aside{height:28vh}main{height:72vh}header{max-height:24vh}}
+</style>
+<aside><strong>DECEMBER / WASM</strong><h1>Client source</h1>
+<a href="#2027">Mesh</a> · <a href="#1229">Texture</a> · <a href="#1355">Rig</a> · <a href="#5738">Bag</a> · <a href="#13723">Movement</a>
+<input id=q placeholder="Index, address, field or export" aria-label="Search functions">
+<select id=system aria-label="Filter by system"><option value="">All systems</option></select>
+<select id=coverage aria-label="Listing status"><option value="">All listings</option><option value="asm">Ghidra disassembly</option><option value="new">New Ghidra C listings</option><option value="delta">Changed instruction sequences</option><option value="host">Host references</option><option value="warn">Ghidra warnings</option><option value="wabt">WABT and disassembly</option><option value="verified">Tested routines</option></select><small id=count>Loading functions…</small><div id=list></div></aside>
+<main><header><strong id=ident></strong><h1 id=title></h1><div id=info></div><div id=tags></div><div id=links></div></header>
+<nav id=tabs></nav><pre id=code>Opening local listings…</pre></main>
+<script>
+const $=id=>document.getElementById(id), cache={},jobs={}
+window.loadSource=async (k,s)=>{
+ try{
+ let arr=Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+ let plain=await new Response(new Blob([arr]).stream().pipeThrough(new DecompressionStream('deflate'))).text()
+ jobs[k].ok(JSON.parse(plain))
+ }catch(e){jobs[k].bad(e)}
+}
+function chunk(k){
+ if(!cache[k])cache[k]=new Promise((ok,bad)=>{
+ jobs[k]={ok,bad}
+ let el=document.createElement('script');el.src='reader/'+k+'.js';el.onerror=()=>bad('Missing '+k);document.head.append(el)
+ })
+ return cache[k]
+}
+function button(p,t,cb,active=false){
+ let b=document.createElement('button');b.textContent=t;b.title=t;b.onclick=cb;if(active)b.className='on';p.append(b)
+}
+let D,imports,rows,callers={},current=2027,view='Ghidra',ticket=0
+const group=t=>t.split('.').slice(0,t.startsWith('data.')?2:1).join('.')
+function name(i){return D[i]?.[11][0]||D[i]?.[2]||D[i]?.[0]||imports[i]}
+function search(){
+ let s=$('q').value.trim().toLowerCase(),g=$('system').value
+ let status=$('coverage').value
+ let hits=rows.filter(r=>(!status||r[3].includes(status))&&(!g||r[2].includes(g))&&(!s||r[1].includes(s)))
+ if(/^f?\d+$/.test(s))hits.sort((a,b)=>(b[0]==s.replace('f',''))-(a[0]==s.replace('f','')))
+ else if(s)hits.sort((a,b)=>Number(name(b[0]).toLowerCase().includes(s))-Number(name(a[0]).toLowerCase().includes(s)))
+ $('list').replaceChildren();$('count').textContent=hits.length.toLocaleString()+' functions'+(hits.length>150?' · first 150':'')
+ for(let [id] of hits.slice(0,150))button($('list'),'F'+id+'  '+name(id),()=>location.hash=id,id==current)
+}
+function links(title,ids,fn){
+ let d=document.createElement('details'),s=document.createElement('summary');s.textContent=title+' · '+ids.length;d.append(s)
+ d.ontoggle=()=>{if(!d.open||d.children.length>1)return;for(let i of ids)button(d,fn?'JS '+i:'F'+i+' '+name(i),()=>fn?fn(i):location.hash=i)}
+ $('links').append(d)
+}
+function show(){
+ current=Number(location.hash.slice(1))||2027
+ let v=D[current]
+ if(!v&&!(current in imports)){location.hash=2027;return}
+ $('ident').textContent='F'+current+' / '+(v?(v[17]==='WABT only'&&v[24]?'Ghidra assembly + WABT':v[17]):'HOST IMPORT')
+ $('title').textContent=name(current)
+ $('tags').replaceChildren();$('links').replaceChildren()
+ $('info').textContent=v?'main.wat L'+v[3]+' · '+v[5]+' L'+v[6]+' · '+v[9]+' SIMD ops · '+v[10]+' indirect calls · '+v[12].join(' '):imports[current]
+ if(v){
+ $('info').textContent+=' · '+v[18]+' · '+v[19]+' in Build 7 · '+v[25]+' L'+v[26]
+ for(const t of new Set([...v[11],...v[7]]))button($('tags'),t,()=>{$('system').value='';$('coverage').value='';$('q').value=t;search()})
+ if(v[29].length)links('Build 7 host lines',v[29],line=>source('Host 7',line))
+ if(v[13].length)links('Host reference lines',v[13],line=>source('Host',line))
+ links('Direct calls',v[8])
+ }
+ links('Called by',callers[current]||[])
+ source(v?(view==='Host'?'Ghidra':view):'Host');search()
+}
+async function source(tab,line){
+ let tick=++ticket,id=current,v=D[id],part=String(Math.floor(id/100)).padStart(3,'0')
+ if(v&&tab==='Assembly'&&!v[24])tab='Ghidra'
+ if(v&&tab==='Ghidra 7'&&!v[21])tab='Build 7'
+ if(v&&tab==='Ghidra'&&v[17]==='WABT only')tab='Readable'
+ view=tab
+ $('tabs').replaceChildren()
+ if(v)for(let t of ['Ghidra','Readable','C translation','Assembly','WAT','Host','Changes','Build 7','WAT 7','C 7','Ghidra 7','Host 7']){
+ if(t==='Assembly'&&!v[24])continue
+ if(t==='Ghidra 7'&&!v[21])continue
+ if(t==='Ghidra'&&v[17]==='WABT only')continue
+ button($('tabs'),t,()=>source(t),t===view)
+ }
+ $('code').textContent='Loading…'
+ let txt
+ if(tab==='Host'||tab==='Host 7'){
+ let is7=tab==='Host 7'
+ let lines=await chunk(is7?'host7':'host');let n=line||v?.[is7?29:13][0]||1
+ txt=lines.map((x,j)=>(j+1===n?'→ ':'  ')+String(j+1).padStart(5)+'  '+x).join('\n');line=n
+ }else if(tab==='Ghidra')txt=(await chunk('ghidra'+part))[id]
+ else if(tab==='Assembly')txt='// Ghidra address · byte count · instruction. Includes locals.\n'+(await chunk('asm'+id))
+ else if(tab==='C 7')txt='// '+v[25]+' line '+v[26]+' · '+v[28].join(' ')+'\n'+(await chunk('c7-'+part))[id]
+ else if(tab==='C translation')txt=(await chunk('c'+part))[id]
+ else if(tab==='Ghidra 7')txt=(await chunk('alternate'))[id]
+ else if(tab==='WAT 7')txt=(await chunk('wat7'+part))[id]
+ else if(tab==='Changes')txt=(await chunk('change'+part))[id]
+ else if(tab==='Build 7')txt='// Build 7 at same index · build7.wat L'+v[16]+'\n'+(await chunk('build7'+part))[id][0]
+ else txt=(await chunk('main'+part))[id][tab==='WAT'?1:0]
+ if(tick!==ticket)return
+ if(tab==='Changes'&&txt.length<160000){
+  let frag=document.createDocumentFragment()
+  for(const s of txt.split('\n')){
+   let node=document.createElement('span')
+   node.style.color=({'+':'#84efba','-':'#ffa9a1','@':'#87caff'})[s[0]]||'inherit'
+   node.textContent=s+'\n';frag.append(node)
+  }
+  $('code').replaceChildren(frag)
+ }else $('code').textContent=txt
+ $('code').scrollTop=line?Math.max(0,line-5)*parseFloat(getComputedStyle($('code')).lineHeight):0;$('code').scrollLeft=0
+}
+window.onunhandledrejection=e=>$('code').textContent=String(e.reason)+' · Extract the entire folder and open index.html in a recent browser.'
+chunk('index').then(data=>{
+ D=data.d;imports=data.imports;let groups=new Set
+ rows=Object.entries(D).map(([id,v])=>{
+ for(let k of v[8])(callers[k]??=[]).push(+id)
+ let g=v[11].map(group);g.forEach(t=>groups.add(t))
+ let flags=[]
+ if(v[24])flags.push('asm')
+ if(v[20])flags.push('new')
+ if(v[19]==='instruction sequence changed')flags.push('delta')
+ if(v[13].length)flags.push('host')
+ if(v[17].includes('warnings'))flags.push('warn')
+ if(v[17]==='WABT only')flags.push('wabt')
+ if(v[22])flags.push('verified')
+ return [id,[id,v[0],v[2],v[18],v[23],v[27],...v[28],...v[7],...v[11],...v[12]].join(' ').toLowerCase(),g,flags]
+ })
+ for(let g of [...groups].sort())$('system').add(new Option(g,g))
+ $('q').oninput=search;$('system').onchange=search;$('coverage').onchange=search;window.onhashchange=show;show()
+})
+</script></html>
